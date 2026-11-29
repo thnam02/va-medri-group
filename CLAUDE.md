@@ -5,13 +5,13 @@ Web của VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Gr
 ## Lệnh
 
 - `npm run dev` → http://localhost:4322 (cổng 4321 dành cho web SVAU). Trong app: preview `khcn-dev` (`.claude/launch.json`).
-- `npm run verify` = `astro check` + `scripts/check-content.mjs` + build theo `BASE_PATH=/va-medri-group/` + `scripts/check-dist.mjs` (link nội bộ, h1/title/description, chữ tạm). Chạy trước khi báo xong việc; deploy.yml cũng chạy lệnh này trước khi đăng.
+- `npm run verify` = `astro check` + `scripts/check-content.mjs` + build theo `SITE_URL=https://vamri-group.com BASE_PATH=/` + `scripts/check-dist.mjs` (link nội bộ, h1/title/description, chữ tạm). Chạy trước khi báo xong việc; deploy.yml cũng chạy lệnh này trước khi đăng.
 - `npm run og` làm lại ảnh chia sẻ trong `public/og/` (chữ ở `scripts/og/cards.mjs`).
 
 ## Kiến trúc
 
 - Astro 7, build tĩnh, không Tailwind: style scoped trong `.astro` + tokens ở `src/styles/tokens.css`. Chỉ dùng màu qua biến (`var(--c-*)`, `var(--accent)`).
-- Song ngữ: VI ở gốc, EN ở `/en/` với từ tiếng Anh trong đường dẫn. Web chạy trong thư mục con `/va-medri-group/` (GitHub Pages): mọi đường dẫn nội bộ phải qua `route()`, `withBase()`, `areaUrl()`, `projectUrl()`, `noteUrl()` trong `src/i18n/routes.ts`, hoặc `profileUrl()` trong `src/lib/content.ts`; không viết cứng `href="/..."`. Chữ giao diện từ `src/i18n/ui.ts` (thêm khoá vào cả `vi` và `en`).
+- Song ngữ: VI ở gốc, EN ở `/en/` với từ tiếng Anh trong đường dẫn. Web chạy ở gốc tên miền https://vamri-group.com (GitHub Pages, tên miền riêng), nhưng `BASE_PATH` vẫn đổi được: mọi đường dẫn nội bộ phải qua `route()`, `withBase()`, `areaUrl()`, `projectUrl()`, `noteUrl()` trong `src/i18n/routes.ts`, hoặc `profileUrl()` trong `src/lib/content.ts`; không viết cứng `href="/..."`. Chữ giao diện từ `src/i18n/ui.ts` (thêm khoá vào cả `vi` và `en`).
 - Mỗi loại trang có một view trong `src/views/`; `src/pages/` chỉ là vỏ mỏng truyền `lang`.
 - Nội dung: xem quy ước trong README.md. Bản EN của bài dài nằm ở collection `*En` riêng; đọc qua `getProjectText` / `getNoteText` trong `src/lib/content.ts` để có fallback về VI.
 - Thành viên: đọc qua `getPeople()` (bỏ hồ sơ mẫu `sample: true`), không gọi thẳng `getCollection('people')`. Chỉ người có `hasProfile()` mới có trang hồ sơ (`PersonView`); link tới hồ sơ luôn dùng `profileUrl()` (trả `undefined` cho người chưa có hồ sơ thì hiện tên không link). Dòng đơn vị trên thẻ thành viên (trang chủ, trang Thành viên) lấy qua `cardAffiliation()`: trường `cardAffiliation` nếu có, không thì `affiliation`; trang hồ sơ vẫn ghi `affiliation`. Hồ sơ mẫu `ho-so-mau` chỉ sinh trang khi `npm run dev`.

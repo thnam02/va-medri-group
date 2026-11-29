@@ -15,9 +15,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:content": "node scripts/check-content.mjs",
-    "verify": "npm run check && npm run check:content && npm run build:site && BASE_PATH=/va-medri-group/ npm run check:dist",
+    "verify": "npm run check && npm run check:content && npm run build:site && SITE_URL=https://vamri-group.com BASE_PATH=/ npm run check:dist",
     "check:dist": "node scripts/check-dist.mjs",
-    "build:site": "BASE_PATH=/va-medri-group/ npm run build",
+    "build:site": "SITE_URL=https://vamri-group.com BASE_PATH=/ npm run build",
     "og": "node scripts/og/render.mjs"
   },
   "dependencies": {

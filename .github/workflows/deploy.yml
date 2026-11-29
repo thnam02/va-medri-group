@@ -1,4 +1,4 @@
-# Deploy lên GitHub Pages: https://thnam02.github.io/va-medri-group/
+# Deploy lên GitHub Pages: https://vamri-group.com/
 # Chạy mỗi khi nhánh main thay đổi (kể cả khi trang quản trị merge bài), và mỗi đêm
 # để các mục đã quá hạn (ví dụ hạn nộp) tự rời trang chủ.
 name: Deploy GitHub Pages
@@ -29,7 +29,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      # Kiểm tra kiểu, nội dung, build theo /va-medri-group/ và link trong dist/; lỗi thì không deploy.
+      # Kiểm tra kiểu, nội dung, build theo https://vamri-group.com và link trong dist/; lỗi thì không deploy.
       - name: Kiểm tra và build
         run: npm run verify
       - uses: actions/upload-pages-artifact@v3

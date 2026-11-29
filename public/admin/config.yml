@@ -13,8 +13,8 @@ backend:
 # Mỗi lần lưu tạo một nhánh + PR có bản xem trước; trưởng nhóm duyệt rồi mới lên web.
 publish_mode: editorial_workflow
 
-site_url: https://thnam02.github.io/va-medri-group/
-display_url: https://thnam02.github.io/va-medri-group/
+site_url: https://vamri-group.com/
+display_url: https://vamri-group.com/
 logo_url: ../favicon.svg
 
 media_folder: public/uploads

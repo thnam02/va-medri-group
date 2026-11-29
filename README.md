@@ -1,6 +1,6 @@
 # VA-MedRI Group
 
-Website của VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) — nhóm nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội. Trình bày theo kiểu một research group: hướng nghiên cứu, dự án, kết quả, con người, tin tức, Quỹ MEDSEED. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên GitHub Pages tại https://bminhtran2003.github.io/va-medri-group/.
+Website của VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) — nhóm nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội. Trình bày theo kiểu một research group: hướng nghiên cứu, dự án, kết quả, con người, tin tức, Quỹ MEDSEED. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên GitHub Pages tại https://vamri-group.com.
 
 > Tên nhóm, dòng trực thuộc và màu nhấn sửa trong `src/content/settings/site.yml` (hoặc trang quản trị → Cài đặt chung). Bố cục bám theo hai web VinUni CEI và VinUni-Illinois Smart Health Center: font Montserrat, header trắng, hero có địa cầu Việt Nam – Australia, tiêu đề mục in hoa có gạch chân, thẻ trắng góc vuông đổ bóng. Màu theo nhận diện SVAU × Trường ĐH Y Hà Nội: hero xanh Y Hà Nội, nhãn mục đỏ thẫm, dải đỏ thẫm – cam – vàng của SVAU ở gạch chân tiêu đề và footer (xem `src/styles/tokens.css`).
 
@@ -11,14 +11,14 @@ Cần Node 24 (xem `.node-version`).
 ```bash
 npm install
 npm run dev        # http://localhost:4322
-npm run verify     # kiểm tra kiểu + nội dung + build theo /va-medri-group/ + kiểm tra dist/, giống CI
+npm run verify     # kiểm tra kiểu + nội dung + build theo https://vamri-group.com + kiểm tra dist/, giống CI
 ```
 
 Các lệnh khác:
 
 - `npm run check`: kiểu và schema.
 - `npm run check:content`: slug, bản dịch, tham chiếu, vai trò trong dự án, màu nhấn, chữ tạm.
-- `npm run build`: build ra `dist/` (chạy ở gốc `/`); `npm run build:site`: build theo đường dẫn GitHub Pages `/va-medri-group/`.
+- `npm run build`: build ra `dist/` (chạy ở gốc `/`); `npm run build:site`: build cho web thật ở https://vamri-group.com (gốc tên miền).
 - `npm run check:dist`: sau khi build, kiểm tra mọi link nội bộ trỏ tới file có thật, mỗi trang có h1/title/description, không còn chữ tạm.
 - `npm run og`: làm lại ảnh chia sẻ mạng xã hội trong `public/og/` (chữ ở `scripts/og/cards.mjs`, cần Google Chrome).
 - `npm run preview`: xem bản build.

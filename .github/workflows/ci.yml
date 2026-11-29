@@ -18,5 +18,5 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      # Kiểu, nội dung, build theo đường dẫn /va-medri-group/ và kiểm tra link trong dist/
+      # Kiểu, nội dung, build theo https://vamri-group.com và kiểm tra link trong dist/
       - run: npm run verify

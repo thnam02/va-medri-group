@@ -11,7 +11,7 @@ import { parse } from 'yaml';
 
 const DIST = 'dist';
 const BASE = (process.env.BASE_PATH ?? '/').replace(/\/?$/, '/');
-const SITE = (process.env.SITE_URL ?? 'https://thnam02.github.io').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL ?? 'https://vamri-group.com').replace(/\/$/, '');
 const ORIGIN_BASE = SITE + BASE;
 
 const settings = parse(readFileSync('src/content/settings/site.yml', 'utf8')) ?? {};
