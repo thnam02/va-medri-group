@@ -1,7 +1,8 @@
 # Cấu hình trang quản trị VA-MedRI Group (Sveltia CMS). Tài liệu: https://sveltiacms.app/docs
 #
-# Đăng nhập: chọn "Sign In Using Access Token" và dán token GitHub (fine-grained, chỉ cấp cho
-# repo này, quyền Contents + Pull requests: Read and write). Người sửa phải được mời vào repo.
+# Đăng nhập: chọn "Sign In Using Access Token" và dán token GitHub classic chỉ có quyền
+# `public_repo` (repo nằm trong tài khoản cá nhân nên token fine-grained không dùng được).
+# Người sửa phải được mời vào repo. Xem README → Trang quản trị.
 # Muốn có nút "Sign In with GitHub" thì dựng Sveltia CMS Authenticator rồi thêm `base_url`.
 # Khi chạy `npm run dev`, có thể sửa nội dung trên máy bằng nút "Work with Local Repository" (Chrome/Edge).
 

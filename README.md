@@ -96,11 +96,11 @@ Mục Chương trình và Đối tác đã được bỏ khỏi web cho tới kh
 
 Địa chỉ: `/admin/`. Khi chạy trên máy: `http://localhost:4322/admin/index.html`, chọn **Work with Local Repository** (Chrome hoặc Edge) rồi chọn thư mục dự án để sửa nội dung trực tiếp mà chưa cần đăng nhập.
 
-Trên web thật: repo là `BminhTran2003/va-medri-group` (công khai). Người sửa nội dung:
+Trên web thật (https://vamri-group.com/admin/): repo là `thnam02/va-medri-group` (công khai, nằm trong tài khoản cá nhân). Người sửa nội dung:
 
-1. Được mời vào repo (Settings → Collaborators) với quyền Write.
-2. Tạo một fine-grained token trên GitHub (Settings → Developer settings → Personal access tokens): chỉ chọn repo `va-medri-group`, quyền **Contents** và **Pull requests** là Read and write.
-3. Mở `/admin/`, chọn **Sign In Using Access Token** và dán token.
+1. Có tài khoản GitHub và được chủ repo mời vào (Settings → Collaborators → Add people), rồi bấm Accept trong email mời.
+2. Tạo một token **classic** trên GitHub (Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)): đặt hạn dùng (ví dụ 90 ngày), chỉ tick quyền **`public_repo`**. Token fine-grained không dùng được vì repo nằm trong tài khoản cá nhân của người khác.
+3. Mở `/admin/`, chọn **Sign In Using Access Token** và dán token. Không chia sẻ token; dùng máy chung thì đăng xuất sau khi sửa.
 
 Muốn có nút "Sign In with GitHub" (không cần token): dựng [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) trên Cloudflare Workers rồi thêm `base_url` vào `backend` trong `public/admin/config.yml`. Khi chuyển repo sang GitHub organization của Ban, sửa `repo` trong file đó.
 
