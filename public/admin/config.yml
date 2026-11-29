@@ -7,14 +7,14 @@
 
 backend:
   name: github
-  repo: BminhTran2003/va-medri-group
+  repo: thnam02/va-medri-group
   branch: main
 
 # Mỗi lần lưu tạo một nhánh + PR có bản xem trước; trưởng nhóm duyệt rồi mới lên web.
 publish_mode: editorial_workflow
 
-site_url: https://bminhtran2003.github.io/va-medri-group/
-display_url: https://bminhtran2003.github.io/va-medri-group/
+site_url: https://thnam02.github.io/va-medri-group/
+display_url: https://thnam02.github.io/va-medri-group/
 logo_url: ../favicon.svg
 
 media_folder: public/uploads

@@ -3,10 +3,10 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Địa chỉ web và thư mục gốc đặt bằng biến môi trường lúc build:
-// - GitHub Pages (.github/workflows/deploy.yml): SITE_URL=https://bminhtran2003.github.io, BASE_PATH=/va-medri-group/
+// - GitHub Pages (.github/workflows/deploy.yml): SITE_URL=https://thnam02.github.io, BASE_PATH=/va-medri-group/
 // - Tên miền riêng hoặc Cloudflare Pages: chỉ cần SITE_URL, BASE_PATH để trống.
 // Chạy trên máy (npm run dev) không cần đặt gì.
-const site = process.env.SITE_URL ?? 'https://bminhtran2003.github.io';
+const site = process.env.SITE_URL ?? 'https://thnam02.github.io';
 const base = process.env.BASE_PATH ?? '/';
 const baseNoSlash = base.replace(/\/$/, '');
 
