@@ -169,6 +169,10 @@ const vi = {
   'status.development': 'Đang phát triển',
   'status.collaborative': 'Dự án hợp tác',
 
+  'level.national': 'Cấp quốc gia',
+  'level.ministerial': 'Cấp bộ',
+  'level.provincial': 'Cấp tỉnh',
+  'level.institutional': 'Cấp cơ sở',
 
   'project.lead': 'Chủ nhiệm',
   'project.colead': 'Đồng chủ nhiệm',
@@ -438,6 +442,10 @@ const en: Record<UIKey, string> = {
   'status.development': 'In Development',
   'status.collaborative': 'Collaborative Project',
 
+  'level.national': 'National level',
+  'level.ministerial': 'Ministerial level',
+  'level.provincial': 'Provincial level',
+  'level.institutional': 'Institutional level',
 
   'project.lead': 'Lead',
   'project.colead': 'Co-lead',

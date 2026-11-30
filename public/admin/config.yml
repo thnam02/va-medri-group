@@ -66,6 +66,17 @@ collections:
           - { label: Đã hoàn thành, value: completed }
           - { label: Đang phát triển, value: development }
           - { label: Dự án hợp tác, value: collaborative }
+      - name: level
+        label: Cấp đề tài
+        hint: Cấp quản lý của đề tài. Bỏ trống nếu dự án chưa đăng ký thành đề tài; khi đó web không ghi cấp.
+        widget: select
+        required: false
+        i18n: duplicate
+        options:
+          - { label: Cấp quốc gia, value: national }
+          - { label: Cấp bộ, value: ministerial }
+          - { label: Cấp tỉnh, value: provincial }
+          - { label: Cấp cơ sở, value: institutional }
       - name: area
         label: Hướng nghiên cứu
         widget: relation

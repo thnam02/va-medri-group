@@ -16,6 +16,7 @@ import userPlus from '@tabler/icons/outline/user-plus.svg?raw';
 import activity from '@tabler/icons/outline/activity.svg?raw';
 import circleCheck from '@tabler/icons/outline/circle-check.svg?raw';
 import calendarEvent from '@tabler/icons/outline/calendar-event.svg?raw';
+import buildingBank from '@tabler/icons/outline/building-bank.svg?raw';
 import arrowRight from '@tabler/icons/outline/arrow-right.svg?raw';
 import arrowUpRight from '@tabler/icons/outline/arrow-up-right.svg?raw';
 import menu from '@tabler/icons/outline/menu-2.svg?raw';
@@ -85,6 +86,7 @@ export const ICONS = {
   activity,
   'circle-check': circleCheck,
   'calendar-event': calendarEvent,
+  'building-bank': buildingBank,
   'arrow-right': arrowRight,
   'arrow-left': arrowLeft,
   'brand-linkedin': brandLinkedin,

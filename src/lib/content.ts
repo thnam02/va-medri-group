@@ -1,6 +1,6 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { opportunityUrl, personUrl, route, type Lang } from '../i18n/routes';
-import type { UIKey } from '../i18n/ui';
+import { t, type UIKey } from '../i18n/ui';
 import { BUILD_TIME, isPast } from './dates';
 import type { IconName } from './icons';
 
@@ -73,6 +73,11 @@ export function projectTeam(
     if (person && !team.includes(person)) team.push(person);
   }
   return team;
+}
+
+/** Cấp đề tài theo ngôn ngữ trang ("Cấp cơ sở"); undefined khi dự án chưa ghi cấp. */
+export function projectLevel(project: CollectionEntry<'projects'>, lang: Lang): string | undefined {
+  return project.data.level && t(lang, `level.${project.data.level}`);
 }
 
 /**

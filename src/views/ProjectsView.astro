@@ -26,6 +26,7 @@ import {
   loc,
   profileUrl,
   projectApplyHref,
+  projectLevel,
   projectTeam,
 } from '../lib/content';
 import { projectPeriod } from '../lib/dates';
@@ -49,6 +50,7 @@ const entries = await Promise.all(
     area: areas.get(project.data.area.id),
     text: await getProjectText(project, lang),
     team: projectTeam(project, peopleById),
+    level: projectLevel(project, lang),
     period: projectPeriod(project.data, lang),
     applyHref: projectApplyHref(project, lang, settings, openings),
   })),
@@ -203,7 +205,7 @@ const AVATARS = 4;
           )}
 
           <ul class="directory" role="list">
-            {entries.map(({ project, area, text, team, period, applyHref }) => {
+            {entries.map(({ project, area, text, team, level, period, applyHref }) => {
               const areaName = area ? loc(area.data, 'name', lang) : undefined;
               return (
                 <li
@@ -222,15 +224,21 @@ const AVATARS = 4;
                     </span>
                   </div>
                   <div class="entry-body">
-                    {(areaName || period) && (
+                    {(areaName || level || period) && (
                       <p class="entry-meta">
                         {areaName && (
                           <a class="entry-area" href={`#${project.data.area.id}`} lang={differs(areaName.lang)}>
                             {areaName.text}
                           </a>
                         )}
+                        {level && (
+                          <span class="entry-fact">
+                            <Icon name="building-bank" size={16} />
+                            {level}
+                          </span>
+                        )}
                         {period && (
-                          <span class="entry-period">
+                          <span class="entry-fact">
                             <Icon name="calendar-event" size={16} />
                             {period}
                           </span>
@@ -574,7 +582,8 @@ const AVATARS = 4;
     text-decoration: underline;
   }
 
-  .entry-period {
+  /* Cấp đề tài và thời gian: icon kèm chữ, màu chữ phụ */
+  .entry-fact {
     display: inline-flex;
     align-items: center;
     gap: 6px;

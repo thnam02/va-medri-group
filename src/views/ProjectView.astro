@@ -12,7 +12,7 @@ import { otherLang, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
   getOpenOpportunities, getPeopleById, getProjectOutputs, getProjectText, getSettings, loc, outputHref, profileUrl,
-  projectApplyHref } from '../lib/content';
+  projectApplyHref, projectLevel } from '../lib/content';
 import { projectPeriod, yearOf } from '../lib/dates';
 import { outputNote, outputTitle, outputVenue } from '../lib/citation';
 import type { IconName } from '../lib/icons';
@@ -54,6 +54,7 @@ const team: { person: Person; role: string; lead?: boolean }[] = [
   }),
 ];
 
+const level = projectLevel(project, lang);
 const period = projectPeriod(data, lang);
 
 const linkDefs: { key: keyof typeof data.links; icon: IconName }[] = [
@@ -93,6 +94,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     <div slot="meta" class="hero-meta">
       <StatusBadge status={data.status} lang={lang} />
       {areaName && <span class="mono" lang={differs(areaName.lang)}>{areaName.text}</span>}
+      {level && <span class="mono">{level}</span>}
       {period && <span class="mono">{period}</span>}
     </div>
   </PageHero>

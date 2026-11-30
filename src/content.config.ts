@@ -38,6 +38,8 @@ const projects = defineCollection({
       title: z.string(),
       summary: z.string(),
       status: z.enum(['recruiting', 'active', 'completed', 'development', 'collaborative']),
+      /** Cấp quản lý đề tài; bỏ trống khi dự án chưa đăng ký thành đề tài (web không ghi cấp). */
+      level: z.enum(['national', 'ministerial', 'provincial', 'institutional']).optional(),
       area: reference('areas'),
       /** Chủ nhiệm; từ hai người trở lên thì trang dự án ghi "Đồng chủ nhiệm". */
       leads: z.array(reference('people')).default([]),
