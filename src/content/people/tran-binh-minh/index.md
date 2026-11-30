@@ -67,11 +67,11 @@ awards_en:
   - 2025 · January Star Award, Vietnam National Union of Students
   - 2023 · Sydney International Student Award, The University of Sydney
 education:
-  - degree: Tiến sĩ Khoa học Y học (dự kiến), sinh học RNA tính toán
-    degree_en: PhD in Medical Science (planned), computational RNA biology
+  - degree: Tiến sĩ Khoa học Y học, Sinh học tính toán
+    degree_en: PhD in Medical Science, Computational Biology
     place: Viện Nghiên cứu Y khoa John Curtin, Đại học Quốc gia Australia
     place_en: John Curtin School of Medical Research, Australian National University
-    period: 2027–2031
+    period: 2027–2031, dự kiến
   - degree: Cử nhân Khoa học máy tính nâng cao (hệ Danh dự), Khoa học dữ liệu tính toán
     degree_en: Bachelor of Advanced Computing (Honours), Computational Data Science
     place: Đại học Sydney

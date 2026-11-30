@@ -452,7 +452,7 @@ collections:
           - { name: degree_en, label: Bằng cấp hoặc chương trình (EN), widget: string, required: false }
           - { name: place, label: Trường hoặc đơn vị, widget: string }
           - { name: place_en, label: Trường hoặc đơn vị (EN), widget: string, required: false }
-          - { name: period, label: Thời gian, widget: string, required: false, hint: Ví dụ 2020–2026 hoặc 2024–nay }
+          - { name: period, label: Thời gian, widget: string, required: false, hint: 'Ví dụ 2020–2026, 2024–nay hoặc 2027–2031, dự kiến (bằng chưa bắt đầu). Bản tiếng Anh tự đổi các chữ nay, dự kiến, đang học.' }
       - name: sample
         label: Hồ sơ mẫu
         widget: boolean

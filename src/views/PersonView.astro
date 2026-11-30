@@ -33,7 +33,8 @@ interface Props {
 // Trang hồ sơ thành viên, theo trang cá nhân trong mục People của VinUni CEI:
 // cột trái là ảnh + thông tin nhanh + liên kết, cột phải là các mục nội dung, mở đầu bằng hàng link
 // nhảy tới từng mục. Trình bày kiểu lý lịch khoa học: công bố là danh sách đánh số có link DOI;
-// học vấn, giải thưởng, quá trình tham gia là danh sách có cột năm (.cv).
+// học vấn là danh sách chấm đầu dòng, mỗi bằng một dòng như Stanford Profiles (bằng in đậm, nơi học,
+// thời gian trong ngoặc); giải thưởng, quá trình tham gia là danh sách có cột năm (.cv).
 // Mục nào không có dữ liệu thì ẩn; dự án, kết quả, ghi chép tự gom từ các collection khác.
 const { person, lang } = Astro.props;
 const { data } = person;
@@ -131,7 +132,15 @@ const awardRows: ListItem[] = awardItems.map((item) => {
   return match ? { ...item, when: match[1].replace(/\s?-\s?/, '–'), text: match[2] } : item;
 });
 const awardsDated = awardRows.some((item) => item.when);
-const educationDated = data.education.some((item) => item.period);
+
+/* Thời gian học ghi bằng tiếng Việt ("2024–nay", "2027–2031, dự kiến"): bản tiếng Anh đổi các chữ này. */
+const PERIOD_WORDS: [RegExp, UIKey][] = [
+  [/dự kiến/g, 'person.period.planned'],
+  [/đang học/g, 'person.period.ongoing'],
+  [/\bnay\b/g, 'project.now'],
+];
+const periodText = (period: string) =>
+  lang === 'vi' ? period : PERIOD_WORDS.reduce((text, [pattern, key]) => text.replace(pattern, t(lang, key)), period);
 
 /* In đậm tên chủ hồ sơ trong danh sách tác giả: tên đầy đủ, dạng viết tắt suy từ họ tên
    ("Trần Bình Minh" → "B. M. Tran") và các dạng khai trong citationNames. */
@@ -318,17 +327,14 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
         data.education.length > 0 && (
           <section id="sec-education" aria-labelledby="education-title">
             <SectionHead title={t(lang, 'person.education')} id="education-title" align="left" />
-            <ul class:list={['cv', !educationDated && 'cv--plain']} role="list">
+            <ul class="bullets">
               {data.education.map((item) => {
                 const degree = loc(item, 'degree', lang);
                 const place = loc(item, 'place', lang);
                 return (
                   <li>
-                    {item.period && <span class="when">{item.period}</span>}
-                    <div class="what">
-                      <h3 lang={differs(degree.lang)}>{degree.text}</h3>
-                      <p lang={differs(place.lang)}>{place.text}</p>
-                    </div>
+                    <strong lang={differs(degree.lang)}>{degree.text}</strong>, <span lang={differs(place.lang)}>{place.text}</span>
+                    {item.period && <span class="period"> ({periodText(item.period)})</span>}
                   </li>
                 );
               })}
@@ -781,7 +787,14 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     inset: 0;
   }
 
-  /* Danh sách có cột năm kiểu lý lịch khoa học: học vấn, giải thưởng, quá trình tham gia */
+  /* Học vấn: thời gian trong ngoặc đi liền với chữ cuối của nơi học, không tách dòng giữa chừng */
+  .period {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-text-3);
+  }
+
+  /* Danh sách có cột năm kiểu lý lịch khoa học: giải thưởng, quá trình tham gia */
   .cv {
     display: grid;
     list-style: none;

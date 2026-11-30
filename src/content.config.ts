@@ -196,7 +196,7 @@ const people = defineCollection({
             degree_en: z.string().optional(),
             place: z.string(),
             place_en: z.string().optional(),
-            /** Ví dụ "2020–2026" hoặc "2024–nay". */
+            /** Ví dụ "2020–2026", "2024–nay" hoặc "2027–2031, dự kiến"; bản tiếng Anh tự đổi "nay", "dự kiến", "đang học". */
             period: z.string().optional(),
           }),
         )
