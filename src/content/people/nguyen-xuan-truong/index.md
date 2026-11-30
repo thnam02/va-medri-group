@@ -20,7 +20,7 @@ bio_en: |
 
   In recognition of his outstanding academic achievements, he received Certificates of Merit from the Minister of Education and Training and the Chairman of the People's Committee of Thanh Hoa Province. He was also awarded the Odon Vallet Scholarship in 2023.
 
-  At VA-MedRI Group, Xuan Truong serves as a Researcher in the Artificial Intelligence in Prenatal Screening research stream, contributing to the development and calibration of predictive models for individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
+  At VA-MedRI Group, Xuan Truong serves as a Researcher in the Artificial Intelligence in Fetal Medicine research stream, contributing to the development and calibration of predictive models for individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
 
   Drawing on his background in biology and medicine, he contributes medical perspectives to interdisciplinary research integrating medicine, genetics and artificial intelligence, with the broader aim of advancing data-driven approaches to precision medicine.
 education:
