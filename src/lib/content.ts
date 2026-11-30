@@ -197,10 +197,10 @@ export async function getProgramTitle(programId: string, lang: Lang): Promise<Lo
 
 /* ---------- Thành viên ---------- */
 
-/** Thành viên thật, không gồm hồ sơ mẫu. Mọi danh sách và số liệu đọc qua hàm này. */
+/** Thành viên hiện trên web: bỏ hồ sơ mẫu và người đang tạm ẩn (`hidden: true`). Mọi danh sách và số liệu đọc qua hàm này. */
 export async function getPeople() {
   const people = await getCollection('people');
-  return people.filter((person) => !person.data.sample);
+  return people.filter((person) => !person.data.sample && !person.data.hidden);
 }
 
 /** Những người có trang hồ sơ riêng: mọi thành viên thật; hồ sơ mẫu chỉ khi chạy trên máy. */
@@ -237,10 +237,12 @@ export function cardAffiliation(person: CollectionEntry<'people'>, lang: Lang): 
   return line.text.trim() ? line : loc(person.data, 'affiliation', lang);
 }
 
-/** Những người được sinh trang hồ sơ (hồ sơ mẫu chỉ sinh khi chạy trên máy). */
+/** Những người được sinh trang hồ sơ (hồ sơ mẫu chỉ sinh khi chạy trên máy; người tạm ẩn thì không sinh). */
 export async function getProfilePeople() {
   const people = await getCollection('people');
-  return people.filter((person) => (!person.data.sample || import.meta.env.DEV) && hasProfile(person));
+  return people.filter(
+    (person) => (!person.data.sample || import.meta.env.DEV) && !person.data.hidden && hasProfile(person),
+  );
 }
 
 export async function getPeopleById() {

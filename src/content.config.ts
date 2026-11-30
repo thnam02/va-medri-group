@@ -205,6 +205,8 @@ const people = defineCollection({
         .default([]),
       /** Hồ sơ mẫu để tham khảo cách điền: không vào danh sách hay số liệu, trang chỉ sinh khi chạy trên máy. */
       sample: z.boolean().default(false),
+      /** Tạm ẩn khỏi web: không vào danh sách, số liệu hay nhóm thực hiện, không sinh trang hồ sơ. Bỏ cờ để hiện lại. */
+      hidden: z.boolean().default(false),
       links: z
         .object({
           website: z.url().optional(),

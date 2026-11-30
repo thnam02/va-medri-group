@@ -1,5 +1,8 @@
 ---
 name: Nguyễn Anh Dũng
+# Tạm ẩn khỏi web theo yêu cầu của nhóm (01/12/2026): không hiện ở trang chủ, trang Thành viên, số liệu,
+# không có trang hồ sơ. Xoá dòng dưới (hoặc đổi thành false) để hiện lại; nội dung hồ sơ giữ nguyên.
+hidden: true
 supervisorCard:
   order: 3
   name: TS. Nguyễn Anh Dũng
