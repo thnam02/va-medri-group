@@ -26,17 +26,19 @@ bio_en: |
 
   At VA-MedRI Group, he contributes to the Artificial Intelligence in Oncology research stream and co-leads a collaborative research project with Hanoi Medical University on developing AI-based models for individualised estimation of the probability of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
 interests:
-  - AI y sinh, học đa phương thức và học biểu diễn đồ thị
-  - Phân tích ảnh y khoa, bệnh học tính toán và omics không gian
-  - Sinh học RNA tính toán và epitranscriptomics
+  - Trí tuệ nhân tạo y sinh và học đa phương thức
+  - Học biểu diễn đồ thị cho các hệ thống sinh học
+  - Giải phẫu bệnh tính toán và omics không gian
+  - Sinh học RNA tính toán và các biến đổi hóa học của RNA (Epitranscriptomics)
   - Hệ gen học tính toán và diễn giải biến thể di truyền
-  - Phát hiện dấu ấn sinh học ung thư và dự đoán kết cục lâm sàng
+  - Khám phá dấu ấn sinh học ung thư và dự báo kết cục lâm sàng
 interests_en:
-  - Biomedical AI, multimodal learning and graph representation learning
-  - Medical image analysis, computational pathology and spatial omics
-  - Computational RNA biology and epitranscriptomics
-  - Computational genomics and genetic variant interpretation
-  - Cancer biomarker discovery and clinical outcome prediction
+  - Biomedical AI & Multimodal Learning
+  - Graph Representation Learning for Biological Systems
+  - Computational Pathology & Spatial Omics
+  - Computational RNA Biology & Epitranscriptomics
+  - Computational Genomics & Variant Interpretation
+  - Cancer Biomarker Discovery & Clinical Outcome Prediction
 # Công bố và giải thưởng: đủ danh sách trên trang cá nhân (26/11/2026), mới nhất ở trên.
 publications:
   - "B. M. Tran†, V. A. Nguyen†, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, D. H. Tran, T. B. V. Nguyen, “Development and Cross-Cohort Evaluation of a Multimodal Deep-Learning Model for ER, PR and HER2 Status Classification in Breast Cancer”, bioRxiv preprint, 2026; submitted to Scientific Reports (under revision)."
