@@ -55,7 +55,7 @@ awards:
   - 2026 · Top 30, Cuộc thi 1000 ý tưởng chăm sóc sức khỏe Việt
   - 2026 · Bằng khen của Ban Chấp hành Trung ương Đoàn TNCS Hồ Chí Minh
   - 2026 · Bằng khen của Trung ương Hội Sinh viên Việt Nam
-  - 2025 · Giải thưởng Sao Tháng Giêng, Trung ương Hội Sinh viên Việt Nam
+  - 2025 · Giải thưởng Sao Tháng Giêng
   - 2023 · Sydney International Student Award, Đại học Sydney
 awards_en:
   - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences
@@ -64,7 +64,7 @@ awards_en:
   - 2026 · Top 30, 1000 Ideas for Vietnamese Healthcare Contest
   - 2026 · Certificate of Merit, Central Committee of the Ho Chi Minh Communist Youth Union
   - 2026 · Certificate of Merit, Vietnam National Union of Students
-  - 2025 · January Star Award, Vietnam National Union of Students
+  - 2025 · January Star Award
   - 2023 · Sydney International Student Award, The University of Sydney
 education:
   - degree: Tiến sĩ Khoa học Y học, Sinh học tính toán
