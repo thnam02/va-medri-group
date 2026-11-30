@@ -110,14 +110,17 @@ Phiên bản Sveltia được ghim trong `package.json` (`@sveltia/cms`) và cop
 
 ## Deploy (GitHub Pages)
 
-Web chạy ở **https://bminhtran2003.github.io/va-medri-group/**, build và đăng bằng workflow `.github/workflows/deploy.yml`:
+Web chạy ở **https://vamri-group.com/**, tên miền riêng trỏ vào GitHub Pages của repo `thnam02/va-medri-group`; build và đăng bằng workflow `.github/workflows/deploy.yml`:
 
 - Tự chạy mỗi khi nhánh `main` thay đổi, mỗi đêm (để mục quá hạn rời trang chủ), hoặc bấm tay ở tab Actions → Deploy GitHub Pages → Run workflow.
-- Vì web nằm trong thư mục con `/va-medri-group/`, workflow build với `BASE_PATH=/va-medri-group/`. Trong code, mọi đường dẫn nội bộ đi qua `route()` / `withBase()` trong `src/i18n/routes.ts`; không viết cứng `href="/..."`.
+- Web nằm ở gốc tên miền nên build với `SITE_URL=https://vamri-group.com` và `BASE_PATH=/` (`build:site` và `verify` trong `package.json`). Trong code, mọi đường dẫn nội bộ vẫn đi qua `route()` / `withBase()` trong `src/i18n/routes.ts` để còn đổi được thư mục gốc; không viết cứng `href="/..."`.
+- Tên miền đặt ở Settings → Pages của repo (đã bật Enforce HTTPS); file `public/CNAME` ghi cùng tên miền.
 - Repo phải để công khai (GitHub Pages miễn phí chỉ chạy với repo công khai).
 - Workflow chạy `npm run verify` trước khi đăng: kiểm tra lỗi thì web không đổi.
 - CI (`.github/workflows/ci.yml`) chạy cùng `npm run verify` cho mỗi PR, kể cả PR do trang quản trị tạo.
-- `robots.txt` chỉ có tác dụng khi web nằm ở gốc tên miền; trên GitHub Pages, hãy khai báo sitemap (`/va-medri-group/sitemap-index.xml`) trong Google Search Console.
-- Địa chỉ cũ `https://bminhtran2003.github.io/va-medri-lab/` (dùng đến 28/11/2026) do repo riêng `BminhTran2003/va-medri-lab` giữ: repo đó chỉ có `index.html` và `404.html`, chuyển mọi link cũ sang trang tương ứng ở địa chỉ mới (giữ tham số và neo `#`). Đừng xoá repo đó khi link cũ còn lưu hành.
+- `robots.txt` (sinh từ `src/pages/robots.txt.ts`) khai báo sitemap `https://vamri-group.com/sitemap-index.xml`; nên khai báo thêm sitemap này trong Google Search Console.
+- Các địa chỉ cũ:
+  - `https://bminhtran2003.github.io/va-medri-group/` (dùng đến 30/11/2026) do repo `BminhTran2003/va-medri-group` giữ, dừng ở bản ngày 29/11/2026 và không còn cập nhật. Đừng đẩy code hiện tại lên repo đó: code build theo tên miền mới nên địa chỉ cũ sẽ hỏng link.
+  - `https://bminhtran2003.github.io/va-medri-lab/` (dùng đến 28/11/2026) do repo riêng `BminhTran2003/va-medri-lab` giữ: repo đó chỉ có `index.html` và `404.html`, chuyển mọi link cũ sang trang tương ứng ở `bminhtran2003.github.io/va-medri-group/` (giữ tham số và neo `#`). Đừng xoá repo đó khi link cũ còn lưu hành.
 
-Chuyển sang tên miền riêng sau này: build với `SITE_URL` là địa chỉ mới và `BASE_PATH=/` (sửa `build:site` và `verify` trong `package.json`); sửa `site_url`/`display_url` trong `public/admin/config.yml`.
+Đổi tên miền: sửa `SITE_URL` trong `build:site` và `verify` (`package.json`), địa chỉ mặc định trong `astro.config.mjs` và `scripts/check-dist.mjs`, `site_url`/`display_url` trong `public/admin/config.yml`, file `public/CNAME` và tên miền ở Settings → Pages.
