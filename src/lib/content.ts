@@ -2,6 +2,7 @@ import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { opportunityUrl, personUrl, route, type Lang } from '../i18n/routes';
 import type { UIKey } from '../i18n/ui';
 import { BUILD_TIME, isPast } from './dates';
+import type { IconName } from './icons';
 
 export type Localized = { text: string; lang: Lang };
 
@@ -41,6 +42,14 @@ export async function getAreas() {
 /** Trạng thái dự án theo thứ tự hiển thị (đang tuyển trước); khớp enum `status` trong content.config.ts. */
 export const PROJECT_STATUSES = ['recruiting', 'active', 'completed', 'development', 'collaborative'] as const;
 export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
+/** Icon đi kèm chữ trạng thái (trạng thái luôn có chữ kèm icon): nhãn `StatusBadge` và dòng dự án ở trang hồ sơ. */
+export const STATUS_ICONS: Record<ProjectStatus, IconName> = {
+  recruiting: 'user-plus',
+  active: 'activity',
+  completed: 'circle-check',
+  development: 'code',
+  collaborative: 'users-group',
+};
 const STATUS_ORDER = Object.fromEntries(PROJECT_STATUSES.map((status, index) => [status, index])) as Record<ProjectStatus, number>;
 
 export async function getProjects() {

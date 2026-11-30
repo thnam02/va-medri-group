@@ -6,7 +6,6 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
 import SectionHead from '../components/SectionHead.astro';
-import StatusBadge from '../components/StatusBadge.astro';
 import { noteUrl, otherLang, personUrl, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
@@ -18,9 +17,10 @@ import {
   loc,
   outputHref,
   paragraphs,
+  STATUS_ICONS,
   type Localized,
 } from '../lib/content';
-import { formatDate, isoDate } from '../lib/dates';
+import { formatDate, isoDate, projectPeriod } from '../lib/dates';
 import { authorNameForms, awardLine, formatCitation } from '../lib/citation';
 import type { IconName } from '../lib/icons';
 import { personJsonLd } from '../lib/seo';
@@ -106,6 +106,14 @@ const outputs = await Promise.all(
   }),
 );
 const notes = await Promise.all(work.notes.map(async (note) => ({ note, text: await getNoteText(note, lang) })));
+
+/* Dự án tham gia theo mẫu lý lịch khoa học: nhóm Chủ nhiệm (chủ nhiệm, đồng chủ nhiệm) và nhóm Tham gia
+   (nghiên cứu viên, người hướng dẫn khoa học); mỗi dự án một dòng: tên có link, trong ngoặc là vai trò,
+   thời gian và trạng thái (kèm icon). Khi đã có nhãn nhóm thì "chủ nhiệm" không ghi lại trong ngoặc. */
+const projectGroups = [true, false]
+  .map((lead) => ({ lead, items: projects.filter(({ role }) => (role === 'lead' || role === 'colead') === lead) }))
+  .filter((group) => group.items.length > 0);
+const lower = (text: string) => text.toLocaleLowerCase(lang);
 
 /* ---------- Công bố tiêu biểu và giải thưởng: danh sách gạch đầu dòng ----------
    Ưu tiên danh sách tự điền trong hồ sơ (đủ cả công bố ngoài nhóm); không có thì
@@ -379,28 +387,29 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
         projects.length > 0 && (
           <section id="sec-projects" aria-labelledby="projects-title">
             <SectionHead title={t(lang, 'person.projects')} id="projects-title" align="left" />
-            <ul class="rows" role="list">
-              {projects.map(({ project, role, text }) => (
-                <li class="row row--link surface lift">
-                  <div class="row-body">
-                    <p class="row-meta">
-                      <StatusBadge status={project.data.status} lang={lang} />
-                      <span class="kicker">{t(lang, `project.${role}` as UIKey)}</span>
-                    </p>
-                    <h3 lang={differs(text.title.lang)}>
-                      <a class="cover-link" href={projectUrl(project.id, lang)}>
-                        {text.title.text}
-                      </a>
+            <div class="groups">
+              {projectGroups.map((group) => (
+                <div>
+                  {projectGroups.length > 1 && (
+                    <h3 class="group-label">
+                      {t(lang, group.lead ? 'person.projectGroup.lead' : 'person.projectGroup.member')}
                     </h3>
-                    {text.summary && (
-                      <p class="clamp-2" lang={differs(text.summary.lang)}>
-                        {text.summary.text}
-                      </p>
-                    )}
-                  </div>
-                </li>
+                  )}
+                  <ul class="bullets">
+                    {group.items.map(({ project, role, text }) => {
+                      const period = projectPeriod(project.data, lang);
+                      const showRole = !(role === 'lead' && projectGroups.length > 1);
+                      return (
+                        <li>
+                          <a class="item-link" href={projectUrl(project.id, lang)} lang={differs(text.title.lang)}>{text.title.text}</a>
+                          <span class="item-meta"> ({showRole && `${lower(t(lang, `project.${role}` as UIKey))}, `}{period && `${period}, `}<span class="item-status"><Icon name={STATUS_ICONS[project.data.status]} size={14} /> {lower(t(lang, `status.${project.data.status}` as UIKey))}</span>)</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
         )
       }
@@ -439,11 +448,11 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
         awardList.length > 0 && (
           <section id="sec-awards" aria-labelledby="awards-title">
             <SectionHead title={t(lang, awardsTitle)} id="awards-title" align="left" />
-            <div class="award-groups">
+            <div class="groups">
               {awardGroups.map((group) => (
                 <div>
                   {awardGroups.length > 1 && (
-                    <h3 class="award-group">
+                    <h3 class="group-label">
                       {t(lang, group.commendation ? 'person.awardGroup.commendations' : 'person.awardGroup.awards')}
                     </h3>
                   )}
@@ -787,14 +796,6 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     gap: var(--sp-2) var(--sp-3);
   }
 
-  .kicker {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
   .year {
     font-size: var(--fs-small);
     color: var(--c-text-3);
@@ -841,13 +842,14 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     color: var(--c-text-3);
   }
 
-  /* Giải thưởng: hai nhóm (giải thưởng, khen thưởng), mỗi nhóm một nhãn nhỏ */
-  .award-groups {
+  /* Dự án tham gia và giải thưởng: chia nhóm như mẫu lý lịch khoa học (Chủ nhiệm / Tham gia,
+     Giải thưởng / Khen thưởng), mỗi nhóm một nhãn nhỏ */
+  .groups {
     display: grid;
     gap: var(--sp-6);
   }
 
-  .award-group {
+  .group-label {
     margin-bottom: var(--sp-3);
     font-family: var(--font-body);
     font-size: 0.8125rem;
@@ -861,6 +863,30 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
   /* Giải lấy từ mục Kết quả có link: phần in đậm giữ màu link */
   .bullets a strong {
     color: inherit;
+  }
+
+  /* Dự án tham gia: tên dự án in đậm có link; vai trò, thời gian, trạng thái trong ngoặc màu nhạt */
+  .item-link {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .item-link:hover {
+    text-decoration: underline;
+  }
+
+  .item-meta {
+    color: var(--c-text-3);
+  }
+
+  /* Icon trạng thái luôn đi liền chữ trạng thái */
+  .item-status {
+    white-space: nowrap;
+  }
+
+  .item-status :global(svg) {
+    display: inline-block;
+    vertical-align: -2px;
   }
 
   /* Danh sách có cột năm kiểu lý lịch khoa học: quá trình tham gia */

@@ -2,20 +2,20 @@
 import Icon from './Icon.astro';
 import type { Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
+import { STATUS_ICONS, type ProjectStatus } from '../lib/content';
 
 interface Props {
-  status: 'recruiting' | 'active' | 'completed' | 'development' | 'collaborative';
+  status: ProjectStatus;
   lang: Lang;
   /** Ghi đè chữ hiển thị (ví dụ "Đang nhận người" cho hướng nghiên cứu). */
   label?: string;
 }
 
 const { status, lang, label } = Astro.props;
-const icon = { recruiting: 'user-plus', active: 'activity', completed: 'circle-check', development: 'code', collaborative: 'users-group' } as const;
 ---
 
 <span class:list={['badge', `badge--${status}`]}>
-  <Icon name={icon[status]} size={14} />
+  <Icon name={STATUS_ICONS[status]} size={14} />
   {label ?? t(lang, `status.${status}` as UIKey)}
 </span>
 
