@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { noteUrl, otherLang, personUrl, projectUrl, route, type Lang } from '../i18n/routes';
+import { areaUrl, noteUrl, otherLang, personUrl, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
   getAreas,
@@ -62,6 +62,10 @@ const areaOf = (role: Role) => (role.area ? areaById.get(role.area.id) : undefin
 const roleTitle = (role: Role): Localized | undefined => (role.title ? loc(role, 'title', lang) : undefined);
 const mainTitle = mainRole ? roleTitle(mainRole) : undefined;
 const statusLabel = isAlumni ? t(lang, 'person.alumni') : mainRole ? groupLabel(mainRole) : undefined;
+/** Hướng nghiên cứu của các vai trò hiện tại (cựu thành viên: vai trò gần nhất), mỗi hướng một lần. */
+const roleAreas = [...new Set((isAlumni ? roles.slice(0, 1) : currentRoles).map(areaOf))].filter(
+  (area): area is NonNullable<typeof area> => Boolean(area),
+);
 
 /* ---------- Nội dung tự điền ---------- */
 const position = data.position ? loc(data, 'position', lang) : undefined;
@@ -267,17 +271,11 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
       </div>
 
       {
-        (statusLabel || position || affiliation) && (
+        (positionLines.length > 0 || affiliation || statusLabel) && (
           <dl class="facts surface">
-            {statusLabel && (
-              <div>
-                <dt>{t(lang, 'person.role')}</dt>
-                <dd>{statusLabel}</dd>
-              </div>
-            )}
-            {position && (
-              <div>
-                <dt>{t(lang, 'person.position')}</dt>
+            {position && positionLines.length > 0 && (
+              <div class="fact-work">
+                <dt class="sr-only">{t(lang, 'person.position')}</dt>
                 <dd lang={differs(position.lang)}>
                   {positionLines.length > 1 ? (
                     <ul class="fact-lines" role="list">
@@ -292,9 +290,26 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
               </div>
             )}
             {affiliation && (
-              <div>
-                <dt>{t(lang, 'person.affiliation')}</dt>
+              <div class:list={['fact-work', positionLines.length > 0 && 'fact-work--sub']}>
+                <dt class="sr-only">{t(lang, 'person.affiliation')}</dt>
                 <dd lang={differs(affiliation.lang)}>{affiliation.text}</dd>
+              </div>
+            )}
+            {statusLabel && (
+              <div class="fact-group">
+                <dt>{t(lang, 'person.role')}</dt>
+                <dd>{statusLabel}</dd>
+                {roleAreas.map((area) => {
+                  const name = loc(area.data, 'name', lang);
+                  // Chữ cuối đi cùng mũi tên để mũi tên không rơi một mình xuống dòng.
+                  const words = name.text.split(' ');
+                  const last = words.pop();
+                  return (
+                    <dd>
+                      <a class="fact-link" href={areaUrl(area.id, lang)} lang={differs(name.lang)}>{words.join(' ')} <span class="fact-link-end">{last}<Icon name="arrow-right" size={16} /></span></a>
+                    </dd>
+                  );
+                })}
               </div>
             )}
           </dl>
@@ -596,19 +611,40 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     overflow: hidden;
   }
 
+  /* Thông tin nhanh kiểu Duke, Stanford: chức vụ in đậm, đơn vị chữ xám ngay dưới, không nhãn
+     (nhãn chỉ cho trình đọc màn hình; người chỉ có đơn vị thì đơn vị in đậm); rồi vai trò tại nhóm
+     kèm link tới hướng nghiên cứu trên trang Dự án. */
   .facts {
     display: grid;
     margin: 0;
-    padding: var(--sp-2) var(--sp-5);
+    padding: var(--sp-4) var(--sp-5);
   }
 
-  .facts > div {
+  .facts dd {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--c-text);
+  }
+
+  .fact-work--sub {
+    margin-top: var(--sp-1);
+  }
+
+  .fact-work--sub dd {
+    font-size: var(--fs-small);
+    font-weight: 400;
+    color: var(--c-text-3);
+  }
+
+  .fact-group {
     display: grid;
     gap: 2px;
-    padding-block: var(--sp-3);
   }
 
-  .facts > div + div {
+  .fact-work + .fact-group {
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
     border-top: 1px solid var(--c-line);
   }
 
@@ -621,19 +657,40 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     color: var(--c-text-3);
   }
 
-  .facts dd {
-    margin: 0;
-    font-weight: 600;
-    line-height: 1.45;
-    color: var(--c-primary);
-  }
-
   .fact-lines {
     display: grid;
     gap: var(--sp-2);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* Link tới hướng nghiên cứu: mũi tên theo sau chữ kể cả khi xuống dòng; đệm trên dưới cho vùng
+     bấm cao từ 44px, khung bớt lề dưới cho cân với lề trên */
+  .fact-link {
+    display: block;
+    padding-block: var(--sp-3);
+    font-size: var(--fs-small);
+    color: var(--c-primary);
+    text-decoration: none;
+  }
+
+  .fact-link:hover {
+    text-decoration: underline;
+  }
+
+  .fact-link-end {
+    white-space: nowrap;
+  }
+
+  .fact-link :global(svg) {
+    display: inline-block;
+    margin-left: var(--sp-1);
+    vertical-align: -3px;
+  }
+
+  .facts:has(.fact-link) {
+    padding-bottom: var(--sp-1);
   }
 
   .links {
