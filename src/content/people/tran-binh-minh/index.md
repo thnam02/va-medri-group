@@ -48,22 +48,27 @@ publications:
   - "L. H. Nguyen, B. M. Tran, D. H. Tran, “A Variational Graph Neural Network with Multi-view Integration for Predicting LncRNA–Disease Associations”, Recent Challenges in Intelligent Information and Database Systems (ACIIDS 2026), CCIS 2964, Springer, pp. 355–369, 2026."
   - "L. H. Nguyen, B. M. Tran, D. H. Tran, “Dual-Stream Contrastive Graph Representation Learning for lncRNA–Disease Association Prediction”, Proceedings of the FISU Joint Conference on Artificial Intelligence (FJCAI 2026), pp. 151–158, 2026."
   - "T. B. V. Nguyen, N. M. H. Nguyen, B. M. Tran, Q. A. Dang, V. A. Nguyen, “A Deep Learning Model to Support Classification and Lesion-Region Guidance of Breast Tumors on Ultrasound”, Journal of Medical Research (Hanoi Medical University), 2026 (accepted)."
+# Top 15 và hai giấy khen (Đại sứ, Hiệu trưởng) do Minh bổ sung ngày 30/11/2026.
 awards:
   - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
   - 2026 · Giải Nhì, Diễn đàn Trí thức trẻ Việt Nam tại Australia
   - 2026 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
-  - 2026 · Top 30, Cuộc thi 1000 ý tưởng chăm sóc sức khỏe Việt
+  - 2026 · Top 15, Cuộc thi 1000 ý tưởng chăm sóc sức khỏe Việt
   - 2026 · Bằng khen của Ban Chấp hành Trung ương Đoàn TNCS Hồ Chí Minh
   - 2026 · Bằng khen của Trung ương Hội Sinh viên Việt Nam
+  - 2026 · Giấy khen của Đại sứ Đặc mệnh toàn quyền Việt Nam tại Australia
+  - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội
   - 2025 · Giải thưởng Sao Tháng Giêng
   - 2023 · Sydney International Student Award, Đại học Sydney
 awards_en:
   - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences
   - 2026 · Second Prize, Vietnamese Young Intellectuals Forum in Australia
   - 2026 · Third Prize, Hanoi Medical University Young Scientists Conference
-  - 2026 · Top 30, 1000 Ideas for Vietnamese Healthcare Contest
+  - 2026 · Top 15, 1000 Ideas for Vietnamese Healthcare Contest
   - 2026 · Certificate of Merit, Central Committee of the Ho Chi Minh Communist Youth Union
   - 2026 · Certificate of Merit, Vietnam National Union of Students
+  - 2026 · Certificate of Merit, Ambassador Extraordinary and Plenipotentiary of Vietnam to Australia
+  - 2026 · Certificate of Merit, Rector of Hanoi Medical University
   - 2025 · January Star Award
   - 2023 · Sydney International Student Award, The University of Sydney
 education:
