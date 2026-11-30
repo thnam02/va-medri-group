@@ -25,19 +25,20 @@ bio_en: |
   His research contributions encompass breast cancer receptor status prediction, survival prediction and long non-coding RNA (lncRNA)–disease association prediction. His work has been published or accepted for publication at scientific conferences including IUKM, IEEE SSCI, ACIIDS and FJCAI.
 
   At VA-MedRI Group, he contributes to the Artificial Intelligence in Oncology research stream and co-leads a collaborative research project with Hanoi Medical University on developing AI-based models for individualised estimation of the probability of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
+# Lĩnh vực quan tâm VI/EN: bản do Minh gửi (01/12/2026), giữ đúng thứ tự.
 interests:
+  - Sinh học RNA tính toán và các biến đổi hóa học trên RNA (Epitranscriptomics)
+  - Hệ gen học tính toán và diễn giải biến thể di truyền
   - Trí tuệ nhân tạo y sinh và học đa phương thức
   - Học biểu diễn đồ thị cho các hệ thống sinh học
   - Giải phẫu bệnh tính toán và omics không gian
-  - Sinh học RNA tính toán và các biến đổi hóa học của RNA (Epitranscriptomics)
-  - Hệ gen học tính toán và diễn giải biến thể di truyền
   - Khám phá dấu ấn sinh học ung thư và dự báo kết cục lâm sàng
 interests_en:
+  - Computational RNA Biology & Epitranscriptomics
+  - Computational Genomics & Genetic Variant Interpretation
   - Biomedical AI & Multimodal Learning
   - Graph Representation Learning for Biological Systems
   - Computational Pathology & Spatial Omics
-  - Computational RNA Biology & Epitranscriptomics
-  - Computational Genomics & Variant Interpretation
   - Cancer Biomarker Discovery & Clinical Outcome Prediction
 # Công bố và giải thưởng: đủ danh sách trên trang cá nhân (26/11/2026), mới nhất ở trên.
 publications:
