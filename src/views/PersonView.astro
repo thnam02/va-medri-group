@@ -34,7 +34,8 @@ interface Props {
 // cột trái là ảnh + thông tin nhanh + liên kết, cột phải là các mục nội dung, mở đầu bằng hàng link
 // nhảy tới từng mục. Trình bày kiểu lý lịch khoa học: công bố là danh sách đánh số có link DOI;
 // học vấn là danh sách chấm đầu dòng, mỗi bằng một dòng như Stanford Profiles (bằng in đậm, nơi học,
-// thời gian trong ngoặc); giải thưởng, quá trình tham gia là danh sách có cột năm (.cv).
+// thời gian trong ngoặc); giải thưởng cũng mỗi mục một dòng, chia hai nhóm Giải thưởng / Khen thưởng như mẫu
+// lý lịch khoa học; quá trình tham gia là danh sách có cột năm (.cv).
 // Mục nào không có dữ liệu thì ẩn; dự án, kết quả, ghi chép tự gom từ các collection khác.
 const { person, lang } = Astro.props;
 const { data } = person;
@@ -118,20 +119,51 @@ const publicationItems: ListItem[] =
   data.publications.length > 0
     ? data.publications.map((text) => ({ text }))
     : outputs.filter(({ output }) => output.data.type !== 'award').map(outputLine);
-const awardItems: ListItem[] =
-  data.awards.length > 0
-    ? (lang === 'en' && data.awards_en.length > 0
-        ? data.awards_en.map((text) => ({ text }))
-        : data.awards.map((text) => ({ text, lang: 'vi' as Lang })))
-    : outputs.filter(({ output }) => output.data.type === 'award').map(outputLine);
 const hasEqual = publicationItems.some((item) => item.text.includes('†'));
 
-/* Giải thưởng ghi dạng "2026 · Giải Ba, …": tách năm (hoặc giai đoạn) sang cột riêng. */
-const awardRows: ListItem[] = awardItems.map((item) => {
-  const match = item.text.match(/^(\d{4}(?:\s?[–-]\s?\d{4})?)\s*·\s*([\s\S]+)$/);
-  return match ? { ...item, when: match[1].replace(/\s?-\s?/, '–'), text: match[2] } : item;
-});
-const awardsDated = awardRows.some((item) => item.when);
+/* Giải thưởng ghi dạng "2026 · Giải Ba, Hội nghị …", trình bày theo mẫu lý lịch khoa học: mỗi mục một dòng,
+   phần trước dấu phẩy đầu tiên (hạng giải, tên học bổng; với bằng khen, giấy khen chỉ hai chữ đầu) in đậm,
+   năm hoặc giai đoạn đưa vào ngoặc cuối dòng. Bằng khen, giấy khen, kỷ niệm chương, huân chương và danh hiệu
+   (Sinh viên 5 Tốt, Chiến sĩ thi đua, Nhà giáo/Thầy thuốc Ưu tú…) xếp riêng nhóm Khen thưởng; nhóm xét theo
+   bản tiếng Việt để bản tiếng Anh (cùng thứ tự) xếp y hệt. */
+const YEAR_LEAD = /^(\d{4}(?:\s?[–-]\s?\d{4})?)\s*·\s*([\s\S]+)$/;
+const COMMENDATION =
+  /^(Bằng khen|Giấy khen|Kỷ niệm chương|Huân chương|Danh hiệu|Chiến sĩ thi đua|Nhà giáo|Thầy thuốc|Sinh viên 5 Tốt|Certificates? of Merit)/iu;
+const MERIT_HEAD = /^(Bằng khen|Giấy khen|Certificates? of Merit)/iu;
+type AwardItem = ListItem & { head: string; rest: string; commendation: boolean };
+const toAward = (item: ListItem, commendation?: boolean): AwardItem => {
+  const dated = item.text.match(YEAR_LEAD);
+  const text = dated ? dated[2] : item.text;
+  const cut =
+    text.match(MERIT_HEAD)?.[0].length ??
+    [text.indexOf(','), text.indexOf(' của '), text.indexOf(' from ')].find((index) => index > 0) ??
+    text.length;
+  return {
+    ...item,
+    when: dated ? dated[1].replace(/\s?-\s?/, '–') : undefined,
+    head: text.slice(0, cut),
+    rest: text.slice(cut),
+    commendation: commendation ?? COMMENDATION.test(text),
+  };
+};
+const awardsVi = data.awards.map((text) => toAward({ text, lang: 'vi' }));
+const awardList: AwardItem[] =
+  data.awards.length > 0
+    ? lang === 'en' && data.awards_en.length > 0
+      ? data.awards_en.map((text, i) =>
+          toAward({ text }, data.awards_en.length === data.awards.length ? awardsVi[i].commendation : undefined),
+        )
+      : awardsVi
+    : outputs.filter(({ output }) => output.data.type === 'award').map((entry) => toAward(outputLine(entry)));
+const awardGroups = [false, true]
+  .map((commendation) => ({ commendation, items: awardList.filter((item) => item.commendation === commendation) }))
+  .filter((group) => group.items.length > 0);
+const awardsTitle: UIKey =
+  awardGroups.length > 1
+    ? 'person.awardsAll'
+    : awardGroups[0]?.commendation
+      ? 'person.awardGroup.commendations'
+      : 'person.awards';
 
 /* Thời gian học ghi bằng tiếng Việt ("2024–nay", "2027–2031, dự kiến"): bản tiếng Anh đổi các chữ này. */
 const PERIOD_WORDS: [RegExp, UIKey][] = [
@@ -170,7 +202,7 @@ const sections: { id: string; key: UIKey }[] = (
     { id: 'education', key: 'person.education', show: data.education.length > 0 },
     { id: 'projects', key: 'person.projects', show: projects.length > 0 },
     { id: 'publications', key: 'person.publications', show: publicationItems.length > 0 },
-    { id: 'awards', key: 'person.awards', show: awardItems.length > 0 },
+    { id: 'awards', key: awardsTitle, show: awardList.length > 0 },
     { id: 'notes', key: 'person.notes', show: notes.length > 0 },
     { id: 'history', key: 'person.history', show: roles.length > 1 },
   ] as const
@@ -404,17 +436,32 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
       }
 
       {
-        awardItems.length > 0 && (
+        awardList.length > 0 && (
           <section id="sec-awards" aria-labelledby="awards-title">
-            <SectionHead title={t(lang, 'person.awards')} id="awards-title" align="left" />
-            <ul class:list={['cv', !awardsDated && 'cv--plain']} role="list">
-              {awardRows.map((item) => (
-                <li lang={item.lang && differs(item.lang)}>
-                  {item.when && <span class="when">{item.when}</span>}
-                  <p class="what">{item.href ? <a href={item.href}>{item.text}</a> : item.text}</p>
-                </li>
+            <SectionHead title={t(lang, awardsTitle)} id="awards-title" align="left" />
+            <div class="award-groups">
+              {awardGroups.map((group) => (
+                <div>
+                  {awardGroups.length > 1 && (
+                    <h3 class="award-group">
+                      {t(lang, group.commendation ? 'person.awardGroup.commendations' : 'person.awardGroup.awards')}
+                    </h3>
+                  )}
+                  <ul class="bullets">
+                    {group.items.map((item) => (
+                      <li lang={item.lang && differs(item.lang)}>
+                        {item.href ? (
+                          <a href={item.href}><strong>{item.head}</strong>{item.rest}</a>
+                        ) : (
+                          <><strong>{item.head}</strong>{item.rest}</>
+                        )}
+                        {item.when && <span class="period"> ({item.when})</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
         )
       }
@@ -794,7 +841,29 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     color: var(--c-text-3);
   }
 
-  /* Danh sách có cột năm kiểu lý lịch khoa học: giải thưởng, quá trình tham gia */
+  /* Giải thưởng: hai nhóm (giải thưởng, khen thưởng), mỗi nhóm một nhãn nhỏ */
+  .award-groups {
+    display: grid;
+    gap: var(--sp-6);
+  }
+
+  .award-group {
+    margin-bottom: var(--sp-3);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-primary);
+  }
+
+  /* Giải lấy từ mục Kết quả có link: phần in đậm giữ màu link */
+  .bullets a strong {
+    color: inherit;
+  }
+
+  /* Danh sách có cột năm kiểu lý lịch khoa học: quá trình tham gia */
   .cv {
     display: grid;
     list-style: none;
@@ -825,15 +894,6 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     line-height: 1.6;
   }
 
-  /* Cả danh sách không có năm: bỏ cột năm */
-  .cv--plain li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cv--plain .what {
-    grid-column: 1;
-  }
-
   .what h3 {
     font-size: 1.0625rem;
     line-height: 1.4;
@@ -842,10 +902,6 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
   .what p {
     font-size: var(--fs-small);
-  }
-
-  .what a {
-    color: var(--c-primary);
   }
 
   .back {

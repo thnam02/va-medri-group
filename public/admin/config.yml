@@ -439,7 +439,7 @@ collections:
         label_singular: Giải thưởng
         widget: list
         required: false
-        hint: 'Mỗi mục một dòng, ví dụ "2026 · Giải Ba, Hội nghị …", mới nhất ở trên.'
+        hint: 'Mỗi mục một dòng, ví dụ "2026 · Giải Ba, Hội nghị …", mới nhất ở trên. Phần trước dấu phẩy đầu tiên được in đậm; bằng khen, giấy khen, kỷ niệm chương, huân chương và danh hiệu (Sinh viên 5 Tốt, Chiến sĩ thi đua…) tự xếp vào nhóm Khen thưởng. Bản EN ghi cùng thứ tự với bản tiếng Việt.'
       - { name: awards_en, label: Giải thưởng (EN), label_singular: Giải thưởng, widget: list, required: false }
       - name: education
         label: Học vấn và đào tạo
