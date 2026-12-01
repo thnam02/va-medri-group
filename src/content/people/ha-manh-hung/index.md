@@ -16,9 +16,8 @@ supervisorCard:
 # bản tiếng Anh https://www.is.vnu.edu.vn/en/phd-ha-manh-hung-2/), trang nhóm nghiên cứu CoMI
 # (https://www.is.vnu.edu.vn/nhom-nghien-cuu-ts-ha-manh-hung/) và Google Scholar của thầy. Chức vụ theo trang cán bộ
 # (trang không ghi ngày cập nhật). Không đưa email, địa chỉ cơ quan.
-# Hồ sơ trình bày theo hướng y học của VA-MedRI Group (yêu cầu ngày 02/12/2026): giới thiệu, lĩnh vực quan tâm và
-# công bố chỉ nêu phần nghiên cứu về y tế, chăm sóc sức khỏe; chức vụ không ghi Trưởng ngành Công nghệ tài chính và
-# Kinh doanh số.
+# Hồ sơ trình bày theo hướng y học của VA-MedRI Group (yêu cầu ngày 02/12/2026): công bố chỉ nêu phần nghiên cứu về
+# y tế, chăm sóc sức khỏe; chức vụ không ghi Trưởng ngành Công nghệ tài chính và Kinh doanh số.
 # Ảnh: trang cán bộ của Trường Quốc tế (https://www.is.vnu.edu.vn/wp-content/uploads/2022/01/AHung.jpg, 852×1280 px),
 # cắt nửa người 4:5; đăng theo yêu cầu của nhóm (02/12/2026).
 photo: ./photo.jpg
@@ -31,43 +30,45 @@ position: |
 position_en: |
   Lecturer and Vice Dean, Faculty of Applied Sciences
   Head, Cognitive Machine Intelligence (CoMI) Research Group
-# Giới thiệu VI/EN: bản soạn từ các nguồn trên, chờ nhóm gửi bản chính thức.
+# Giới thiệu VI/EN và lĩnh vực quan tâm VI/EN: bản do nhóm gửi (02/12/2026), giữ đúng thứ tự.
 bio: |
-  TS. Hà Mạnh Hùng là giảng viên, Phó Trưởng khoa Các khoa học ứng dụng, Trường Quốc tế, Đại học Quốc gia Hà Nội, và là Trưởng nhóm nghiên cứu Máy nhận thức thông minh (Cognitive Machine Intelligence – CoMI). Ông nghiên cứu về thị giác máy tính và học sâu, với nhiều công trình ứng dụng trí tuệ nhân tạo trong y tế và chăm sóc sức khỏe: phân tích ảnh y khoa, phân tích video phẫu thuật, đánh giá vận động của người bệnh, phân tích tín hiệu sinh lý và giọng nói.
+  TS. Hà Mạnh Hùng là giảng viên, Phó Trưởng khoa Các khoa học ứng dụng, Trường Quốc tế, Đại học Quốc gia Hà Nội (ĐHQGHN), đồng thời là Trưởng nhóm nghiên cứu Máy nhận thức thông minh (Cognitive Machine Intelligence – CoMI). Với hơn 15 năm kinh nghiệm giảng dạy và nghiên cứu khoa học, ông là một trong 10 nhà giáo được vinh danh với Giải thưởng “Nhà giáo ĐHQGHN của năm 2025”, ghi nhận những đóng góp nổi bật trong công tác đào tạo, nghiên cứu khoa học và phát triển năng lực người học.
 
-  Ông tốt nghiệp kỹ sư Công nghệ thông tin tại Trường Đại học Công nghệ Thông tin và Truyền thông, Đại học Thái Nguyên, nhận bằng Thạc sĩ Công nghệ thông tin tại Đại học Paris 13 (Pháp) năm 2014 và bằng Tiến sĩ Kỹ thuật điện, chuyên ngành thị giác máy tính và robot, tại Đại học Quốc gia Trung Chính (Đài Loan) năm 2021. Trong thời gian nghiên cứu tại Đài Loan (2016–2020), ông tham gia các đề tài về nhận dạng hành động cho hệ thống chăm sóc sức khỏe tại nhà, trong đó có nhận dạng hành động bất thường của người cao tuổi, do Bộ Khoa học và Công nghệ Đài Loan và Trung tâm Nghiên cứu Đổi mới về Xã hội Già hóa (CIRAS) tài trợ. Ông giảng dạy tại Trường Đại học Công nghệ Thông tin và Truyền thông từ năm 2009, công tác tại Trường Đại học Phenikaa, rồi về Trường Quốc tế từ tháng 7/2022. Từ năm 2024, ông là giáo sư thỉnh giảng tại Đại học KL (Ấn Độ).
+  Ông tốt nghiệp Kỹ sư Công nghệ thông tin tại Trường Đại học Công nghệ Thông tin và Truyền thông, Đại học Thái Nguyên, nhận bằng Thạc sĩ Công nghệ thông tin tại Đại học Paris 13 (Pháp) năm 2014 và bằng Tiến sĩ Kỹ thuật điện, chuyên sâu về thị giác máy tính và robot, tại Đại học Quốc gia Trung Chính (Đài Loan) năm 2021. Trong giai đoạn 2016–2020, ông tham gia các đề tài nghiên cứu về nhận dạng hành động phục vụ hệ thống chăm sóc sức khỏe tại nhà, đặc biệt là phát hiện hành vi bất thường ở người cao tuổi, được tài trợ bởi Bộ Khoa học và Công nghệ Đài Loan và Trung tâm Nghiên cứu Đổi mới về Xã hội Già hóa (CIRAS). Ông bắt đầu sự nghiệp giảng dạy tại Đại học Thái Nguyên từ năm 2009, từng công tác tại Trường Đại học Phenikaa trước khi gia nhập Trường Quốc tế, ĐHQGHN vào tháng 7/2022. Từ năm 2024, ông đồng thời là giáo sư thỉnh giảng tại Đại học KL (Ấn Độ).
 
-  Tại Trường Quốc tế, ông cùng các cộng sự phát triển các mô hình học sâu cho nhiều bài toán y tế: phân đoạn khối u não và phân đoạn gan, khối u gan trên ảnh y khoa ba chiều; phát hiện dụng cụ phẫu thuật và nhận dạng bộ ba hành động (dụng cụ, thao tác, đối tượng) trong video phẫu thuật nội soi; chẩn đoán trầm cảm qua giọng nói tiếng Việt; hệ thống theo dõi điện tâm đồ từ xa; và đánh giá bài tập phục hồi chức năng dựa trên dữ liệu khung xương.
+  Định hướng nghiên cứu của TS. Hà Mạnh Hùng tập trung vào trí tuệ nhân tạo, thị giác máy tính, học máy và học sâu, đặc biệt chú trọng phát triển các phương pháp tính toán và hệ thống thông minh trong lĩnh vực y học và chăm sóc sức khỏe. Các công trình nghiên cứu của ông và cộng sự bao gồm phân đoạn khối u não, gan và khối u gan trên hình ảnh y khoa ba chiều; phát hiện dụng cụ và nhận dạng hành động trong video phẫu thuật nội soi; phân tích giọng nói tiếng Việt nhằm hỗ trợ nhận diện trầm cảm; phát triển hệ thống theo dõi điện tâm đồ từ xa; và đánh giá các bài tập phục hồi chức năng dựa trên dữ liệu khung xương.
 
-  Ông là tác giả và đồng tác giả của hơn 35 bài báo thuộc cơ sở dữ liệu ISI/Scopus, công bố tại các tạp chí và hội nghị như IEEE Access, IEEE ICME, IEEE ISCAS, IEEE AVSS và IEEE VCIP. Ông giảng dạy các học phần trí tuệ nhân tạo, học máy, học sâu và khai phá dữ liệu.
+  Ông là tác giả và đồng tác giả của hơn 35 công trình khoa học thuộc danh mục ISI/Scopus, được công bố tại các tạp chí và hội nghị quốc tế như IEEE Access, IEEE ICME, IEEE ISCAS, IEEE AVSS và IEEE VCIP. Bên cạnh hoạt động nghiên cứu, ông tham gia giảng dạy các học phần về trí tuệ nhân tạo, học máy, học sâu và khai phá dữ liệu, đồng thời tích cực xây dựng môi trường nghiên cứu dành cho sinh viên, kết nối hoạt động đào tạo với nghiên cứu khoa học, đổi mới sáng tạo và hợp tác quốc tế.
 
-  Tại VA-MedRI Group, TS. Hà Mạnh Hùng đảm nhiệm vai trò người hướng dẫn khoa học, định hướng chuyên môn và phương pháp nghiên cứu về thị giác máy tính và học sâu cho các dự án ứng dụng trí tuệ nhân tạo trong y học, đặc biệt là phân tích hình ảnh y khoa. Với kinh nghiệm nghiên cứu và hợp tác quốc tế, ông góp phần bồi dưỡng năng lực nghiên cứu liên ngành giữa khoa học máy tính và y học cho thế hệ nhà nghiên cứu trẻ.
+  Tại VA-MedRI Group, TS. Hà Mạnh Hùng đảm nhiệm vai trò người hướng dẫn khoa học, định hướng chuyên môn và phương pháp nghiên cứu về trí tuệ nhân tạo, thị giác máy tính và học sâu, đặc biệt trong lĩnh vực phân tích hình ảnh y khoa. Với kinh nghiệm đào tạo, nghiên cứu và hợp tác học thuật quốc tế, ông góp phần thúc đẩy sự giao thoa giữa khoa học máy tính và y học, bồi dưỡng năng lực nghiên cứu liên ngành và nuôi dưỡng tinh thần khám phá, đổi mới sáng tạo của thế hệ nhà khoa học trẻ Việt Nam.
 bio_en: |
-  Dr Manh Hung Ha is a Lecturer and Vice Dean of the Faculty of Applied Sciences at the International School, Vietnam National University, Hanoi, where he leads the Cognitive Machine Intelligence (CoMI) research group. His research centres on computer vision and deep learning, with a substantial body of work applying artificial intelligence to medicine and healthcare: medical image analysis, surgical video analysis, patient movement assessment, and physiological signal and speech analysis.
+  Dr Manh Hung Ha is a Lecturer and Vice Dean of the Faculty of Applied Sciences at VNU International School, Vietnam National University, Hanoi (VNU), and Head of the Cognitive Machine Intelligence (CoMI) Research Group. With over 15 years of experience in teaching and scientific research, he was recognised as one of ten recipients of the 2025 VNU Educator of the Year Award, acknowledging his outstanding contributions to education, scientific research and student development.
 
-  He received his Bachelor of Engineering in Information Technology from the University of Information and Communication Technology, Thai Nguyen University, his Master's degree in Information and Communication Technology from the University of Paris 13, France, in 2014, and his PhD in Electrical Engineering, specialising in computer vision and robotics, from National Chung Cheng University, Taiwan, in 2021. During his research in Taiwan (2016–2020), he took part in projects on action recognition for home healthcare systems, including the recognition of abnormal actions of older adults, funded by Taiwan's Ministry of Science and Technology and the Center for Innovative Research on Aging Society (CIRAS). He taught at the University of Information and Communication Technology from 2009 and worked at Phenikaa University before joining the International School in July 2022. Since 2024, he has been a Visiting Professor at KL University, India.
+  He obtained his engineering degree in Information Technology from the University of Information and Communication Technology, Thai Nguyen University, followed by a Master's degree in Information Technology from Paris 13 University, France, in 2014, and a PhD in Electrical Engineering, specialising in computer vision and robotics, from National Chung Cheng University, Taiwan, in 2021. Between 2016 and 2020, he contributed to research projects on human action recognition for home healthcare systems, particularly abnormal behaviour detection among older adults, supported by Taiwan's Ministry of Science and Technology and the Centre for Innovative Research on Ageing Society (CIRAS). He began his academic career at Thai Nguyen University in 2009 and subsequently worked at Phenikaa University before joining VNU International School in July 2022. Since 2024, he has also served as a Visiting Professor at KL University, India.
 
-  At the International School, he and his collaborators have developed deep learning models for a range of healthcare problems: brain tumour segmentation and liver and liver tumour segmentation in 3D medical images; surgical tool detection and action triplet recognition (instrument, verb, target) in laparoscopic surgery videos; depression diagnosis from Vietnamese speech; remote electrocardiogram (ECG) monitoring; and skeleton-based evaluation of physical rehabilitation exercises.
+  Dr Ha's research lies at the intersection of artificial intelligence, computer vision, machine learning and deep learning, with particular emphasis on computational methodologies and intelligent systems for medicine and healthcare. His collaborative research encompasses brain tumour, liver and liver tumour segmentation in three-dimensional medical images; surgical instrument detection and action recognition in laparoscopic surgery videos; Vietnamese speech analysis for depression detection; remote electrocardiogram monitoring systems; and skeleton-based rehabilitation exercise assessment.
 
-  Dr Ha has authored and co-authored more than 35 papers indexed in ISI/Scopus, published in journals and conferences such as IEEE Access, IEEE ICME, IEEE ISCAS, IEEE AVSS and IEEE VCIP. He teaches artificial intelligence, machine learning, deep learning and data mining.
+  He has authored and co-authored more than 35 scientific publications indexed in ISI/Scopus, including contributions to international journals and conferences such as IEEE Access, IEEE ICME, IEEE ISCAS, IEEE AVSS and IEEE VCIP. Alongside his research activities, he teaches artificial intelligence, machine learning, deep learning and data mining, while actively fostering student research environments that integrate education, scientific discovery, innovation and international academic collaboration.
 
-  At VA-MedRI Group, Dr Ha serves as a Research Supervisor, providing scientific and methodological guidance in computer vision and deep learning for projects applying artificial intelligence in medicine, particularly medical image analysis. Drawing on his research experience and international collaborations, he helps build interdisciplinary research capacity across computer science and medicine among the next generation of young researchers.
+  At VA-MedRI Group, Dr Ha serves as a Research Supervisor, providing scientific and methodological guidance in artificial intelligence, computer vision and deep learning, particularly for medical image analysis. Drawing on his extensive academic and international research experience, he contributes to bridging computer science and medicine, strengthening interdisciplinary research capabilities and nurturing scientific curiosity and innovation among the next generation of Vietnamese researchers.
 interests:
-  - Trí tuệ nhân tạo trong y tế
-  - Phân tích ảnh y khoa
-  - Phân tích video phẫu thuật nội soi
-  - Thị giác máy tính và học sâu
-  - Nhận dạng hành động phục vụ chăm sóc sức khỏe
-  - Đánh giá phục hồi chức năng
-  - Phân tích tín hiệu sinh lý và giọng nói
+  - Trí tuệ nhân tạo và học sâu
+  - Thị giác máy tính
+  - Phân tích hình ảnh y khoa
+  - Phân tích video phẫu thuật
+  - Nhận dạng hành động của con người
+  - Phân tích tín hiệu y sinh
+  - Hệ thống chăm sóc sức khỏe thông minh
+  - Khoa học dữ liệu và học máy
 interests_en:
-  - Artificial intelligence in healthcare
-  - Medical image analysis
-  - Surgical video analysis
-  - Computer vision and deep learning
-  - Action recognition for healthcare
-  - Rehabilitation assessment
-  - Physiological signal and speech analysis
+  - Artificial Intelligence & Deep Learning
+  - Computer Vision
+  - Medical Image Analysis
+  - Surgical Video Analysis
+  - Human Action Recognition
+  - Biomedical Signal Processing
+  - Intelligent Healthcare Systems
+  - Data Science & Machine Learning
 # Luận án tiến sĩ: "Advanced Machine Perception Model for Activity-Aware Application" (2021),
 # https://hdl.handle.net/11296/49z74v
 education:
@@ -77,12 +78,12 @@ education:
     place_en: National Chung Cheng University, Taiwan
     period: '2021'
   - degree: Thạc sĩ Công nghệ thông tin
-    degree_en: Master's degree in Information and Communication Technology
+    degree_en: Master's degree in Information Technology
     place: Đại học Paris 13, Pháp
-    place_en: University of Paris 13, France
+    place_en: Paris 13 University, France
     period: '2014'
   - degree: Kỹ sư Công nghệ thông tin
-    degree_en: Bachelor of Engineering in Information Technology
+    degree_en: Engineering degree in Information Technology
     place: Trường Đại học Công nghệ Thông tin và Truyền thông, Đại học Thái Nguyên
     place_en: University of Information and Communication Technology, Thai Nguyen University
 citationNames:
@@ -105,6 +106,11 @@ publications:
   - 'Oscal Tzyh-Chiang Chen, Manh-Hung Ha, Yi Lun Lee (2020). Computation-Affordable Recognition System for Activity Identification using a Smart Phone at Home. 2020 IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–5. IEEE. DOI: 10.1109/ISCAS45731.2020.9180826.'
   - 'Oscal T.-C. Chen, Hung Ha Manh, Wei-Chih Lai (2018). Activity Recognition of Multiple Subjects for Homecare. 2018 10th International Conference on Knowledge and Smart Technology (KST), pp. 242–247. IEEE. DOI: 10.1109/KST.2018.8426164.'
   - 'Oscal T.-C. Chen, Ching-Han Tsai, Hung Ha Manh, Wei-Chih Lai (2017). Activity recognition using a panoramic camera for homecare. 2017 14th IEEE International Conference on Advanced Video and Signal Based Surveillance (AVSS), pp. 1–6. IEEE. DOI: 10.1109/AVSS.2017.8078546.'
+# Giải thưởng: theo bản giới thiệu nhóm gửi (02/12/2026).
+awards:
+  - '2025 · Giải thưởng Nhà giáo ĐHQGHN của năm, Đại học Quốc gia Hà Nội: một trong 10 nhà giáo được vinh danh'
+awards_en:
+  - '2025 · VNU Educator of the Year Award, Vietnam National University, Hanoi: one of ten recipients'
 links:
   website: https://www.is.vnu.edu.vn/ts-ha-manh-hung/
   scholar: https://scholar.google.com/citations?user=MhdodIIAAAAJ
