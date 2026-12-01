@@ -25,6 +25,7 @@ import { formatDate, isoDate, projectPeriod } from '../lib/dates';
 import { authorNameForms, awardLine, formatCitation } from '../lib/citation';
 import type { IconName } from '../lib/icons';
 import { personJsonLd } from '../lib/seo';
+import ogPeople from '../lib/og-people.json';
 
 interface Props {
   person: CollectionEntry<'people'>;
@@ -232,6 +233,14 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
   affiliation: affiliation?.text,
   labName: loc(settings, 'labName', lang).text,
 });
+
+/* Ảnh chia sẻ riêng của hồ sơ (npm run og, scripts/og/render.mjs); ?v= là mã băm của ảnh để mạng xã hội tải
+   lại khi ảnh đổi. Chưa có ảnh riêng thì dùng ảnh chung. */
+const shareVersion = (ogPeople as Record<string, string>)[`${person.id}-${lang}`];
+const shareImage = shareVersion ? `/og/people/${person.id}-${lang}.jpg?v=${shareVersion}` : undefined;
+const shareAlt = shareImage
+  ? [data.name, statusLabel, loc(settings, 'labName', lang).text].filter(Boolean).join(' · ')
+  : undefined;
 ---
 
 <BaseLayout
@@ -241,6 +250,8 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
   alternate={personUrl(person.id, otherLang(lang))}
   noindex={data.sample}
   jsonLd={jsonLd}
+  image={shareImage}
+  imageAlt={shareAlt}
 >
   <PageHero
     lang={lang}

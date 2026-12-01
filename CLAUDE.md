@@ -6,7 +6,7 @@ Web của VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Gr
 
 - `npm run dev` → http://localhost:4322 (cổng 4321 dành cho web SVAU). Trong app: preview `khcn-dev` (`.claude/launch.json`).
 - `npm run verify` = `astro check` + `scripts/check-content.mjs` + build theo `SITE_URL=https://vamri-group.com BASE_PATH=/` + `scripts/check-dist.mjs` (link nội bộ, h1/title/description, chữ tạm). Chạy trước khi báo xong việc; deploy.yml cũng chạy lệnh này trước khi đăng.
-- `npm run og` làm lại ảnh chia sẻ trong `public/og/` (chữ ở `scripts/og/cards.mjs`).
+- `npm run og` làm lại ảnh chia sẻ trong `public/og/` (chữ ở `scripts/og/cards.mjs`; cùng phong cách hero, địa cầu từ `src/lib/globe.ts`) và ảnh riêng từng hồ sơ trong `public/og/people/<slug>-<vi|en>.jpg` (vai trò, họ tên, chức danh hoặc chức vụ, đơn vị, hướng nghiên cứu, ảnh chân dung khi có `photoConsent`). Mã băm từng ảnh ghi ở `src/lib/og-people.json`, trang hồ sơ gắn thành `?v=`. Sửa tên, ảnh, vai trò, chức vụ hay đơn vị của thành viên, hoặc ẩn/thêm người, thì chạy lại lệnh này. Đổi ảnh chung thì tăng `OG_VERSION` trong `BaseLayout`.
 
 ## Kiến trúc
 
