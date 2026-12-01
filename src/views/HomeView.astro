@@ -1,15 +1,13 @@
 ---
 // Trang chủ theo bố cục VinUni-Illinois Smart Health Center, phần nghiên cứu lên trước:
 // hero xanh có địa cầu Việt Nam – Australia → số liệu → giới thiệu (hai đoạn, hai cột) và thẻ hướng nghiên
-// cứu → dự án → công bố và giải thưởng → đội ngũ → Quỹ MEDSEED → dải kêu gọi tham gia → tin tức → đơn vị
-// bảo trợ và đồng sáng lập. Nền các mục xen kẽ trắng / xám; dưới 640px thẻ hướng và thẻ dự án thành
-// hàng vuốt ngang.
+// cứu → dự án → công bố và giải thưởng → đội ngũ → Quỹ MEDSEED → tin tức → đơn vị bảo trợ và đồng sáng
+// lập. Nền các mục xen kẽ trắng / xám; dưới 640px thẻ hướng và thẻ dự án thành hàng vuốt ngang.
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AreaCard from '../components/AreaCard.astro';
 import Avatar from '../components/Avatar.astro';
 import HeroArt from '../components/HeroArt.astro';
-import JoinBand from '../components/JoinBand.astro';
 import PartnerGroups from '../components/PartnerGroups.astro';
 import Icon from '../components/Icon.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
@@ -468,9 +466,6 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       </section>
     )
   }
-
-  {/* Dải kêu gọi tham gia (kiểu "Call for PhD Applications"), nền trắng sau dải navy */}
-  <JoinBand lang={lang} blend={false} />
 
   {/* Tin tức và ghi chép */}
   {

@@ -1,7 +1,7 @@
 ---
 // Dải kêu gọi tham gia (kiểu "Call for PhD Applications"): hình minh hoạ bên trái, khối xanh bên phải
 // gồm tiêu đề "Tham gia {tên nhóm}", các hình thức tham gia (Cài đặt chung → joinTracks), kỳ chương
-// trình đang mở nhận bài nếu có, liên kết tới trang Cơ hội và Tham gia. Dùng ở trang chủ và cuối trang Thành viên.
+// trình đang mở nhận bài nếu có, liên kết tới trang Cơ hội và Tham gia. Dùng ở cuối trang Thành viên.
 // Không có hình thức tham gia nào thì ẩn.
 import Icon from './Icon.astro';
 import ProjectArt from './ProjectArt.astro';
@@ -12,7 +12,7 @@ import { formatDate } from '../lib/dates';
 
 interface Props {
   lang: Lang;
-  /** true: nền nửa trên xám, nửa dưới trắng để dải nối hai mục (trang chủ); false: nền trắng, có lề trên. */
+  /** true: nền nửa trên xám, nửa dưới trắng để dải nối hai mục; false: nền trắng, có lề trên. */
   blend?: boolean;
   /** id của tiêu đề, đổi khi một trang có hai dải. */
   id?: string;
