@@ -9,10 +9,7 @@ supervisorCard:
   qualifications_en: PhD in Biophysics
   researchExperience: Nghiên cứu sau tiến sĩ tại Đại học Texas tại Austin, Hoa Kỳ (2024–2025).
   researchExperience_en: Postdoctoral Research at the University of Texas at Austin, United States (2024–2025).
-  interests:
-    - Lý sinh học
-    - Cơ sinh học tế bào
-    - Kính hiển vi lực nguyên tử (AFM)
+  # Không đặt interests riêng cho thẻ: thẻ ở trang Thành viên hiện 3 mục đầu của danh sách interests bên dưới.
 # Ảnh chân dung do nhóm gửi (01/12/2026), thay ảnh lấy từ trang cá nhân cũ của thầy.
 photo: ./photo.jpg
 photoConsent: true
@@ -65,26 +62,25 @@ bio_en: |
   In 2018, Dr Nguyen was selected as one of 50 young scientists worldwide by the International Federation of Societies for Microscopy (IFSM) to participate in its Young Scientists Assembly, alongside Nobel laureates Joachim Frank and Dan Shechtman. In 2026, he received full financial support to attend ICAM 2026, as well as funding for academic exchanges at Le Mans University, the University of Strasbourg and the University of Haute-Alsace, France, under the MecaSoft collaborative project funded by the French National Research Agency (ANR).
 
   At VA-MedRI Group, Dr Nguyen serves as a Research Supervisor, contributing expertise in biophysics, biomedical engineering and experimental research methods. Drawing on his international research and academic collaborations, he helps bring together fundamental science, engineering and medicine, while building interdisciplinary research capacity and nurturing a spirit of discovery and innovation among the next generation of young Vietnamese scientists.
+# Lĩnh vực quan tâm VI/EN: bản do nhóm gửi (01/12/2026), giữ đúng thứ tự.
 interests:
-  - Lý sinh học
-  - Cơ sinh học tế bào
-  - Kỹ thuật hiển vi lực nguyên tử (AFM)
-  - AFM tốc độ cao (High-Speed AFM)
-  - Cơ sinh học nano
-  - Kỹ thuật y sinh
-  - Lý sinh học thực nghiệm
-  - Đo lường và phân tích đặc trưng ở thang nano
+  - Lý sinh học và kỹ thuật y sinh
+  - Cơ sinh học tế bào và cơ học nano
+  - Kính hiển vi lực nguyên tử
+  - Kính hiển vi lực nguyên tử tốc độ cao
+  - Tạo ảnh và đo phổ lực ở thang nano
   - Cơ sinh học tế bào ung thư
+  - Phương pháp đo lường và đặc trưng vật liệu
+  - Phát triển thiết bị và công nghệ y sinh
 interests_en:
-  - Biophysics
-  - Cellular Biomechanics
+  - Biophysics & Biomedical Engineering
+  - Cellular Biomechanics & Nanomechanics
   - Atomic Force Microscopy (AFM)
-  - High-Speed AFM
-  - Nanobiomechanics
-  - Biomedical Engineering
-  - Experimental Biophysics
-  - Nanoscale Measurement and Characterisation
+  - High-Speed Atomic Force Microscopy
+  - Nanoscale Imaging & Force Spectroscopy
   - Cancer Cell Biomechanics
+  - Measurement & Material Characterisation
+  - Biomedical Instrumentation & Technology Development
 # Luận án: https://theses.fr/2020LEMA1006
 # Ban Chấp hành: https://vietbiophysics.vn/ban-chap-hanh-hoi-ly-sinh-viet-nam/
 education:

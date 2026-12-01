@@ -211,6 +211,7 @@ function loadPeople() {
         data.interests?.length ||
         data.education?.length ||
         data.publications?.length ||
+        data.patents?.length ||
         data.awards?.length ||
         Object.values(data.links ?? {}).some(Boolean),
     );
