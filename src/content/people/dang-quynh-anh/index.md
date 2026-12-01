@@ -1,21 +1,29 @@
 ---
 name: Đặng Quỳnh Anh
 # Nguồn: báo Sài Gòn Giải Phóng (20/7/2025) về Hoa khôi Sinh viên Việt Nam 2024; TTXVN/VietnamPlus
-# (27/11/2026) về nhóm nghiên cứu thụ thể ung thư vú; dữ liệu dự án và công bố của nhóm. Giới thiệu do
-# nhóm soạn từ các nguồn này, chờ Quỳnh Anh duyệt.
+# (27/11/2026) về nhóm nghiên cứu thụ thể ung thư vú; dữ liệu dự án và công bố của nhóm.
+# Giới thiệu VI/EN: bản chính thức do nhóm gửi (01/12/2026).
 # Ảnh: chân dung do nhóm gửi (27/11/2026), cắt 4:5.
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Trường Đại học Y Hà Nội
 affiliation_en: Hanoi Medical University
 bio: |
-  Đặng Quỳnh Anh là sinh viên ngành Y khoa tại Trường Đại học Y Hà Nội. Quỳnh Anh từng là Chủ nhiệm Ban Truyền thông Thông tin của Trường và được Nhà trường cùng Hội Sinh viên thành phố tặng nhiều bằng khen, giấy khen. Quỳnh Anh đạt danh hiệu Hoa khôi Sinh viên Việt Nam 2024 tại cuộc thi có chủ đề “Vẻ đẹp của sự thông minh”.
+  Đặng Quỳnh Anh hiện là sinh viên ngành Y khoa tại Trường Đại học Y Hà Nội. Bên cạnh hoạt động học tập và nghiên cứu khoa học, Quỳnh Anh tích cực tham gia công tác Hội và phong trào sinh viên, từng đảm nhiệm vai trò Chủ nhiệm Ban Truyền thông – Thông tin của Trường và được Nhà trường cùng Hội Sinh viên Việt Nam Thành phố Hà Nội trao tặng nhiều bằng khen, giấy khen. Năm 2024, Quỳnh Anh đạt danh hiệu Hoa khôi Sinh viên Việt Nam tại cuộc thi mang chủ đề “Vẻ đẹp của sự thông minh”.
 
-  Tại VA-MedRI Group, Quỳnh Anh nghiên cứu ứng dụng trí tuệ nhân tạo trong ung thư học. Quỳnh Anh là đồng tác giả công trình dự đoán trạng thái thụ thể trong ung thư vú, công bố trong kỷ yếu IUKM 2026. Quỳnh Anh cũng là đồng tác giả nghiên cứu ứng dụng học sâu để hỗ trợ phân loại u vú trên ảnh siêu âm. Tạp chí Nghiên cứu Y học đã chấp nhận đăng công trình này. Trong lĩnh vực sàng lọc trước sinh, Quỳnh Anh tham gia đề tài ước tính xác suất xét nghiệm chẩn đoán xác nhận bất thường nhiễm sắc thể sau kết quả sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao.
+  Định hướng nghiên cứu của Quỳnh Anh tập trung vào nghiên cứu lâm sàng, ứng dụng trí tuệ nhân tạo trong y học, ung thư học và y học chính xác, đặc biệt chú trọng kết hợp kiến thức chuyên môn y khoa với các phương pháp phân tích dữ liệu và công nghệ hiện đại.
+
+  Tại VA-MedRI Group, Đặng Quỳnh Anh tham gia với vai trò nghiên cứu viên trong các dự án ứng dụng trí tuệ nhân tạo vào ung thư học và sàng lọc trước sinh. Quỳnh Anh là đồng tác giả công trình nghiên cứu về học sâu đa phương thức trong dự đoán trạng thái thụ thể sinh học của ung thư vú, được công bố trong kỷ yếu Hội nghị khoa học quốc tế IUKM 2026, đồng thời là đồng tác giả nghiên cứu ứng dụng học sâu trong phân loại và định hướng vùng tổn thương u vú trên hình ảnh siêu âm, được Tạp chí Nghiên cứu Y học chấp nhận đăng.
+
+  Trong lĩnh vực sàng lọc trước sinh, Quỳnh Anh tham gia đề tài phát triển và hiệu chuẩn mô hình ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao, góp phần kết nối chuyên môn y khoa với các phương pháp nghiên cứu liên ngành.
 bio_en: |
-  Quynh Anh Dang is a medical student at Hanoi Medical University. She has served as Head of the university’s Communications and Information Committee and received several certificates of merit from the university and the city Students’ Association. She was named Miss Vietnam Students 2024 (Hoa khôi Sinh viên Việt Nam) in a competition themed “The Beauty of Intelligence”.
+  Quynh Anh Dang is a medical student at Hanoi Medical University. Alongside her academic and research activities, she has actively contributed to student leadership and community engagement initiatives, previously serving as Head of the University's Communications and Information Committee. She has received multiple commendations from Hanoi Medical University and the Vietnamese Students’ Association of Hanoi. In 2024, she was awarded the Miss Vietnam Student title at the national competition themed “The Beauty of Intelligence”.
 
-  At VA-MedRI Group, Quynh Anh studies applications of artificial intelligence in oncology. She co-authored a paper on breast cancer receptor status prediction published in the IUKM 2026 proceedings. The Journal of Medical Research has accepted a second paper she co-authored, on deep learning for the classification of breast tumours on ultrasound. She also contributes to a project estimating the probability that a chromosomal abnormality will be confirmed after a high-risk non-invasive prenatal testing (NIPT) result.
+  Her research interests encompass clinical research, artificial intelligence in medicine, oncology and precision medicine, with particular emphasis on integrating medical knowledge with advanced data analysis and emerging technologies.
+
+  At VA-MedRI Group, Quynh Anh serves as a Researcher, contributing to projects in artificial intelligence for oncology and prenatal screening. She co-authored a research paper on multimodal deep learning for breast cancer receptor status prediction, published in the proceedings of IUKM 2026. She also co-authored a study on deep learning for breast tumour classification and lesion-region guidance in ultrasound images, which has been accepted for publication in the Journal of Medical Research.
+
+  In prenatal screening, she contributes to a research project developing and calibrating predictive models for individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT), bridging medical expertise and interdisciplinary research methodologies.
 interests:
   - Trí tuệ nhân tạo trong ung thư học
   - Ung thư vú
