@@ -147,14 +147,21 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 const dateParts = (date: Date) => datePartsOf(date, lang);
 ---
 
-<BaseLayout lang={lang} alternate={route('home', otherLang(lang))} jsonLd={homeJsonLd(settings, lang, Astro.site!)}>
+<BaseLayout lang={lang} alternate={route('home', otherLang(lang))} jsonLd={homeJsonLd(settings, lang, Astro.site!)} intro>
   {/* Hero */}
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <div class="hero-text">
         <p class="hero-kicker" lang={differs(eyebrow.lang)}>{eyebrow.text}</p>
         <h1 id="hero-title" lang={differs(heroTitle.lang)}>
-          {heroTitle.text.split('\n').map((line, i) => (i === 0 ? line : [<br />, line]))}
+          {heroTitle.text.split('\n').map((line, i) => (
+            <>
+              {i > 0 && ' '}
+              <span class="hero-line" style={`--n: ${i}`}>
+                {line}
+              </span>
+            </>
+          ))}
         </h1>
         <p class="hero-lede" lang={differs(heroLede.lang)}>{heroLede.text}</p>
         <div class="ctas">
@@ -620,6 +627,11 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     color: var(--c-on-hero);
   }
 
+  /* Mỗi dòng khẩu hiệu một khối để trồi lên lần lượt */
+  .hero-line {
+    display: block;
+  }
+
   .hero-lede {
     max-width: 33em;
     margin-top: var(--sp-5);
@@ -641,6 +653,56 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
 
   .ctas a:hover :global(.icon) {
     transform: translateX(3px);
+  }
+
+  /* Chuỗi hiệu ứng "Cầu nối" khi mở trang: vạch màu kéo ra, hai dòng khẩu hiệu lần lượt trồi lên, rồi đoạn
+     giới thiệu và hai nút; địa cầu chạy cùng lúc (HeroArt). Độ trễ chung --hero-delay bằng 0, hoặc 1,45s khi
+     màn mở đầu IntroSplash chạy trước. Chỉ giữ khung đầu (backwards) vì khung cuối là trạng thái tĩnh. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-kicker {
+      animation: hero-in-x 0.6s var(--ease) calc(var(--hero-delay, 0s) + 0.1s) backwards;
+    }
+
+    .hero-kicker::before {
+      transform-origin: left;
+      animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--hero-delay, 0s) + 0.1s) backwards;
+    }
+
+    .hero-line {
+      animation: hero-up 0.8s var(--ease) calc(var(--hero-delay, 0s) + 0.22s + var(--n, 0) * 0.14s) backwards;
+    }
+
+    .hero-lede {
+      animation: hero-up 0.7s var(--ease) calc(var(--hero-delay, 0s) + 0.5s) backwards;
+    }
+
+    .ctas > a {
+      animation: hero-up 0.6s var(--ease) calc(var(--hero-delay, 0s) + 0.66s) backwards;
+    }
+
+    .ctas > a + a {
+      animation-delay: calc(var(--hero-delay, 0s) + 0.74s);
+    }
+  }
+
+  @keyframes hero-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  @keyframes hero-in-x {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+  }
+
+  @keyframes hero-draw {
+    from {
+      transform: scaleX(0);
+    }
   }
 
   /* ---------- Giới thiệu: đoạn đầu cỡ lớn bên trái, đoạn hai bên phải (như trang Giới thiệu) ---------- */

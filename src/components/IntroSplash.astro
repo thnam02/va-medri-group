@@ -1,0 +1,312 @@
+---
+// Màn mở đầu "Hội tụ" của trang chủ, chỉ chạy lần đầu mở web trong mỗi phiên (sessionStorage `vamri-intro`):
+// cánh dọc đỏ thẫm (Việt Nam) mọc lên, cánh ngang cam (Australia) mọc ra, lõi navy hiện ở chỗ giao nhau kèm
+// vòng sóng, tên nhóm hiện bên dưới; rồi ký hiệu bay lên đúng chỗ logo trên menu, nền trắng tan dần và phần
+// đầu trang chạy tiếp chuỗi "Cầu nối" (độ trễ chung `--hero-delay`). Tổng khoảng 2 giây.
+// Script nhỏ trong <head> của BaseLayout (prop `intro`) quyết định có chạy không, bằng cách thêm lớp `intro`
+// cho <html> trước khi trang được vẽ: bỏ qua khi người xem tắt chuyển động, khi mở trang có #neo, hoặc đã xem
+// trong phiên này. Không có JavaScript thì màn này không hiện. Bấm, cuộn hay gõ phím là bỏ qua ngay.
+import LogoMark from './LogoMark.astro';
+import type { Lang } from '../i18n/routes';
+import { asWritten, getSettings, loc } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const settings = await getSettings();
+const labName = loc(settings, 'labName', lang).text;
+// "VA-MedRI Group" → "VA-MedRI" đậm, "Group" nét mảnh màu đỏ (như Logo.astro).
+const match = labName.match(/^(.*?)(\s+Group)$/i);
+const main = match ? match[1] : labName;
+const suffix = match ? match[2].trim() : '';
+const eyebrow = asWritten(loc(settings, 'heroEyebrow', lang));
+---
+
+<div class="intro-splash" aria-hidden="true">
+  <div class="intro-cover"></div>
+  <div class="intro-center">
+    <span class="intro-badge">
+      <span class="intro-ring"></span>
+      <span class="intro-mark"><LogoMark size={88} /></span>
+    </span>
+    <span class="intro-name">{main}{suffix && <span class="intro-suffix"> {suffix}</span>}</span>
+    {eyebrow.text && (
+      <span class="intro-eyebrow" lang={eyebrow.lang !== lang ? eyebrow.lang : undefined}>
+        {eyebrow.text}
+      </span>
+    )}
+  </div>
+</div>
+
+<style>
+  /* Mặc định ẩn; chỉ hiện khi <html> có lớp `intro` */
+  .intro-splash {
+    display: none;
+  }
+
+  /* Phần đầu trang chờ tới lúc nền trắng bắt đầu tan */
+  :global(html.intro) {
+    --hero-delay: 1.45s;
+  }
+
+  :global(html.intro) .intro-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: block;
+    animation: intro-hide 0s linear 2s both;
+  }
+
+  .intro-cover {
+    position: absolute;
+    inset: 0;
+    background: var(--c-paper);
+    animation: intro-fade 0.45s ease-out 1.45s both;
+  }
+
+  .intro-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--sp-3);
+    padding: var(--gutter);
+    text-align: center;
+  }
+
+  .intro-badge {
+    position: relative;
+    display: block;
+    margin-bottom: var(--sp-2);
+  }
+
+  /* Ký hiệu: hai cánh mọc ra từ tâm, lõi bật lên, rồi bay lên chỗ logo trên menu
+     (--fly-x, --fly-y, --fly-s do script tính) */
+  .intro-mark {
+    display: block;
+    animation: intro-fly 0.6s cubic-bezier(0.65, 0, 0.35, 1) 1.35s both;
+  }
+
+  .intro-mark :global(.vm) {
+    width: 88px;
+    height: 88px;
+  }
+
+  .intro-mark :global(path) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .intro-mark :global(.vn) {
+    animation: intro-grow-y 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.05s both;
+  }
+
+  .intro-mark :global(.au) {
+    animation: intro-grow-x 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+  }
+
+  .intro-mark :global(.core) {
+    animation: intro-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) 0.62s both;
+  }
+
+  /* Vòng sóng lan ra khi lõi hiện */
+  .intro-ring {
+    position: absolute;
+    inset: -6px;
+    border: 1.5px solid var(--c-brand-core);
+    border-radius: 50%;
+    opacity: 0;
+    animation: intro-ring 0.9s ease-out 0.68s;
+  }
+
+  .intro-name {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: var(--c-brand-core);
+    animation: intro-text 0.8s ease 0.72s both;
+  }
+
+  .intro-suffix {
+    font-weight: 400;
+    color: var(--c-brand-vn);
+  }
+
+  .intro-eyebrow {
+    max-width: 32em;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--c-brand-tag);
+    animation: intro-text 0.7s ease 0.82s both;
+  }
+
+  /* Logo trên menu ẩn cho tới khi ký hiệu bay tới nơi */
+  :global(html.intro .site-header .logo .vm) {
+    animation: intro-show 0s linear 1.95s both;
+  }
+
+  /* Bỏ qua: màn mở đầu tan nhanh, logo trên menu hiện ngay */
+  :global(html.intro-skip) .intro-splash {
+    pointer-events: none;
+    animation: intro-skip 0.3s ease-out both;
+  }
+
+  :global(html.intro-skip .site-header .logo .vm) {
+    animation: none;
+  }
+
+  @media (max-width: 479px) {
+    .intro-mark :global(.vm) {
+      width: 72px;
+      height: 72px;
+    }
+
+    .intro-name {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media print {
+    .intro-splash {
+      display: none !important;
+    }
+  }
+
+  @keyframes intro-grow-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes intro-grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes intro-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  @keyframes intro-ring {
+    from {
+      opacity: 0.55;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.9);
+    }
+  }
+
+  @keyframes intro-text {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    40%,
+    75% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes intro-fly {
+    to {
+      transform: translate(var(--fly-x, 0px), var(--fly-y, 0px)) scale(var(--fly-s, 1));
+    }
+  }
+
+  @keyframes intro-fade {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes intro-hide {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  @keyframes intro-show {
+    from {
+      visibility: hidden;
+    }
+  }
+
+  @keyframes intro-skip {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+</style>
+
+<script>
+  // Tính đường bay của ký hiệu tới logo trên menu, và cho bỏ qua màn mở đầu bằng bấm, cuộn hay gõ phím.
+  const root = document.documentElement;
+  const splash = document.querySelector<HTMLElement>('.intro-splash');
+  const mark = splash?.querySelector<HTMLElement>('.intro-mark');
+  const target = document.querySelector<SVGElement>('.site-header .logo .vm');
+  const SKIP_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+
+  if (root.classList.contains('intro') && splash && mark && target) {
+    /** Tâm ký hiệu theo bố cục (không tính transform đang chạy), tính từ góc trên trái màn hình. */
+    const layoutCenter = (el: HTMLElement) => {
+      let x = el.offsetWidth / 2;
+      let y = el.offsetHeight / 2;
+      for (let node: Element | null = el; node instanceof HTMLElement; node = node.offsetParent) {
+        x += node.offsetLeft;
+        y += node.offsetTop;
+      }
+      return { x, y };
+    };
+
+    const place = () => {
+      const from = layoutCenter(mark);
+      const to = target.getBoundingClientRect();
+      mark.style.setProperty('--fly-x', `${to.left + to.width / 2 - from.x}px`);
+      mark.style.setProperty('--fly-y', `${to.top + to.height / 2 - from.y}px`);
+      mark.style.setProperty('--fly-s', String(to.width / mark.offsetWidth));
+    };
+
+    const finish = () => {
+      removeEventListener('resize', place);
+      for (const type of SKIP_EVENTS) removeEventListener(type, skip);
+    };
+
+    const skip = () => {
+      finish();
+      if (getComputedStyle(splash).visibility === 'hidden') return;
+      // Chuỗi hiệu ứng phần đầu trang bắt đầu lại từ đầu ngay lúc này, thay vì chờ hết màn mở đầu.
+      const anim = document.querySelector('.hero-line')?.getAnimations?.()[0];
+      const now = Number(document.timeline.currentTime);
+      const start = Number(anim?.startTime);
+      const delay = Number.isFinite(now) && Number.isFinite(start) ? Math.max(0, (now - start) / 1000) : 0;
+      root.style.setProperty('--hero-delay', `${delay.toFixed(3)}s`);
+      root.classList.add('intro-skip');
+    };
+
+    place();
+    addEventListener('resize', place);
+    for (const type of SKIP_EVENTS) addEventListener(type, skip, { passive: true });
+    splash.addEventListener('animationend', (event) => {
+      if (event.target === splash) finish();
+    });
+  }
+</script>

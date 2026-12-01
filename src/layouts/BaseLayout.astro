@@ -4,6 +4,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import IntroSplash from '../components/IntroSplash.astro';
 import { withBase, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getSettings, loc } from '../lib/content';
@@ -24,9 +25,22 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Tắt dải "Bản dựng thử" cho trang đã có nội dung thật. */
   sampleBanner?: boolean;
+  /** Màn mở đầu "Hội tụ" (chỉ trang chủ): chạy lần đầu mở web trong mỗi phiên, xem IntroSplash.astro. */
+  intro?: boolean;
 }
 
-const { lang, title, description, alternate, noindex = false, image, imageAlt, jsonLd, sampleBanner = true } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  alternate,
+  noindex = false,
+  image,
+  imageAlt,
+  jsonLd,
+  sampleBanner = true,
+  intro = false,
+} = Astro.props;
 const settings = await getSettings();
 const labName = loc(settings, 'labName', lang).text;
 const tagline = settings.tagline ? loc(settings, 'tagline', lang).text : undefined;
@@ -72,8 +86,27 @@ const enUrl = lang === 'en' ? canonical : alternateUrl;
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
+    {
+      /* Quyết định chạy màn mở đầu trước khi trang được vẽ (tránh nháy): bỏ qua khi tắt chuyển động,
+         khi mở trang có #neo, hoặc đã xem trong phiên này */
+      intro && (
+        <script is:inline>
+          try {
+            if (
+              !location.hash &&
+              !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+              !sessionStorage.getItem('vamri-intro')
+            ) {
+              sessionStorage.setItem('vamri-intro', '1');
+              document.documentElement.classList.add('intro');
+            }
+          } catch (error) {}
+        </script>
+      )
+    }
   </head>
   <body>
+    {intro && <IntroSplash lang={lang} />}
     <a class="skip-link" href="#main">{t(lang, 'skip')}</a>
     {settings.sampleContent && sampleBanner && <p class="sample-banner">{t(lang, 'sample.banner')}</p>}
     <Header lang={lang} labName={labName} tagline={tagline} alternate={alternate} />
