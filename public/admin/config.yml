@@ -442,6 +442,12 @@ collections:
         widget: list
         required: false
         hint: Mỗi mục một trích dẫn đầy đủ, giữ nguyên tiếng gốc, mới nhất ở trên. Có danh sách này thì trang hồ sơ dùng nó thay cho công bố tự gom từ mục Kết quả.
+      - name: patents
+        label: Sáng chế
+        label_singular: Sáng chế
+        widget: list
+        required: false
+        hint: Đơn đăng ký hoặc bằng sáng chế, mỗi mục một trích dẫn đầy đủ (tác giả, năm, tên, số đơn hoặc số bằng, link), mới nhất ở trên. Hiện thành mục riêng trên trang hồ sơ, ngay sau Công bố tiêu biểu.
       - name: citationNames
         label: Tên trong danh sách tác giả
         widget: list

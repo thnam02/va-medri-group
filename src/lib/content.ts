@@ -219,6 +219,7 @@ export function hasProfile(person: CollectionEntry<'people'>): boolean {
       d.interests.length > 0 ||
       d.education.length > 0 ||
       d.publications.length > 0 ||
+      d.patents.length > 0 ||
       d.awards.length > 0 ||
       Object.values(d.links).some(Boolean),
   );

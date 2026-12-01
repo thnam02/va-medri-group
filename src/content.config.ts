@@ -193,6 +193,9 @@ const people = defineCollection({
       /** Công bố tiêu biểu tự điền: mỗi mục một trích dẫn đầy đủ, giữ nguyên ngôn ngữ gốc, mới nhất ở trên.
        *  Có danh sách này thì trang hồ sơ dùng nó thay cho các công bố tự gom từ mục Kết quả. */
       publications: z.array(z.string()).default([]),
+      /** Sáng chế tự điền (đơn đăng ký hoặc bằng đã cấp): mỗi mục một trích dẫn đầy đủ, giữ nguyên ngôn ngữ gốc,
+       *  mới nhất ở trên. Trang hồ sơ hiện thành mục riêng ngay sau Công bố tiêu biểu. */
+      patents: z.array(z.string()).default([]),
       /** Cách tên người này xuất hiện trong danh sách tác giả, để in đậm (ví dụ "B. M. Tran").
        *  Bỏ trống thì tự suy từ họ tên: "Trần Bình Minh" → "B. M. Tran"; tên đầy đủ luôn được in đậm. */
       citationNames: z.array(z.string()).default([]),

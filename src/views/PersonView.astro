@@ -134,6 +134,14 @@ const publicationItems: ListItem[] =
     ? data.publications.map((text) => ({ text }))
     : outputs.filter(({ output }) => output.data.type !== 'award').map(outputLine);
 const hasEqual = publicationItems.some((item) => item.text.includes('†'));
+/* Sáng chế (đơn đăng ký hoặc bằng đã cấp): chỉ lấy từ hồ sơ, là mục riêng ngay sau công bố, cùng kiểu danh sách. */
+const patentItems: ListItem[] = data.patents.map((text) => ({ text }));
+const refLists = (
+  [
+    { id: 'publications', key: 'person.publications', items: publicationItems, footnote: hasEqual },
+    { id: 'patents', key: 'person.patents', items: patentItems, footnote: false },
+  ] as const
+).filter((list) => list.items.length > 0);
 
 /* Giải thưởng ghi dạng "2026 · Giải Ba, Hội nghị …", trình bày theo mẫu lý lịch khoa học: mỗi mục một dòng,
    phần trước dấu phẩy đầu tiên (hạng giải, tên học bổng; với bằng khen, giấy khen chỉ hai chữ đầu) in đậm,
@@ -216,6 +224,7 @@ const sections: { id: string; key: UIKey }[] = (
     { id: 'education', key: 'person.education', show: data.education.length > 0 },
     { id: 'projects', key: 'person.projects', show: projects.length > 0 },
     { id: 'publications', key: 'person.publications', show: publicationItems.length > 0 },
+    { id: 'patents', key: 'person.patents', show: patentItems.length > 0 },
     { id: 'awards', key: awardsTitle, show: awardList.length > 0 },
     { id: 'notes', key: 'person.notes', show: notes.length > 0 },
     { id: 'history', key: 'person.history', show: roles.length > 1 },
@@ -449,11 +458,11 @@ const shareAlt = shareImage
       }
 
       {
-        publicationItems.length > 0 && (
-          <section id="sec-publications" aria-labelledby="publications-title">
-            <SectionHead title={t(lang, 'person.publications')} id="publications-title" align="left" />
+        refLists.map((list) => (
+          <section id={`sec-${list.id}`} aria-labelledby={`${list.id}-title`}>
+            <SectionHead title={t(lang, list.key)} id={`${list.id}-title`} align="left" />
             <ol class="refs">
-              {publicationItems.map((item) => {
+              {list.items.map((item) => {
                 // Mục tự gom đã là một link trọn dòng: không lồng thêm link DOI bên trong.
                 const parts = (item.href ? withNameBold(item.text) : citationParts(item.text)).map((part) =>
                   part.bold ? (
@@ -473,9 +482,9 @@ const shareAlt = shareImage
                 );
               })}
             </ol>
-            {hasEqual && <p class="footnote">{t(lang, 'person.equal')}</p>}
+            {list.footnote && <p class="footnote">{t(lang, 'person.equal')}</p>}
           </section>
-        )
+        ))
       }
 
       {
