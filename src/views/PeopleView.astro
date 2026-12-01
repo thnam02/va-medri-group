@@ -2,7 +2,6 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import JoinBand from '../components/JoinBand.astro';
 import PageHero from '../components/PageHero.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -30,7 +29,6 @@ interface Props {
 // và tối đa ba lĩnh vực quan tâm bên phải). Nghiên cứu viên chính và nghiên cứu viên: lưới thẻ dọc.
 // Thẻ có icon liên kết học thuật (Google Scholar, ORCID, LinkedIn…). Dưới 640px mọi thẻ thành hàng
 // ngang. Cựu thành viên: danh sách theo nhiệm kỳ kèm nơi đang làm, học (chức vụ, đơn vị trong hồ sơ).
-// Cuối trang là dải kêu gọi tham gia (JoinBand).
 const { lang } = Astro.props;
 const settings = await getSettings();
 const term = settings.currentTerm;
@@ -462,8 +460,6 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
       </section>
     )
   }
-
-  <JoinBand lang={lang} blend={false} id="people-join-title" />
 </BaseLayout>
 
 <style>
