@@ -19,7 +19,10 @@ supervisorCard:
 # Hồ sơ trình bày theo hướng y học của VA-MedRI Group (yêu cầu ngày 02/12/2026): giới thiệu, lĩnh vực quan tâm và
 # công bố chỉ nêu phần nghiên cứu về y tế, chăm sóc sức khỏe; chức vụ không ghi Trưởng ngành Công nghệ tài chính và
 # Kinh doanh số.
-# Chưa có ảnh: chờ ảnh và sự đồng ý của thầy.
+# Ảnh: trang cán bộ của Trường Quốc tế (https://www.is.vnu.edu.vn/wp-content/uploads/2022/01/AHung.jpg, 852×1280 px),
+# cắt nửa người 4:5; đăng theo yêu cầu của nhóm (02/12/2026).
+photo: ./photo.jpg
+photoConsent: true
 affiliation: Trường Quốc tế, Đại học Quốc gia Hà Nội
 affiliation_en: International School, Vietnam National University, Hanoi
 position: |
