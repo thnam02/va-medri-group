@@ -218,6 +218,8 @@ collections:
         required: false
         i18n: duplicate
         hint: Ảnh ngang, có quyền sử dụng.
+      - { name: coverAlt, label: Mô tả ảnh bìa, widget: string, required: false, i18n: true, hint: Tả ngắn nội dung ảnh cho người không xem được ảnh. }
+      - { name: coverCaption, label: Chú thích ảnh bìa, widget: string, required: false, i18n: true, hint: Hiện dưới ảnh ở trang bài; ghi cả nguồn ảnh (ví dụ "Ảnh TTXVN phát."). }
       - name: references
         label: Tài liệu tham khảo
         label_singular: Tài liệu

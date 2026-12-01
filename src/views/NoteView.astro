@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
@@ -23,6 +24,14 @@ const authors = data.authors.flatMap((ref) => {
   return person ? [person.data.name] : [];
 });
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
+/** Ảnh bìa: mô tả và chú thích (kèm nguồn ảnh) theo ngôn ngữ trang; bản EN thiếu thì dùng bản VI. */
+const own = text.body.data as { coverAlt?: string; coverCaption?: string };
+const coverAlt = own.coverAlt ?? data.coverAlt ?? '';
+const caption = own.coverCaption
+  ? { text: own.coverCaption, lang: text.bodyLang }
+  : data.coverCaption
+    ? { text: data.coverCaption, lang: 'vi' as Lang }
+    : undefined;
 ---
 
 <BaseLayout lang={lang} title={text.title.text} description={text.summary?.text} alternate={noteUrl(note.id, otherLang(lang))}>
@@ -45,6 +54,14 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
   <div class="wrap body">
     {!text.translated && <p class="notice">{t(lang, 'untranslated')}</p>}
+    {
+      data.cover && (
+        <figure class="cover">
+          <Image src={data.cover} alt={coverAlt} widths={[480, 820]} sizes="(min-width: 760px) 680px, 100vw" />
+          {caption && <figcaption lang={differs(caption.lang)}>{caption.text}</figcaption>}
+        </figure>
+      )
+    }
     <article class="prose" lang={differs(text.bodyLang)}>
       <Content />
     </article>
@@ -99,6 +116,25 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     border-radius: var(--radius-sm);
     font-size: var(--fs-small);
     color: var(--c-text-2);
+  }
+
+  /* Ảnh bìa cùng bề rộng với cột chữ, chú thích và nguồn ảnh nhỏ bên dưới */
+  .cover {
+    max-width: 70ch;
+    margin-bottom: var(--sp-6);
+  }
+
+  .cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .cover figcaption {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--c-text-3);
   }
 
   .refs {

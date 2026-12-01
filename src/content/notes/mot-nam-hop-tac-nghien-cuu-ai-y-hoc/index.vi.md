@@ -4,6 +4,12 @@ date: 2026-11-15
 summary: Báo Tin tức (Thông tấn xã Việt Nam) điểm lại các công bố, giải thưởng và đề tài mới trong năm đầu hợp tác nghiên cứu giữa sinh viên ở Việt Nam và Australia.
 # Nội dung viết lại theo dữ kiện trong bài của Báo Tin tức và VietnamPlus (cùng ngày 15/11/2026, TTXVN),
 # không chép nguyên văn; đối chiếu với dữ liệu công bố, giải thưởng và dự án của nhóm (01/12/2026).
+# Ảnh: bài VietnamPlus (Ảnh: TTXVN phát), nhóm đồng ý dùng (01/12/2026). Chú thích của báo ghi là Hội nghị tuổi
+# trẻ ngành Y tế lần thứ XXIII, nhưng phông nền trong ảnh là Hội nghị Khoa học Công nghệ tuổi trẻ Trường Đại học Y
+# Hà Nội năm 2026, nên chú thích ở đây ghi theo phông nền. Giữ nguyên ảnh gốc, không cắt dấu TTXVN.
+cover: ./hoi-nghi-tuoi-tre-dhyhn-2026.jpg
+coverAlt: Bốn thành viên nhóm nghiên cứu đứng trước phông Hội nghị Khoa học Công nghệ tuổi trẻ Trường Đại học Y Hà Nội năm 2026, một bạn cầm bó hoa hướng dương.
+coverCaption: Nhóm nghiên cứu tại Hội nghị Khoa học Công nghệ tuổi trẻ Trường Đại học Y Hà Nội năm 2026. Ảnh TTXVN phát.
 tags:
   - bao-chi
 projects:

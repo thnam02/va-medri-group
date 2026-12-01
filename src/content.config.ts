@@ -88,6 +88,10 @@ const notes = defineCollection({
       area: reference('areas').optional(),
       projects: z.array(reference('projects')).default([]),
       cover: image().optional(),
+      /** Mô tả ảnh bìa cho trình đọc màn hình. */
+      coverAlt: z.string().optional(),
+      /** Chú thích dưới ảnh ở trang bài, ghi cả nguồn ảnh (ví dụ "… Ảnh: TTXVN phát"). */
+      coverCaption: z.string().optional(),
       references: z
         .array(z.object({ text: z.string(), doi: z.string().optional(), url: z.string().optional() }))
         .default([]),
@@ -96,7 +100,12 @@ const notes = defineCollection({
 
 const notesEn = defineCollection({
   loader: longForm('notes', 'en'),
-  schema: z.object({ title: z.string(), summary: z.string().optional() }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string().optional(),
+    coverAlt: z.string().optional(),
+    coverCaption: z.string().optional(),
+  }),
 });
 
 const programs = defineCollection({

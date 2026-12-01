@@ -1,6 +1,8 @@
 ---
 title: A year of collaborative research on AI in medicine between SVAU and Hanoi Medical University
 summary: Báo Tin tức (Vietnam News Agency) reports on the publications, awards and new project arising from the first year of research collaboration between students in Vietnam and Australia.
+coverAlt: Four members of the research team in front of the backdrop of the 2026 Hanoi Medical University Young Scientists Conference, one holding a bouquet of sunflowers.
+coverCaption: The research team at the 2026 Hanoi Medical University Young Scientists Conference. Photo distributed by VNA.
 ---
 
 On 15 November 2026, *Báo Tin tức* and *VietnamPlus* (Vietnam News Agency) reported on the first results of the cross-border research collaboration between the Vietnamese Students’ Association in Australia (SVAU) and the Students’ Association and Youth Union of Hanoi Medical University, one year after it began. The teams work on artificial intelligence for breast cancer and prenatal screening.
