@@ -73,6 +73,17 @@ const position = data.position ? loc(data, 'position', lang) : undefined;
 /** Nhiều chức vụ: mỗi chức vụ một dòng trong trường position. */
 const positionLines = position ? position.text.split('\n').map((line) => line.trim()).filter(Boolean) : [];
 const affiliation = data.affiliation ? loc(data, 'affiliation', lang) : undefined;
+/* Khung thông tin không nhắc lại đơn vị khi dòng chức vụ đã nêu tên cơ sở (phần sau dấu phẩy cuối, ví dụ
+   "Đại học Công nghiệp Hà Nội") của mọi đơn vị. `affiliation` vẫn dùng cho thẻ, số liệu, dữ liệu có cấu trúc. */
+const institutionOf = (unit: string) => unit.split(',').pop()!.trim();
+const affiliationInPosition =
+  affiliation !== undefined &&
+  affiliation.text
+    .split(';')
+    .map((unit) => unit.trim())
+    .filter(Boolean)
+    .every((unit) => positionLines.some((line) => line.includes(institutionOf(unit))));
+const shownAffiliation = affiliationInPosition ? undefined : affiliation;
 const bio = loc(data, 'bio', lang);
 const bioParagraphs = paragraphs(bio.text);
 const interests: { items: string[]; lang: Lang } =
@@ -291,7 +302,7 @@ const shareAlt = shareImage
       </div>
 
       {
-        (positionLines.length > 0 || affiliation || statusLabel) && (
+        (positionLines.length > 0 || shownAffiliation || statusLabel) && (
           <dl class="facts surface">
             {position && positionLines.length > 0 && (
               <div class="fact-work">
@@ -309,10 +320,10 @@ const shareAlt = shareImage
                 </dd>
               </div>
             )}
-            {affiliation && (
+            {shownAffiliation && (
               <div class:list={['fact-work', positionLines.length > 0 && 'fact-work--sub']}>
                 <dt class="sr-only">{t(lang, 'person.affiliation')}</dt>
-                <dd lang={differs(affiliation.lang)}>{affiliation.text}</dd>
+                <dd lang={differs(shownAffiliation.lang)}>{shownAffiliation.text}</dd>
               </div>
             )}
             {statusLabel && (

@@ -102,19 +102,32 @@ education:
 citationNames:
   - Nguyen Anh Dung
   - D. A. Nguyen
+  - Anh-Dung Nguyen
+# Công bố tiêu biểu, mới nhất ở trên. Bổ sung (01/12/2026) theo Google Scholar của thầy: bài 2026, hai báo cáo hội
+# nghị về AFM, ba bài Vietnam Journal of Chemistry 2015 (chưa có DOI đăng ký nên dẫn link trang bài).
 publications:
+  - 'Nguyen Son Tung, Trinh Trong Chuong, Anh-Dung Nguyen, Phan Hong Phuoc, Pham Tien Hung, Nguyen Van Hoang (2026). Fabrication and Gas-Sensing Performance of Electrospun MnFe2O4 Nanofibers. Journal of Electronic Materials, 55(11), 9566–9577. DOI: 10.1007/s11664-026-13217-x.'
   - 'P.-E. Mazeran, S. Jaramillo-Isaza, R.-N. Baiti, A. D. Nguyen, K. El Kirat, O. Noël (2025). Atomic force microscopy lateral force calibration using a V-shape scratch made by a nanoindenter. Review of Scientific Instruments, 96(2), 023704. DOI: 10.1063/5.0239444.'
   - 'P. Varlamov, A. Semisalova, A. D. Nguyen, M. Farle, Y. Laplace, M. Raynaud, O. Noel, P. Vavassori, V. Temnov (2023). Femtosecond Laser Ablation-Induced Magnetic Phase Transformations in FeRh Thin Films. Magnetochemistry, 9(7), 186. DOI: 10.3390/magnetochemistry9070186.'
   - 'A. D. Nguyen, M. Scarsini, F. Poncin-Epaillard, O. Noel, J. Marchand, B. Schoefs (2022). Plasma Applications in Microalgal Biotechnology. In Agritech: Innovative Agriculture Using Microwaves and Plasmas, pp. 327–349. Springer. DOI: 10.1007/978-981-16-3891-6_17.'
   - 'Olivier Noel, Nguyen Anh Dung, Pierre-Emmanuel Mazeran (2020). The Circular Mode AFM: A New Experimental Approach for Investigating Nano-Tribology. In K. D. Sattler (ed.), 21st Century Nanoscience – A Handbook: Advanced Analytic Methods and Instrumentation, vol. 3, ch. 5, pp. 5-1–5-9. CRC Press. DOI: 10.1201/9780429340420-5.'
+  - 'A. D. Nguyen, V. Blanckaert, L. Ulmann, B. Schoefs, V. Mimouni, P.-E. Mazeran, K. El Kirat, O. Noël (2019). Mechanical properties of breast cancer cell membrane MDA-MB-231 probed with the Circular Mode AFM. BioTribology Sendai 2019, Sendai, Japan.'
   - 'Pham Toan Thang, Nguyen Anh Dung, Tran Huu Giap, Vu Thi Kim Oanh, Nguyen Thi Minh Hang, Tran Thu Huong, Le Nguyen Thanh, Doan Thi Mai Huong, Pham Van Cuong (2018). Preliminary study on the chemical constituents of the leaves of Macaranga balansae Gagnep. Vietnam Journal of Chemistry, 56(5), 632–636. DOI: 10.1002/vjch.201800061.'
+  - 'A. D. Nguyen, P.-E. Mazeran, K. El Kirat, O. Noël (2018). Innovative experimental protocol based on the Atomic Force Microscope for probing the mechanical properties of cell membranes. 19th International Microscopy Congress (IMC19), Sydney, Australia.'
   - 'Tran Huu Giap, Nguyen Anh Dung, Ha Thi Thoa, Nguyen Hai Dang, Nguyen Tien Dat, Nguyen Thi Minh Hang, Pham Van Cuong, Nguyen Van Hung, Chau Van Minh, N. P. Mishchenko, S. A. Fedoreev, Le Nguyen Thanh (2018). Phthalides and Other Metabolites from Roots of Ligusticum wallichii. Chemistry of Natural Compounds, 54(1), 34–37. DOI: 10.1007/s10600-018-2253-y.'
   - 'To Hai Tung, Cao Thi Hue, Tran Huu Giap, Ha Thi Thoa, Nguyen Anh Dung, Nguyen Thi Minh Hang, Nguyen Van Hung, Le Nguyen Thanh (2017). Lignans isolated from the ethyl acetate extract of Knema pachycarpa fruit. Vietnam Journal of Chemistry, 55(4), 406–410. DOI: 10.15625/2525-2321.2017-00482.'
   - 'Nguyễn Anh Dũng, Hồ Đức Cường, Văn Thị Mỹ Huệ, Đinh Ngọc Thức, Lê Nguyễn Thành (2016). Nghiên cứu tổng hợp kháng sinh gatifloxacin. Tạp chí Dược học, 56(7), 21–24.'
   - 'T. N. Le, D. B. Khadka, G. H. Tran, D. A. Nguyen, Y. Jin, H. T. M. Van, V. H. Nguyen, W.-J. Cho (2016). Synthesis and Anticancer Activity of 2-Aryl-6-diethylaminoquinazolinone Derivatives. Letters in Drug Design & Discovery, 13(7), 684–690. DOI: 10.2174/1570180813666160125222936.'
-# Sáng chế: https://patents.google.com/patent/WO2025172655A1/en (đơn PCT, chưa phải bằng đã cấp; người nộp đơn:
-# CNRS, Université de Technologie de Compiègne, Le Mans Université; công bố 21/08/2025).
+  - 'Nguyen Thi Minh Hang, Nguyen Thi Tu Oanh, Cao Thi Hue, To Hai Tung, Ha Thi Thoa, Le Nguyen Thanh, Tran Huu Giap, Nguyen Anh Dung, Nguyen Van Hung, Chau Van Minh (2015). Eupolauridine alkaloids of Polyalthia nemoralis. Vietnam Journal of Chemistry, 53(2e), 73–76. https://vjs.ac.vn/vjchem/article/view/0866-7144.2015-2e-017'
+  - 'Tran Huu Giap, Nguyen Anh Dung, Vu Thi Mung, Van Thi My Hue, Nguyen Thi Minh Hang, Chau Van Minh, Won-Jea Cho (2015). Synthesis and biological evaluation of 2-aryl-4-aminoquinazolines as antitumor agents. Vietnam Journal of Chemistry, 53(2e), 56–60. https://vjs.ac.vn/vjchem/article/view/0866-7144.2015-2e-013'
+  - 'Tran Huu Giap, To Hai Tung, Nguyen Anh Dung, Van Thi My Hue, Cao Thi Hue, Nguyen Thi Minh Hang, Nguyen Van Hung, Chau Van Minh (2015). A practical synthesis of fluoroquinolone antibiotic moxifloxacin. Vietnam Journal of Chemistry, 53(2e), 52–55. https://vjs.ac.vn/vjchem/article/view/0866-7144.2015-2e-012'
+# Sáng chế, mới nhất ở trên (cùng một họ sáng chế; chủ sở hữu: CNRS, Université de Technologie de Compiègne,
+# Le Mans Université):
+# - Bằng sáng chế Pháp FR3159231B1, đơn FR2401390 nộp 13/02/2024, cấp 13/02/2026:
+#   https://patents.google.com/patent/FR3159231B1/fr
+# - Đơn PCT WO2025172655A1, công bố 21/08/2025 (chưa phải bằng): https://patents.google.com/patent/WO2025172655A1/en
 patents:
+  - 'O. Noël, P.-E. Mazeran, E. Gaviot, A. D. Nguyen, K. El Kirat (2026). Calibre, procédé de fabrication d’un calibre et procédé de calibration d’un microscope à force atomique. French patent FR3159231B1 (application FR2401390, filed 13 February 2024), granted 13 February 2026. Owners: CNRS, Université de Technologie de Compiègne, Le Mans Université. https://patents.google.com/patent/FR3159231B1/fr'
   - 'O. Noël, P.-E. Mazeran, E. Gaviot, A. D. Nguyen, K. El Kirat (2025). Caliber, method for manufacturing a caliber, and method for calibrating an atomic force microscope. International patent application WO2025172655A1, published 21 August 2025. Applicants: CNRS, Université de Technologie de Compiègne, Le Mans Université. https://patents.google.com/patent/WO2025172655A1/en'
 awards:
   - '2018 · Giải thưởng Young Scientists Assembly, Liên đoàn các Hội Hiển vi quốc tế (IFSM): một trong 50 nhà khoa học trẻ trên thế giới được chọn tham dự cùng các nhà khoa học đoạt giải Nobel Joachim Frank và Dan Shechtman'
