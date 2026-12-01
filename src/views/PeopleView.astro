@@ -286,7 +286,7 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
                                 <dd lang={differs(position.lang)}>{position.text}</dd>
                               </div>
                             )}
-                            {affiliation.text && (
+                            {supervisor.showAffiliation && affiliation.text && (
                               <div>
                                 <dt>{t(lang, affiliation.text.includes(';') ? 'people.card.affiliations' : 'people.card.affiliation')}</dt>
                                 <dd lang={differs(affiliation.lang)}>{affiliation.text}</dd>

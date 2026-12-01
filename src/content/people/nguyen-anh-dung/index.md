@@ -10,6 +10,8 @@ supervisorCard:
   researchExperience: Nghiên cứu sau tiến sĩ tại Đại học Texas tại Austin, Hoa Kỳ (2024–2025).
   researchExperience_en: Postdoctoral Research at the University of Texas at Austin, United States (2024–2025).
   # Không đặt interests riêng cho thẻ: thẻ ở trang Thành viên hiện 3 mục đầu của danh sách interests bên dưới.
+  # Thẻ không ghi đơn vị công tác theo yêu cầu của nhóm (01/12/2026).
+  showAffiliation: false
 # Ảnh chân dung do nhóm gửi (01/12/2026), thay ảnh lấy từ trang cá nhân cũ của thầy.
 photo: ./photo.jpg
 photoConsent: true

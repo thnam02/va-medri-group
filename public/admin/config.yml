@@ -413,6 +413,7 @@ collections:
           - { name: researchExperience_en, label: Kinh nghiệm nghiên cứu (EN), widget: string, required: false }
           - { name: interests, label: Lĩnh vực tiêu biểu trên thẻ, widget: list, min: 1, max: 3, required: false, hint: 'Để trống để hiển thị ba lĩnh vực đầu tiên trong hồ sơ.', field: { name: item, label: Lĩnh vực, widget: string } }
           - { name: interests_en, label: Lĩnh vực tiêu biểu trên thẻ (EN), widget: list, min: 1, max: 3, required: false, field: { name: item, label: Interest, widget: string } }
+          - { name: showAffiliation, label: Ghi đơn vị công tác trên thẻ, widget: boolean, default: true, required: false, hint: 'Tắt để thẻ ở trang Thành viên không ghi đơn vị; trang hồ sơ và số liệu vẫn dùng trường Đơn vị.' }
       - name: position
         label: Chức vụ tại đơn vị
         widget: text

@@ -180,6 +180,8 @@ const people = defineCollection({
         researchExperience_en: z.string().optional(),
         interests: z.array(z.string()).min(1).max(3).optional(),
         interests_en: z.array(z.string()).min(1).max(3).optional(),
+        /** false: thẻ không ghi dòng đơn vị công tác; trường `affiliation` vẫn dùng cho trang hồ sơ và số liệu. */
+        showAffiliation: z.boolean().default(true),
       }).optional(),
       /** Chức vụ tại đơn vị công tác (ví dụ "Trưởng khoa Công nghệ phần mềm"); khác với vai trò tại nhóm trong `roles`. */
       position: z.string().optional(),
