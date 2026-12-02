@@ -38,10 +38,10 @@ interface Props {
 // cột trái là ảnh + thông tin nhanh + liên kết, cột phải là các mục nội dung, mở đầu bằng hàng link
 // nhảy tới từng mục. Trình bày kiểu lý lịch khoa học: công bố, sách chuyên khảo và giáo trình, sáng chế là
 // danh sách đánh số có link DOI; học vấn là danh sách chấm đầu dòng, mỗi bằng một dòng như Stanford Profiles
-// (bằng in đậm, nơi học, thời gian trong ngoặc); dự án tham gia và nhiệm vụ KH&CN các cấp chia hai nhóm Chủ nhiệm /
-// Tham gia; giải thưởng cũng mỗi mục một dòng, chia hai nhóm Giải thưởng / Khen thưởng như mẫu lý lịch khoa học;
+// (bằng in đậm, nơi học, thời gian trong ngoặc); nhiệm vụ KH&CN các cấp chia hai nhóm Chủ nhiệm / Tham gia;
+// giải thưởng cũng mỗi mục một dòng, chia hai nhóm Giải thưởng / Khen thưởng như mẫu lý lịch khoa học;
 // quá trình tham gia là danh sách có cột năm (.cv).
-// Mục nào không có dữ liệu thì ẩn; dự án, kết quả, ghi chép tự gom từ các collection khác.
+// Mục nào không có dữ liệu thì ẩn; dự án đã đăng ký đề tài, kết quả, ghi chép tự gom từ các collection khác.
 const { person, lang } = Astro.props;
 const { data } = person;
 const settings = await getSettings();
@@ -127,16 +127,10 @@ const outputs = await Promise.all(
 );
 const notes = await Promise.all(work.notes.map(async (note) => ({ note, text: await getNoteText(note, lang) })));
 
-/* Dự án tham gia theo mẫu lý lịch khoa học: nhóm Chủ nhiệm (chủ nhiệm, đồng chủ nhiệm) và nhóm Tham gia
-   (nghiên cứu viên, người hướng dẫn khoa học); mỗi dự án một dòng: tên có link, trong ngoặc là vai trò,
-   thời gian và trạng thái (kèm icon). Khi đã có nhãn nhóm thì "chủ nhiệm" không ghi lại trong ngoặc.
-   Dự án đã đăng ký thành đề tài (có `level`) không nằm ở đây mà ở mục Nhiệm vụ KH&CN các cấp. */
+/* Dự án của nhóm chỉ hiện trên hồ sơ khi đã đăng ký thành đề tài (có `level`), trong mục Nhiệm vụ KH&CN các cấp;
+   dự án chưa đăng ký đề tài không hiện ở hồ sơ. */
 const isLead = (role: string | undefined) => role === 'lead' || role === 'colead';
 const registeredProjects = projects.filter(({ project }) => project.data.level);
-const otherProjects = projects.filter(({ project }) => !project.data.level);
-const projectGroups = [true, false]
-  .map((lead) => ({ lead, items: otherProjects.filter(({ role }) => isLead(role) === lead) }))
-  .filter((group) => group.items.length > 0);
 const lower = (text: string) => text.toLocaleLowerCase(lang);
 
 /* ---------- Công bố tiêu biểu và giải thưởng: danh sách gạch đầu dòng ----------
@@ -293,7 +287,6 @@ const sections: { id: string; key: UIKey }[] = (
     { id: 'about', key: 'person.about', show: bioParagraphs.length > 0 },
     { id: 'interests', key: 'person.interests', show: interests.items.length > 0 },
     { id: 'education', key: 'person.education', show: data.education.length > 0 },
-    { id: 'projects', key: 'person.projects', show: otherProjects.length > 0 },
     { id: 'grants', key: 'person.grants', show: grantItems.length > 0 },
     { id: 'publications', key: 'person.publications', show: publicationItems.length > 0 },
     { id: 'books', key: 'person.books', show: bookItems.length > 0 },
@@ -488,42 +481,6 @@ const shareAlt = shareImage
                 );
               })}
             </ul>
-          </section>
-        )
-      }
-
-      {
-        otherProjects.length > 0 && (
-          <section id="sec-projects" aria-labelledby="projects-title">
-            <SectionHead title={t(lang, 'person.projects')} id="projects-title" align="left" />
-            <div class="groups">
-              {projectGroups.map((group) => (
-                <div>
-                  {projectGroups.length > 1 && (
-                    <h3 class="group-label">
-                      {t(lang, group.lead ? 'person.projectGroup.lead' : 'person.projectGroup.member')}
-                    </h3>
-                  )}
-                  <ul class="bullets">
-                    {group.items.map(({ project, role, text }) => {
-                      const showRole = !(role === 'lead' && projectGroups.length > 1);
-                      // Trong ngoặc: vai trò, thời gian rồi trạng thái kèm icon.
-                      // Trạng thái đứng một mình thì dấu mở ngoặc nằm cùng nó để không rơi lẻ cuối dòng.
-                      const facts = [
-                        showRole && lower(t(lang, `project.${role}` as UIKey)),
-                        projectPeriod(project.data, lang),
-                      ].filter((fact): fact is string => Boolean(fact));
-                      return (
-                        <li>
-                          <a class="item-link" href={projectUrl(project.id, lang)} lang={differs(text.title.lang)}>{text.title.text}</a>
-                          <span class="item-meta"> {facts.length > 0 && `(${facts.join(', ')}, `}<span class="item-status">{facts.length === 0 && '('}<Icon name={STATUS_ICONS[project.data.status]} size={14} /> {lower(t(lang, `status.${project.data.status}` as UIKey))})</span></span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </div>
           </section>
         )
       }
@@ -1036,7 +993,7 @@ const shareAlt = shareImage
     color: var(--c-text-3);
   }
 
-  /* Dự án tham gia và giải thưởng: chia nhóm như mẫu lý lịch khoa học (Chủ nhiệm / Tham gia,
+  /* Nhiệm vụ KH&CN và giải thưởng: chia nhóm như mẫu lý lịch khoa học (Chủ nhiệm / Tham gia,
      Giải thưởng / Khen thưởng), mỗi nhóm một nhãn nhỏ */
   .groups {
     display: grid;
@@ -1059,7 +1016,7 @@ const shareAlt = shareImage
     color: inherit;
   }
 
-  /* Dự án tham gia: tên dự án in đậm có link; vai trò, thời gian, trạng thái trong ngoặc màu nhạt */
+  /* Nhiệm vụ KH&CN: tên in đậm (dự án của nhóm có link); mã số, cấp, vai trò, thời gian, trạng thái trong ngoặc màu nhạt */
   .item-link {
     font-weight: 700;
     text-decoration: none;
