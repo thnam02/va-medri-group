@@ -34,7 +34,7 @@ interests_en:
   - Multimodal learning
   - Empirical evaluation of deep learning models
 publications:
-  - "T. C. Tran, “Testing Checkpoint–Resolution Alignment in Frozen Dual-Embedding Vision–Language Checkpoints: Accuracy and Recorded-Protocol Costs”, International Conference on Digital Image Computing: Techniques and Applications (DICTA 2026), 2026 (accepted)."
+  - text: "T. C. Tran, “Testing Checkpoint–Resolution Alignment in Frozen Dual-Embedding Vision–Language Checkpoints: Accuracy and Recorded-Protocol Costs”, International Conference on Digital Image Computing: Techniques and Applications (DICTA 2026), 2026 (accepted)."
 awards:
   - 2023 · Học bổng Vice-Chancellor’s International Scholarship, Đại học Sydney
   - 2019–2022 · Giải thưởng Thành tích học tập xuất sắc, Trường THPT Chuyên Khoa học Tự nhiên

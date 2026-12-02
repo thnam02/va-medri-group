@@ -136,25 +136,43 @@ const lower = (text: string) => text.toLocaleLowerCase(lang);
 /* ---------- Công bố tiêu biểu và giải thưởng: danh sách gạch đầu dòng ----------
    Ưu tiên danh sách tự điền trong hồ sơ (đủ cả công bố ngoài nhóm); không có thì
    lấy các mục Kết quả có gắn tên người này. */
-type ListItem = { text: string; href?: string; lang?: Lang; when?: string };
+type ListItem = { text: string; href?: string; lang?: Lang; when?: string; rank?: string };
+/* Xếp hạng nơi công bố, ghi trong ngoặc sau trích dẫn: "(Scimago Q1, IF 3,8)" cho tạp chí, "(CORE A)" cho hội nghị.
+   IF viết theo cách ghi số của ngôn ngữ trang. */
+type VenueRank = { quartile?: string; impactFactor?: number; core?: string };
+/** Bảng xếp hạng đã dùng để điền `quartile` và `core` (ghi ở dòng chú thích dưới danh sách); tra lại thì sửa cả đây. */
+const RANK_SOURCES = { sjr: '2025', core: 'ICORE2026' };
+const rankText = ({ quartile, impactFactor, core }: VenueRank): string | undefined => {
+  const parts = [
+    quartile && `Scimago ${quartile}`,
+    impactFactor !== undefined &&
+      `IF ${impactFactor.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 3 })}`,
+    core && `CORE ${core}`,
+  ].filter(Boolean);
+  return parts.length > 0 ? `(${parts.join(', ')})` : undefined;
+};
 const outputLine = ({ output, href }: (typeof outputs)[number]): ListItem => ({
   text: output.data.type === 'award' ? awardLine(output, lang) : formatCitation(output, lang),
   href,
+  rank: output.data.type === 'award' ? undefined : rankText(output.data),
 });
 const publicationItems: ListItem[] =
   data.publications.length > 0
-    ? data.publications.map((text) => ({ text }))
+    ? data.publications.map((entry) =>
+        typeof entry === 'string' ? { text: entry } : { text: entry.text, rank: rankText(entry) },
+      )
     : outputs.filter(({ output }) => output.data.type !== 'award').map(outputLine);
 const hasEqual = publicationItems.some((item) => item.text.includes('†'));
+const hasRanks = publicationItems.some((item) => item.rank);
 /* Sách chuyên khảo, giáo trình và sáng chế (đơn đăng ký hoặc bằng đã cấp): chỉ lấy từ hồ sơ, mỗi loại một mục riêng
    ngay sau công bố, cùng kiểu danh sách. */
 const bookItems: ListItem[] = data.books.map((text) => ({ text }));
 const patentItems: ListItem[] = data.patents.map((text) => ({ text }));
 const refLists = (
   [
-    { id: 'publications', key: 'person.publications', items: publicationItems, footnote: hasEqual },
-    { id: 'books', key: 'person.books', items: bookItems, footnote: false },
-    { id: 'patents', key: 'person.patents', items: patentItems, footnote: false },
+    { id: 'publications', key: 'person.publications', items: publicationItems, footnote: hasEqual, ranks: hasRanks },
+    { id: 'books', key: 'person.books', items: bookItems, footnote: false, ranks: false },
+    { id: 'patents', key: 'person.patents', items: patentItems, footnote: false, ranks: false },
   ] as const
 ).filter((list) => list.items.length > 0);
 
@@ -549,12 +567,13 @@ const shareAlt = shareImage
                 );
                 return (
                   <li lang={item.lang && differs(item.lang)}>
-                    <span class="ref-text">{item.href ? <a href={item.href}>{parts}</a> : parts}</span>
+                    <span class="ref-text">{item.href ? <a href={item.href}>{parts}</a> : parts}{item.rank && <span class="ref-rank"> {item.rank}</span>}</span>
                   </li>
                 );
               })}
             </ol>
             {list.footnote && <p class="footnote">{t(lang, 'person.equal')}</p>}
+            {list.ranks && <p class="footnote">{t(lang, 'person.ranksNote', RANK_SOURCES)}</p>}
           </section>
         ))
       }
@@ -906,6 +925,12 @@ const shareAlt = shareImage
   .refs a {
     color: var(--c-primary);
     overflow-wrap: anywhere;
+  }
+
+  /* Xếp hạng nơi công bố sau trích dẫn: chữ xám trong ngoặc, không tách dòng giữa ngoặc */
+  .ref-rank {
+    white-space: nowrap;
+    color: var(--c-text-3);
   }
 
   .bio {

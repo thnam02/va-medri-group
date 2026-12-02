@@ -28,6 +28,15 @@ const frontmatterOnly = (folder: string) =>
 const term = z.string().regex(/^\d{4}-\d{4}$/, 'Nhiệm kỳ ghi dạng 2026-2028');
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Màu ghi dạng #rrggbb');
 const icon = z.enum(CONTENT_ICONS);
+/** Xếp hạng nơi công bố, ghi trong ngoặc sau trích dẫn ở trang hồ sơ: phân hạng Scimago cao nhất của tạp chí (SJR),
+ *  chỉ số ảnh hưởng IF do tạp chí công bố, hạng hội nghị ICORE (trước đây là CORE). Năm của từng bảng xếp hạng ghi ở
+ *  khoá `person.ranksNote`. */
+const venueRank = {
+  quartile: z.enum(['Q1', 'Q2', 'Q3', 'Q4']).optional(),
+  impactFactor: z.number().positive().optional(),
+  /** Hạng ICORE; hội nghị khu vực xếp riêng nhóm Australasian. */
+  core: z.enum(['A*', 'A', 'B', 'C', 'Australasian A', 'Australasian B', 'Australasian C']).optional(),
+};
 
 /* ---------- Bài dài, hai ngôn ngữ ---------- */
 
@@ -192,9 +201,10 @@ const people = defineCollection({
       /** Lĩnh vực quan tâm, mỗi mục vài từ. Thiếu bản EN thì trang tiếng Anh hiện bản VI. */
       interests: z.array(z.string()).default([]),
       interests_en: z.array(z.string()).default([]),
-      /** Công bố tiêu biểu tự điền: mỗi mục một trích dẫn đầy đủ, giữ nguyên ngôn ngữ gốc, mới nhất ở trên.
-       *  Có danh sách này thì trang hồ sơ dùng nó thay cho các công bố tự gom từ mục Kết quả. */
-      publications: z.array(z.string()).default([]),
+      /** Công bố tiêu biểu tự điền: mỗi mục một trích dẫn đầy đủ (`text`), giữ nguyên ngôn ngữ gốc, mới nhất ở trên, kèm
+       *  xếp hạng nơi công bố nếu có (`venueRank`); ghi chữ trơn cũng được. Có danh sách này thì trang hồ sơ dùng nó thay
+       *  cho các công bố tự gom từ mục Kết quả. */
+      publications: z.array(z.union([z.string(), z.object({ text: z.string(), ...venueRank })])).default([]),
       /** Sách chuyên khảo, giáo trình tự điền: mỗi mục một trích dẫn đầy đủ, giữ nguyên ngôn ngữ gốc, mới nhất ở trên.
        *  Trang hồ sơ hiện thành mục riêng ngay sau Công bố tiêu biểu. Chương sách ghi ở publications. */
       books: z.array(z.string()).default([]),
@@ -292,6 +302,7 @@ const outputs = defineCollection({
     note_en: z.string().optional(),
     date: z.coerce.date(),
     doi: z.string().optional(),
+    ...venueRank,
     url: z.string().optional(),
     pdf: z.string().optional(),
     codeUrl: z.string().optional(),

@@ -278,6 +278,19 @@ collections:
       - { name: note_en, label: Ghi chú ngắn (EN), widget: string, required: false }
       - { name: date, label: Ngày công bố hoặc trao giải, widget: datetime, type: date, format: YYYY-MM-DD }
       - { name: doi, label: DOI, widget: string, required: false, hint: 'Chỉ phần mã, ví dụ 10.1007/978-3-031-00000-0_9.' }
+      - name: quartile
+        label: Phân hạng Scimago
+        widget: select
+        required: false
+        hint: Phân hạng cao nhất của tạp chí trên scimagojr.com, năm mới nhất. Chỉ ghi cho tạp chí.
+        options: [Q1, Q2, Q3, Q4]
+      - { name: impactFactor, label: IF, widget: number, value_type: float, required: false, hint: 'Chỉ số ảnh hưởng mới nhất do tạp chí công bố trên trang của tạp chí, ví dụ 3.8.' }
+      - name: core
+        label: Hạng hội nghị (CORE)
+        widget: select
+        required: false
+        hint: Hạng của hội nghị trên portal.core.edu.au (ICORE). Chỉ ghi cho bài hội nghị.
+        options: ['A*', A, B, C, Australasian A, Australasian B, Australasian C]
       - { name: url, label: Link bài, widget: string, required: false }
       - { name: pdf, label: Link PDF, widget: string, required: false }
       - { name: codeUrl, label: Link mã nguồn, widget: string, required: false }
@@ -442,7 +455,23 @@ collections:
         label_singular: Công bố
         widget: list
         required: false
-        hint: Mỗi mục một trích dẫn đầy đủ, giữ nguyên tiếng gốc, mới nhất ở trên. Có danh sách này thì trang hồ sơ dùng nó thay cho công bố tự gom từ mục Kết quả.
+        summary: '{{fields.text}}'
+        hint: Mỗi mục một trích dẫn đầy đủ, giữ nguyên tiếng gốc, mới nhất ở trên, kèm xếp hạng nơi công bố nếu có. Có danh sách này thì trang hồ sơ dùng nó thay cho công bố tự gom từ mục Kết quả.
+        fields:
+          - { name: text, label: Trích dẫn, widget: text }
+          - name: quartile
+            label: Phân hạng Scimago
+            widget: select
+            required: false
+            hint: Phân hạng cao nhất của tạp chí trên scimagojr.com, năm mới nhất. Chỉ ghi cho tạp chí.
+            options: [Q1, Q2, Q3, Q4]
+          - { name: impactFactor, label: IF, widget: number, value_type: float, required: false, hint: 'Chỉ số ảnh hưởng mới nhất do tạp chí công bố trên trang của tạp chí, ví dụ 3.8.' }
+          - name: core
+            label: Hạng hội nghị (CORE)
+            widget: select
+            required: false
+            hint: Hạng của hội nghị trên portal.core.edu.au (ICORE). Chỉ ghi cho bài hội nghị.
+            options: ['A*', A, B, C, Australasian A, Australasian B, Australasian C]
       - name: books
         label: Sách chuyên khảo, giáo trình
         label_singular: Sách
