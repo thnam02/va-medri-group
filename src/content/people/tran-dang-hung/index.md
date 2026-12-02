@@ -63,26 +63,48 @@ interests_en:
   - Graph representation learning
   - Multimodal learning
   - Biomedical data analysis
+# Xếp hạng nơi công bố (tra ngày 02/12/2026): quartile là phân hạng cao nhất của tạp chí theo Scimago SJR 2025 (biểu
+# tượng xếp hạng của scimagojr.com); impactFactor là IF JCR 2025 do tạp chí công bố trên trang của tạp chí; core là hạng
+# hội nghị theo ICORE2026 (portal.core.edu.au). Tạp chí, hội nghị không có xếp hạng thì để trống.
+# IEICE Transactions on Information and Systems: trang tạp chí đòi xác minh CAPTCHA nên chưa ghi IF.
 # Công bố tiêu biểu: danh sách "Các công trình khoa học tiêu biểu" trên trang cán bộ HaUI-SICT
 # (tra ngày 26/11/2026), thêm các bài đã công bố cùng thành viên nhóm; mới nhất ở trên. Bổ sung (02/12/2026) bốn bài
 # tạp chí từ trang cán bộ ĐHSP Hà Nội (https://staff.hnue.edu.vn/directories/?hungtd); tác giả, số trang và DOI đối
 # chiếu trên CrossRef.
 publications:
   - text: "T. H. L. Nguyen, T. H. Pham, V. T. Nguyen, D. H. Tran, “A Two-Stage Framework with Contrastive Representation Learning for Drug–Disease Association Prediction under Positive–Unlabeled Learning”, Discover Artificial Intelligence, 2026. doi:10.1007/s44163-026-01692-4"
+    quartile: Q1
   - text: "V. U. Tran, T. B. Hoang, D. H. Tran, “A multimodal learning analytics model based on deep learning for predicting student performance using tabular and time-series data fusion”, Discover Artificial Intelligence, 2026. doi:10.1007/s44163-026-00990-1"
+    quartile: Q1
   - text: "B. M. Tran†, V. A. Nguyen†, L. H. Nguyen, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, T. B. V. Nguyen, D. H. Tran, “A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction”, IUKM 2026, LNAI 16918, Part I, Springer, pp. 102–114, 2027."
   - text: "L. H. Nguyen, B. M. Tran, D. H. Tran, “A Variational Graph Neural Network with Multi-view Integration for Predicting LncRNA–Disease Associations”, Recent Challenges in Intelligent Information and Database Systems (ACIIDS 2026), CCIS 2964, Springer, pp. 355–369, 2026."
+    core: B
   - text: "L. H. Nguyen, B. M. Tran, D. H. Tran, “Dual-Stream Contrastive Graph Representation Learning for lncRNA–Disease Association Prediction”, Proceedings of the FISU Joint Conference on Artificial Intelligence (FJCAI 2026), pp. 151–158, 2026."
   - text: "D. H. Tran, V. T. Nguyen, “CFGANLDA: A collaborative filtering and graph attention network-based method for predicting associations between lncRNAs and diseases”, Computers, Materials & Continua, 2025. doi:10.32604/cmc.2025.063228"
+    quartile: Q2
+    impactFactor: 2.4
   - text: "T. P. Nguyen, T. T. Giang, Q. T. Pham, D. H. Tran, “Predictive Patient Stratification Using Artificial Intelligence and Machine Learning”, in Big Data Analysis and Artificial Intelligence for Medical Science (book chapter), Wiley, 2024. doi:10.1002/9781119846567.ch8"
   - text: "N. H. Pham, P. T. Nguyen, T. X. Trinh, N. H. Truong, D. H. Tran, C. Nguyen, “In silico study of cytochrome P450 alleles and phenotypic distribution in Vietnamese population”, Vietnam Journal of Biotechnology, 20(2), pp. 197–212, 2022. doi:10.15625/1811-4989/16265"
   - text: "V. T. Nguyen, T. T. K. Le, T. Q. V. Nguyen, D. H. Tran, “Inferring miRNA-disease associations using collaborative filtering and resource allocation on a tripartite graph”, BMC Medical Genomics, 14(Suppl 3), 225, 2021. doi:10.1186/s12920-021-01078-8"
+    quartile: Q2
+    impactFactor: 2.6
   - text: "V. T. Nguyen, T. T. K. Le, K. Than, D. H. Tran, “Predicting miRNA-disease associations using improved random walk with restart and integrating multiple similarities”, Scientific Reports, 11, 21071, 2021. doi:10.1038/s41598-021-00677-w"
+    quartile: Q1
+    impactFactor: 4.9
   - text: "T. T. Giang, T. P. Nguyen, D. H. Tran, “Stratifying Patients Using Multiple Kernel Learning Framework: Case studies of Alzheimer’s Disease and Cancers”, BMC Medical Informatics and Decision Making, 2020. doi:10.1186/s12911-020-01140-y"
+    quartile: Q1
+    impactFactor: 5.5
   - text: "N. T. Le, T. B. Ho, B. H. Ho, D. H. Tran, “A nucleosomal approach to inferring causal relationships of histone modifications”, BMC Genomics, 15(Suppl 1):S7, 2014. doi:10.1186/1471-2164-15-S1-S7"
+    quartile: Q1
+    impactFactor: 3.9
   - text: "D. H. Tran, T. B. Ho, T. H. Pham, K. Satou, “microRNA Expression profiles for classification and analysis of tumor samples”, IEICE Transactions on Information and Systems, E94-D(3), pp. 416–422, 2011."
+    quartile: Q3
   - text: "N. T. Le, T. B. Ho, D. H. Tran, “Characterizing nucleosome dynamics from genomic and epigenetic information using rule induction learning”, BMC Genomics, 10(Suppl 3):S27, 2009. doi:10.1186/1471-2164-10-S3-S27"
+    quartile: Q1
+    impactFactor: 3.9
   - text: "D. H. Tran, K. Satou, T. B. Ho, “Finding MicroRNA Regulatory Modules in Human Genome Using Rule Induction”, BMC Bioinformatics, 9(Suppl 12):S5, 2008."
+    quartile: Q1
+    impactFactor: 4.4
 education:
   - degree: Tiến sĩ Khoa học máy tính
     degree_en: PhD in Computer Science

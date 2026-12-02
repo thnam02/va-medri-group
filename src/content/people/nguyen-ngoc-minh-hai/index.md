@@ -73,14 +73,21 @@ education:
 citationNames:
   - Nguyen Ngoc Minh Hai
   - Minh Hai Nguyen Ngoc
+# Xếp hạng nơi công bố (tra ngày 02/12/2026): quartile là phân hạng cao nhất của tạp chí theo Scimago SJR 2025 (biểu
+# tượng xếp hạng của scimagojr.com); impactFactor là IF JCR 2025 do tạp chí công bố trên trang của tạp chí; core là hạng
+# hội nghị theo ICORE2026 (portal.core.edu.au). Tạp chí, hội nghị không có xếp hạng thì để trống.
 publications:
   - text: "B. M. Tran†, V. A. Nguyen†, L. H. Nguyen, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, T. B. V. Nguyen, D. H. Tran, “A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction”, IUKM 2026, LNAI 16918, Part I, Springer, pp. 102–114, 2027."
   - text: "T. B. V. Nguyen, N. M. H. Nguyen, B. M. Tran, Q. A. Dang, V. A. Nguyen, “A Deep Learning Model to Support Classification and Lesion-Region Guidance of Breast Tumors on Ultrasound”, Journal of Medical Research (Hanoi Medical University), 2026 (accepted)."
   - text: "Nguyen Thi Bich Van, Nguyen Thi Thuy Chung, Nguyen Ngoc Minh Hai, Trinh Quoc Huy, “Preoperative Anxiety and Early Postoperative Recovery Among Women Undergoing Gynecologic Surgery in Vietnam: A Prospective Longitudinal Observational Study”, Journal of Obstetrics and Gynaecology Research 52(9): e70501, 2026. doi:10.1111/jog.70501"
+    quartile: Q2
+    impactFactor: 1.7
   - text: "Nguyễn Ngọc Minh Hải, Nguyễn Sơn Huy, Trần Văn Lưu, Hoàng Tiến Đạt, Ma Thị Thúy Trà, Trần Trung Thành, Nguyễn Thị Bích Vân, “Đánh giá kết quả đẻ chỉ huy bằng phương pháp truyền oxytocin ở thai phụ đủ tháng tại Trung tâm Y tế Lục Yên năm 2025”, Tạp chí Y học Cộng đồng 67(5), 2026. doi:10.52163/yhc.v67i5.5149"
   - text: "Trần Trung Thành, Hoàng Anh Tuấn, Lê Thị Hạnh, Nguyễn Văn Hoà, Nguyễn Văn Huân, Đỗ Nam Khánh, Trần Văn Lưu, Nguyễn Ngọc Minh Hải, “Tuân thủ điều trị thuốc và một số yếu tố liên quan ở bệnh nhân đái tháo đường típ 2 tại Trung tâm Y tế Lục Yên, tỉnh Lào Cai”, Tạp chí Nghiên cứu Y học 200(3): 529–537, 2026. doi:10.52852/tcncyh.v200i3.4900"
   - text: "Nguyen Ngoc Minh Hai, Tran Bao Son, Nguyen Thi Bich Van, “Accuracy of sonographic fetal weight estimation using the Hadlock III formula at the National Hospital of Obstetrics and Gynecology”, Vietnam Journal of Community Medicine 66 (English edition), 2025. doi:10.52163/yhc.v66ienglish.2758"
   - text: "Thi Bich-Van Nguyen, Kim-Duy Vu, Lam Tung Ngoc Cu, Minh Hai Nguyen Ngoc, Hoang-Dung Ho, “Socioeconomic inequalities in cervical cancer screening practices in Vietnam: a decomposition analysis”, BMC Public Health 25(1): 1253, 2025. doi:10.1186/s12889-025-22511-y"
+    quartile: Q1
+    impactFactor: 4.4
   - text: "Nguyễn Thị Bích Vân, Nguyễn Ngọc Minh Hải, “Dự đoán trọng lượng thai trong tử cung bằng công thức Hadlock IV và một số yếu tố liên quan”, Tạp chí Phụ sản 22(4): 27–32, 2024. doi:10.46755/vjog.2024.4.1742"
   - text: "Nguyễn Ngọc Minh Hải, Nguyễn Thị Bích Vân, Đỗ Mạnh Cầm, Đỗ Nam Khánh, Lê Thị Tuyết, “Chăm sóc sức khỏe sinh sản trước sinh của người mẹ và thừa cân béo phì ở trẻ mầm non huyện Đông Anh, Hà Nội”, Tạp chí Y học Việt Nam 528(1), 2023. doi:10.51298/vmj.v528i1.6001"
   - text: "Đỗ Nam Khánh, Dương Thị Thu Hiền, Cao Thị Thúy Anh, Nguyễn Ngọc Minh Hải, “Thực trạng sức khỏe tâm thần và một số yếu tố liên quan của sinh viên tham gia chống dịch COVID-19 năm 2021”, Tạp chí Y học Việt Nam 523(1), 2023. doi:10.51298/vmj.v523i1.4457"

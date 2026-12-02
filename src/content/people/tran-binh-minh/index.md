@@ -40,6 +40,9 @@ interests_en:
   - Graph Representation Learning for Biological Systems
   - Computational Pathology & Spatial Omics
   - Cancer Biomarker Discovery & Clinical Outcome Prediction
+# Xếp hạng nơi công bố (tra ngày 02/12/2026): quartile là phân hạng cao nhất của tạp chí theo Scimago SJR 2025 (biểu
+# tượng xếp hạng của scimagojr.com); impactFactor là IF JCR 2025 do tạp chí công bố trên trang của tạp chí; core là hạng
+# hội nghị theo ICORE2026 (portal.core.edu.au). Tạp chí, hội nghị không có xếp hạng thì để trống.
 # Công bố và giải thưởng: đủ danh sách trên trang cá nhân (26/11/2026), mới nhất ở trên.
 publications:
   - text: "B. M. Tran†, V. A. Nguyen†, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, D. H. Tran, T. B. V. Nguyen, “Development and Cross-Cohort Evaluation of a Multimodal Deep-Learning Model for ER, PR and HER2 Status Classification in Breast Cancer”, bioRxiv preprint, 2026; submitted to Scientific Reports (under revision)."
@@ -47,6 +50,7 @@ publications:
   - text: "B. M. Tran, L. Zhang, X. Wang, “HiNT-Surv: Hierarchical Niche-Aware Multimodal Survival Prediction from Imaging Mass Cytometry, Clinicopathologic Variables, and Genomic Data”, IEEE Symposium on Computational Intelligence in Health and Medicine (CIHM), IEEE SSCI 2027 (accepted, full paper)."
   - text: "B. M. Tran†, V. A. Nguyen†, L. H. Nguyen, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, T. B. V. Nguyen, D. H. Tran, “A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction”, IUKM 2026, LNAI 16918, Part I, Springer, pp. 102–114, 2027."
   - text: "L. H. Nguyen, B. M. Tran, D. H. Tran, “A Variational Graph Neural Network with Multi-view Integration for Predicting LncRNA–Disease Associations”, Recent Challenges in Intelligent Information and Database Systems (ACIIDS 2026), CCIS 2964, Springer, pp. 355–369, 2026."
+    core: B
   - text: "L. H. Nguyen, B. M. Tran, D. H. Tran, “Dual-Stream Contrastive Graph Representation Learning for lncRNA–Disease Association Prediction”, Proceedings of the FISU Joint Conference on Artificial Intelligence (FJCAI 2026), pp. 151–158, 2026."
   - text: "T. B. V. Nguyen, N. M. H. Nguyen, B. M. Tran, Q. A. Dang, V. A. Nguyen, “A Deep Learning Model to Support Classification and Lesion-Region Guidance of Breast Tumors on Ultrasound”, Journal of Medical Research (Hanoi Medical University), 2026 (accepted)."
 # Top 15 và hai giấy khen (Đại sứ, Hiệu trưởng) do Minh bổ sung ngày 30/11/2026.

@@ -113,15 +113,28 @@ grants:
     role: key
     period: '2023'
     status: completed
+# Xếp hạng nơi công bố (tra ngày 02/12/2026): quartile là phân hạng cao nhất của tạp chí theo Scimago SJR 2025 (biểu
+# tượng xếp hạng của scimagojr.com); impactFactor là IF JCR 2025 do tạp chí công bố trên trang của tạp chí; core là hạng
+# hội nghị theo ICORE2026 (portal.core.edu.au). Tạp chí, hội nghị không có xếp hạng thì để trống.
+# IF của Journal of the Formosan Medical Association lấy theo trang của Hội Y khoa Formosa (chủ sở hữu tạp chí), vì
+# trang ScienceDirect chặn truy cập tự động.
 publications:
   - text: "B. M. Tran†, V. A. Nguyen†, L. H. Nguyen, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, T. B. V. Nguyen, D. H. Tran, “A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction”, IUKM 2026, LNAI 16918, Part I, Springer, pp. 102–114, 2027."
   - text: "T. B. V. Nguyen, N. M. H. Nguyen, B. M. Tran, Q. A. Dang, V. A. Nguyen, “A Deep Learning Model to Support Classification and Lesion-Region Guidance of Breast Tumors on Ultrasound”, Journal of Medical Research (Hanoi Medical University), 2026 (accepted)."
   - text: "Nguyen Thi Bich Van, Nguyen Thanh Khiem, Nguyen Ngoc Cuong, Phan Hoang Giang, Nguyen Quang Trung, Thieu Thi Tra My, Bui Thi Phuong Thao, Tran Quoc Hoa, “Prospective evaluation of uterine artery embolization using diluted NBCA-lipiodol mixture for uterine fibroids: preliminary treatment outcomes”, CVIR Endovascular 9(1): 128, 2026. doi:10.1186/s42155-026-00782-9"
+    quartile: Q2
+    impactFactor: 2.1
   - text: "Nguyen Thi Bich Van, Nguyen Thi Thuy Chung, Nguyen Ngoc Minh Hai, Trinh Quoc Huy, “Preoperative Anxiety and Early Postoperative Recovery Among Women Undergoing Gynecologic Surgery in Vietnam: A Prospective Longitudinal Observational Study”, Journal of Obstetrics and Gynaecology Research 52(9): e70501, 2026. doi:10.1111/jog.70501"
+    quartile: Q2
+    impactFactor: 1.7
   - text: "Trần Thùy Linh, Trần Danh Cường, Nguyễn Thị Thùy Dương, Nguyễn Thị Bích Vân, “Chẩn đoán trước sinh và kết quả thai nghén của những trường hợp dị dạng bạch mạch dạng nang tại Bệnh viện Phụ sản Trung ương”, Tạp chí Y học Cộng đồng 67(10): 45–49, 2026. doi:10.52163/yhc.v67i10.6874"
   - text: "Nguyễn Thị Bích Vân, Nguyễn Xuân Thanh, Lê Thiệu Quyết, Cao Văn Hùng, “Kết quả di truyền từ dịch ối của thai phụ có xét nghiệm trước sinh không xâm lấn nguy cơ cao tại Bệnh viện Phụ sản Trung ương”, Tạp chí Y học Cộng đồng 67(CĐ14): 243–247, 2026. doi:10.52163/yhc.v67iCD14.6562"
   - text: "Nguyen Thi Lien Huong, Bui Thi Hanh, Nguyen Thi Bich Van, et al., “Fewer good-quality cleavage embryos in dydrogesterone-primed ovarian stimulation compared to GnRH antagonist protocol in POSEIDON group 4 patients”, Journal of the Formosan Medical Association 124(10): 938–943, 2025. doi:10.1016/j.jfma.2025.02.003"
+    quartile: Q2
+    impactFactor: 2.8
   - text: "Thi Bich-Van Nguyen, Kim-Duy Vu, Lam Tung Ngoc Cu, Minh Hai Nguyen Ngoc, Hoang-Dung Ho, “Socioeconomic inequalities in cervical cancer screening practices in Vietnam: a decomposition analysis”, BMC Public Health 25(1): 1253, 2025. doi:10.1186/s12889-025-22511-y"
+    quartile: Q1
+    impactFactor: 4.4
   - text: "Lê Thiệu Quyết, Trần Danh Cường, Trần Minh Hiếu, Nguyễn Thị Bích Vân, “Đặc điểm siêu âm của thai thoát vị rốn và kết quả phân tích di truyền”, Tạp chí Nghiên cứu Y học 194(9): 22–29, 2025. doi:10.52852/tcncyh.v194i9.3777"
   - text: "Vũ Trọng Hùng, Nguyễn Minh Hoàng, Nguyễn Thị Bích Vân, “Kết quả chu sinh của các trường hợp thai phụ có tăng khoảng sáng sau gáy”, Tạp chí Y học Việt Nam 554(1): 15–19, 2025. doi:10.51298/vmj.v554i1.15543"
   - text: "Nguyễn Thị Bích Vân, Nguyễn Ngọc Minh Hải, “Dự đoán trọng lượng thai trong tử cung bằng công thức Hadlock IV và một số yếu tố liên quan”, Tạp chí Phụ sản 22(4): 27–32, 2024. doi:10.46755/vjog.2024.4.1742"

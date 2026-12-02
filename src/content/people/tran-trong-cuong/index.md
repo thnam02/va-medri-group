@@ -33,8 +33,12 @@ interests_en:
   - Domain adaptation
   - Multimodal learning
   - Empirical evaluation of deep learning models
+# Xếp hạng nơi công bố (tra ngày 02/12/2026): quartile là phân hạng cao nhất của tạp chí theo Scimago SJR 2025 (biểu
+# tượng xếp hạng của scimagojr.com); impactFactor là IF JCR 2025 do tạp chí công bố trên trang của tạp chí; core là hạng
+# hội nghị theo ICORE2026 (portal.core.edu.au). Tạp chí, hội nghị không có xếp hạng thì để trống.
 publications:
   - text: "T. C. Tran, “Testing Checkpoint–Resolution Alignment in Frozen Dual-Embedding Vision–Language Checkpoints: Accuracy and Recorded-Protocol Costs”, International Conference on Digital Image Computing: Techniques and Applications (DICTA 2026), 2026 (accepted)."
+    core: 'Australasian C'
 awards:
   - 2023 · Học bổng Vice-Chancellor’s International Scholarship, Đại học Sydney
   - 2019–2022 · Giải thưởng Thành tích học tập xuất sắc, Trường THPT Chuyên Khoa học Tự nhiên

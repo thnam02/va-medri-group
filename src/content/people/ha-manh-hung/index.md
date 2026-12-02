@@ -112,6 +112,9 @@ grants:
     funder_en: Center for Innovative Research on Aging Society (CIRAS), Taiwan
     period: 10/2016–10/2020
     status: completed
+# Xếp hạng nơi công bố (tra ngày 02/12/2026): quartile là phân hạng cao nhất của tạp chí theo Scimago SJR 2025 (biểu
+# tượng xếp hạng của scimagojr.com); impactFactor là IF JCR 2025 do tạp chí công bố trên trang của tạp chí; core là hạng
+# hội nghị theo ICORE2026 (portal.core.edu.au). Tạp chí, hội nghị không có xếp hạng thì để trống.
 # Công bố tiêu biểu, mới nhất ở trên: chỉ chọn các bài về y tế, chăm sóc sức khỏe trên Google Scholar của thầy;
 # tác giả, trang và DOI đối chiếu trên CrossRef và arXiv (02/12/2026). Hồ sơ Scholar có lẫn vài bài của người trùng
 # tên (kết cấu công trình, vật liệu composite), không dùng.
@@ -125,8 +128,10 @@ publications:
   - text: 'Hai-Binh Le, Thai Dinh Kim, Manh-Hung Ha, Anh Long Quang Tran, Duy-Thuc Nguyen, Xuan-Minh Dinh (2023). Robust Surgical Tool Detection in Laparoscopic Surgery using YOLOv8 Model. 2023 International Conference on System Science and Engineering (ICSSE), pp. 537–542. IEEE. DOI: 10.1109/ICSSE58758.2023.10227217.'
   - text: 'Manh-Hung Ha, Do Anh Luyen, Oscal Tzyh-Chiang Chen, Truong Cong Doan, Nguyen Van Tinh (2023). NDAU: Non-Local Dual Attention-Gated Unet for Brain Tumor Segmentation. 2023 International Conference on System Science and Engineering (ICSSE), pp. 543–547. IEEE. DOI: 10.1109/ICSSE58758.2023.10227221.'
   - text: 'Oscal Tzyh-Chiang Chen, Manh-Hung Ha, Yi Lun Lee (2020). Computation-Affordable Recognition System for Activity Identification using a Smart Phone at Home. 2020 IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–5. IEEE. DOI: 10.1109/ISCAS45731.2020.9180826.'
+    core: C
   - text: 'Oscal T.-C. Chen, Hung Ha Manh, Wei-Chih Lai (2018). Activity Recognition of Multiple Subjects for Homecare. 2018 10th International Conference on Knowledge and Smart Technology (KST), pp. 242–247. IEEE. DOI: 10.1109/KST.2018.8426164.'
   - text: 'Oscal T.-C. Chen, Ching-Han Tsai, Hung Ha Manh, Wei-Chih Lai (2017). Activity recognition using a panoramic camera for homecare. 2017 14th IEEE International Conference on Advanced Video and Signal Based Surveillance (AVSS), pp. 1–6. IEEE. DOI: 10.1109/AVSS.2017.8078546.'
+    core: B
 # Giải thưởng: theo bản giới thiệu nhóm gửi (02/12/2026).
 awards:
   - '2025 · Giải thưởng Nhà giáo ĐHQGHN của năm, Đại học Quốc gia Hà Nội: một trong 10 nhà giáo được vinh danh'

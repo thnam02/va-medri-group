@@ -140,8 +140,9 @@ type ListItem = { text: string; href?: string; lang?: Lang; when?: string; rank?
 /* Xếp hạng nơi công bố, ghi trong ngoặc sau trích dẫn: "(Scimago Q1, IF 3,8)" cho tạp chí, "(CORE A)" cho hội nghị.
    IF viết theo cách ghi số của ngôn ngữ trang. */
 type VenueRank = { quartile?: string; impactFactor?: number; core?: string };
-/** Bảng xếp hạng đã dùng để điền `quartile` và `core` (ghi ở dòng chú thích dưới danh sách); tra lại thì sửa cả đây. */
-const RANK_SOURCES = { sjr: '2025', core: 'ICORE2026' };
+/** Bảng xếp hạng đã dùng để điền `quartile`, `impactFactor` và `core` (ghi ở dòng chú thích dưới danh sách); tra lại thì
+    sửa cả đây. */
+const RANK_SOURCES = { sjr: '2025', jcr: '2025', core: 'ICORE2026' };
 const rankText = ({ quartile, impactFactor, core }: VenueRank): string | undefined => {
   const parts = [
     quartile && `Scimago ${quartile}`,
