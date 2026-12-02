@@ -1,6 +1,6 @@
 ---
 name: Trần Bình Minh
-qualifications: Cử nhân Điện toán nâng cao (hệ Danh dự)
+qualifications: Cử nhân Khoa học máy tính nâng cao (hệ Danh dự)
 qualifications_en: Bachelor of Advanced Computing (Honours)
 # Giới thiệu VI/EN: bản chính thức do Minh cung cấp (cập nhật 02/12/2026). Ảnh, học vấn, công bố, giải thưởng: trang cá nhân https://binhminhtran203.github.io/.
 photo: ./photo.jpg
@@ -10,7 +10,7 @@ affiliation_en: John Curtin School of Medical Research, Australian National Univ
 position: Nghiên cứu viên khách mời, Trung tâm Khoa học Y sinh Tính toán
 position_en: Visiting Researcher, Centre for Computational Biomedical Sciences
 bio: |
-  Trần Bình Minh hiện là nghiên cứu viên khách mời (Visiting Researcher) tại Trung tâm Khoa học Y sinh Tính toán, Viện Nghiên cứu Y khoa John Curtin (JCSMR), Đại học Quốc gia Australia (ANU), đồng thời là nghiên cứu viên trí tuệ nhân tạo y sinh tại Viện Nghiên cứu Dữ liệu lớn VinUni. Minh tốt nghiệp chương trình Cử nhân Điện toán nâng cao (hệ Danh dự), chuyên ngành Khoa học dữ liệu tính toán tại Đại học Sydney và dự kiến tiếp tục chương trình Tiến sĩ Khoa học Y học theo hướng sinh học tính toán tại Đại học Quốc gia Australia vào năm 2027.
+  Trần Bình Minh hiện là nghiên cứu viên khách mời (Visiting Researcher) tại Trung tâm Khoa học Y sinh Tính toán, Viện Nghiên cứu Y khoa John Curtin (JCSMR), Đại học Quốc gia Australia (ANU), đồng thời là nghiên cứu viên trí tuệ nhân tạo y sinh tại Viện Nghiên cứu Dữ liệu lớn VinUni. Minh tốt nghiệp chương trình Cử nhân Khoa học máy tính nâng cao (hệ Danh dự), chuyên ngành Khoa học dữ liệu tính toán tại Đại học Sydney và dự kiến tiếp tục chương trình Tiến sĩ Khoa học Y học theo hướng sinh học tính toán tại Đại học Quốc gia Australia vào năm 2027.
 
   Định hướng nghiên cứu của Minh nằm tại giao điểm của trí tuệ nhân tạo, sinh học tính toán và y học chính xác, với trọng tâm là phát triển các phương pháp tính toán nhằm khai thác những mối liên hệ phức tạp giữa thông tin di truyền, đặc điểm phân tử, cấu trúc mô sinh học và biểu hiện bệnh lý. Hướng nghiên cứu hiện tại tập trung vào sinh học RNA tính toán, đặc biệt là tích hợp thông tin về các biến đổi hóa học trên RNA (epitranscriptomics) vào diễn giải biến thể di truyền và khảo sát những hệ quả chức năng của chúng. Các lĩnh vực nghiên cứu khác bao gồm học sâu đa phương thức, học biểu diễn đồ thị, giải phẫu bệnh tính toán, omics không gian và mô hình dự báo kết cục lâm sàng.
 
@@ -94,7 +94,7 @@ education:
     place: Viện Nghiên cứu Y khoa John Curtin, Đại học Quốc gia Australia
     place_en: John Curtin School of Medical Research, Australian National University
     period: 2027–2031, dự kiến
-  - degree: Cử nhân Điện toán nâng cao (hệ Danh dự), Khoa học dữ liệu tính toán
+  - degree: Cử nhân Khoa học máy tính nâng cao (hệ Danh dự), Khoa học dữ liệu tính toán
     degree_en: Bachelor of Advanced Computing (Honours), Computational Data Science
     place: Đại học Sydney
     place_en: The University of Sydney
