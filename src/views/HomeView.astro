@@ -4,6 +4,7 @@
 // cứu → dự án → công bố và giải thưởng → đội ngũ → cơ sở hợp tác (bản đồ) → Quỹ MEDSEED → tin tức → đơn vị bảo
 // trợ và đồng sáng lập. Nền các mục xen kẽ trắng / xám; dưới 640px thẻ hướng và thẻ dự án thành hàng vuốt ngang.
 import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AreaCard from '../components/AreaCard.astro';
 import HeroArt from '../components/HeroArt.astro';
@@ -72,22 +73,43 @@ const shownProjects = (featured.length > 0 ? featured : projects).slice(0, 3);
 /** Dự án thuộc một hướng; hình minh hoạ của thẻ hướng lấy theo dự án đầu tiên. */
 const projectsIn = (areaId: string) => projects.filter((project) => project.data.area.id === areaId);
 
-// Con người: tối đa 4 người. Người có hồ sơ trước, rồi người có ảnh, rồi theo nhóm
-// (ban điều hành, người hướng dẫn khoa học, nghiên cứu viên chính, nghiên cứu viên) và tên. Chỉ thêm người chưa có hồ sơ
-// khi có ít hơn 3 người có hồ sơ.
+// Con người: tối đa 4 người. Người có hồ sơ trước, rồi người có học hàm, học vị cao nhất (GS > PGS > TSKH > TS > ThS >
+// cử nhân, bác sĩ), rồi người có ảnh, rồi theo thứ tự ở trang Thành viên (supervisorCard.order), nhóm (ban điều hành,
+// người hướng dẫn khoa học, nghiên cứu viên chính, nghiên cứu viên) và tên. Chỉ thêm người chưa có hồ sơ khi có ít hơn
+// 3 người có hồ sơ.
 const GROUP_ORDER = ['committee', 'mentor', 'lead', 'member'] as const;
+/** Bậc học hàm, học vị đọc từ danh xưng trên thẻ ("PGS.TS.NGƯT. …"), học vị khai trong hồ sơ và chức danh theo nhiệm kỳ. */
+const ACADEMIC_RANK: [RegExp, number][] = [
+  [/(^|[^P])GS\b|\bGiáo sư\b/u, 6],
+  [/\bPGS\b|Phó Giáo sư/u, 5],
+  [/\bTSKH\b|Tiến sĩ khoa học/iu, 4],
+  [/\bTS\b|Tiến sĩ|\bPhD\b/u, 3],
+  [/\bThS\b|Thạc sĩ|\bMSc\b/u, 2],
+  [/\bCN\b|\bBS\b|Cử nhân|Bác sĩ|Kỹ sư/u, 1],
+];
+const academicRank = (person: CollectionEntry<'people'>, title?: string) => {
+  const text = [person.data.supervisorCard?.name, person.data.supervisorCard?.qualifications, person.data.qualifications, title]
+    .filter(Boolean)
+    .join(' · ');
+  return ACADEMIC_RANK.find(([pattern]) => pattern.test(text))?.[1] ?? 0;
+};
 const currentPeople = [...people.values()]
   .flatMap((person) => {
     const roles = person.data.roles
       .filter((role) => role.term === settings.currentTerm)
       .sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
-    return roles.length > 0 ? [{ person, role: roles[0], url: profileUrl(person, lang) }] : [];
+    return roles.length > 0
+      ? [{ person, role: roles[0], url: profileUrl(person, lang), rank: academicRank(person, roles[0].title) }]
+      : [];
   })
   .sort(
     (a, b) =>
       Number(Boolean(b.url)) - Number(Boolean(a.url)) ||
+      b.rank - a.rank ||
       Number(Boolean(b.person.data.photo && b.person.data.photoConsent)) -
         Number(Boolean(a.person.data.photo && a.person.data.photoConsent)) ||
+      (a.person.data.supervisorCard?.order ?? Number.MAX_SAFE_INTEGER) -
+        (b.person.data.supervisorCard?.order ?? Number.MAX_SAFE_INTEGER) ||
       GROUP_ORDER.indexOf(a.role.group) - GROUP_ORDER.indexOf(b.role.group) ||
       a.person.data.name.localeCompare(b.person.data.name, 'vi'),
   );
