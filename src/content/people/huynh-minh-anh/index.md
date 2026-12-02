@@ -10,7 +10,13 @@ supervisorCard:
 # Nguồn (tra ngày 02/12/2026): ORCID https://orcid.org/0009-0004-6871-4103 (học vấn, nơi công tác, giải thưởng, công
 # bố); thông tin bài báo đối chiếu trên CrossRef và PubMed. ORCID còn ghi nghiên cứu sinh tại Đại học Griffith từ
 # 2/2023; học vị Tiến sĩ ghi theo nhóm xác nhận (02/12/2026), chưa rõ năm bảo vệ nên phần học vấn không ghi thời gian.
-# Chưa gắn hướng nghiên cứu của nhóm. Chưa có ảnh: chờ ảnh và sự đồng ý.
+# Chưa gắn hướng nghiên cứu của nhóm.
+# Ảnh: cắt từ ảnh lễ trao giải AURORA 2025 trong bài của Báo Quốc tế (ảnh: Cảnh Tiểu,
+# https://en.baoquocte.vn/honoring-the-scientific-creativity-of-young-vietnamese-in-australia-338214.html), chỉ giữ
+# TS. Minh Anh, khung 4:5 (184×230 px, phóng 2 lần); dùng theo yêu cầu của nhóm (02/12/2026). Nên thay bằng ảnh
+# chân dung do TS. Minh Anh gửi khi có.
+photo: ./photo.jpg
+photoConsent: true
 affiliation: Viện Nghiên cứu Công nghệ lượng tử và Công nghệ tiên tiến Queensland (QUATRI), Đại học Griffith
 affiliation_en: Queensland Quantum and Advanced Technologies Research Institute (QUATRI), Griffith University
 # Giới thiệu VI/EN: bản soạn từ các nguồn trên, chờ nhóm gửi bản chính thức.
