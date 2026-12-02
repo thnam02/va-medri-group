@@ -195,9 +195,33 @@ const people = defineCollection({
       /** Công bố tiêu biểu tự điền: mỗi mục một trích dẫn đầy đủ, giữ nguyên ngôn ngữ gốc, mới nhất ở trên.
        *  Có danh sách này thì trang hồ sơ dùng nó thay cho các công bố tự gom từ mục Kết quả. */
       publications: z.array(z.string()).default([]),
+      /** Sách chuyên khảo, giáo trình tự điền: mỗi mục một trích dẫn đầy đủ, giữ nguyên ngôn ngữ gốc, mới nhất ở trên.
+       *  Trang hồ sơ hiện thành mục riêng ngay sau Công bố tiêu biểu. Chương sách ghi ở publications. */
+      books: z.array(z.string()).default([]),
       /** Sáng chế tự điền (đơn đăng ký hoặc bằng đã cấp): mỗi mục một trích dẫn đầy đủ, giữ nguyên ngôn ngữ gốc,
-       *  mới nhất ở trên. Trang hồ sơ hiện thành mục riêng ngay sau Công bố tiêu biểu. */
+       *  mới nhất ở trên. Trang hồ sơ hiện thành mục riêng ngay sau Sách chuyên khảo, giáo trình. */
       patents: z.array(z.string()).default([]),
+      /** Nhiệm vụ khoa học và công nghệ ngoài nhóm (đề tài, dự án các cấp), mới nhất ở trên. Dự án của nhóm đã có cấp
+       *  đề tài (`level`) tự hiện cùng mục "Nhiệm vụ KH&CN các cấp" trên trang hồ sơ, không ghi lại ở đây. */
+      grants: z
+        .array(
+          z.object({
+            title: z.string(),
+            title_en: z.string().optional(),
+            /** Mã số nhiệm vụ, ví dụ "CS-2023-01". */
+            code: z.string().optional(),
+            level: z.enum(['national', 'ministerial', 'provincial', 'institutional', 'international']),
+            /** Cơ quan quản lý hoặc tài trợ. */
+            funder: z.string().optional(),
+            funder_en: z.string().optional(),
+            /** Bỏ trống khi nguồn không ghi vai trò: nhiệm vụ xếp vào nhóm Tham gia, dòng không ghi vai trò. */
+            role: z.enum(['lead', 'colead', 'secretary', 'key', 'member']).optional(),
+            /** Ví dụ "2020–2023", "10/2016–10/2020" hoặc "2025–nay"; bản tiếng Anh tự đổi chữ "nay". */
+            period: z.string().optional(),
+            status: z.enum(['active', 'completed']).optional(),
+          }),
+        )
+        .default([]),
       /** Cách tên người này xuất hiện trong danh sách tác giả, để in đậm (ví dụ "B. M. Tran").
        *  Bỏ trống thì tự suy từ họ tên: "Trần Bình Minh" → "B. M. Tran"; tên đầy đủ luôn được in đậm. */
       citationNames: z.array(z.string()).default([]),

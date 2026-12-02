@@ -443,12 +443,18 @@ collections:
         widget: list
         required: false
         hint: Mỗi mục một trích dẫn đầy đủ, giữ nguyên tiếng gốc, mới nhất ở trên. Có danh sách này thì trang hồ sơ dùng nó thay cho công bố tự gom từ mục Kết quả.
+      - name: books
+        label: Sách chuyên khảo, giáo trình
+        label_singular: Sách
+        widget: list
+        required: false
+        hint: Mỗi mục một trích dẫn đầy đủ (tác giả, năm, tên sách, loại sách, nhà xuất bản, ISBN hoặc link), giữ nguyên tiếng gốc, mới nhất ở trên. Hiện thành mục riêng trên trang hồ sơ, ngay sau Công bố tiêu biểu. Chương sách ghi ở Công bố tiêu biểu.
       - name: patents
         label: Sáng chế
         label_singular: Sáng chế
         widget: list
         required: false
-        hint: Đơn đăng ký hoặc bằng sáng chế, mỗi mục một trích dẫn đầy đủ (tác giả, năm, tên, số đơn hoặc số bằng, link), mới nhất ở trên. Hiện thành mục riêng trên trang hồ sơ, ngay sau Công bố tiêu biểu.
+        hint: Đơn đăng ký hoặc bằng sáng chế, mỗi mục một trích dẫn đầy đủ (tác giả, năm, tên, số đơn hoặc số bằng, link), mới nhất ở trên. Hiện thành mục riêng trên trang hồ sơ, ngay sau Sách chuyên khảo, giáo trình.
       - name: citationNames
         label: Tên trong danh sách tác giả
         widget: list
@@ -473,6 +479,46 @@ collections:
           - { name: place, label: Trường hoặc đơn vị, widget: string }
           - { name: place_en, label: Trường hoặc đơn vị (EN), widget: string, required: false }
           - { name: period, label: Thời gian, widget: string, required: false, hint: 'Ví dụ 2020–2026, 2024–nay hoặc 2027–2031, dự kiến (bằng chưa bắt đầu). Bản tiếng Anh tự đổi các chữ nay, dự kiến, đang học.' }
+      - name: grants
+        label: Nhiệm vụ KH&CN các cấp
+        label_singular: Nhiệm vụ
+        widget: list
+        required: false
+        hint: Đề tài, nhiệm vụ khoa học và công nghệ ngoài nhóm, mới nhất ở trên. Dự án của nhóm đã có cấp đề tài tự hiện trong mục này trên trang hồ sơ, không ghi lại ở đây.
+        fields:
+          - { name: title, label: Tên nhiệm vụ, widget: string }
+          - { name: title_en, label: Tên nhiệm vụ (EN), widget: string, required: false }
+          - { name: code, label: Mã số, widget: string, required: false }
+          - name: level
+            label: Cấp
+            widget: select
+            options:
+              - { label: Cấp quốc gia, value: national }
+              - { label: Cấp bộ (và tương đương), value: ministerial }
+              - { label: Cấp tỉnh, value: provincial }
+              - { label: Cấp cơ sở, value: institutional }
+              - { label: Quốc tế, value: international }
+          - { name: funder, label: Cơ quan quản lý hoặc tài trợ, widget: string, required: false }
+          - { name: funder_en, label: Cơ quan quản lý hoặc tài trợ (EN), widget: string, required: false }
+          - name: role
+            label: Vai trò
+            widget: select
+            required: false
+            hint: Bỏ trống khi nguồn không ghi vai trò; nhiệm vụ sẽ xếp vào nhóm Tham gia.
+            options:
+              - { label: Chủ nhiệm, value: lead }
+              - { label: Đồng chủ nhiệm, value: colead }
+              - { label: Thư ký khoa học, value: secretary }
+              - { label: Thành viên chính, value: key }
+              - { label: Thành viên, value: member }
+          - { name: period, label: Thời gian, widget: string, required: false, hint: 'Ví dụ 2020–2023, 10/2016–10/2020 hoặc 2025–nay. Bản tiếng Anh tự đổi chữ nay.' }
+          - name: status
+            label: Tình trạng
+            widget: select
+            required: false
+            options:
+              - { label: Đang triển khai, value: active }
+              - { label: Đã hoàn thành (đã nghiệm thu), value: completed }
       - name: hidden
         label: Tạm ẩn
         widget: boolean

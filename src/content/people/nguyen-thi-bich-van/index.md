@@ -103,6 +103,16 @@ citationNames:
   - Thi Bich-Van Nguyen
   - Thi Bich Van Nguyen
   - Thi-Bich-Van Nguyen
+# Nhiệm vụ KH&CN ngoài nhóm: theo bản giới thiệu nhóm gửi (28/11/2026). Chỉ biết năm nghiệm thu (2023) nên tạm ghi ở
+# thời gian; chờ nhóm gửi mã số, thời gian thực hiện và cơ quan quản lý. Tên tiếng Anh tạm dịch. Dự án NIPT của nhóm
+# (cấp cơ sở) tự hiện cùng mục.
+grants:
+  - title: Nghiên cứu xây dựng hệ thống trí tuệ nhân tạo hỗ trợ tầm soát trước sinh cho một số bất thường thường gặp ở Việt Nam
+    title_en: Development of an artificial intelligence system to support prenatal screening for common abnormalities in Vietnam
+    level: national
+    role: key
+    period: '2023'
+    status: completed
 publications:
   - "B. M. Tran†, V. A. Nguyen†, L. H. Nguyen, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, T. B. V. Nguyen, D. H. Tran, “A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction”, IUKM 2026, LNAI 16918, Part I, Springer, pp. 102–114, 2027."
   - "T. B. V. Nguyen, N. M. H. Nguyen, B. M. Tran, Q. A. Dang, V. A. Nguyen, “A Deep Learning Model to Support Classification and Lesion-Region Guidance of Breast Tumors on Ultrasound”, Journal of Medical Research (Hanoi Medical University), 2026 (accepted)."

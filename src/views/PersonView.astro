@@ -9,6 +9,7 @@ import SectionHead from '../components/SectionHead.astro';
 import { areaUrl, noteUrl, otherLang, personUrl, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
+  asWritten,
   getAreas,
   getNoteText,
   getPersonWork,
@@ -20,6 +21,7 @@ import {
   projectLevel,
   STATUS_ICONS,
   type Localized,
+  type ProjectStatus,
 } from '../lib/content';
 import { formatDate, isoDate, projectPeriod } from '../lib/dates';
 import { authorNameForms, awardLine, formatCitation } from '../lib/citation';
@@ -34,10 +36,11 @@ interface Props {
 
 // Trang hồ sơ thành viên, theo trang cá nhân trong mục People của VinUni CEI:
 // cột trái là ảnh + thông tin nhanh + liên kết, cột phải là các mục nội dung, mở đầu bằng hàng link
-// nhảy tới từng mục. Trình bày kiểu lý lịch khoa học: công bố là danh sách đánh số có link DOI;
-// học vấn là danh sách chấm đầu dòng, mỗi bằng một dòng như Stanford Profiles (bằng in đậm, nơi học,
-// thời gian trong ngoặc); giải thưởng cũng mỗi mục một dòng, chia hai nhóm Giải thưởng / Khen thưởng như mẫu
-// lý lịch khoa học; quá trình tham gia là danh sách có cột năm (.cv).
+// nhảy tới từng mục. Trình bày kiểu lý lịch khoa học: công bố, sách chuyên khảo và giáo trình, sáng chế là
+// danh sách đánh số có link DOI; học vấn là danh sách chấm đầu dòng, mỗi bằng một dòng như Stanford Profiles
+// (bằng in đậm, nơi học, thời gian trong ngoặc); dự án tham gia và nhiệm vụ KH&CN các cấp chia hai nhóm Chủ nhiệm /
+// Tham gia; giải thưởng cũng mỗi mục một dòng, chia hai nhóm Giải thưởng / Khen thưởng như mẫu lý lịch khoa học;
+// quá trình tham gia là danh sách có cột năm (.cv).
 // Mục nào không có dữ liệu thì ẩn; dự án, kết quả, ghi chép tự gom từ các collection khác.
 const { person, lang } = Astro.props;
 const { data } = person;
@@ -126,9 +129,13 @@ const notes = await Promise.all(work.notes.map(async (note) => ({ note, text: aw
 
 /* Dự án tham gia theo mẫu lý lịch khoa học: nhóm Chủ nhiệm (chủ nhiệm, đồng chủ nhiệm) và nhóm Tham gia
    (nghiên cứu viên, người hướng dẫn khoa học); mỗi dự án một dòng: tên có link, trong ngoặc là vai trò,
-   thời gian và trạng thái (kèm icon). Khi đã có nhãn nhóm thì "chủ nhiệm" không ghi lại trong ngoặc. */
+   thời gian và trạng thái (kèm icon). Khi đã có nhãn nhóm thì "chủ nhiệm" không ghi lại trong ngoặc.
+   Dự án đã đăng ký thành đề tài (có `level`) không nằm ở đây mà ở mục Nhiệm vụ KH&CN các cấp. */
+const isLead = (role: string | undefined) => role === 'lead' || role === 'colead';
+const registeredProjects = projects.filter(({ project }) => project.data.level);
+const otherProjects = projects.filter(({ project }) => !project.data.level);
 const projectGroups = [true, false]
-  .map((lead) => ({ lead, items: projects.filter(({ role }) => (role === 'lead' || role === 'colead') === lead) }))
+  .map((lead) => ({ lead, items: otherProjects.filter(({ role }) => isLead(role) === lead) }))
   .filter((group) => group.items.length > 0);
 const lower = (text: string) => text.toLocaleLowerCase(lang);
 
@@ -145,11 +152,14 @@ const publicationItems: ListItem[] =
     ? data.publications.map((text) => ({ text }))
     : outputs.filter(({ output }) => output.data.type !== 'award').map(outputLine);
 const hasEqual = publicationItems.some((item) => item.text.includes('†'));
-/* Sáng chế (đơn đăng ký hoặc bằng đã cấp): chỉ lấy từ hồ sơ, là mục riêng ngay sau công bố, cùng kiểu danh sách. */
+/* Sách chuyên khảo, giáo trình và sáng chế (đơn đăng ký hoặc bằng đã cấp): chỉ lấy từ hồ sơ, mỗi loại một mục riêng
+   ngay sau công bố, cùng kiểu danh sách. */
+const bookItems: ListItem[] = data.books.map((text) => ({ text }));
 const patentItems: ListItem[] = data.patents.map((text) => ({ text }));
 const refLists = (
   [
     { id: 'publications', key: 'person.publications', items: publicationItems, footnote: hasEqual },
+    { id: 'books', key: 'person.books', items: bookItems, footnote: false },
     { id: 'patents', key: 'person.patents', items: patentItems, footnote: false },
   ] as const
 ).filter((list) => list.items.length > 0);
@@ -207,6 +217,56 @@ const PERIOD_WORDS: [RegExp, UIKey][] = [
 const periodText = (period: string) =>
   lang === 'vi' ? period : PERIOD_WORDS.reduce((text, [pattern, key]) => text.replace(pattern, t(lang, key)), period);
 
+/* Nhiệm vụ KH&CN các cấp theo mẫu lý lịch khoa học: nhóm Chủ nhiệm (chủ nhiệm, đồng chủ nhiệm) và nhóm Tham gia.
+   Gồm dự án của nhóm đã đăng ký thành đề tài (tên có link tới trang dự án) rồi các nhiệm vụ ngoài nhóm tự khai trong
+   hồ sơ (`grants`, theo thứ tự khai). Mỗi dòng: tên, trong ngoặc mã số, cấp, cơ quan quản lý, vai trò, thời gian và
+   trạng thái kèm icon. Nhiệm vụ không ghi vai trò xếp vào nhóm Tham gia và dòng không ghi vai trò. */
+type Fact = { text: string; lang?: Lang };
+type GrantItem = {
+  lead: boolean;
+  title: Localized;
+  href?: string;
+  /** Mã số, cấp, cơ quan quản lý. */
+  facts: Fact[];
+  role?: { text: string; plainLead: boolean };
+  period?: string;
+  status?: ProjectStatus;
+};
+const grantItems: GrantItem[] = [
+  ...registeredProjects.map(({ project, role, text }) => ({
+    lead: isLead(role),
+    title: text.title,
+    href: projectUrl(project.id, lang),
+    facts: [{ text: lower(projectLevel(project, lang) ?? '') }],
+    role: { text: t(lang, `project.${role}` as UIKey), plainLead: role === 'lead' },
+    period: projectPeriod(project.data, lang),
+    status: project.data.status,
+  })),
+  ...data.grants.map((grant) => {
+    const funder = grant.funder ? asWritten(loc(grant, 'funder', lang)) : undefined;
+    const facts: Fact[] = [{ text: lower(t(lang, `level.${grant.level}` as UIKey)) }];
+    if (grant.code) facts.unshift({ text: t(lang, 'grant.code', { code: grant.code }) });
+    if (funder) facts.push({ text: funder.text, lang: funder.lang });
+    return {
+      lead: isLead(grant.role),
+      title: asWritten(loc(grant, 'title', lang)),
+      facts,
+      role: grant.role && { text: t(lang, `grant.role.${grant.role}` as UIKey), plainLead: grant.role === 'lead' },
+      period: grant.period && periodText(grant.period),
+      status: grant.status,
+    };
+  }),
+];
+const grantGroups = [true, false]
+  .map((lead) => ({ lead, items: grantItems.filter((item) => item.lead === lead) }))
+  .filter((group) => group.items.length > 0);
+/** Các ý trong ngoặc (trừ trạng thái). Khi đã có nhãn nhóm thì "chủ nhiệm" không ghi lại. */
+const grantFacts = (item: GrantItem): Fact[] => [
+  ...item.facts,
+  ...(item.role && !(item.role.plainLead && grantGroups.length > 1) ? [{ text: lower(item.role.text) }] : []),
+  ...(item.period ? [{ text: item.period }] : []),
+];
+
 /* In đậm tên chủ hồ sơ trong danh sách tác giả: tên đầy đủ, dạng viết tắt suy từ họ tên
    ("Trần Bình Minh" → "B. M. Tran") và các dạng khai trong citationNames. */
 const nameForms = authorNameForms(person);
@@ -233,8 +293,10 @@ const sections: { id: string; key: UIKey }[] = (
     { id: 'about', key: 'person.about', show: bioParagraphs.length > 0 },
     { id: 'interests', key: 'person.interests', show: interests.items.length > 0 },
     { id: 'education', key: 'person.education', show: data.education.length > 0 },
-    { id: 'projects', key: 'person.projects', show: projects.length > 0 },
+    { id: 'projects', key: 'person.projects', show: otherProjects.length > 0 },
+    { id: 'grants', key: 'person.grants', show: grantItems.length > 0 },
     { id: 'publications', key: 'person.publications', show: publicationItems.length > 0 },
+    { id: 'books', key: 'person.books', show: bookItems.length > 0 },
     { id: 'patents', key: 'person.patents', show: patentItems.length > 0 },
     { id: 'awards', key: awardsTitle, show: awardList.length > 0 },
     { id: 'notes', key: 'person.notes', show: notes.length > 0 },
@@ -431,7 +493,7 @@ const shareAlt = shareImage
       }
 
       {
-        projects.length > 0 && (
+        otherProjects.length > 0 && (
           <section id="sec-projects" aria-labelledby="projects-title">
             <SectionHead title={t(lang, 'person.projects')} id="projects-title" align="left" />
             <div class="groups">
@@ -444,12 +506,10 @@ const shareAlt = shareImage
                   )}
                   <ul class="bullets">
                     {group.items.map(({ project, role, text }) => {
-                      const level = projectLevel(project, lang);
                       const showRole = !(role === 'lead' && projectGroups.length > 1);
-                      // Trong ngoặc: cấp đề tài, vai trò, thời gian rồi trạng thái kèm icon.
+                      // Trong ngoặc: vai trò, thời gian rồi trạng thái kèm icon.
                       // Trạng thái đứng một mình thì dấu mở ngoặc nằm cùng nó để không rơi lẻ cuối dòng.
                       const facts = [
-                        level && lower(level),
                         showRole && lower(t(lang, `project.${role}` as UIKey)),
                         projectPeriod(project.data, lang),
                       ].filter((fact): fact is string => Boolean(fact));
@@ -457,6 +517,44 @@ const shareAlt = shareImage
                         <li>
                           <a class="item-link" href={projectUrl(project.id, lang)} lang={differs(text.title.lang)}>{text.title.text}</a>
                           <span class="item-meta"> {facts.length > 0 && `(${facts.join(', ')}, `}<span class="item-status">{facts.length === 0 && '('}<Icon name={STATUS_ICONS[project.data.status]} size={14} /> {lower(t(lang, `status.${project.data.status}` as UIKey))})</span></span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        grantItems.length > 0 && (
+          <section id="sec-grants" aria-labelledby="grants-title">
+            <SectionHead title={t(lang, 'person.grants')} id="grants-title" align="left" />
+            <div class="groups">
+              {grantGroups.map((group) => (
+                <div>
+                  {grantGroups.length > 1 && (
+                    <h3 class="group-label">
+                      {t(lang, group.lead ? 'person.projectGroup.lead' : 'person.projectGroup.member')}
+                    </h3>
+                  )}
+                  <ul class="bullets">
+                    {group.items.map((item) => {
+                      // Trong ngoặc: mã số, cấp, cơ quan quản lý, vai trò, thời gian rồi trạng thái kèm icon.
+                      // Trạng thái đứng một mình thì dấu mở ngoặc nằm cùng nó để không rơi lẻ cuối dòng.
+                      const facts = grantFacts(item);
+                      return (
+                        <li>
+                          {item.href ? (
+                            <a class="item-link" href={item.href} lang={differs(item.title.lang)}>{item.title.text}</a>
+                          ) : (
+                            <strong lang={differs(item.title.lang)}>{item.title.text}</strong>
+                          )}
+                          {(facts.length > 0 || item.status) && (
+                            <span class="item-meta"> {facts.length > 0 && '('}{facts.map((fact, i) => <>{i > 0 && ', '}{fact.lang && differs(fact.lang) ? <span lang={differs(fact.lang)}>{fact.text}</span> : fact.text}</>)}{item.status ? <>{facts.length > 0 && ', '}<span class="item-status">{facts.length === 0 && '('}<Icon name={STATUS_ICONS[item.status]} size={14} /> {lower(t(lang, `status.${item.status}` as UIKey))})</span></> : ')'}</span>
+                          )}
                         </li>
                       );
                     })}

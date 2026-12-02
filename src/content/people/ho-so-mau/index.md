@@ -40,6 +40,33 @@ education:
     place: Tên trường đại học
     place_en: University name
     period: 2020–2026
+# Nhiệm vụ KH&CN các cấp ngoài nhóm, mới nhất ở trên. level: national (cấp quốc gia), ministerial (cấp bộ và tương
+# đương), provincial (cấp tỉnh), institutional (cấp cơ sở) hoặc international (quốc tế); role: lead (chủ nhiệm),
+# colead (đồng chủ nhiệm), secretary (thư ký khoa học), key (thành viên chính) hoặc member (thành viên), bỏ trống khi
+# không rõ; status: active (đang triển khai) hoặc completed (đã hoàn thành). Dự án của nhóm đã có cấp đề tài tự hiện
+# trong mục này, không ghi lại.
+grants:
+  - title: Tên đề tài cấp cơ sở (mẫu)
+    title_en: Institutional research project title (sample)
+    code: CS-2025-01
+    level: institutional
+    funder: Trường Đại học Y Hà Nội
+    funder_en: Hanoi Medical University
+    role: lead
+    period: 2025–nay
+    status: active
+  - title: Tên nhiệm vụ cấp quốc gia (mẫu)
+    title_en: National research project title (sample)
+    level: national
+    funder: Bộ Khoa học và Công nghệ
+    funder_en: Ministry of Science and Technology
+    role: member
+    period: 2021–2024
+    status: completed
+# Sách chuyên khảo, giáo trình: mỗi mục một trích dẫn đầy đủ (tác giả, năm, tên sách, loại sách, nhà xuất bản, ISBN),
+# giữ nguyên tiếng gốc, mới nhất ở trên. Chương sách ghi ở publications.
+books:
+  - 'Nguyễn Văn Mẫu, Trần Văn B (2025). Giáo trình Thống kê y sinh (mẫu). Nhà xuất bản Y học, Hà Nội. ISBN 978-604-00-0000-0.'
 # Liên kết: đường dẫn đầy đủ; mục nào không có thì bỏ.
 links:
   website: https://example.org/

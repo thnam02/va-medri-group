@@ -91,6 +91,27 @@ citationNames:
   - Manh Hung Ha
   - Ha Manh Hung
   - Hung Ha Manh
+# Nhiệm vụ KH&CN: theo mục "Đề tài, dự án" trên trang cán bộ của Trường Quốc tế (bản VI và EN, tra ngày 02/12/2026);
+# chỉ giữ các đề tài về chăm sóc sức khỏe, tên và mã số giữ như trang nguồn. Nguồn không ghi vai trò nên không ghi
+# `role`. Các đề tài khác trên trang nguồn (khai phá dữ liệu web, nhận dạng hành động cảnh sát giao thông, nhận dạng
+# đa hành động) không thuộc y tế nên không đưa vào.
+grants:
+  - title: Phân tích hành động trong HomeCare
+    title_en: Action recognition analyses for homecare
+    code: 108-2221-E-194-054
+    level: international
+    funder: Bộ Khoa học và Công nghệ Đài Loan (MOST)
+    funder_en: Ministry of Science and Technology (MOST), Taiwan
+    period: 10/2017–10/2020
+    status: completed
+  - title: Nhận dạng hành động bất thường cho người già trong hệ thống chăm sóc gia đình
+    title_en: Abnormal action recognition for elder in homecare system
+    code: 110-2221-E-194-025
+    level: international
+    funder: Trung tâm Nghiên cứu Đổi mới về Xã hội Già hóa (CIRAS), Đài Loan
+    funder_en: Center for Innovative Research on Aging Society (CIRAS), Taiwan
+    period: 10/2016–10/2020
+    status: completed
 # Công bố tiêu biểu, mới nhất ở trên: chỉ chọn các bài về y tế, chăm sóc sức khỏe trên Google Scholar của thầy;
 # tác giả, trang và DOI đối chiếu trên CrossRef và arXiv (02/12/2026). Hồ sơ Scholar có lẫn vài bài của người trùng
 # tên (kết cấu công trình, vật liệu composite), không dùng.
