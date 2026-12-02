@@ -248,7 +248,7 @@ links:
 roles:
   - term: '2026-2028'
     group: mentor
-    title: PGS.TS., Nhà giáo ưu tú – Người hướng dẫn khoa học
-    title_en: Associate Professor, PhD – Research Supervisor
+    title: PGS.TS., Nhà giáo ưu tú
+    title_en: Associate Professor, PhD, Meritorious Teacher
     area: ai-ung-thu-hoc
 ---

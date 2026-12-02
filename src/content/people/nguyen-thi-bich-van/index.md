@@ -156,7 +156,7 @@ awards_en:
 roles:
   - term: '2026-2028'
     group: mentor
-    title: Tiến sĩ, Bác sĩ chuyên khoa II – Người hướng dẫn khoa học
-    title_en: MD, PhD, Level II Specialist – Research Supervisor
+    title: Tiến sĩ, Bác sĩ chuyên khoa II
+    title_en: MD, PhD, Level II Specialist
     area: ai-ung-thu-hoc
 ---
