@@ -1,8 +1,11 @@
 ---
 name: Triệu Quốc Anh
 # Nguồn: CV nghiên cứu (Resume, Research – MRes/MPhil) do nhóm gửi (02/12/2026). Không đưa email, số điện thoại,
-# điểm trung bình và thông tin người giới thiệu. Chưa có ảnh: chờ ảnh và sự đồng ý của bạn ấy.
+# điểm trung bình và thông tin người giới thiệu.
 # Chưa gắn hướng nghiên cứu của nhóm (theo yêu cầu ngày 02/12/2026).
+# Ảnh chân dung do nhóm gửi để đưa lên web (02/12/2026); cắt khung 4:5 giữ phần đầu.
+photo: ./photo.jpg
+photoConsent: true
 affiliation: Đại học Western Sydney
 affiliation_en: Western Sydney University
 # Giới thiệu VI/EN: bản chính thức do nhóm gửi (02/12/2026).
