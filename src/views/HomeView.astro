@@ -117,7 +117,6 @@ const awardItems = awards.map((award) => {
     titleLang: title.lang,
     rank: comma > 0 ? title.text.slice(0, comma) : undefined,
     event: comma > 0 ? title.text.slice(comma + 2) : title.text,
-    venue: outputVenue(award, lang),
   };
 });
 /** Số hàng của mục: hai cột chia chung hàng (subgrid) để vạch ngăn các mục thẳng nhau. */
@@ -243,8 +242,8 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   }
 
   {/* Công bố và giải thưởng: hai cột không khung, kiểu danh sách tối giản: cột năm chữ xám bên trái, nhãn nơi
-      công bố hoặc hạng giải, tên mục, một dòng phụ (tác giả hoặc đơn vị tổ chức), vạch mảnh ngăn các dòng; từ 1024px
-      hai cột chia chung hàng nên vạch ngăn thẳng nhau. */}
+      công bố hoặc hạng giải, tên mục (công bố có thêm dòng tác giả), vạch mảnh ngăn các dòng; từ 1024px hai cột
+      chia chung hàng nên vạch ngăn thẳng nhau. */}
   {
     papers.length + awards.length > 0 && (
       <section class="section" aria-labelledby="results-title">
@@ -310,11 +309,6 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                         <h4 class="result-title" lang={differs(item.titleLang)}>
                           {item.event}
                         </h4>
-                        {item.venue && (
-                          <p class="result-sub" lang={differs(item.venue.lang)}>
-                            {item.venue.text}
-                          </p>
-                        )}
                       </div>
                     </li>
                   ))}
@@ -848,7 +842,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     text-underline-offset: 3px;
   }
 
-  /* Dòng phụ: tác giả hoặc đơn vị tổ chức */
+  /* Dòng phụ: tác giả của công bố */
   .result-sub {
     font-size: var(--fs-small);
     line-height: 1.55;
