@@ -492,6 +492,8 @@ collections:
           - name: level
             label: Cấp
             widget: select
+            required: false
+            hint: Bỏ trống khi nguồn không ghi cấp, ví dụ đề tài của quỹ tư nhân.
             options:
               - { label: Cấp quốc gia, value: national }
               - { label: Cấp bộ (và tương đương), value: ministerial }
@@ -519,6 +521,15 @@ collections:
             options:
               - { label: Đang triển khai, value: active }
               - { label: Đã hoàn thành (đã nghiệm thu), value: completed }
+          - name: rating
+            label: Xếp loại nghiệm thu
+            widget: select
+            required: false
+            options:
+              - { label: Đạt, value: pass }
+              - { label: Khá, value: fair }
+              - { label: Tốt, value: good }
+              - { label: Xuất sắc, value: excellent }
       - name: hidden
         label: Tạm ẩn
         widget: boolean

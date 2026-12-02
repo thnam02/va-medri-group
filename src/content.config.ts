@@ -210,7 +210,8 @@ const people = defineCollection({
             title_en: z.string().optional(),
             /** Mã số nhiệm vụ, ví dụ "CS-2023-01". */
             code: z.string().optional(),
-            level: z.enum(['national', 'ministerial', 'provincial', 'institutional', 'international']),
+            /** Bỏ trống khi nguồn không ghi cấp (ví dụ đề tài của quỹ tư nhân). */
+            level: z.enum(['national', 'ministerial', 'provincial', 'institutional', 'international']).optional(),
             /** Cơ quan quản lý hoặc tài trợ. */
             funder: z.string().optional(),
             funder_en: z.string().optional(),
@@ -219,6 +220,8 @@ const people = defineCollection({
             /** Ví dụ "2020–2023", "10/2016–10/2020" hoặc "2025–nay"; bản tiếng Anh tự đổi chữ "nay". */
             period: z.string().optional(),
             status: z.enum(['active', 'completed']).optional(),
+            /** Xếp loại nghiệm thu: Đạt, Khá, Tốt, Xuất sắc. */
+            rating: z.enum(['pass', 'fair', 'good', 'excellent']).optional(),
           }),
         )
         .default([]),

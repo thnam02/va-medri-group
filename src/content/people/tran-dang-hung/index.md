@@ -56,7 +56,9 @@ interests_en:
   - Multimodal learning
   - Biomedical data analysis
 # Công bố tiêu biểu: danh sách "Các công trình khoa học tiêu biểu" trên trang cán bộ HaUI-SICT
-# (tra ngày 26/11/2026), thêm các bài đã công bố cùng thành viên nhóm; mới nhất ở trên.
+# (tra ngày 26/11/2026), thêm các bài đã công bố cùng thành viên nhóm; mới nhất ở trên. Bổ sung (02/12/2026) bốn bài
+# tạp chí từ trang cán bộ ĐHSP Hà Nội (https://staff.hnue.edu.vn/directories/?hungtd); tác giả, số trang và DOI đối
+# chiếu trên CrossRef.
 publications:
   - "T. H. L. Nguyen, T. H. Pham, V. T. Nguyen, D. H. Tran, “A Two-Stage Framework with Contrastive Representation Learning for Drug–Disease Association Prediction under Positive–Unlabeled Learning”, Discover Artificial Intelligence, 2026. doi:10.1007/s44163-026-01692-4"
   - "V. U. Tran, T. B. Hoang, D. H. Tran, “A multimodal learning analytics model based on deep learning for predicting student performance using tabular and time-series data fusion”, Discover Artificial Intelligence, 2026. doi:10.1007/s44163-026-00990-1"
@@ -65,9 +67,13 @@ publications:
   - "L. H. Nguyen, B. M. Tran, D. H. Tran, “Dual-Stream Contrastive Graph Representation Learning for lncRNA–Disease Association Prediction”, Proceedings of the FISU Joint Conference on Artificial Intelligence (FJCAI 2026), pp. 151–158, 2026."
   - "D. H. Tran, V. T. Nguyen, “CFGANLDA: A collaborative filtering and graph attention network-based method for predicting associations between lncRNAs and diseases”, Computers, Materials & Continua, 2025. doi:10.32604/cmc.2025.063228"
   - "T. P. Nguyen, T. T. Giang, Q. T. Pham, D. H. Tran, “Predictive Patient Stratification Using Artificial Intelligence and Machine Learning”, in Big Data Analysis and Artificial Intelligence for Medical Science (book chapter), Wiley, 2024. doi:10.1002/9781119846567.ch8"
+  - "N. H. Pham, P. T. Nguyen, T. X. Trinh, N. H. Truong, D. H. Tran, C. Nguyen, “In silico study of cytochrome P450 alleles and phenotypic distribution in Vietnamese population”, Vietnam Journal of Biotechnology, 20(2), pp. 197–212, 2022. doi:10.15625/1811-4989/16265"
+  - "V. T. Nguyen, T. T. K. Le, T. Q. V. Nguyen, D. H. Tran, “Inferring miRNA-disease associations using collaborative filtering and resource allocation on a tripartite graph”, BMC Medical Genomics, 14(Suppl 3), 225, 2021. doi:10.1186/s12920-021-01078-8"
   - "V. T. Nguyen, T. T. K. Le, K. Than, D. H. Tran, “Predicting miRNA-disease associations using improved random walk with restart and integrating multiple similarities”, Scientific Reports, 11, 21071, 2021. doi:10.1038/s41598-021-00677-w"
   - "T. T. Giang, T. P. Nguyen, D. H. Tran, “Stratifying Patients Using Multiple Kernel Learning Framework: Case studies of Alzheimer’s Disease and Cancers”, BMC Medical Informatics and Decision Making, 2020. doi:10.1186/s12911-020-01140-y"
+  - "N. T. Le, T. B. Ho, B. H. Ho, D. H. Tran, “A nucleosomal approach to inferring causal relationships of histone modifications”, BMC Genomics, 15(Suppl 1):S7, 2014. doi:10.1186/1471-2164-15-S1-S7"
   - "D. H. Tran, T. B. Ho, T. H. Pham, K. Satou, “microRNA Expression profiles for classification and analysis of tumor samples”, IEICE Transactions on Information and Systems, E94-D(3), pp. 416–422, 2011."
+  - "N. T. Le, T. B. Ho, D. H. Tran, “Characterizing nucleosome dynamics from genomic and epigenetic information using rule induction learning”, BMC Genomics, 10(Suppl 3):S27, 2009. doi:10.1186/1471-2164-10-S3-S27"
   - "D. H. Tran, K. Satou, T. B. Ho, “Finding MicroRNA Regulatory Modules in Human Genome Using Rule Induction”, BMC Bioinformatics, 9(Suppl 12):S5, 2008."
 education:
   - degree: Tiến sĩ Khoa học máy tính
@@ -85,7 +91,129 @@ education:
     place: Trường Đại học Sư phạm Hà Nội
     place_en: Hanoi National University of Education
     period: '2001'
+# Nhiệm vụ KH&CN: theo bảng đề tài trên trang cán bộ ĐHSP Hà Nội (https://staff.hnue.edu.vn/directories/?hungtd, cập
+# nhật 29/5/2024, tra ngày 02/12/2026), mới nhất ở trên. Tên và mã số giữ như trang nguồn (sửa lỗi gõ "dinh học" thành
+# "sinh học" ở đề tài NAFOSTED); tên tiếng Anh tạm dịch. Mã B…-SPH và B…-17 là đề tài cấp bộ của Bộ Giáo dục và Đào
+# tạo. Trang nguồn chưa ghi nghiệm thu của B2023-SPH-14, B2022-SPH-04 và VINIF.2019.DA18 nên không ghi tình trạng;
+# đề tài VinIF và dự án TRIG không ghi cấp.
+grants:
+  - title: Nghiên cứu các mô hình học sâu (deep learning) và ứng dụng trong khai phá dữ liệu mạng sinh học (biological networks)
+    title_en: Deep learning models and their applications in mining biological network data
+    code: B2023-SPH-14
+    level: ministerial
+    funder: Bộ Giáo dục và Đào tạo
+    funder_en: Ministry of Education and Training
+    role: lead
+    period: 2023–2025
+  - title: Nghiên cứu và phát triển mô hình khai phá dữ liệu hiệu quả để dự đoán quan hệ giữa các phân tử RNA không mã hóa (non-coding RNA) và các bệnh di truyền
+    title_en: Efficient data mining models for predicting associations between non-coding RNAs and genetic diseases
+    code: B2022-SPH-04
+    level: ministerial
+    funder: Bộ Giáo dục và Đào tạo
+    funder_en: Ministry of Education and Training
+    role: key
+    period: 2022–2024
+  - title: Nghiên cứu các phương pháp học đại diện trên đồ thị và ứng dụng trong khai phá dữ liệu y-sinh
+    title_en: Graph representation learning methods and their applications in biomedical data mining
+    code: B2021-SPH-01
+    level: ministerial
+    funder: Bộ Giáo dục và Đào tạo
+    funder_en: Ministry of Education and Training
+    role: key
+    period: 2021–2023
+    status: completed
+    rating: pass
+  - title: Nghiên cứu các mô hình khai phá dữ liệu mạng thông tin hỗn tạp và ứng dụng giải một số bài toán phân lớp/dự đoán liên kết trong tin-sinh học
+    title_en: Heterogeneous information network mining models and their applications to classification and link prediction in bioinformatics
+    code: B2020-SPH-11
+    level: ministerial
+    funder: Bộ Giáo dục và Đào tạo
+    funder_en: Ministry of Education and Training
+    role: lead
+    period: 2020–2022
+    status: completed
+    rating: pass
+  - title: Human knowledge in Machine Learning models for big and streaming data
+    code: VINIF.2019.DA18
+    funder: Quỹ Đổi mới sáng tạo Vingroup (VinIF)
+    funder_en: Vingroup Innovation Foundation (VinIF)
+    role: key
+    period: 2019–2022
+  - title: Nghiên cứu và phát triển phương pháp phân tích dữ liệu lớn trên dữ liệu mạng sinh học hỗn tạp để phát hiện các yếu tố liên quan đến bệnh di truyền
+    title_en: Big data analysis methods on heterogeneous biological networks for discovering factors associated with genetic diseases
+    code: B2018-SPH-52
+    level: ministerial
+    funder: Bộ Giáo dục và Đào tạo
+    funder_en: Ministry of Education and Training
+    role: key
+    period: 2018–2020
+    status: completed
+    rating: good
+  - title: Nâng cao năng lực ứng dụng CNTT cho giáo sinh ĐHSPHN, hướng đến giai đoạn đổi mới giáo dục phổ thông sau 2015
+    title_en: Enhancing the ICT competence of student teachers at Hanoi National University of Education for general education reform after 2015
+    code: SPHN-13-359TĐ
+    level: institutional
+    funder: Trường Đại học Sư phạm Hà Nội
+    funder_en: Hanoi National University of Education
+    role: key
+    period: 2013–2015
+    status: completed
+    rating: good
+  - title: Nghiên cứu, phát triển phương pháp tính toán phát hiện gen gây bệnh từ dữ liệu y sinh
+    title_en: Computational methods for discovering disease-causing genes from biomedical data
+    code: B2012-17-11
+    level: ministerial
+    funder: Bộ Giáo dục và Đào tạo
+    funder_en: Ministry of Education and Training
+    role: lead
+    period: 2012–2014
+    status: completed
+    rating: good
+  - title: Các phương pháp tính toán phát hiện tri thức tiềm ẩn trong dữ liệu sinh học hệ thống
+    title_en: Computational methods for discovering hidden knowledge in systems biology data
+    code: 102.03.21.09
+    level: national
+    funder: Quỹ Phát triển khoa học và công nghệ Quốc gia (NAFOSTED)
+    funder_en: National Foundation for Science and Technology Development (NAFOSTED)
+    role: key
+    period: 2009–2012
+    status: completed
+    rating: pass
+  - title: Research and Development of Computational Methods and Applications in BioMedicine
+    level: international
+    funder: JAIST, Viện Hàn lâm Khoa học và Công nghệ Việt Nam (VAST), Trường Đại học Sư phạm Hà Nội
+    funder_en: JAIST, Vietnam Academy of Science and Technology (VAST), Hanoi National University of Education
+    role: key
+    period: 2009–2012
+    status: completed
+    rating: pass
+  - title: Khai phá dữ liệu và khám phá tri thức từ dữ liệu sinh học phân tử
+    title_en: Data mining and knowledge discovery from molecular biology data
+    code: SPHN-08-251TRIG
+    funder: Dự án TRIG
+    funder_en: TRIG project
+    role: key
+    period: 2009–2011
+    status: completed
+    rating: good
+  - title: Phát triển các phương pháp tính toán để phát hiện tri thức từ dữ liệu gen
+    title_en: Computational methods for knowledge discovery from genomic data
+    code: B2008-17-5
+    level: ministerial
+    funder: Bộ Giáo dục và Đào tạo
+    funder_en: Ministry of Education and Training
+    role: key
+    period: 2008–2009
+    status: completed
+    rating: excellent
+# Khen thưởng: năm phong tặng danh hiệu theo trang cán bộ HaUI-SICT
+# (https://sict.haui.edu.vn/vn/html/can-bo-giang-vien/pgs-ts-tran-dang-hung, tra ngày 02/12/2026).
+awards:
+  - 2023 · Danh hiệu Nhà giáo ưu tú
+awards_en:
+  - 2023 · Title of Meritorious Teacher
 links:
+  website: https://sict.haui.edu.vn/vn/html/can-bo-giang-vien/pgs-ts-tran-dang-hung
   scholar: https://scholar.google.com/citations?user=JnxhxbEAAAAJ
 roles:
   - term: '2026-2028'

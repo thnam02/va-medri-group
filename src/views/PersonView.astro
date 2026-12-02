@@ -225,6 +225,8 @@ type GrantItem = {
   role?: { text: string; plainLead: boolean };
   period?: string;
   status?: ProjectStatus;
+  /** Xếp loại nghiệm thu, ví dụ "xếp loại Tốt". */
+  rating?: string;
 };
 const grantItems: GrantItem[] = [
   ...registeredProjects.map(({ project, role, text }) => ({
@@ -238,8 +240,9 @@ const grantItems: GrantItem[] = [
   })),
   ...data.grants.map((grant) => {
     const funder = grant.funder ? asWritten(loc(grant, 'funder', lang)) : undefined;
-    const facts: Fact[] = [{ text: lower(t(lang, `level.${grant.level}` as UIKey)) }];
-    if (grant.code) facts.unshift({ text: t(lang, 'grant.code', { code: grant.code }) });
+    const facts: Fact[] = [];
+    if (grant.code) facts.push({ text: t(lang, 'grant.code', { code: grant.code }) });
+    if (grant.level) facts.push({ text: lower(t(lang, `level.${grant.level}` as UIKey)) });
     if (funder) facts.push({ text: funder.text, lang: funder.lang });
     return {
       lead: isLead(grant.role),
@@ -248,17 +251,20 @@ const grantItems: GrantItem[] = [
       role: grant.role && { text: t(lang, `grant.role.${grant.role}` as UIKey), plainLead: grant.role === 'lead' },
       period: grant.period && periodText(grant.period),
       status: grant.status,
+      rating: grant.rating && t(lang, `grant.rating.${grant.rating}` as UIKey),
     };
   }),
 ];
 const grantGroups = [true, false]
   .map((lead) => ({ lead, items: grantItems.filter((item) => item.lead === lead) }))
   .filter((group) => group.items.length > 0);
-/** Các ý trong ngoặc (trừ trạng thái). Khi đã có nhãn nhóm thì "chủ nhiệm" không ghi lại. */
+/** Các ý trong ngoặc trước trạng thái. Khi đã có nhãn nhóm thì "chủ nhiệm" không ghi lại. Xếp loại nghiệm thu
+    đi sau trạng thái; không có trạng thái thì đứng cuối ngoặc. */
 const grantFacts = (item: GrantItem): Fact[] => [
   ...item.facts,
   ...(item.role && !(item.role.plainLead && grantGroups.length > 1) ? [{ text: lower(item.role.text) }] : []),
   ...(item.period ? [{ text: item.period }] : []),
+  ...(item.rating && !item.status ? [{ text: item.rating }] : []),
 ];
 
 /* In đậm tên chủ hồ sơ trong danh sách tác giả: tên đầy đủ, dạng viết tắt suy từ họ tên
@@ -499,7 +505,7 @@ const shareAlt = shareImage
                   )}
                   <ul class="bullets">
                     {group.items.map((item) => {
-                      // Trong ngoặc: mã số, cấp, cơ quan quản lý, vai trò, thời gian rồi trạng thái kèm icon.
+                      // Trong ngoặc: mã số, cấp, cơ quan quản lý, vai trò, thời gian rồi trạng thái kèm icon và xếp loại.
                       // Trạng thái đứng một mình thì dấu mở ngoặc nằm cùng nó để không rơi lẻ cuối dòng.
                       const facts = grantFacts(item);
                       return (
@@ -510,7 +516,7 @@ const shareAlt = shareImage
                             <strong lang={differs(item.title.lang)}>{item.title.text}</strong>
                           )}
                           {(facts.length > 0 || item.status) && (
-                            <span class="item-meta"> {facts.length > 0 && '('}{facts.map((fact, i) => <>{i > 0 && ', '}{fact.lang && differs(fact.lang) ? <span lang={differs(fact.lang)}>{fact.text}</span> : fact.text}</>)}{item.status ? <>{facts.length > 0 && ', '}<span class="item-status">{facts.length === 0 && '('}<Icon name={STATUS_ICONS[item.status]} size={14} /> {lower(t(lang, `status.${item.status}` as UIKey))})</span></> : ')'}</span>
+                            <span class="item-meta"> {facts.length > 0 && '('}{facts.map((fact, i) => <>{i > 0 && ', '}{fact.lang && differs(fact.lang) ? <span lang={differs(fact.lang)}>{fact.text}</span> : fact.text}</>)}{item.status ? <>{facts.length > 0 && ', '}<span class="item-status">{facts.length === 0 && '('}<Icon name={STATUS_ICONS[item.status]} size={14} /> {lower(t(lang, `status.${item.status}` as UIKey))}{item.rating && `, ${item.rating}`})</span></> : ')'}</span>
                           )}
                         </li>
                       );
