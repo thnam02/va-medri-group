@@ -6,7 +6,6 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AreaCard from '../components/AreaCard.astro';
-import Avatar from '../components/Avatar.astro';
 import HeroArt from '../components/HeroArt.astro';
 import PartnerGroups from '../components/PartnerGroups.astro';
 import Icon from '../components/Icon.astro';
@@ -15,7 +14,7 @@ import ProjectArt from '../components/ProjectArt.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHead from '../components/SectionHead.astro';
 import StatsBand from '../components/StatsBand.astro';
-import { areaUrl, noteUrl, otherLang, projectUrl, route, type Lang } from '../i18n/routes';
+import { areaUrl, noteUrl, otherLang, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
   asWritten,
@@ -29,7 +28,6 @@ import {
   getPatrons,
   getPeopleById,
   getProjects,
-  getProjectText,
   getSettings,
   getStats,
   loc,
@@ -95,7 +93,6 @@ const shownPeople = (withProfile.length >= 3 ? withProfile : currentPeople).slic
 
 const papers = highlights.papers.slice(0, 3);
 const awards = highlights.awards.slice(0, 4);
-const projectById = new Map(projects.map((project) => [project.id, project]));
 /** Tác giả rút gọn: ba tên đầu (bỏ dấu † và *) rồi "và cộng sự" nếu còn người khác. */
 const AUTHORS_SHOWN = 3;
 const shortAuthors = (authors: string | undefined) => {
@@ -103,23 +100,15 @@ const shortAuthors = (authors: string | undefined) => {
   const shown = names.slice(0, AUTHORS_SHOWN).join(', ');
   return names.length > AUTHORS_SHOWN ? t(lang, 'home.etAl', { names: shown }) : shown || undefined;
 };
-/** Công bố: kèm tên dự án liên quan để link "Xem dự án" đọc được trên trình đọc màn hình. */
-const paperItems = await Promise.all(
-  papers.map(async (paper) => {
-    const project = paper.data.project ? projectById.get(paper.data.project.id) : undefined;
-    return {
-      year: yearOf(paper.data.date),
-      href: outputHref(paper),
-      title: outputTitle(paper, lang),
-      authors: shortAuthors(paper.data.authors),
-      venue: outputVenue(paper, lang),
-      note: outputNote(paper, lang),
-      project: project && { href: projectUrl(project.id, lang), title: (await getProjectText(project, lang)).title },
-    };
-  }),
-);
-/** Giải thưởng ghi "Hạng giải, Tên hội nghị": tách hạng giải làm nhãn như trang Kết quả; kèm ảnh thành viên. */
-const AWARD_AVATARS = 5;
+const paperItems = papers.map((paper) => ({
+  year: yearOf(paper.data.date),
+  href: outputHref(paper),
+  title: outputTitle(paper, lang),
+  authors: shortAuthors(paper.data.authors),
+  venue: outputVenue(paper, lang),
+  note: outputNote(paper, lang),
+}));
+/** Giải thưởng ghi "Hạng giải, Tên hội nghị": tách hạng giải làm nhãn như trang Kết quả. */
 const awardItems = awards.map((award) => {
   const title = outputTitle(award, lang);
   const comma = title.text.indexOf(', ');
@@ -129,7 +118,6 @@ const awardItems = awards.map((award) => {
     rank: comma > 0 ? title.text.slice(0, comma) : undefined,
     event: comma > 0 ? title.text.slice(comma + 2) : title.text,
     venue: outputVenue(award, lang),
-    members: award.data.people.flatMap((ref) => people.get(ref.id) ?? []),
   };
 });
 /** Số hàng của mục: hai cột chia chung hàng (subgrid) để vạch ngăn các mục thẳng nhau. */
@@ -254,9 +242,9 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     )
   }
 
-  {/* Công bố và giải thưởng: hai cột không khung, mỗi mục một dòng như "Latest research" của MIT Jameel Clinic
-      và tin tức của Smart Health: ô đánh dấu (icon, năm) bên trái, nhãn nơi công bố hoặc hạng giải, tên mục,
-      vạch mảnh ngăn các dòng; từ 1024px hai cột chia chung hàng nên vạch ngăn thẳng nhau. */}
+  {/* Công bố và giải thưởng: hai cột không khung, kiểu danh sách tối giản: cột năm chữ xám bên trái, nhãn nơi
+      công bố hoặc hạng giải, tên mục, một dòng phụ (tác giả hoặc đơn vị tổ chức), vạch mảnh ngăn các dòng; từ 1024px
+      hai cột chia chung hàng nên vạch ngăn thẳng nhau. */}
   {
     papers.length + awards.length > 0 && (
       <section class="section" aria-labelledby="results-title">
@@ -272,16 +260,20 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                 <ul class="results-list" role="list">
                   {paperItems.map((item) => (
                     <li class="result">
-                      <span class="result-mark">
-                        <span class="result-icon">
-                          <Icon name="file-description" size={18} />
-                        </span>
-                        <span class="result-year">{item.year}</span>
-                      </span>
+                      <span class="result-year">{item.year}</span>
                       <div class="result-body">
-                        {item.venue && (
-                          <p class="result-label" lang={differs(item.venue.lang)}>
-                            {item.venue.text}
+                        {(item.venue || item.note) && (
+                          <p class="result-meta">
+                            {item.venue && (
+                              <span class="result-label" lang={differs(item.venue.lang)}>
+                                {item.venue.text}
+                              </span>
+                            )}
+                            {item.note && (
+                              <span class="result-note" lang={differs(item.note.lang)}>
+                                {item.note.text}
+                              </span>
+                            )}
                           </p>
                         )}
                         <h4 class="result-title" lang={differs(item.title.lang)}>
@@ -293,25 +285,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                             item.title.text
                           )}
                         </h4>
-                        {item.authors && <p class="result-authors">{item.authors}</p>}
-                        {(item.note || item.project) && (
-                          <p class="result-foot">
-                            {item.note && (
-                              <span class="result-note" lang={differs(item.note.lang)}>
-                                {item.note.text}
-                              </span>
-                            )}
-                            {item.project && (
-                              <a class="result-project" href={item.project.href}>
-                                {t(lang, 'home.viewProject')}
-                                <span class="sr-only" lang={differs(item.project.title.lang)}>
-                                  : {item.project.title.text}
-                                </span>
-                                <Icon name="arrow-right" size={16} />
-                              </a>
-                            )}
-                          </p>
-                        )}
+                        {item.authors && <p class="result-sub">{item.authors}</p>}
                       </div>
                     </li>
                   ))}
@@ -324,41 +298,21 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                 <ul class="results-list" role="list">
                   {awardItems.map((item) => (
                     <li class="result">
-                      <span class="result-mark result-mark--award">
-                        <span class="result-icon">
-                          <Icon name="award" size={18} />
-                        </span>
-                        <span class="result-year">{item.year}</span>
-                      </span>
+                      <span class="result-year">{item.year}</span>
                       <div class="result-body">
                         {item.rank && (
-                          <p class="result-label" lang={differs(item.titleLang)}>
-                            {item.rank}
+                          <p class="result-meta">
+                            <span class="result-label" lang={differs(item.titleLang)}>
+                              {item.rank}
+                            </span>
                           </p>
                         )}
                         <h4 class="result-title" lang={differs(item.titleLang)}>
                           {item.event}
                         </h4>
                         {item.venue && (
-                          <p class="result-org" lang={differs(item.venue.lang)}>
+                          <p class="result-sub" lang={differs(item.venue.lang)}>
                             {item.venue.text}
-                          </p>
-                        )}
-                        {item.members.length > 0 && (
-                          <p class="result-people">
-                            <span class="avatars" aria-hidden="true">
-                              {item.members.slice(0, AWARD_AVATARS).map((person) => (
-                                <span class="avatar-ring" title={person.data.name}>
-                                  <Avatar person={person} size={28} />
-                                </span>
-                              ))}
-                              {item.members.length > AWARD_AVATARS && (
-                                <span class="avatar-ring avatars-more">+{item.members.length - AWARD_AVATARS}</span>
-                              )}
-                            </span>
-                            <span class="sr-only">
-                              {t(lang, 'outputs.members')}: {item.members.map((person) => person.data.name).join(', ')}
-                            </span>
                           </p>
                         )}
                       </div>
@@ -804,7 +758,8 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   }
 
   /* ---------- Công bố và giải thưởng ---------- */
-  /* Không khung: tiêu đề cột có vạch xanh đậm, mỗi mục một dòng ngăn bằng vạch mảnh */
+  /* Tối giản: không khung, không ô màu; tiêu đề cột có vạch mảnh xanh đậm, mỗi mục một dòng ngăn bằng vạch mảnh,
+     cột năm chữ xám bên trái */
   .results {
     display: grid;
     gap: var(--sp-7);
@@ -817,8 +772,8 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
 
   .results-heading {
     padding-bottom: var(--sp-3);
-    border-bottom: 2px solid var(--c-primary);
-    font-size: 0.9375rem;
+    border-bottom: 1px solid var(--c-primary);
+    font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -831,73 +786,51 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   }
 
   .result {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--sp-4);
-    padding-block: var(--sp-5);
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sp-3);
+    padding-block: var(--sp-4);
     border-bottom: 1px solid var(--c-line);
   }
 
-  /* Ô đánh dấu như ô ngày ở mục tin tức: icon trên vạch mảnh, năm bên dưới. Công bố nền xanh đậm;
-     giải thưởng nền navy, icon vàng SVAU như ô huy chương ở trang Kết quả. */
-  .result-mark {
-    --mark-fg: var(--c-paper);
-    display: grid;
-    flex: none;
-    align-content: center;
-    justify-items: center;
-    gap: 6px;
-    width: 64px;
-    height: 72px;
-    background: var(--c-primary);
-    color: var(--mark-fg);
-  }
-
-  .result-mark--award {
-    --mark-fg: var(--c-on-ink);
-    background: var(--c-ink);
-  }
-
-  .result-icon {
-    display: grid;
-    justify-items: center;
-    width: 32px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid color-mix(in srgb, var(--mark-fg) 50%, transparent);
-  }
-
-  .result-mark--award .result-icon {
-    color: var(--c-highlight-soft);
-  }
-
+  /* Năm thẳng hàng với dòng nhãn bên cạnh */
   .result-year {
     font-family: var(--font-heading);
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--c-text-3);
     font-variant-numeric: tabular-nums;
   }
 
   .result-body {
     display: grid;
     align-content: start;
-    gap: var(--sp-2);
+    gap: var(--sp-1);
     min-width: 0;
   }
 
-  /* Nhãn: nơi công bố hoặc hạng giải */
-  .result-label {
+  /* Dòng nhãn: nơi công bố hoặc hạng giải (đỏ thẫm), ghi chú như "đã được chấp nhận đăng" (xám) */
+  .result-meta {
     font-size: 0.8125rem;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    line-height: 1.6;
+    color: var(--c-text-3);
+  }
+
+  .result-label {
+    font-weight: 600;
     color: var(--accent);
+  }
+
+  .result-label + .result-note::before {
+    content: '·';
+    margin-inline: 0.45em;
   }
 
   .result-title {
     font-family: var(--font-heading);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     font-weight: 600;
     line-height: 1.45;
     color: var(--c-primary);
@@ -915,67 +848,11 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     text-underline-offset: 3px;
   }
 
-  .result-authors,
-  .result-org,
-  .result-note {
+  /* Dòng phụ: tác giả hoặc đơn vị tổ chức */
+  .result-sub {
     font-size: var(--fs-small);
     line-height: 1.55;
     color: var(--c-text-3);
-  }
-
-  .result-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: var(--sp-4);
-    margin-bottom: calc(-1 * var(--sp-2));
-  }
-
-  /* Link dự án: chữ nhỏ xanh đậm, vùng bấm 44px */
-  .result-project {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    font-size: var(--fs-small);
-    font-weight: 600;
-    color: var(--c-primary);
-    text-decoration: none;
-  }
-
-  .result-project:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .result-people {
-    display: flex;
-    margin-top: var(--sp-1);
-  }
-
-  .avatars {
-    display: flex;
-  }
-
-  .avatar-ring {
-    display: inline-flex;
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px var(--c-paper);
-  }
-
-  .avatar-ring + .avatar-ring {
-    margin-left: -6px;
-  }
-
-  .avatars-more {
-    display: inline-grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    background: var(--c-primary-soft);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--c-primary);
   }
 
   /* Từ 1024px: công bố rộng hơn giải thưởng; hai cột chia chung hàng (subgrid) */
@@ -1442,53 +1319,6 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   }
 
   @media (max-width: 639px) {
-    /* Công bố và giải thưởng: ô đánh dấu thành nhãn nhỏ nằm ngang cạnh nhãn nơi công bố hoặc hạng giải,
-       chữ bên dưới dùng hết bề ngang */
-    .result {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      gap: var(--sp-2) var(--sp-3);
-      padding-block: var(--sp-4) var(--sp-5);
-    }
-
-    .result-body {
-      display: contents;
-    }
-
-    .result-body > :not(.result-label) {
-      grid-column: 1 / -1;
-    }
-
-    .result-label {
-      grid-row: 1;
-      grid-column: 2;
-    }
-
-    .result-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      width: auto;
-      height: 28px;
-      padding-inline: var(--sp-2);
-    }
-
-    .result-icon {
-      width: auto;
-      padding: 0 6px 0 0;
-      border-bottom: 0;
-      border-right: 1px solid color-mix(in srgb, var(--mark-fg) 50%, transparent);
-    }
-
-    .result-year {
-      font-size: 0.875rem;
-    }
-
-    .result-title {
-      font-size: 1rem;
-    }
-
     /* Đội ngũ: mỗi người một hàng */
     .people {
       --per-row: 1;
