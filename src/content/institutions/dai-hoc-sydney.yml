@@ -1,0 +1,13 @@
+# Cơ sở trên bản đồ "Cơ sở hợp tác" ở trang chủ. match: tên cơ sở như ghi trong affiliation của thành viên (phần sau
+# dấu phẩy cuối của mỗi đơn vị). Tọa độ là khuôn viên chính (tra ngày 02/12/2026).
+name: Đại học Sydney
+name_en: The University of Sydney
+url: https://www.sydney.edu.au
+city: Sydney
+city_en: Sydney
+country: au
+lat: -33.8886
+lon: 151.1873
+match:
+  - Đại học Sydney
+order: 1

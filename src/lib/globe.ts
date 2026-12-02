@@ -283,3 +283,51 @@ export function buildGlobe(view: GlobeView) {
 
   return { bands: bands.map((b) => b.join('')), islets, graticule: lines.join(''), project, center: c };
 }
+
+export interface DotMapView {
+  /** Vùng vẽ theo kinh/vĩ độ (kinh độ 0–360 như dữ liệu đất liền). */
+  west: number;
+  east: number;
+  south: number;
+  north: number;
+  /** Bề ngang khung vẽ theo đơn vị viewBox; bề cao tự tính theo tỉ lệ vùng. */
+  width: number;
+  /** Khoảng cách giữa các chấm, tính bằng độ vĩ. */
+  step: number;
+}
+
+/** Bản đồ chấm phẳng cho một vùng (dùng ở mục Cơ sở hợp tác trang chủ): phép chiếu kinh vĩ đều, co ngang theo vĩ độ
+ *  giữa vùng để hình dạng ít méo; cùng dữ liệu đất liền và cách lấy chấm với địa cầu hero, luôn có chấm cho các đảo
+ *  nhỏ trong `ISLETS` (gồm Hoàng Sa, Trường Sa). */
+export function buildDotMap(view: DotMapView) {
+  const { west, east, south, north, width, step } = view;
+  const k = Math.cos(((north + south) / 2) * D2R);
+  const scale = width / ((east - west) * k);
+  const height = Math.round((north - south) * scale);
+  const project = (lon: number, lat: number) => ({ x: (lon - west) * k * scale, y: (north - lat) * scale });
+
+  // Lưới chấm đều trên màn hình: bước kinh độ giãn theo k; hàng lẻ lệch nửa bước như địa cầu.
+  const dLon = step / k;
+  const near = step * 0.34;
+  const dots: string[] = [];
+  for (let i = 0, lat = north - step / 2; lat > south; i++, lat -= step) {
+    for (let lon = west + dLon / 2 + ((i % 2) * dLon) / 2; lon < east; lon += dLon) {
+      if (
+        isLand(lon, lat) ||
+        isLand(lon + near / k, lat) ||
+        isLand(lon - near / k, lat) ||
+        isLand(lon, lat + near) ||
+        isLand(lon, lat - near)
+      ) {
+        const p = project(lon, lat);
+        dots.push(`M${r1(p.x)} ${r1(p.y)}h.01`);
+      }
+    }
+  }
+  const islets = ISLETS.filter(([lon, lat]) => lon >= west && lon <= east && lat >= south && lat <= north)
+    .map(([lon, lat]) => project(lon, lat))
+    .map((p) => `M${r1(p.x)} ${r1(p.y)}h.01`)
+    .join('');
+
+  return { width, height, dots: dots.join(''), islets, project };
+}

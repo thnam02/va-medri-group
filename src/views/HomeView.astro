@@ -1,12 +1,13 @@
 ---
 // Trang chủ theo bố cục VinUni-Illinois Smart Health Center, phần nghiên cứu lên trước:
 // hero xanh có địa cầu Việt Nam – Australia → số liệu → giới thiệu (hai đoạn, hai cột) và thẻ hướng nghiên
-// cứu → dự án → công bố và giải thưởng → đội ngũ → Quỹ MEDSEED → tin tức → đơn vị bảo trợ và đồng sáng
-// lập. Nền các mục xen kẽ trắng / xám; dưới 640px thẻ hướng và thẻ dự án thành hàng vuốt ngang.
+// cứu → dự án → công bố và giải thưởng → đội ngũ → cơ sở hợp tác (bản đồ) → Quỹ MEDSEED → tin tức → đơn vị bảo
+// trợ và đồng sáng lập. Nền các mục xen kẽ trắng / xám; dưới 640px thẻ hướng và thẻ dự án thành hàng vuốt ngang.
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AreaCard from '../components/AreaCard.astro';
 import HeroArt from '../components/HeroArt.astro';
+import InstitutionNetwork from '../components/InstitutionNetwork.astro';
 import PartnerGroups from '../components/PartnerGroups.astro';
 import Icon from '../components/Icon.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
@@ -23,6 +24,7 @@ import {
   getAreas,
   getFounders,
   getHighlights,
+  getInstitutionNetwork,
   getLatestNotes,
   getMedseed,
   getPatrons,
@@ -45,7 +47,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const settings = await getSettings();
-const [areas, projects, people, stats, highlights, notes, founders, about, fund] = await Promise.all([
+const [areas, projects, people, stats, highlights, notes, founders, about, fund, network] = await Promise.all([
   // (thứ tự phần tử phải khớp với danh sách bên dưới)
   getAreas(),
   getProjects(),
@@ -56,6 +58,7 @@ const [areas, projects, people, stats, highlights, notes, founders, about, fund]
   getFounders(),
   getAboutPage(),
   getMedseed(lang),
+  getInstitutionNetwork(settings),
 ]);
 
 const labName = loc(settings, 'labName', lang).text;
@@ -378,6 +381,22 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
               {t(lang, 'home.allPeople')}
             </a>
           </div>
+        </div>
+      </section>
+    )
+  }
+
+  {/* Cơ sở hợp tác: bản đồ chấm và danh sách cơ sở theo thành phố (nền trắng, giữa đội ngũ nền xám và Quỹ navy) */}
+  {
+    network.cities.length > 0 && (
+      <section class="section" aria-labelledby="network-title">
+        <div class="wrap">
+          <SectionHead
+            title={t(lang, 'home.networkTitle')}
+            id="network-title"
+            lede={t(lang, 'home.networkLede', { name: labName, n: network.institutions.length })}
+          />
+          <InstitutionNetwork lang={lang} cities={network.cities} />
         </div>
       </section>
     )

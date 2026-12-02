@@ -1,0 +1,13 @@
+# Cơ sở trên bản đồ "Cơ sở hợp tác" ở trang chủ. match: tên cơ sở như ghi trong affiliation của thành viên (phần sau
+# dấu phẩy cuối của mỗi đơn vị). Tọa độ là khuôn viên chính (tra ngày 02/12/2026).
+name: Đại học Quốc gia Australia
+name_en: Australian National University
+url: https://www.anu.edu.au
+city: Canberra
+city_en: Canberra
+country: au
+lat: -35.2777
+lon: 149.1185
+match:
+  - Đại học Quốc gia Australia
+order: 5

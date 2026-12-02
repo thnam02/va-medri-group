@@ -12,7 +12,7 @@ const contentDir = path.join(root, 'src/content');
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LONG_FORM = ['projects', 'notes', 'programs', 'training'];
 const FRONTMATTER_ONLY = ['people', 'partners'];
-const DATA_FILES = ['areas', 'outputs', 'editions', 'events', 'problems', 'opportunities'];
+const DATA_FILES = ['areas', 'outputs', 'editions', 'events', 'problems', 'opportunities', 'institutions'];
 const BASE_BG = '#ffffff';
 const MIN_CONTRAST = 4.5;
 
@@ -197,6 +197,26 @@ if (!(await exists(settingsFile))) {
     if (ratio < MIN_CONTRAST) {
       fail(settingsFile, `màu nhấn ${accent} chỉ đạt ${ratio.toFixed(2)}:1 trên nền trắng, cần ≥ ${MIN_CONTRAST}:1`);
     }
+  }
+}
+
+/* ---------- Cơ sở hợp tác ---------- */
+// Đơn vị của thành viên hiện tại chưa khớp cơ sở nào (phần sau dấu phẩy cuối không có trong `match`): chỉ cảnh báo,
+// không chặn build; cơ sở đó vẫn được đếm ở dải số liệu nhưng chưa có trên bản đồ Cơ sở hợp tác.
+{
+  const site = parse(await readFile(path.join(contentDir, 'settings/site.yml'), 'utf8')) ?? {};
+  const known = new Set([...data.institutions.values()].flatMap(({ value }) => asList(value.match)));
+  const missing = new Map();
+  for (const [id, { value }] of data.people) {
+    if (value.sample || value.hidden) continue;
+    if (!asList(value.roles).some((role) => role?.term === site.currentTerm)) continue;
+    for (const unit of String(value.affiliation ?? '').split(';').map((u) => u.trim()).filter(Boolean)) {
+      const name = unit.split(',').pop().trim();
+      if (!known.has(name)) missing.set(name, [...(missing.get(name) ?? []), id]);
+    }
+  }
+  for (const [name, ids] of missing) {
+    console.warn(`⚠ Cơ sở "${name}" (${ids.join(', ')}) chưa có trong src/content/institutions: thêm file có tọa độ để hiện trên bản đồ.`);
   }
 }
 

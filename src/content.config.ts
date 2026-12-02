@@ -401,6 +401,25 @@ const partners = defineCollection({
     }),
 });
 
+/** Cơ sở nghiên cứu (trường, viện, bệnh viện) nơi thành viên học tập, làm việc: bản đồ "Cơ sở hợp tác" ở trang chủ
+ *  và số "cơ sở nghiên cứu" ở dải số liệu. Thành viên được tính vào cơ sở khi phần sau dấu phẩy cuối của một đơn vị
+ *  trong `affiliation` trùng một tên trong `match`. */
+const institutions = defineCollection({
+  loader: dataFiles('institutions'),
+  schema: z.object({
+    name: z.string(),
+    name_en: z.string().optional(),
+    url: z.url().optional(),
+    city: z.string(),
+    city_en: z.string().optional(),
+    country: z.enum(['vn', 'au']),
+    lat: z.number().min(-90).max(90),
+    lon: z.number().min(-180).max(180),
+    match: z.array(z.string()).min(1),
+    order: z.number().default(0),
+  }),
+});
+
 /** Mục Quỹ MEDSEED: mỗi ngôn ngữ một file (vi.yml, en.yml) cùng cấu trúc. */
 const titled = z.array(z.object({ title: z.string(), text: z.string() })).default([]);
 const medseed = defineCollection({
@@ -614,6 +633,7 @@ export const collections = {
   events,
   problems,
   partners,
+  institutions,
   medseed,
   opportunities,
   opportunitiesPage,

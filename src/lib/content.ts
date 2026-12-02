@@ -291,25 +291,97 @@ export function initials(name: string): string {
   return (first + last).toLocaleUpperCase('vi');
 }
 
+/* ---------- Cơ sở hợp tác (bản đồ trang chủ) ---------- */
+
+/** Tên cơ sở của một đơn vị: phần sau dấu phẩy cuối ("Trường Điện – Điện tử, Đại học Công nghiệp Hà Nội" →
+ *  "Đại học Công nghiệp Hà Nội"). */
+export const institutionOf = (unit: string) => unit.split(',').pop()!.trim();
+
+export interface NetworkInstitution {
+  entry: CollectionEntry<'institutions'>;
+  /** Số thành viên hiện tại có đơn vị thuộc cơ sở này. */
+  members: number;
+}
+export interface NetworkCity {
+  key: string;
+  country: 'vn' | 'au';
+  /** Tên thành phố lấy từ cơ sở đầu tiên của thành phố (city, city_en). */
+  source: CollectionEntry<'institutions'>['data'];
+  /** Vị trí ghim: trung bình tọa độ các cơ sở trong thành phố. */
+  lat: number;
+  lon: number;
+  institutions: NetworkInstitution[];
+}
+
+/**
+ * Cơ sở có thành viên hiện tại (không tính người tạm ẩn, hồ sơ mẫu, cựu thành viên), kèm số người, gom theo thành
+ * phố: Việt Nam trước, rồi thành phố nhiều cơ sở trước. `unmatched` là tên cơ sở trong `affiliation` chưa có trong
+ * collection institutions (vẫn được tính vào số "cơ sở nghiên cứu").
+ */
+export async function getInstitutionNetwork(settings: Settings) {
+  const [entries, people] = await Promise.all([getCollection('institutions'), getPeople()]);
+  const byName = new Map(entries.flatMap((entry) => entry.data.match.map((name) => [name, entry] as const)));
+  const members = new Map<string, Set<string>>();
+  const unmatched = new Set<string>();
+  for (const person of people.filter((p) => isCurrent(p, settings.currentTerm))) {
+    for (const unit of (person.data.affiliation ?? '').split(';').map((u) => u.trim()).filter(Boolean)) {
+      const name = institutionOf(unit);
+      const entry = byName.get(name);
+      if (!entry) {
+        unmatched.add(name);
+        continue;
+      }
+      if (!members.has(entry.id)) members.set(entry.id, new Set());
+      members.get(entry.id)!.add(person.id);
+    }
+  }
+  const institutions: NetworkInstitution[] = entries
+    .filter((entry) => members.has(entry.id))
+    .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'vi'))
+    .map((entry) => ({ entry, members: members.get(entry.id)!.size }));
+  const cities = new Map<string, NetworkCity>();
+  for (const item of institutions) {
+    const { country, city } = item.entry.data;
+    const key = `${country}:${city}`;
+    if (!cities.has(key)) cities.set(key, { key, country, source: item.entry.data, lat: 0, lon: 0, institutions: [] });
+    cities.get(key)!.institutions.push(item);
+  }
+  for (const city of cities.values()) {
+    city.lat = city.institutions.reduce((sum, i) => sum + i.entry.data.lat, 0) / city.institutions.length;
+    city.lon = city.institutions.reduce((sum, i) => sum + i.entry.data.lon, 0) / city.institutions.length;
+  }
+  const COUNTRY_ORDER = { vn: 0, au: 1 };
+  return {
+    institutions,
+    cities: [...cities.values()].sort(
+      (a, b) =>
+        COUNTRY_ORDER[a.country] - COUNTRY_ORDER[b.country] ||
+        b.institutions.length - a.institutions.length ||
+        a.source.city.localeCompare(b.source.city, 'vi'),
+    ),
+    unmatched: [...unmatched],
+  };
+}
+
 /* ---------- Số liệu trang chủ (tự đếm, không gõ tay) ---------- */
 
 export async function getStats(settings: Settings): Promise<{ key: UIKey; value: number }[]> {
-  const [projects, people, outputs] = await Promise.all([
+  const [projects, people, outputs, network] = await Promise.all([
     getCollection('projects'),
     getPeople(),
     getCollection('outputs'),
+    getInstitutionNetwork(settings),
   ]);
   const current = people.filter((person) => isCurrent(person, settings.currentTerm));
-  // Số cơ sở (viện, trường, bệnh viện) của thành viên: một người ghi nhiều đơn vị cách nhau bằng dấu ";".
-  const institutions = new Set(
-    current.flatMap((person) => (person.data.affiliation ?? '').split(';').map((unit) => unit.trim())).filter(Boolean),
-  );
+  // Số cơ sở (viện, trường, bệnh viện) của thành viên: các cơ sở trên bản đồ Cơ sở hợp tác, cộng tên cơ sở chưa khai
+  // tọa độ, để con số khớp với bản đồ.
+  const institutionCount = network.institutions.length + network.unmatched.length;
   const count = (type: string) => outputs.filter((output) => output.data.type === type).length;
 
   const stats: { key: UIKey; value: number }[] = [
     { key: 'stats.projects', value: projects.length },
     { key: 'stats.people', value: current.length },
-    { key: 'stats.universities', value: institutions.size },
+    { key: 'stats.universities', value: institutionCount },
     { key: 'stats.papers', value: count('paper') },
     { key: 'stats.awards', value: count('award') },
   ];

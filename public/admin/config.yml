@@ -611,6 +611,40 @@ collections:
             display_fields: [name]
             required: false
 
+  # ---------------------------------------------------------------- Cơ sở hợp tác
+  - name: institutions
+    label: Cơ sở hợp tác
+    label_singular: Cơ sở
+    description: Trường, viện, bệnh viện nơi thành viên học tập, làm việc; hiện trên bản đồ Cơ sở hợp tác ở trang chủ khi có thành viên hiện tại thuộc cơ sở.
+    folder: src/content/institutions
+    extension: yml
+    format: yaml
+    create: true
+    identifier_field: name
+    summary: '{{name}} ({{city}})'
+    editor:
+      preview: false
+    fields:
+      - { name: name, label: Tên, widget: string }
+      - { name: name_en, label: Tên (EN), widget: string, required: false }
+      - { name: url, label: Trang web, widget: string, required: false }
+      - { name: city, label: Thành phố, widget: string }
+      - { name: city_en, label: Thành phố (EN), widget: string, required: false }
+      - name: country
+        label: Nước
+        widget: select
+        options:
+          - { label: Việt Nam, value: vn }
+          - { label: Australia, value: au }
+      - { name: lat, label: Vĩ độ, widget: number, value_type: float, hint: 'Ví dụ 21.0027 (bắc dương, nam âm).' }
+      - { name: lon, label: Kinh độ, widget: number, value_type: float, hint: 'Ví dụ 105.8296.' }
+      - name: match
+        label: Tên trong đơn vị thành viên
+        widget: list
+        hint: 'Tên cơ sở đúng như ghi ở trường Đơn vị của thành viên (phần sau dấu phẩy cuối), ví dụ "Đại học Công nghiệp Hà Nội".'
+        field: { name: item, label: Tên, widget: string }
+      - { name: order, label: Thứ tự trong thành phố, widget: number, default: 0, required: false }
+
   # ---------------------------------------------------------------- Đối tác
   - name: partners
     label: Đối tác và đơn vị sáng lập
