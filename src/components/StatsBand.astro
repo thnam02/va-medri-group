@@ -1,6 +1,7 @@
 ---
 // Dải số liệu (trang chủ, trang Giới thiệu): nền xám nhạt tràn hết bề ngang, mỗi ô một số lớn màu
-// xanh đậm, vạch đỏ thẫm và nhãn in hoa. Khi cuộn tới, các ô hiện dần và số đếm từ 0 lên.
+// xanh đậm, vạch đỏ thẫm và nhãn in hoa. Số luôn in giá trị thật, không đếm từ 0 lên (người xem từng
+// thấy số 0 khi ảnh chụp hay trình duyệt chưa chạy xong hiệu ứng).
 // Số liệu tự đếm từ nội dung (getStats() trong src/lib/content.ts).
 import type { Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
@@ -24,13 +25,11 @@ const { stats, lang, title, id = 'stats-title' } = Astro.props;
           {title}
         </h2>
         <dl class="stats" style={`--n: ${stats.length}`}>
-          {stats.map((stat, i) => (
-            <div class="stat" style={`--i: ${i}`}>
+          {stats.map((stat) => (
+            <div class="stat">
               <dt>{t(lang, stat.key)}</dt>
               <dd>
-                <span class="stat-num" data-count={stat.value}>
-                  {stat.value}
-                </span>
+                <span class="stat-num">{stat.value}</span>
               </dd>
             </div>
           ))}
@@ -75,7 +74,7 @@ const { stats, lang, title, id = 'stats-title' } = Astro.props;
     transition: color 0.2s var(--ease);
   }
 
-  /* Vạch đỏ nhỏ dưới số: mọc ra khi dải số liệu hiện, dài thêm khi rê chuột */
+  /* Vạch đỏ nhỏ dưới số, dài thêm khi rê chuột */
   .stat dd::after {
     content: '';
     display: block;
@@ -92,33 +91,6 @@ const { stats, lang, title, id = 'stats-title' } = Astro.props;
 
   .stat:hover dd::after {
     width: 48px;
-  }
-
-  /* Hiệu ứng khi cuộn tới (script bên dưới bật lớp is-armed / is-in; không có JS hoặc
-     người xem tắt chuyển động thì giữ nguyên trạng thái tĩnh ở trên). */
-  .stats-band.is-armed .stat {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  .stats-band.is-armed .stat dd::after {
-    transform: scaleX(0);
-  }
-
-  .stats-band.is-in .stat {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 0.6s var(--ease),
-      transform 0.6s var(--ease);
-    transition-delay: calc(var(--i, 0) * 120ms);
-  }
-
-  .stats-band.is-in .stat dd::after {
-    transform: none;
-    transition:
-      transform 0.7s var(--ease) calc(var(--i, 0) * 120ms + 0.5s),
-      width 0.25s var(--ease);
   }
 
   .stat dt {
@@ -152,40 +124,3 @@ const { stats, lang, title, id = 'stats-title' } = Astro.props;
     }
   }
 </style>
-
-<script>
-  // Dải số liệu: khi cuộn tới, các ô hiện dần và số đếm từ 0 lên giá trị thật.
-  // HTML luôn chứa số thật (cho máy tìm kiếm, trình đọc màn hình, khi không có JS).
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const band of document.querySelectorAll<HTMLElement>('.stats-band')) {
-    if (reduce || !('IntersectionObserver' in window)) break;
-    const nums = [...band.querySelectorAll<HTMLElement>('[data-count]')];
-    band.classList.add('is-armed');
-    for (const el of nums) el.textContent = '0';
-
-    const count = (el: HTMLElement, delay: number) => {
-      const target = Number(el.dataset.count);
-      if (!Number.isFinite(target)) return;
-      const duration = 1400;
-      let start: number | undefined;
-      const tick = (now: number) => {
-        start ??= now + delay;
-        const p = Math.min(1, Math.max(0, (now - start) / duration));
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        io.disconnect();
-        band.classList.add('is-in');
-        nums.forEach((el, i) => count(el, i * 120 + 150));
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(band);
-  }
-</script>

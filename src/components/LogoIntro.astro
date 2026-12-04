@@ -1,0 +1,99 @@
+---
+// Hiệu ứng mở đầu "Hội tụ", chạy ngay trên logo ở menu của trang chủ, chỉ lần đầu mở web trong mỗi phiên
+// (sessionStorage `vamri-intro`): cánh dọc đỏ thẫm (Việt Nam) mọc lên, cánh ngang cam (Australia) mọc ra, lõi
+// navy bật lên ở chỗ giao nhau kèm một vòng sóng, rồi tên nhóm hiện bên cạnh. Khoảng 1 giây và không che gì:
+// nội dung trang hiện ngay từ khung hình đầu tiên.
+// Script nhỏ trong <head> của BaseLayout (prop `intro`) thêm lớp `intro` cho <html> trước khi trang được vẽ:
+// bỏ qua khi người xem tắt chuyển động, khi mở trang có #neo, hoặc đã xem trong phiên này. Không có JavaScript
+// thì logo đứng yên như mọi lần khác.
+---
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    html.intro .site-header .logo {
+      position: relative;
+    }
+
+    html.intro .site-header .logo .vm path {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    html.intro .site-header .logo .vm .vn {
+      animation: logo-grow-y 0.42s cubic-bezier(0.65, 0, 0.35, 1) 0.05s both;
+    }
+
+    html.intro .site-header .logo .vm .au {
+      animation: logo-grow-x 0.42s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+    }
+
+    html.intro .site-header .logo .vm .core {
+      animation: logo-pop 0.36s cubic-bezier(0.3, 1.6, 0.5, 1) 0.48s both;
+    }
+
+    /* Vòng sóng lan ra quanh ký hiệu khi lõi hiện (ký hiệu 46px, 34px trên điện thoại) */
+    html.intro .site-header .logo::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 46px;
+      height: 46px;
+      margin-top: -23px;
+      border: 1.5px solid var(--c-brand-core);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      animation: logo-ring 0.8s ease-out 0.52s;
+    }
+
+    html.intro .site-header .logo .text {
+      animation: logo-text 0.45s var(--ease) 0.25s backwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (max-width: 479px) {
+    html.intro .site-header .logo::before {
+      width: 34px;
+      height: 34px;
+      margin-top: -17px;
+    }
+  }
+
+  @keyframes logo-grow-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes logo-grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes logo-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  @keyframes logo-ring {
+    from {
+      opacity: 0.55;
+      transform: scale(0.7);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+  }
+
+  @keyframes logo-text {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+  }
+</style>

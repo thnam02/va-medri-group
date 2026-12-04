@@ -118,6 +118,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
               alt={coverAlt}
               widths={[640, 1280]}
               sizes="(min-width: 1024px) 760px, 100vw"
+              priority
             />
             <span class="sr-only">{t(lang, 'project.fullImage')}</span>
           </a>

@@ -646,47 +646,45 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     transform: translateX(3px);
   }
 
-  /* Chuỗi hiệu ứng "Cầu nối" khi mở trang: vạch màu kéo ra, hai dòng khẩu hiệu lần lượt trồi lên, rồi đoạn
-     giới thiệu và hai nút; địa cầu chạy cùng lúc (HeroArt). Độ trễ chung --hero-delay bằng 0, hoặc 1,45s khi
-     màn mở đầu IntroSplash chạy trước. Chỉ giữ khung đầu (backwards) vì khung cuối là trạng thái tĩnh. */
+  /* Chuỗi hiệu ứng "Cầu nối" khi mở trang: vạch màu kéo ra, hai dòng khẩu hiệu, đoạn giới thiệu và hai nút
+     trồi nhẹ lên; địa cầu chạy cùng lúc (HeroArt). Chỉ dịch chuyển, không làm mờ: chữ hiện rõ ngay từ khung
+     hình đầu tiên. Chỉ giữ khung đầu (backwards) vì khung cuối là trạng thái tĩnh. */
   @media (prefers-reduced-motion: no-preference) {
     .hero-kicker {
-      animation: hero-in-x 0.6s var(--ease) calc(var(--hero-delay, 0s) + 0.1s) backwards;
+      animation: hero-in-x 0.5s var(--ease) backwards;
     }
 
     .hero-kicker::before {
       transform-origin: left;
-      animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--hero-delay, 0s) + 0.1s) backwards;
+      animation: hero-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s backwards;
     }
 
     .hero-line {
-      animation: hero-up 0.8s var(--ease) calc(var(--hero-delay, 0s) + 0.22s + var(--n, 0) * 0.14s) backwards;
+      animation: hero-up 0.7s var(--ease) calc(0.05s + var(--n, 0) * 0.08s) backwards;
     }
 
     .hero-lede {
-      animation: hero-up 0.7s var(--ease) calc(var(--hero-delay, 0s) + 0.5s) backwards;
+      animation: hero-up 0.7s var(--ease) 0.16s backwards;
     }
 
     .ctas > a {
-      animation: hero-up 0.6s var(--ease) calc(var(--hero-delay, 0s) + 0.66s) backwards;
+      animation: hero-up 0.6s var(--ease) 0.24s backwards;
     }
 
     .ctas > a + a {
-      animation-delay: calc(var(--hero-delay, 0s) + 0.74s);
+      animation-delay: 0.3s;
     }
   }
 
   @keyframes hero-up {
     from {
-      opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(14px);
     }
   }
 
   @keyframes hero-in-x {
     from {
-      opacity: 0;
-      transform: translateX(-10px);
+      transform: translateX(-8px);
     }
   }
 

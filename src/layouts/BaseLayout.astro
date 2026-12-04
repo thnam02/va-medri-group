@@ -4,7 +4,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import IntroSplash from '../components/IntroSplash.astro';
+import LogoIntro from '../components/LogoIntro.astro';
 import { withBase, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getSettings, loc } from '../lib/content';
@@ -25,7 +25,7 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Tắt dải "Bản dựng thử" cho trang đã có nội dung thật. */
   sampleBanner?: boolean;
-  /** Màn mở đầu "Hội tụ" (chỉ trang chủ): chạy lần đầu mở web trong mỗi phiên, xem IntroSplash.astro. */
+  /** Hiệu ứng mở đầu "Hội tụ" trên logo ở menu (chỉ trang chủ, lần đầu mở web trong mỗi phiên), xem LogoIntro.astro. */
   intro?: boolean;
 }
 
@@ -91,7 +91,7 @@ const enUrl = lang === 'en' ? canonical : alternateUrl;
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
     {
-      /* Quyết định chạy màn mở đầu trước khi trang được vẽ (tránh nháy): bỏ qua khi tắt chuyển động,
+      /* Quyết định chạy hiệu ứng mở đầu trước khi trang được vẽ (tránh nháy): bỏ qua khi tắt chuyển động,
          khi mở trang có #neo, hoặc đã xem trong phiên này */
       intro && (
         <script is:inline>
@@ -110,7 +110,7 @@ const enUrl = lang === 'en' ? canonical : alternateUrl;
     }
   </head>
   <body>
-    {intro && <IntroSplash lang={lang} />}
+    {intro && <LogoIntro />}
     <a class="skip-link" href="#main">{t(lang, 'skip')}</a>
     {settings.sampleContent && sampleBanner && <p class="sample-banner">{t(lang, 'sample.banner')}</p>}
     <Header lang={lang} labName={labName} tagline={tagline} alternate={alternate} />

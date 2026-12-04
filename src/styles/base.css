@@ -66,6 +66,16 @@ a:hover {
   outline-offset: 3px;
 }
 
+/* Vòng focus lấy màu chữ, nên nút chữ trắng trên nền xanh (đặt trên nền sáng) và nút chữ xanh trên nền trắng
+   (đặt trên nền xanh, navy) cần màu riêng để vòng không lẫn vào nền xung quanh. */
+.btn--primary:focus-visible {
+  outline-color: var(--c-primary);
+}
+
+.btn--light:focus-visible {
+  outline-color: var(--c-on-hero);
+}
+
 .wrap {
   width: 100%;
   max-width: calc(var(--container) + 2 * var(--gutter));

@@ -57,7 +57,7 @@ const caption = own.coverCaption
     {
       data.cover && (
         <figure class="cover">
-          <Image src={data.cover} alt={coverAlt} widths={[480, 820]} sizes="(min-width: 760px) 680px, 100vw" />
+          <Image src={data.cover} alt={coverAlt} widths={[480, 820]} sizes="(min-width: 760px) 680px, 100vw" priority />
           {caption && <figcaption lang={differs(caption.lang)}>{caption.text}</figcaption>}
         </figure>
       )

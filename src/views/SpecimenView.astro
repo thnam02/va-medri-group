@@ -1,0 +1,748 @@
+---
+// Trang mẫu chữ (đợt 1 của kế hoạch đại tu): ba bộ chữ mới và Montserrat hiện tại, mỗi bộ trình bày cùng một
+// khối nội dung thật của web theo thang chữ dự kiến (tiêu đề lớn căn trái, nhãn nhỏ bằng chữ đơn cách, thân bài
+// 17px). Trang nội bộ: noindex, không có trên menu, không vào sitemap (HIDDEN trong astro.config.mjs). Font mẫu
+// chỉ tải ở trang này. Chọn xong bộ chữ thì đợt 3 áp dụng cho cả web và gỡ các gói font không dùng.
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-sans-3';
+import '@fontsource-variable/source-code-pro';
+import { readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n/ui';
+import {
+  cardAffiliation,
+  getAboutPage,
+  getAreas,
+  getOutputs,
+  getPeople,
+  getSettings,
+  getStats,
+  loc,
+  paragraphs,
+  STATUS_ICONS,
+} from '../lib/content';
+
+const lang = 'vi' as const;
+const settings = await getSettings();
+const [about, areas, outputs, people, stats] = await Promise.all([
+  getAboutPage(),
+  getAreas(),
+  getOutputs(),
+  getPeople(),
+  getStats(settings),
+]);
+
+const eyebrow = settings.heroEyebrow;
+const titleVi = settings.heroTitle.split('\n');
+const titleEn = (settings.heroTitle_en ?? '').split('\n').filter(Boolean);
+/** Câu đầu của đoạn giới thiệu trên hero. */
+const lede = settings.heroLede.split(/(?<=\.)\s+/)[0];
+const aboutParas = paragraphs(about.intro).slice(0, 2);
+const area = areas[0];
+const papers = outputs.filter((o) => o.data.type === 'paper').slice(0, 2);
+const mentors = people
+  .filter((p) => p.data.supervisorCard)
+  .sort((a, b) => a.data.supervisorCard!.order - b.data.supervisorCard!.order)
+  .slice(0, 2)
+  .map((p) => ({
+    name: p.data.supervisorCard!.name,
+    position: loc(p.data, 'position', lang).text.split('\n')[0] ?? '',
+    unit: cardAffiliation(p, lang).text,
+  }));
+const sentence = (text: string) => text.charAt(0) + text.slice(1).toLocaleLowerCase('vi');
+const sectionTitle = sentence(t(lang, 'projects.title'));
+const statItems = stats.map((s) => `${s.value} ${t(lang, s.key)}`);
+
+/** Dung lượng các file chữ (KB) khớp mẫu tên, trong thư mục files của gói Fontsource. */
+function kb(...groups: [string, RegExp][]): number {
+  let bytes = 0;
+  for (const [pkg, pattern] of groups) {
+    const dir = join(process.cwd(), 'node_modules', pkg, 'files');
+    for (const file of readdirSync(dir)) {
+      if (file.endsWith('.woff2') && pattern.test(file)) bytes += statSync(join(dir, file)).size;
+    }
+  }
+  return Math.round(bytes / 1024);
+}
+
+/** Hai con số cho mỗi bộ: nạp như trang này (Fontsource kéo theo cả phần Latin mở rộng, vì dải ký tự của phần
+ *  đó trùng một số chữ tiếng Việt như ă, đ, ơ, ư) và chỉ nạp phần Latin và tiếng Việt như dự kiến ở đợt 3. */
+const SUBSETS_ALL = '(latin|latin-ext|vietnamese)';
+const SUBSETS_VI = '(latin|vietnamese)';
+const weightOf = (files: (subsets: string) => [string, RegExp][]) => ({
+  all: kb(...files(SUBSETS_ALL)),
+  vi: kb(...files(SUBSETS_VI)),
+});
+
+const SYSTEMS = [
+  {
+    id: 'a',
+    name: 'Bộ A',
+    faces: 'Newsreader · Inter · JetBrains Mono',
+    note: 'Tiêu đề là chữ có chân, nét thanh (có bản riêng cho cỡ lớn); thân bài là chữ không chân; chữ đơn cách cho ngày, nơi công bố và nhãn. Cảm giác học thuật, trang trọng, gần Arc Institute và WEHI.',
+    leading: 1.23,
+    weight: weightOf((sub) => [
+      ['@fontsource-variable/newsreader', new RegExp(`^newsreader-${sub}-opsz-normal`)],
+      ['@fontsource-variable/inter', new RegExp(`^inter-${sub}-wght-normal`)],
+      ['@fontsource-variable/jetbrains-mono', new RegExp(`^jetbrains-mono-${sub}-wght-normal`)],
+    ]),
+  },
+  {
+    id: 'b',
+    name: 'Bộ B',
+    faces: 'Be Vietnam Pro · IBM Plex Mono',
+    note: 'Một họ chữ không chân làm riêng cho tiếng Việt, dùng cho cả tiêu đề và thân bài; chữ đơn cách IBM Plex Mono cho nhãn. Hiện đại, gọn, gần với web hiện nay và với Stanford HAI, Mila. Chữ tĩnh: mỗi độ đậm thêm vào (ví dụ chữ đậm 700) là thêm khoảng 34 KB.',
+    leading: 1.37,
+    weight: weightOf((sub) => [
+      ['@fontsource/be-vietnam-pro', new RegExp(`^be-vietnam-pro-${sub}-(400|600)-normal`)],
+      ['@fontsource/ibm-plex-mono', new RegExp(`^ibm-plex-mono-${sub}-(400|500)-normal`)],
+    ]),
+  },
+  {
+    id: 'c',
+    name: 'Bộ C',
+    faces: 'Source Serif 4 · Source Sans 3 · Source Code Pro',
+    note: 'Ba nhánh của cùng một đại gia đình chữ Source (Adobe): tiêu đề có chân (có bản riêng cho cỡ lớn), thân bài không chân, chữ đơn cách cùng dáng. Đồng bộ, dễ đọc ở cỡ nhỏ, ít cá tính hơn bộ A.',
+    leading: 1.21,
+    weight: weightOf((sub) => [
+      ['@fontsource-variable/source-serif-4', new RegExp(`^source-serif-4-${sub}-opsz-normal`)],
+      ['@fontsource-variable/source-sans-3', new RegExp(`^source-sans-3-${sub}-wght-normal`)],
+      ['@fontsource-variable/source-code-pro', new RegExp(`^source-code-pro-${sub}-wght-normal`)],
+    ]),
+  },
+  {
+    id: 'now',
+    name: 'Hiện nay',
+    faces: 'Montserrat',
+    note: 'Để đối chiếu: một họ chữ cho mọi thứ, tiêu đề đậm, không có chữ đơn cách.',
+    leading: 1.16,
+    weight: weightOf((sub) => [['@fontsource-variable/montserrat', new RegExp(`^montserrat-${sub}-wght-normal`)]]),
+  },
+] as const;
+
+/** Thử dấu chồng: dòng trên nhiều chữ có đuôi dưới (g, p, q, y), dòng dưới là chữ hoa có hai dấu. Giãn dòng
+ *  tối thiểu ghi ở mỗi bộ đo bằng fontTools: đỉnh chữ hoa hai dấu cao nhất trừ đáy đuôi chữ thấp nhất. */
+const STRESS = ['quy trình ghép gan, giấy y học', 'ỨNG DỤNG · ỔN ĐỊNH · ẪU ẬP ỮỠ'];
+---
+
+<BaseLayout
+  lang={lang}
+  title="Mẫu chữ cho đợt đại tu"
+  description="Trang nội bộ so sánh các bộ chữ cho giao diện mới của web VA-MedRI Group."
+  noindex
+  sampleBanner={false}
+>
+  <div class="wrap intro">
+    <p class="kicker">Trang nội bộ · đợt 1 của kế hoạch đại tu</p>
+    <h1>Mẫu chữ cho đợt đại tu</h1>
+    <p class="intro-lede">
+      Mỗi bộ chữ dưới đây trình bày cùng một khối nội dung thật của web theo thang chữ mới: tiêu đề lớn căn trái,
+      nhãn nhỏ bằng chữ đơn cách, thân bài 16–17px. Các trang khác chưa đổi. Bạn chọn bộ nào thì báo trong cuộc trò
+      chuyện; đợt 3 sẽ áp dụng bộ đó cho cả web.
+    </p>
+    <p class="intro-note">
+      Trang này nạp chữ qua gói Fontsource nên mỗi bộ, kể cả Montserrat, tải thêm phần Latin mở rộng (dải ký tự của
+      phần đó trùng một số chữ tiếng Việt như ă, đ, ơ, ư). Khi áp dụng, chỉ cần nạp phần Latin và tiếng Việt, nên mỗi
+      bộ nhẹ hơn con số đầu.
+    </p>
+    <nav class="jump" aria-label="Các bộ chữ">
+      {
+        SYSTEMS.map((s) => (
+          <a href={`#bo-${s.id}`}>
+            <span class="jump-name">{s.name}</span>
+            <span class="jump-faces">{s.faces}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  {
+    SYSTEMS.map((s) => (
+      <section
+        class:list={['sys', `sys--${s.id}`]}
+        id={`bo-${s.id}`}
+        aria-labelledby={`bo-${s.id}-title`}
+        style={`--lh-display: ${s.leading}`}
+      >
+        <div class="wrap">
+          <header class="sys-head">
+            <h2 id={`bo-${s.id}-title`}>
+              {s.name} <span class="sys-faces">{s.faces}</span>
+            </h2>
+            <p class="sys-note">{s.note}</p>
+            <p class="sys-weight">
+              Chữ tải về mỗi trang: khoảng {s.weight.all} KB nếu nạp như trang này, khoảng {s.weight.vi} KB nếu chỉ
+              nạp phần Latin và tiếng Việt (dự kiến ở đợt 3). Tiêu đề cần giãn dòng tối thiểu{' '}
+              {s.leading.toLocaleString('vi')} để dấu chồng không chạm dòng trên.
+            </p>
+          </header>
+
+          <div class="frame">
+            <div class="hero">
+              <p class="eyebrow" lang="en">{eyebrow}</p>
+              <p class="display">
+                {titleVi.map((line) => (
+                  <span class="line">{line}</span>
+                ))}
+              </p>
+              <p class="lede">{lede}</p>
+              <div class="actions" aria-hidden="true">
+                <span class="sample-btn">
+                  {t(lang, 'home.ctaProjects')} <Icon name="arrow-right" size={18} />
+                </span>
+                <span class="sample-btn sample-btn--ghost">{t(lang, 'home.ctaJoin')}</span>
+              </div>
+            </div>
+
+            <div class="sec-head">
+              <div>
+                <p class="eyebrow">01 · {t(lang, 'nav.projects')}</p>
+                <p class="h2">{sectionTitle}</p>
+              </div>
+              <p class="sec-lede">{t(lang, 'projects.lede')}</p>
+            </div>
+
+            <div class="cols">
+              <div class="prose">
+                {aboutParas.map((para) => (
+                  <p>{para}</p>
+                ))}
+              </div>
+
+              <div class="stack">
+                {area && (
+                  <div class="area">
+                    <p class="title">{area.data.name}</p>
+                    <p class="meta" lang="en">
+                      {area.data.name_en}
+                    </p>
+                    <p class="small">{area.data.summary}</p>
+                  </div>
+                )}
+
+                <ol class="rows" role="list">
+                  {papers.map((paper) => (
+                    <li>
+                      <p class="meta">
+                        {paper.data.date.getFullYear()} · {paper.data.venue}
+                      </p>
+                      <p class="row-title" lang="en">
+                        {paper.data.title}
+                      </p>
+                      {paper.data.authors && <p class="small muted">{paper.data.authors}</p>}
+                      {paper.data.doi && <p class="chip">DOI {paper.data.doi}</p>}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            <ul class="people" role="list">
+              {mentors.map((m) => (
+                <li>
+                  <p class="meta-label">{t(lang, 'people.group.mentor')}</p>
+                  <p class="title">{m.name}</p>
+                  {m.position && <p class="small">{m.position}</p>}
+                  <p class="small muted">{m.unit}</p>
+                </li>
+              ))}
+            </ul>
+
+            <div class="bits">
+              <p class="chips">
+                <span class="status">
+                  <Icon name={STATUS_ICONS.active} size={16} /> {t(lang, 'status.active')}
+                </span>
+                <span class="status status--done">
+                  <Icon name={STATUS_ICONS.completed} size={16} /> {t(lang, 'status.completed')}
+                </span>
+                <span class="meta">15.11.2026</span>
+              </p>
+              <p class="numbers">
+                {statItems.map((item, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <span class="nowrap">{item}</span>
+                  </>
+                ))}
+              </p>
+            </div>
+
+            <p class="stress">
+              {STRESS.map((line) => (
+                <span class="line">{line}</span>
+              ))}
+            </p>
+            {titleEn.length > 0 && (
+              <p class="stress stress--en" lang="en">
+                {titleEn.join(' ')}
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="compare" aria-labelledby="so-sanh-title">
+    <div class="wrap">
+      <h2 id="so-sanh-title">So sánh nhanh</h2>
+      <ul class="compare-list" role="list">
+        {
+          SYSTEMS.map((s) => (
+            <li class={`sys--${s.id}`} style={`--lh-display: ${s.leading}`}>
+              <p class="meta-label">{s.name}</p>
+              <p class="h2">{titleVi[0]}</p>
+              <p class="small">{lede}</p>
+              {papers[0] && (
+                <p class="meta">
+                  {papers[0].data.date.getFullYear()} · {papers[0].data.venue} · DOI {papers[0].data.doi}
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- Phần đầu trang (giao diện hiện tại) ---------- */
+  .intro {
+    padding-block: var(--sp-8) var(--sp-7);
+  }
+
+  .kicker {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-h1);
+    color: var(--c-ink);
+  }
+
+  .intro-lede,
+  .intro-note {
+    max-width: 68ch;
+    margin-top: var(--sp-4);
+    font-size: var(--fs-lead);
+  }
+
+  .intro-note {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
+  }
+
+  .jump {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-3);
+    margin-top: var(--sp-6);
+  }
+
+  .jump a {
+    display: grid;
+    gap: 2px;
+    min-height: 44px;
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--c-line-strong);
+    text-decoration: none;
+  }
+
+  .jump a:hover {
+    border-color: var(--c-primary);
+  }
+
+  .jump-name {
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  .jump-faces {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
+  }
+
+  /* ---------- Mỗi bộ chữ ---------- */
+  .sys--a {
+    --f-display: 'Newsreader Variable', Georgia, serif;
+    --f-text: 'Inter Variable', system-ui, sans-serif;
+    --f-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+    --w-display: 420;
+    --w-title: 500;
+    --track-display: -0.012em;
+  }
+
+  .sys--b {
+    --f-display: 'Be Vietnam Pro', system-ui, sans-serif;
+    --f-text: 'Be Vietnam Pro', system-ui, sans-serif;
+    --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --w-display: 600;
+    --w-title: 600;
+    --track-display: -0.025em;
+  }
+
+  .sys--c {
+    --f-display: 'Source Serif 4 Variable', Georgia, serif;
+    --f-text: 'Source Sans 3 Variable', system-ui, sans-serif;
+    --f-mono: 'Source Code Pro Variable', ui-monospace, monospace;
+    --w-display: 520;
+    --w-title: 600;
+    --track-display: -0.01em;
+  }
+
+  .sys--now {
+    --f-display: 'Montserrat Variable', system-ui, sans-serif;
+    --f-text: 'Montserrat Variable', system-ui, sans-serif;
+    --f-mono: 'Montserrat Variable', system-ui, sans-serif;
+    --w-display: 700;
+    --w-title: 600;
+    --track-display: -0.015em;
+  }
+
+  .sys {
+    padding-block: var(--sp-8);
+    border-top: 1px solid var(--c-line);
+    font-family: var(--f-text);
+  }
+
+  .sys:nth-of-type(even) {
+    background: var(--c-paper-2);
+  }
+
+  .sys-head {
+    display: grid;
+    gap: var(--sp-2);
+    max-width: 72ch;
+    margin-bottom: var(--sp-7);
+    font-family: var(--font-body);
+  }
+
+  .sys-head h2 {
+    font-size: var(--fs-h2);
+    color: var(--c-ink);
+  }
+
+  .sys-faces {
+    font-weight: 500;
+    color: var(--c-text-3);
+  }
+
+  .sys-note {
+    font-size: var(--fs-body);
+  }
+
+  .sys-weight {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
+  }
+
+  .frame {
+    display: grid;
+    gap: clamp(48px, 6vw, 80px);
+    padding: clamp(24px, 5vw, 64px);
+    background: var(--c-paper);
+    box-shadow: 0 0 0 1px var(--c-line);
+    color: var(--c-text-2);
+  }
+
+  /* ---------- Thang chữ dự kiến ---------- */
+  .eyebrow,
+  .meta,
+  .meta-label,
+  .chip,
+  .status {
+    font-family: var(--f-mono);
+  }
+
+  .eyebrow,
+  .meta-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .display {
+    margin-top: var(--sp-4);
+    font-family: var(--f-display);
+    font-size: clamp(2.375rem, 1.2rem + 4.2vw, 4.25rem);
+    font-weight: var(--w-display);
+    line-height: var(--lh-display, 1.2);
+    letter-spacing: var(--track-display);
+    color: var(--c-ink);
+  }
+
+  .line {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .lede {
+    max-width: 38em;
+    margin-top: var(--sp-5);
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+    line-height: 1.55;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-6);
+  }
+
+  .sample-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: 46px;
+    padding: 10px 26px;
+    background: var(--c-primary);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .sample-btn--ghost {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--c-primary);
+    color: var(--c-primary);
+  }
+
+  .sec-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--sp-6);
+    align-items: end;
+    padding-top: var(--sp-6);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .h2 {
+    margin-top: var(--sp-2);
+    font-family: var(--f-display);
+    font-size: clamp(1.625rem, 1.05rem + 1.9vw, 2.5rem);
+    font-weight: var(--w-display);
+    line-height: var(--lh-display, 1.2);
+    text-wrap: balance;
+    letter-spacing: var(--track-display);
+    color: var(--c-ink);
+  }
+
+  .sec-lede {
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    line-height: 1.6;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(32px, 5vw, 72px);
+  }
+
+  .prose {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+    max-width: 68ch;
+    text-wrap: pretty;
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+    line-height: 1.7;
+  }
+
+  .stack {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-6);
+  }
+
+  .title,
+  .row-title {
+    text-wrap: balance;
+    font-family: var(--f-display);
+    font-size: clamp(1.1875rem, 0.95rem + 0.6vw, 1.5rem);
+    font-weight: var(--w-title);
+    line-height: 1.3;
+    color: var(--c-ink);
+  }
+
+  .row-title {
+    font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem);
+  }
+
+  .meta {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--c-text-3);
+  }
+
+  .small {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .muted {
+    color: var(--c-text-3);
+  }
+
+  .area {
+    display: grid;
+    gap: var(--sp-2);
+    padding-left: var(--sp-4);
+    border-left: 3px solid var(--accent);
+  }
+
+  .rows {
+    display: grid;
+    list-style: none;
+  }
+
+  .rows li {
+    display: grid;
+    gap: var(--sp-1);
+    padding-block: var(--sp-4);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .chip {
+    justify-self: start;
+    margin-top: var(--sp-1);
+    padding: 2px 8px;
+    border: 1px solid var(--c-line-strong);
+    font-size: 0.8125rem;
+    color: var(--c-primary);
+  }
+
+  .people {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-6);
+    list-style: none;
+  }
+
+  .people li {
+    display: grid;
+    gap: var(--sp-1);
+    padding-top: var(--sp-4);
+    border-top: 2px solid var(--c-ink);
+  }
+
+  .bits {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--c-active-bg);
+    color: var(--c-active-fg);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .status--done {
+    background: var(--c-done-bg);
+    color: var(--c-done-fg);
+  }
+
+  .numbers {
+    font-family: var(--f-display);
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+    font-weight: var(--w-title);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-ink);
+  }
+
+  .stress {
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--c-line);
+    font-family: var(--f-display);
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    font-weight: var(--w-display);
+    line-height: var(--lh-display, 1.2);
+    letter-spacing: var(--track-display);
+    color: var(--c-ink);
+  }
+
+  .stress--en {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* ---------- So sánh nhanh ---------- */
+  .compare {
+    padding-block: var(--sp-8);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .compare h2 {
+    font-size: var(--fs-h2);
+    color: var(--c-ink);
+  }
+
+  .compare-list {
+    display: grid;
+    gap: 0;
+    margin-top: var(--sp-5);
+    list-style: none;
+  }
+
+  .compare-list li {
+    display: grid;
+    gap: var(--sp-2);
+    padding-block: var(--sp-5);
+    border-top: 1px solid var(--c-line);
+    font-family: var(--f-text);
+  }
+
+  .compare-list .h2 {
+    margin-top: 0;
+  }
+
+  @media (max-width: 899px) {
+    .jump {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sec-head,
+    .cols,
+    .people {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sec-head {
+      gap: var(--sp-3);
+    }
+  }
+</style>

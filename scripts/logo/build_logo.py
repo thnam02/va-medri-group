@@ -232,7 +232,7 @@ def tile_svg(size, bg=WHITE, scale=0.72):
 def component():
     """LogoMark.astro: cùng hình học, màu lấy từ biến CSS để đổi theo nền."""
     g = mark('UID', 'class="vn"', 'class="au"', 'class="core"')
-    # id riêng cho từng biến thể để header và footer trên cùng trang không trùng id
+    # id riêng cho từng lần dùng (src/lib/unique-id.ts): trên cùng trang có thể có nhiều ký hiệu cùng biến thể
     a, b = 'id="UID-c"', 'clip-path="url(#UID-c)"'
     assert a in g and b in g
     g = g.replace(a, 'id={`${id}-c`}').replace(b, 'clip-path={`url(#${id}-c)`}')
@@ -243,6 +243,8 @@ def component():
 // chéo cánh ngang cam (Australia, SVAU), phần giao navy là điểm hội tụ của nhóm. Vừa là dấu cộng y tế, vừa
 // là ngôi sao.
 // FILE TỰ SINH bởi scripts/logo/build_logo.py — sửa hình trong script rồi chạy lại, đừng sửa tay.
+import {{ uniqueId }} from '../lib/unique-id';
+
 interface Props {{
   /** color = nền sáng; reverse = nền navy/tối. */
   variant?: 'color' | 'reverse';
@@ -251,7 +253,7 @@ interface Props {{
 }}
 
 const {{ variant = 'color', size = 40 }} = Astro.props;
-const id = `vm-${{variant}}`;
+const id = uniqueId(`vm-${{variant}}`);
 ---
 
 <svg

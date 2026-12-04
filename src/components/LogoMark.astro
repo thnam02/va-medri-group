@@ -3,6 +3,8 @@
 // chéo cánh ngang cam (Australia, SVAU), phần giao navy là điểm hội tụ của nhóm. Vừa là dấu cộng y tế, vừa
 // là ngôi sao.
 // FILE TỰ SINH bởi scripts/logo/build_logo.py — sửa hình trong script rồi chạy lại, đừng sửa tay.
+import { uniqueId } from '../lib/unique-id';
+
 interface Props {
   /** color = nền sáng; reverse = nền navy/tối. */
   variant?: 'color' | 'reverse';
@@ -11,7 +13,7 @@ interface Props {
 }
 
 const { variant = 'color', size = 40 } = Astro.props;
-const id = `vm-${variant}`;
+const id = uniqueId(`vm-${variant}`);
 ---
 
 <svg

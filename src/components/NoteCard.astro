@@ -1,6 +1,7 @@
 ---
 // Thẻ tin ngang: ảnh bên trái, ô ngày navy, tiêu đề, tóm tắt; cả thẻ là một link.
 // Trên điện thoại ảnh nằm trên.
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import ProjectArt from './ProjectArt.astro';
 import { noteUrl, type Lang } from '../i18n/routes';
@@ -21,7 +22,13 @@ const [day, rest] = dateParts(note.data.date, lang);
 
 <article class="note surface lift">
   <div class="note-art">
-    {note.data.cover ? <img src={note.data.cover.src} alt="" loading="lazy" /> : <ProjectArt seed={note.id} variant="network" />}
+    {
+      note.data.cover ? (
+        <Image src={note.data.cover} alt="" widths={[400, 800]} sizes="(min-width: 768px) 390px, 100vw" />
+      ) : (
+        <ProjectArt seed={note.id} variant="network" />
+      )
+    }
   </div>
   <div class="note-body">
     <time class="date-box" datetime={isoDate(note.data.date)}>

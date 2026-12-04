@@ -4,6 +4,7 @@
 //
 // Cỡ logo tính theo diện tích, không theo chiều cao: logo chữ ngang (SVAU) thấp hơn,
 // logo tròn hay khiên (Hội SV, ĐH Y) cao hơn, để nhìn "nặng" ngang nhau.
+// Mọi logo, kể cả SVG, xuất thành WebP gấp đôi cỡ hiển thị: logo SVG gốc nặng tới 130 KB.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { initials } from '../lib/content';
@@ -37,6 +38,7 @@ if (logo) {
       alt=""
       width={width * 2}
       height={height * 2}
+      format="webp"
       class="partner-logo"
       style={`--w:${width}px;aspect-ratio:${width}/${height}`}
     />

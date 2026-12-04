@@ -12,3 +12,6 @@ public/admin/chunks/
 
 # Worktree của các phiên Claude Code
 .claude/worktrees/
+
+# Ảnh chụp so sánh của npm run shots
+.shots/

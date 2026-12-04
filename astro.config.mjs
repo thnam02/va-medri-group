@@ -13,6 +13,8 @@ const baseNoSlash = base.replace(/\/$/, '');
 // Địa chỉ cũ của các trang đã gộp: chỉ còn trang chuyển hướng (src/views/RedirectView.astro),
 // không đưa vào sitemap. Trang Nghiên cứu đã gộp vào trang Dự án.
 const MOVED = ['/nghien-cuu/', '/en/research/'];
+// Trang nội bộ (noindex, không có trên menu): trang mẫu chữ để chọn kiểu chữ cho đợt đại tu.
+const HIDDEN = ['/mau-chu/'];
 
 export default defineConfig({
   site,
@@ -24,11 +26,15 @@ export default defineConfig({
     locales: ['vi', 'en'],
     routing: { prefixDefaultLocale: false },
   },
+  // Logo đối tác dạng SVG (quốc huy hơn 130 KB, logo SVAU hơn 70 KB) được chuyển thành ảnh WebP đúng cỡ hiển thị
+  // (PartnerMark, format="webp"). Các SVG này là file trong repo, không lấy từ nơi khác. Ảnh SVG không ghi format
+  // thì vẫn giữ nguyên SVG.
+  image: { dangerouslyProcessSVG: true },
   integrations: [
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname.slice(baseNoSlash.length) || '/';
-        return !path.startsWith('/admin/') && !MOVED.includes(path);
+        return !path.startsWith('/admin/') && !MOVED.includes(path) && !HIDDEN.includes(path);
       },
     }),
   ],

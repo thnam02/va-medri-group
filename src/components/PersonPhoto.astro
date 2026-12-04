@@ -9,9 +9,11 @@ interface Props {
   /** portrait = thẻ dọc trong lưới (4:5); landscape = 4:3; fill = lấp đầy khung do nơi dùng quy định
    *  (thẻ ngang của người hướng dẫn, hàng thành viên trên điện thoại), canh theo phần trên để không cắt mặt. */
   shape?: 'portrait' | 'landscape' | 'fill';
+  /** Ảnh nằm ngay màn hình đầu (trang hồ sơ): tải ngay, ưu tiên cao thay vì tải khi cuộn tới. */
+  priority?: boolean;
 }
 
-const { person, shape = 'portrait' } = Astro.props;
+const { person, shape = 'portrait', priority = false } = Astro.props;
 // Chỉ hiện ảnh khi người đó đã đồng ý; nếu không, hiện chữ cái đầu tên trên nền chuyển màu.
 const photo = person.data.photoConsent ? person.data.photo : undefined;
 const sizes =
@@ -32,7 +34,7 @@ const background = gradients[hashString(person.id) % gradients.length];
 <div class:list={['photo', `photo--${shape}`, !photo && 'photo--empty']} style={photo ? undefined : `background-image: ${background}`}>
   {
     photo ? (
-      <Image src={photo} alt="" widths={[320, 640]} sizes={sizes} />
+      <Image src={photo} alt="" widths={[320, 640]} sizes={sizes} priority={priority} />
     ) : (
       <span class="initials" aria-hidden="true">
         {initials(person.data.name)}
