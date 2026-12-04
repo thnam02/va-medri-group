@@ -76,13 +76,13 @@ focus:
     title_en: Scientific Research
     text: Thúc đẩy nghiên cứu khoa học liên ngành, khám phá tri thức mới và phát triển các công trình có giá trị học thuật, hướng tới giải quyết những thách thức trong y học và khoa học sức khỏe.
     text_en: Advancing interdisciplinary research, expanding scientific knowledge and developing meaningful research contributions to address challenges in medicine and health sciences.
-    link: projects
+    link: research
   - icon: cpu
     title: Đổi mới sáng tạo và công nghệ
     title_en: Innovation and Technology
     text: Khai phá tiềm năng của khoa học và công nghệ tiên tiến, phát triển các phương pháp tiếp cận mới và chuyển hóa những ý tưởng sáng tạo thành giải pháp có giá trị thực tiễn trong y học.
     text_en: Harnessing the potential of emerging science and technology, exploring novel approaches and translating innovative ideas into practical solutions for medicine.
-    link: projects
+    link: research
   - icon: seedling
     title: Phát triển tài năng trẻ
     title_en: Research Talent Development

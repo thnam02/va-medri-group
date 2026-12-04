@@ -3,7 +3,12 @@ name_en: Artificial Intelligence in Fetal Medicine
 summary: Nghiên cứu ứng dụng trí tuệ nhân tạo, khoa học dữ liệu và di truyền y học trong sàng lọc, chẩn đoán trước sinh và cá thể hóa chăm sóc sức khỏe bà mẹ và thai nhi.
 summary_en: We investigate how artificial intelligence, data science and medical genetics can support prenatal screening and diagnosis and inform personalised care for mothers and fetuses.
 icon: dna
-# Ảnh minh họa: Siêu âm thai 20 tuần, chi tiết từ OMGbaby.jpg.
-# https://commons.wikimedia.org/wiki/File:OMGbaby.jpg
+# Ảnh: OMGbaby.jpg, phạm vi công cộng, không ghi tác giả (tra trên Wikimedia Commons ngày 05/12/2026);
+# web dùng một phần của ảnh.
 cover: ./ai-sang-loc-truoc-sinh.jpg
+coverCaption: Ảnh siêu âm thai 20 tuần.
+coverCaption_en: Ultrasound image of a fetus at 20 weeks.
+coverCredit: Phạm vi công cộng, qua Wikimedia Commons
+coverCredit_en: Public domain, via Wikimedia Commons
+coverSource: https://commons.wikimedia.org/wiki/File:OMGbaby.jpg
 order: 2

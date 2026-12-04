@@ -52,7 +52,7 @@ const byName = (a: { person: Person }, b: { person: Person }) =>
   a.person.data.name.localeCompare(b.person.data.name, 'vi');
 
 /** Hướng nghiên cứu của từng người: vai trò gắn với hướng, hoặc có tên trong nhóm dự án của hướng
- *  (cùng cách tính với mục "Người tham gia" ở trang Dự án). */
+ *  (cùng cách tính với mục "Thành viên" ở trang hướng). */
 const areasOf = new Map<string, string[]>();
 for (const { area, people: areaPeople } of details) {
   for (const person of areaPeople) areasOf.set(person.id, [...(areasOf.get(person.id) ?? []), area.id]);

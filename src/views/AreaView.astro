@@ -1,0 +1,731 @@
+---
+// Trang một hướng nghiên cứu (/nghien-cuu/<slug>/, /en/research/<slug>/; bản EN dùng slug tiếng Việt).
+// Đầu trang (PageHero) → hình lớn của hướng có chú thích và dòng ghi nguồn, bên cạnh là các số đếm (dự án, thành
+// viên, công bố, giải thưởng, vị trí đang tuyển; mỗi số nhảy tới mục tương ứng) → các mục: dự án (ProjectRow),
+// thành viên chia theo vai trò, công bố và giải thưởng của các dự án thuộc hướng, vị trí đang tuyển, các hướng khác.
+// Mục trống thì ẩn; nền các mục xen kẽ theo những mục đang hiện. Người thuộc hướng tính như getAreaDetails().
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AreaCard from '../components/AreaCard.astro';
+import Avatar from '../components/Avatar.astro';
+import AwardList from '../components/AwardList.astro';
+import Icon from '../components/Icon.astro';
+import OutputList from '../components/OutputList.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectArt from '../components/ProjectArt.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { areaUrl, opportunityUrl, otherLang, projectUrl, route, type Lang } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+import {
+  cardAffiliation,
+  getAreaDetails,
+  getOpenOpportunities,
+  getOutputs,
+  getProjectText,
+  getSettings,
+  loc,
+  profileUrl,
+} from '../lib/content';
+import { formatDate, isoDate } from '../lib/dates';
+import ogPages from '../lib/og-pages.json';
+import { areaJsonLd, breadcrumbJsonLd } from '../lib/seo';
+
+interface Props {
+  area: CollectionEntry<'areas'>;
+  lang: Lang;
+}
+
+const { area, lang } = Astro.props;
+const settings = await getSettings();
+const [details, allOutputs, allOpenings] = await Promise.all([
+  getAreaDetails(settings.currentTerm),
+  getOutputs(),
+  getOpenOpportunities(),
+]);
+const index = details.findIndex((detail) => detail.area.id === area.id);
+const { projects, people } = details[index];
+const projectIds = new Set(projects.map((project) => project.id));
+const outputs = allOutputs.filter((output) => output.data.project && projectIds.has(output.data.project.id));
+const publications = outputs.filter((output) => output.data.type !== 'award');
+const awards = outputs.filter((output) => output.data.type === 'award');
+const openings = allOpenings.filter((opening) => projectIds.has(opening.data.project.id));
+const others = details.filter((detail) => detail.area.id !== area.id);
+
+const name = loc(area.data, 'name', lang);
+const summary = loc(area.data, 'summary', lang);
+const caption = area.data.coverCaption ? loc(area.data, 'coverCaption', lang) : undefined;
+const credit = area.data.coverCredit ? loc(area.data, 'coverCredit', lang) : undefined;
+const differs = (l: Lang) => (l !== lang ? l : undefined);
+const number = String(index + 1).padStart(2, '0');
+
+/* Thành viên chia theo vai trò: ưu tiên vai trò gắn với hướng này trong nhiệm kỳ hiện tại, rồi vai trò cao nhất. */
+type Person = CollectionEntry<'people'>;
+type Role = Person['data']['roles'][number];
+const GROUPS = ['mentor', 'lead', 'committee', 'member'] as const;
+const rankOf = (role: Role) => {
+  const rank = (GROUPS as readonly string[]).indexOf(role.group);
+  return rank === -1 ? GROUPS.length : rank;
+};
+const roleOf = (person: Person): Role | undefined => {
+  const current = person.data.roles.filter((role) => role.term === settings.currentTerm);
+  const own = current.filter((role) => role.area?.id === area.id);
+  return [...(own.length > 0 ? own : current)].sort((a, b) => rankOf(a) - rankOf(b))[0];
+};
+const members = people.map((person) => {
+  const role = roleOf(person);
+  const group = role && (GROUPS as readonly string[]).includes(role.group) ? role.group : 'member';
+  const title = role?.title
+    ? loc(role, 'title', lang)
+    : loc(person.data.supervisorCard ?? person.data, 'qualifications', lang);
+  return { person, group, title, affiliation: cardAffiliation(person, lang), url: profileUrl(person, lang) };
+});
+const groups = GROUPS.map((group) => ({ group, items: members.filter((member) => member.group === group) })).filter(
+  (entry) => entry.items.length > 0,
+);
+
+const openingItems = await Promise.all(
+  openings.map(async (opening) => {
+    const project = projects.find((item) => item.id === opening.data.project.id);
+    return {
+      id: opening.id,
+      title: loc(opening.data, 'title', lang),
+      project: project && { href: projectUrl(project.id, lang), title: (await getProjectText(project, lang)).title },
+      deadline: opening.data.deadline,
+    };
+  }),
+);
+
+/* Các mục đang có nội dung, theo thứ tự trên trang; mục đầu tiên nền xám, rồi xen kẽ. */
+const sections = [
+  projects.length > 0 && 'projects',
+  members.length > 0 && 'people',
+  outputs.length > 0 && 'outputs',
+  openings.length > 0 && 'openings',
+  others.length > 0 && 'others',
+].filter((key): key is string => Boolean(key));
+const alt = (key: string) => sections.indexOf(key) % 2 === 0;
+
+const count = (one: UIKey, many: UIKey, n: number) => t(lang, n === 1 ? one : many, { n });
+const facts = [
+  { key: 'projects', n: projects.length, label: t(lang, 'area.projects') },
+  { key: 'people', n: members.length, label: t(lang, 'area.people') },
+  { key: 'outputs', n: publications.length, label: t(lang, 'home.publications') },
+  { key: 'outputs', n: awards.length, label: t(lang, 'home.awards') },
+  { key: 'openings', n: openings.length, label: t(lang, 'area.openings') },
+].filter((fact) => fact.n > 0);
+
+const path = areaUrl(area.id, lang);
+const labName = loc(settings, 'labName', lang).text;
+const shareVersion = (ogPages as Record<string, string>)[`areas/${area.id}-${lang}`];
+const shareImage = shareVersion ? `/og/areas/${area.id}-${lang}.jpg?v=${shareVersion}` : undefined;
+const projectTitles = await Promise.all(
+  projects.map(async (project) => ({
+    name: (await getProjectText(project, lang)).title.text,
+    path: projectUrl(project.id, lang),
+  })),
+);
+const jsonLd = [
+  areaJsonLd(lang, Astro.site!, {
+    name: name.text,
+    description: summary.text,
+    path,
+    image: shareImage,
+    labName,
+    projects: projectTitles,
+  }),
+  breadcrumbJsonLd(
+    [
+      { name: t(lang, 'nav.home'), path: route('home', lang) },
+      { name: t(lang, 'nav.research'), path: route('research', lang) },
+      { name: name.text, path },
+    ],
+    Astro.site!,
+  ),
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={name.text}
+  description={summary.text}
+  alternate={areaUrl(area.id, otherLang(lang))}
+  image={shareImage}
+  imageAlt={shareImage && `${labName} — ${name.text}`}
+  jsonLd={jsonLd}
+>
+  <PageHero
+    lang={lang}
+    title={name.text}
+    titleLang={name.lang}
+    lede={summary.text}
+    ledeLang={summary.lang}
+    eyebrow={`${t(lang, 'research.area')} ${number}`}
+    breadcrumb={[
+      { href: route('home', lang), label: t(lang, 'nav.home') },
+      { href: route('research', lang), label: t(lang, 'nav.research') },
+    ]}
+  />
+
+  <section class="section overview" aria-label={t(lang, 'project.facts')}>
+    <div class="wrap overview-grid">
+      <figure class="figure">
+        <div class="figure-frame">
+          {
+            area.data.cover ? (
+              <Image
+                src={area.data.cover}
+                alt=""
+                widths={[640, 960, 1440]}
+                sizes="(min-width: 1240px) 720px, (min-width: 900px) 58vw, 100vw"
+                priority
+              />
+            ) : (
+              <ProjectArt seed={area.id} variant={projects[0]?.data.art} />
+            )
+          }
+        </div>
+        {
+          (caption || credit) && (
+            <figcaption class="caption">
+              {caption && <span lang={differs(caption.lang)}>{caption.text}</span>}
+              {credit && (
+                <span class="credit">
+                  {t(lang, 'area.credit')}:{' '}
+                  {area.data.coverSource ? (
+                    <a href={area.data.coverSource} lang={differs(credit.lang)}>
+                      {credit.text}
+                    </a>
+                  ) : (
+                    <span lang={differs(credit.lang)}>{credit.text}</span>
+                  )}
+                </span>
+              )}
+            </figcaption>
+          )
+        }
+      </figure>
+
+      <div class="aside">
+        {
+          lang === 'vi' && area.data.name_en && (
+            <p class="name-en" lang="en">
+              {area.data.name_en}
+            </p>
+          )
+        }
+        {
+          facts.length > 0 && (
+            <ul class="facts" role="list">
+              {facts.map((fact) => (
+                <li>
+                  <a class="fact" href={`#${fact.key}`}>
+                    <span class="fact-n">{fact.n}</span>
+                    <span class="fact-label">{fact.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    projects.length > 0 && (
+      <section id="projects" class:list={['section', alt('projects') && 'section--alt']} aria-labelledby="projects-title">
+        <div class="wrap">
+          <SectionHead title={t(lang, 'area.projects')} id="projects-title">
+            <p class="head-count">{count('research.projectCountOne', 'research.projectCount', projects.length)}</p>
+          </SectionHead>
+          <ul class="stack" role="list">
+            {projects.map((project) => (
+              <li>
+                <ProjectRow project={project} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    members.length > 0 && (
+      <section id="people" class:list={['section', alt('people') && 'section--alt']} aria-labelledby="people-title">
+        <div class="wrap">
+          <SectionHead title={t(lang, 'area.people')} id="people-title">
+            <p class="head-count">{count('people.countOne', 'people.count', members.length)}</p>
+          </SectionHead>
+          {groups.map(({ group, items }) => (
+            <div class="group">
+              <h3 class="group-title eyebrow">{t(lang, `people.group.${group}` as UIKey)}</h3>
+              <ul class="people" role="list">
+                {items.map(({ person, title, affiliation, url }) => (
+                  <li class:list={['person', 'surface', url && 'lift']}>
+                    <Avatar person={person} size={56} />
+                    <div class="person-body">
+                      <p class="person-name">
+                        {url ? (
+                          <a class="person-link" href={url}>
+                            {person.data.name}
+                          </a>
+                        ) : (
+                          person.data.name
+                        )}
+                      </p>
+                      {title.text && (
+                        <p class="person-title" lang={differs(title.lang)}>
+                          {title.text}
+                        </p>
+                      )}
+                      {affiliation.text && (
+                        <p class="person-affiliation" lang={differs(affiliation.lang)}>
+                          {affiliation.text}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    outputs.length > 0 && (
+      <section id="outputs" class:list={['section', alt('outputs') && 'section--alt']} aria-labelledby="outputs-title">
+        <div class="wrap">
+          <SectionHead title={t(lang, 'area.outputs')} id="outputs-title">
+            <a class="arrow-link" href={route('outputs', lang)}>
+              {t(lang, 'home.allOutputs')}
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </SectionHead>
+          {publications.length > 0 && (
+            <div class="group">
+              <h3 class="group-title eyebrow">{t(lang, 'home.publications')}</h3>
+              <OutputList outputs={publications} lang={lang} heading="h4" />
+            </div>
+          )}
+          {awards.length > 0 && (
+            <div class="group">
+              <h3 class="group-title eyebrow">{t(lang, 'home.awards')}</h3>
+              <AwardList outputs={awards} lang={lang} />
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    openings.length > 0 && (
+      <section id="openings" class:list={['section', alt('openings') && 'section--alt']} aria-labelledby="openings-title">
+        <div class="wrap">
+          <SectionHead title={t(lang, 'area.openings')} id="openings-title">
+            <a class="arrow-link" href={route('opportunities', lang)}>
+              {t(lang, 'area.allOpenings')}
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </SectionHead>
+          <ul class="openings" role="list">
+            {openingItems.map((item) => (
+              <li class="opening">
+                <h3 class="opening-title" lang={differs(item.title.lang)}>
+                  <a href={opportunityUrl(item.id, lang)}>{item.title.text}</a>
+                </h3>
+                {item.project && (
+                  <p class="opening-project">
+                    <a href={item.project.href} lang={differs(item.project.title.lang)}>
+                      {item.project.title.text}
+                    </a>
+                  </p>
+                )}
+                <p class="meta">
+                  {t(lang, 'opp.deadline')}:{' '}
+                  {item.deadline ? (
+                    <time datetime={isoDate(item.deadline)}>{formatDate(item.deadline, lang)}</time>
+                  ) : (
+                    t(lang, 'opp.untilFilled')
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    others.length > 0 && (
+      <section id="others" class:list={['section', alt('others') && 'section--alt']} aria-labelledby="others-title">
+        <div class="wrap">
+          <SectionHead title={t(lang, 'area.others')} id="others-title" />
+          <ul class="areas" role="list">
+            {others.map(({ area: other, projects: otherProjects }) => {
+              const otherName = loc(other.data, 'name', lang);
+              return (
+                <li>
+                  <AreaCard area={other} lang={lang} art={otherProjects[0]?.data.art} class="lift">
+                    <p slot="foot" class="area-more">
+                      {otherProjects.length > 0 && (
+                        <span class="area-count">
+                          {count('research.projectCountOne', 'research.projectCount', otherProjects.length)}
+                        </span>
+                      )}
+                      <a class="arrow-link area-link" href={areaUrl(other.id, lang)}>
+                        {t(lang, 'research.visitArea')}
+                        <span class="sr-only" lang={differs(otherName.lang)}>
+                          {' '}
+                          — {otherName.text}
+                        </span>
+                        <Icon name="arrow-right" size={16} />
+                      </a>
+                    </p>
+                  </AreaCard>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  /* ---------- Hình lớn và số đếm ---------- */
+  .overview {
+    padding-bottom: var(--sp-8);
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: start;
+    gap: var(--sp-7);
+  }
+
+  .figure {
+    margin: 0;
+  }
+
+  .figure-frame {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--c-ink);
+  }
+
+  .figure-frame > :global(img),
+  .figure-frame > :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .caption {
+    display: grid;
+    gap: var(--sp-1);
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--c-line);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--c-text-2);
+  }
+
+  .credit {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    color: var(--c-text-3);
+  }
+
+  .credit a {
+    color: inherit;
+    text-decoration-color: var(--c-line-strong);
+  }
+
+  .credit a:hover {
+    color: var(--c-primary);
+    text-decoration-color: currentColor;
+  }
+
+  .aside {
+    display: grid;
+    gap: var(--sp-5);
+  }
+
+  .name-en {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  /* Số đếm: mỗi số một hàng ngăn bằng vạch mảnh, số chữ có chân cỡ lớn, nhãn chữ đơn cách */
+  .facts {
+    display: grid;
+    list-style: none;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .facts li {
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .fact {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-4);
+    min-height: 44px;
+    padding-block: var(--sp-3);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+
+  .fact-n {
+    min-width: 2ch;
+    font-family: var(--font-heading);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-display);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-primary);
+  }
+
+  .fact-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--c-text-2);
+  }
+
+  .fact:hover .fact-label {
+    color: var(--c-primary);
+    text-decoration: underline;
+  }
+
+  .fact:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Các mục ---------- */
+  .section[id] {
+    scroll-margin-top: calc(-1 * var(--section-pad) + var(--sp-6));
+  }
+
+  .head-count {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--sp-5);
+    list-style: none;
+  }
+
+  .group + .group {
+    margin-top: var(--sp-7);
+  }
+
+  .group-title {
+    margin-bottom: var(--sp-4);
+  }
+
+  /* Thành viên: thẻ trắng nằm ngang, ảnh đại diện tròn bên trái */
+  .people {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-4);
+    list-style: none;
+  }
+
+  .person {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    padding: var(--sp-5);
+  }
+
+  .person-body {
+    display: grid;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+
+  .person-name {
+    font-family: var(--font-heading);
+    font-size: var(--fs-title);
+    font-weight: var(--fw-title);
+    line-height: 1.3;
+    color: var(--c-ink);
+  }
+
+  .person-link {
+    color: var(--c-primary);
+    text-decoration: none;
+  }
+
+  .person-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .person-link:focus-visible {
+    outline: none;
+  }
+
+  .person:has(.person-link:focus-visible) {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 3px;
+  }
+
+  .person:hover .person-link {
+    text-decoration: underline;
+  }
+
+  .person-title {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--c-text-2);
+  }
+
+  .person-affiliation {
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--c-text-3);
+  }
+
+  /* Vị trí đang tuyển: hàng ngăn bằng vạch mảnh */
+  .openings {
+    display: grid;
+    list-style: none;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .opening {
+    display: grid;
+    gap: var(--sp-2);
+    padding-block: var(--sp-5);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .opening-title {
+    font-size: var(--fs-title);
+    line-height: 1.3;
+  }
+
+  .opening-title a {
+    color: var(--c-primary);
+  }
+
+  .opening-project a {
+    font-size: var(--fs-small);
+    color: var(--c-text-2);
+  }
+
+  /* Các hướng khác: AreaCard, cả thẻ bấm được */
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-5);
+    list-style: none;
+  }
+
+  .areas > li {
+    position: relative;
+  }
+
+  .area-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-4);
+    font-size: var(--fs-small);
+  }
+
+  .area-count {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .area-link {
+    min-height: 44px;
+    margin-left: auto;
+  }
+
+  .area-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .area-link:focus-visible {
+    outline: none;
+  }
+
+  .areas > li:has(.area-link:focus-visible) {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 3px;
+  }
+
+  .areas > li:hover .area-link {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 1024px) {
+    .areas :global(.area-media) {
+      aspect-ratio: 2 / 1;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .people {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .areas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .overview-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-6);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .people {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .person {
+      padding: var(--sp-4);
+    }
+  }
+</style>

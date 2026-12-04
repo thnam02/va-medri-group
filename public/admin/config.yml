@@ -135,6 +135,28 @@ collections:
         i18n: duplicate
         hint: Ảnh ngang, rộng tối thiểu 1600px. Chỉ dùng ảnh nhóm có quyền sử dụng.
       - { name: coverAlt, label: Mô tả ảnh bìa cho người khiếm thị, widget: string, required: false, i18n: true }
+      - name: coverCaption
+        label: Chú thích hình
+        hint: Hiện dưới hình lớn ở trang dự án. Bỏ trống thì dùng mô tả ảnh bìa làm chú thích.
+        widget: text
+        required: false
+        i18n: true
+      - name: funding
+        label: Nguồn kinh phí
+        hint: Ví dụ "Quỹ MEDSEED 2026". Hiện ở hàng thông tin chính của trang dự án.
+        widget: string
+        required: false
+        i18n: true
+      - name: results
+        label: Số liệu nổi bật
+        hint: Tối đa 4 con số chính của dự án (ví dụ AUC, số ca), hiện thành dải ở trang dự án. Bỏ trống thì không hiện dải.
+        widget: list
+        required: false
+        max: 4
+        i18n: true
+        fields:
+          - { name: value, label: Con số, widget: string, hint: 'Ví dụ "0,91" hoặc "1.200"' }
+          - { name: label, label: Ý nghĩa, widget: string, hint: 'Ví dụ "AUC dự đoán trạng thái HER2"' }
       - name: art
         label: Hình minh hoạ (khi chưa có ảnh bìa)
         widget: select
@@ -311,6 +333,7 @@ collections:
     label_singular: Hướng nghiên cứu
     folder: src/content/areas
     extension: yml
+    preview_path: /nghien-cuu/{{slug}}/
     format: yaml
     create: true
     media_folder: ''
@@ -325,10 +348,19 @@ collections:
       - { name: summary, label: Mô tả ngắn, widget: text }
       - { name: summary_en, label: Mô tả ngắn (EN), widget: text, required: false }
       - name: cover
-        label: Ảnh (trang chủ và trang Dự án)
+        label: Ảnh (thẻ hướng ở trang chủ và hình lớn ở trang hướng)
         widget: image
         required: false
         hint: Ảnh ngang khoảng 1600×1000, có quyền dùng (ví dụ Unsplash). Không có thì web dùng hình minh hoạ tự sinh.
+      - { name: coverCaption, label: Chú thích ảnh (ảnh chụp gì), widget: string, required: false }
+      - { name: coverCaption_en, label: Chú thích ảnh (EN), widget: string, required: false }
+      - name: coverCredit
+        label: Nguồn ảnh
+        hint: Tác giả và giấy phép, ví dụ "Mikael Häggström, M.D., CC0, qua Wikimedia Commons".
+        widget: string
+        required: false
+      - { name: coverCredit_en, label: Nguồn ảnh (EN), widget: string, required: false }
+      - { name: coverSource, label: Link trang gốc của ảnh, widget: string, required: false }
       - name: icon
         label: Biểu tượng
         widget: select
@@ -732,7 +764,7 @@ collections:
                 widget: select
                 required: false
                 options:
-                  - { label: Dự án, value: projects }
+                  - { label: Nghiên cứu, value: research }
                   - { label: Kết quả, value: outputs }
                   - { label: Thành viên, value: people }
                   - { label: Tin tức, value: notes }

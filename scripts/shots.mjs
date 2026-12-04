@@ -1,4 +1,4 @@
-// Chụp các trang chính để so trước và sau mỗi đợt sửa giao diện: 14 trang, hai ngôn ngữ, 1440 px và 390 px,
+// Chụp các trang chính để so trước và sau mỗi đợt sửa giao diện: 15 trang, hai ngôn ngữ, 1440 px và 390 px,
 // chụp cả trang. Tắt chuyển động khi chụp (màn mở đầu không chạy, hiệu ứng đứng ở trạng thái cuối).
 //
 // Chụp:   npm run shots -- --out .shots/truoc [--base https://vamri-group.com] [--only home,people] [--widths 1440]
@@ -17,7 +17,8 @@ const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/M
 const PAGES = [
   ['home', '/', '/en/'],
   ['about', '/gioi-thieu/', '/en/about/'],
-  ['projects', '/du-an/', '/en/projects/'],
+  ['research', '/nghien-cuu/', '/en/research/'],
+  ['area', '/nghien-cuu/ai-ung-thu-hoc/', '/en/research/ai-ung-thu-hoc/'],
   ['project', '/du-an/ai-nipt-bat-thuong-nhiem-sac-the/', '/en/projects/ai-nipt-bat-thuong-nhiem-sac-the/'],
   ['outputs', '/ket-qua/', '/en/outputs/'],
   ['notes', '/ghi-chep/', '/en/notes/'],

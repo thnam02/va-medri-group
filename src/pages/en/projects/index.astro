@@ -1,5 +1,7 @@
 ---
-import ProjectsView from '../../../views/ProjectsView.astro';
+// Trang danh mục Projects (EN) đã gộp vào trang Research; giữ địa chỉ cũ để link cũ vẫn mở được.
+// Trang từng dự án vẫn ở /en/projects/<slug>/.
+import RedirectView from '../../../views/RedirectView.astro';
 ---
 
-<ProjectsView lang="en" />
+<RedirectView lang="en" to="research" />

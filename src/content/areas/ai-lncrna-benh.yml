@@ -3,7 +3,12 @@ name_en: Computational Biology & Bioinformatics
 summary: Phát triển các phương pháp tính toán và trí tuệ nhân tạo nhằm khám phá các mối liên hệ sinh học ở cấp độ phân tử, làm sáng tỏ cơ chế bệnh lý và đóng góp vào sự phát triển của y học chính xác.
 summary_en: We develop computational and artificial intelligence methods to uncover molecular relationships, clarify mechanisms of disease and advance precision medicine.
 icon: atom
-# Ảnh minh họa: Bill Branson / National Cancer Institute — chi tiết bản đồ nhiệt biểu hiện gen, DNA-microarray analysis.
-# https://commons.wikimedia.org/wiki/File:DNA-microarray_analysis.jpg
+# Ảnh: Bill Branson, National Cancer Institute, phạm vi công cộng (tra trên Wikimedia Commons ngày 05/12/2026);
+# web dùng một phần của ảnh.
 cover: ./ai-lncrna-benh.jpg
+coverCaption: Một phần kết quả phân tích vi mảng DNA so sánh biểu hiện gen giữa u lympho Burkitt và u lympho tế bào B lớn lan tỏa.
+coverCaption_en: Detail of a DNA microarray analysis comparing gene expression in Burkitt lymphoma and diffuse large B-cell lymphoma.
+coverCredit: Bill Branson, National Cancer Institute, phạm vi công cộng, qua Wikimedia Commons
+coverCredit_en: Bill Branson, National Cancer Institute, public domain, via Wikimedia Commons
+coverSource: https://commons.wikimedia.org/wiki/File:DNA-microarray_analysis.jpg
 order: 3

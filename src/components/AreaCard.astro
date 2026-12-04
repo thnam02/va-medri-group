@@ -1,5 +1,5 @@
 ---
-// Thẻ hướng nghiên cứu dùng chung cho trang chủ và trang Dự án: ảnh khung 16:10, ô biểu tượng navy đè lên
+// Thẻ hướng nghiên cứu dùng chung cho trang chủ và mục "Các hướng nghiên cứu khác" ở trang hướng: ảnh khung 16:10, ô biểu tượng navy đè lên
 // mép dưới ảnh, nhãn "Đang nhận người" khi hướng đang tuyển, tên hướng chữ có chân (kèm tên tiếng Anh chữ
 // đơn cách trên bản tiếng Việt), đoạn mô tả. Chân thẻ (slot "foot") do từng trang điền và luôn nằm sát đáy
 // để các thẻ thẳng hàng.
@@ -18,7 +18,7 @@ interface Props {
   lang: Lang;
   /** Hình minh hoạ khi hướng chưa có ảnh bìa (lấy theo dự án đầu tiên của hướng). */
   art?: ArtVariant;
-  /** Neo #<slug> để link nhảy tới thẻ (trang Dự án). */
+  /** Neo #<slug> để link nhảy tới thẻ. */
   id?: string;
   /** Class thêm cho thẻ, vd. "lift" khi cả thẻ bấm được (ảnh phóng nhẹ khi rê chuột). */
   class?: string;

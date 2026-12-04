@@ -127,3 +127,89 @@ export function aboutJsonLd(
     },
   };
 }
+
+/** Hàng đường dẫn (BreadcrumbList): trang chủ → … → trang hiện tại. */
+export function breadcrumbJsonLd(items: { name: string; path: string }[], site: URL): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: abs(item.path, site),
+    })),
+  };
+}
+
+/** Trang hướng nghiên cứu: CollectionPage về một chủ đề, liệt kê các dự án của hướng. */
+export function areaJsonLd(
+  lang: Lang,
+  site: URL,
+  options: { name: string; description: string; path: string; image?: string; labName: string; projects: { name: string; path: string }[] },
+): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: options.name,
+    description: options.description,
+    url: abs(options.path, site),
+    inLanguage: lang,
+    about: { '@type': 'Thing', name: options.name },
+    ...(options.image ? { image: abs(options.image, site) } : {}),
+    isPartOf: { '@type': 'WebSite', name: options.labName, url: abs(route('home', lang), site) },
+    ...(options.projects.length > 0
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: options.projects.map((project, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: project.name,
+              url: abs(project.path, site),
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+/** Trang dự án: ResearchProject của nhóm, kèm thành viên (có link hồ sơ khi có), hướng và thời gian. */
+export function projectJsonLd(
+  lang: Lang,
+  site: URL,
+  options: {
+    name: string;
+    description?: string;
+    path: string;
+    image?: string;
+    area?: string;
+    funding?: string;
+    startDate?: Date;
+    labName: string;
+    members: { name: string; path?: string }[];
+  },
+): JsonLd {
+  const day = (date: Date) => date.toISOString().slice(0, 10);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ResearchProject',
+    name: options.name,
+    ...(options.description ? { description: options.description } : {}),
+    url: abs(options.path, site),
+    ...(options.image ? { image: abs(options.image, site) } : {}),
+    ...(options.area ? { knowsAbout: options.area } : {}),
+    ...(options.funding ? { funder: { '@type': 'Organization', name: options.funding } } : {}),
+    ...(options.startDate ? { foundingDate: day(options.startDate) } : {}),
+    parentOrganization: { '@type': 'ResearchOrganization', name: options.labName, url: abs(route('home', lang), site) },
+    ...(options.members.length > 0
+      ? {
+          member: options.members.map((member) => ({
+            '@type': 'Person',
+            name: member.name,
+            ...(member.path ? { url: abs(member.path, site) } : {}),
+          })),
+        }
+      : {}),
+  };
+}

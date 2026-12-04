@@ -1,5 +1,7 @@
 ---
-import ProjectsView from '../../views/ProjectsView.astro';
+// Trang danh mục Dự án đã gộp vào trang Nghiên cứu (đợt 5 của đợt đại tu); giữ địa chỉ cũ để link cũ vẫn mở được.
+// Trang từng dự án vẫn ở /du-an/<slug>/.
+import RedirectView from '../../views/RedirectView.astro';
 ---
 
-<ProjectsView lang="vi" />
+<RedirectView lang="vi" to="research" />

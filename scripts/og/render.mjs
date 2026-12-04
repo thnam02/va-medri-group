@@ -7,6 +7,9 @@
 //    hoặc chức vụ, đơn vị và hướng nghiên cứu bên trái; ảnh chân dung (chỉ khi photoConsent) trên nền địa
 //    cầu bên phải. Mã băm từng ảnh ghi vào src/lib/og-people.json để trang hồ sơ gắn ?v= (mạng xã hội tải
 //    lại khi ảnh đổi). Bỏ qua hồ sơ mẫu, người tạm ẩn và người chưa có trang hồ sơ (như hasProfile()).
+//  - Ảnh riêng từng hướng nghiên cứu (public/og/areas/<slug>-<vi|en>.jpg: tên, mô tả, ảnh của hướng) và từng dự án
+//    (public/og/projects/<slug>-<vi|en>.jpg: trạng thái, tên dự án, nhóm thực hiện, hướng; hình của dự án khi có).
+//    Mã băm ghi vào src/lib/og-pages.json để trang hướng, trang dự án gắn ?v=.
 // Dựng trang HTML (chữ của web, logo, ảnh và địa cầu nhúng thẳng vào trang), chụp bằng Chrome không giao
 // diện, rồi nén sang JPEG bằng sharp. Chạy tay khi đổi chữ, logo hoặc hồ sơ thành viên: npm run og
 // Cần Node đọc được TypeScript (từ 22.18 / 23.6) để nạp globe.ts và ui.ts. Chrome mặc định ở đường dẫn
@@ -157,11 +160,19 @@ ${css}
 </style></head><body>${body}
 <script>
 // Thu nhỏ dòng chữ lớn cho tới khi dòng dài nhất vừa cột trái (đợi font tải xong mới đo).
+// Tên dài (.title, tự xuống dòng) thì thu nhỏ cho tới khi không cao quá data-max.
 document.fonts.ready.then(() => {
   const box = document.querySelector('.headline');
-  let size = parseFloat(getComputedStyle(box).fontSize);
-  const fits = () => [...box.children].every((line) => line.scrollWidth <= box.clientWidth);
-  while (!fits() && size > 28) box.style.fontSize = --size + 'px';
+  if (box) {
+    let size = parseFloat(getComputedStyle(box).fontSize);
+    const fits = () => [...box.children].every((line) => line.scrollWidth <= box.clientWidth);
+    while (!fits() && size > 28) box.style.fontSize = --size + 'px';
+  }
+  const title = document.querySelector('.title');
+  if (title) {
+    let size = parseFloat(getComputedStyle(title).fontSize);
+    while (title.scrollHeight > Number(title.dataset.max) && size > 26) title.style.fontSize = --size + 'px';
+  }
 });
 </script></body></html>`;
 }
@@ -300,6 +311,94 @@ ${area ? `<div class="area"><span>${esc(lang === 'en' ? 'Research area' : 'Hư�
   });
 }
 
+/* ---------- Hướng nghiên cứu và dự án ---------- */
+/** Phần đầu (frontmatter) của một file Markdown. */
+const frontmatter = (file) => YAML.parse(readFileSync(file, 'utf8').split(/^---\s*$/m)[1]);
+const tryFrontmatter = (file) => {
+  try {
+    return frontmatter(file);
+  } catch {
+    return undefined;
+  }
+};
+/** Họ tên mọi thành viên (cả người chưa có trang hồ sơ), để ghi nhóm thực hiện dự án. */
+const names = Object.fromEntries(
+  readdirSync('src/content/people', { withFileTypes: true }).flatMap((entry) => {
+    const data = entry.isDirectory() ? tryFrontmatter(join('src/content/people', entry.name, 'index.md')) : undefined;
+    return data && !data.sample && !data.hidden ? [[entry.name, data.name]] : [];
+  }),
+);
+const CARD_CSS = `.lockup img{width:46px;height:46px}.lockup .name{font-size:30px}
+.role{margin-top:44px;font-family:K,monospace;font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#ffcc66}
+.title{margin-top:12px;font-family:D,serif;font-weight:420;line-height:1.23;letter-spacing:-.012em;text-wrap:balance}
+.kicker{margin-top:10px;font-family:K,monospace;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#c3d2e6}
+.bar{margin:26px 0 4px}
+.line{text-wrap:pretty}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.art--dim{opacity:.5}
+.photo{position:absolute;left:790px;top:92px;width:340px;height:425px;margin:0;box-shadow:0 24px 60px rgba(7,20,40,.45)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo--figure{padding:18px;background:#fff}
+.photo--figure img{object-fit:contain}
+.photo::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:linear-gradient(90deg,#ff8fab 0%,#ffa507 100%)}
+.area{position:absolute;left:72px;bottom:56px;display:grid;gap:6px;padding-left:16px;border-left:4px solid #ffa507}
+.area span{font-family:K,monospace;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#c3d2e6}
+.area strong{font-family:D,serif;font-size:26px;font-weight:500}`;
+
+/** Ảnh nhúng: cắt khung 4:5 (ảnh chụp) hoặc giữ trọn (sơ đồ) trên nền trắng. */
+async function embed(file, contain) {
+  const image = sharp(file).resize(680, 850, contain ? { fit: 'inside' } : { fit: 'cover', position: 'centre' });
+  const buffer = await image.jpeg({ quality: 88 }).toBuffer();
+  return `data:image/jpeg;base64,${buffer.toString('base64')}`;
+}
+
+/** Ảnh một hướng: nhãn, tên hướng (bản VI kèm tên tiếng Anh), mô tả bên trái; ảnh của hướng bên phải. */
+async function areaCard(data, lang) {
+  const photo = data.cover ? await embed(join('src/content/areas', data.cover), false) : '';
+  const name = loc(data, 'name', lang);
+  return page({
+    lang,
+    gx: photo ? 960 : 935,
+    gy: photo ? 305 : 318,
+    size: photo ? 500 : 520,
+    css: `.main{width:${photo ? 660 : 600}px}${CARD_CSS}
+.title{font-size:60px}`,
+    body: `${photo ? `<div class="art art--dim">${globeSvg}</div><figure class="photo"><img src="${photo}" alt=""></figure>` : `<div class="art">${globeSvg}</div>`}
+<div class="main">${lockup}<p class="role">${esc(t(lang, 'research.area'))}</p>
+<h1 class="title" data-max="150">${esc(name)}</h1>${lang === 'vi' && data.name_en ? `<p class="kicker">${esc(data.name_en)}</p>` : ''}<div class="bar"></div>
+<p class="line clamp">${esc(loc(data, 'summary', lang))}</p></div>`,
+  });
+}
+
+/** Ảnh một dự án: nhãn trạng thái, tên dự án, nhóm thực hiện bên trái, hướng ở góc dưới; hình của dự án (nếu có) bên phải. */
+async function projectCard(id, vi, en, lang) {
+  const dir = join('src/content/projects', id);
+  const photo = vi.cover ? await embed(join(dir, vi.cover), true) : '';
+  const title = (lang === 'en' && en?.title) || vi.title;
+  const team = [...new Set([...(vi.leads ?? []), ...(vi.members ?? []), ...(vi.mentors ?? [])])]
+    .map((person) => names[person])
+    .filter(Boolean);
+  const SHOWN = 3;
+  const teamLine = team.length
+    ? `${t(lang, 'project.team')}: ${team.slice(0, SHOWN).join(', ')}${team.length > SHOWN ? ` +${team.length - SHOWN}` : ''}`
+    : '';
+  const area = areas[vi.area] ? loc(areas[vi.area], 'name', lang) : '';
+  const size = title.length > 130 ? 38 : title.length > 90 ? 44 : 52;
+  return page({
+    lang,
+    gx: photo ? 960 : 935,
+    gy: photo ? 305 : 318,
+    size: photo ? 500 : 520,
+    css: `.main{width:${photo ? 680 : 620}px}${CARD_CSS}
+.title{font-size:${size}px}`,
+    body: `${photo ? `<div class="art art--dim">${globeSvg}</div><figure class="photo photo--figure"><img src="${photo}" alt=""></figure>` : `<div class="art">${globeSvg}</div>`}
+<div class="main">${lockup}<p class="role">${esc(`${t(lang, 'project.kind')} · ${t(lang, `status.${vi.status}`)}`)}</p>
+<h1 class="title" data-max="245">${esc(title)}</h1><div class="bar"></div>
+${teamLine ? `<p class="line">${esc(teamLine)}</p>` : ''}</div>
+${area ? `<div class="area"><span>${esc(t(lang, 'research.area'))}</span><strong>${esc(area)}</strong></div>` : ''}`,
+  });
+}
+
 /* ---------- Chụp ---------- */
 const tmp = mkdtempSync(join(tmpdir(), 'og-'));
 async function shoot(html, name, out) {
@@ -340,3 +439,33 @@ for (const person of loadPeople()) {
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
 writeFileSync('src/lib/og-people.json', `${JSON.stringify(sorted, null, 2)}\n`);
 console.log(`✓ src/lib/og-people.json (${Object.keys(sorted).length} ảnh hồ sơ)`);
+
+// Ảnh từng hướng và từng dự án (làm lại toàn bộ), mã băm ghi vào src/lib/og-pages.json.
+const pages = {};
+const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
+for (const kind of ['areas', 'projects']) {
+  rmSync(join('public/og', kind), { recursive: true, force: true });
+  mkdirSync(join('public/og', kind), { recursive: true });
+}
+for (const [id, data] of Object.entries(areas)) {
+  for (const lang of ['vi', 'en']) {
+    const out = await shoot(await areaCard(data, lang), `area-${id}-${lang}`, join('public/og/areas', `${id}-${lang}.jpg`));
+    pages[`areas/${id}-${lang}`] = hash(out);
+  }
+}
+for (const entry of readdirSync('src/content/projects', { withFileTypes: true }).filter((item) => item.isDirectory())) {
+  const vi = tryFrontmatter(join('src/content/projects', entry.name, 'index.vi.md'));
+  if (!vi) continue;
+  const en = tryFrontmatter(join('src/content/projects', entry.name, 'index.en.md'));
+  for (const lang of ['vi', 'en']) {
+    const out = await shoot(
+      await projectCard(entry.name, vi, en, lang),
+      `project-${entry.name}-${lang}`,
+      join('public/og/projects', `${entry.name}-${lang}.jpg`),
+    );
+    pages[`projects/${entry.name}-${lang}`] = hash(out);
+  }
+}
+const sortedPages = Object.fromEntries(Object.entries(pages).sort(([a], [b]) => a.localeCompare(b)));
+writeFileSync('src/lib/og-pages.json', `${JSON.stringify(sortedPages, null, 2)}\n`);
+console.log(`✓ src/lib/og-pages.json (${Object.keys(sortedPages).length} ảnh hướng và dự án)`);

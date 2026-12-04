@@ -1,0 +1,227 @@
+---
+// Trang Nghiên cứu (/nghien-cuu/, /en/research/): đầu trang, hàng mục lục ba hướng (số thứ tự, tên, số dự án;
+// nhảy tới dải của hướng), rồi mỗi hướng một dải nền xen kẽ: tiêu đề và mô tả hướng (SectionHead), số dự án và
+// thành viên, link tới trang riêng của hướng (areaUrl()), các dự án của hướng dạng hàng (ProjectRow).
+// Dải mang neo #<slug> và cả khối mang neo #directory để link cũ /du-an/#<slug>, /du-an/#directory vẫn tới đúng chỗ
+// (trang /du-an/ chuyển hướng sang đây, giữ neo).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { areaUrl, otherLang, route, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getAreaDetails, getSettings, loc } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const settings = await getSettings();
+const details = await getAreaDetails(settings.currentTerm);
+const title = t(lang, 'nav.research');
+const lede = t(lang, 'research.lede');
+const differs = (l: Lang) => (l !== lang ? l : undefined);
+const number = (index: number) => String(index + 1).padStart(2, '0');
+const projectCount = (n: number) => t(lang, n === 1 ? 'research.projectCountOne' : 'research.projectCount', { n });
+const peopleCount = (n: number) => t(lang, n === 1 ? 'people.countOne' : 'people.count', { n });
+---
+
+<BaseLayout lang={lang} title={title} description={lede} alternate={route('research', otherLang(lang))}>
+  <PageHero lang={lang} title={title} lede={lede} breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]} />
+
+  {
+    details.length > 1 && (
+      <nav class="index-bar" aria-label={t(lang, 'research.title')}>
+        <ol class="wrap index" role="list">
+          {details.map(({ area, projects }, index) => {
+            const name = loc(area.data, 'name', lang);
+            return (
+              <li>
+                <a class="index-link" href={`#${area.id}`}>
+                  <span class="index-number" aria-hidden="true">
+                    {number(index)}
+                  </span>
+                  <span class="index-name" lang={differs(name.lang)}>
+                    {name.text}
+                  </span>
+                  <span class="index-count">{projectCount(projects.length)}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    )
+  }
+
+  <div id="directory">
+    {
+      details.map(({ area, projects, people }, index) => {
+        const name = loc(area.data, 'name', lang);
+        const summary = loc(area.data, 'summary', lang);
+        return (
+          <section
+            id={area.id}
+            class:list={['section', 'band', index % 2 === 1 && 'section--alt']}
+            aria-labelledby={`${area.id}-title`}
+          >
+            <div class="wrap">
+              <SectionHead
+                id={`${area.id}-title`}
+                eyebrow={`${t(lang, 'research.area')} ${number(index)}`}
+                title={name.text}
+                titleLang={differs(name.lang)}
+                lede={summary.text}
+                ledeLang={differs(summary.lang)}
+              >
+                <p class="band-facts">
+                  {projects.length > 0 && <span>{projectCount(projects.length)}</span>}
+                  {people.length > 0 && <span>{peopleCount(people.length)}</span>}
+                </p>
+                <a class="arrow-link band-link" href={areaUrl(area.id, lang)}>
+                  {t(lang, 'research.visitArea')}
+                  <span class="sr-only" lang={differs(name.lang)}>
+                    {' '}
+                    — {name.text}
+                  </span>
+                  <Icon name="arrow-right" size={16} />
+                </a>
+              </SectionHead>
+              {projects.length > 0 && (
+                <ul class="projects" role="list">
+                  {projects.map((project) => (
+                    <li>
+                      <ProjectRow project={project} lang={lang} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  /* ---------- Mục lục ba hướng, ngay dưới đầu trang ---------- */
+  .index-bar {
+    border-bottom: 1px solid var(--c-line);
+    background: var(--c-paper);
+  }
+
+  .index {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+  }
+
+  .index li + li {
+    border-left: 1px solid var(--c-line);
+  }
+
+  .index-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-1) var(--sp-4);
+    height: 100%;
+    padding: var(--sp-5) var(--sp-5) var(--sp-5) 0;
+    color: var(--c-text);
+    text-decoration: none;
+  }
+
+  .index li + li .index-link {
+    padding-left: var(--sp-5);
+  }
+
+  .index-number {
+    grid-row: span 2;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 2;
+    color: var(--accent);
+  }
+
+  .index-name {
+    font-family: var(--font-heading);
+    font-size: var(--fs-title);
+    font-weight: var(--fw-title);
+    line-height: 1.3;
+    color: var(--c-primary);
+  }
+
+  .index-link:hover .index-name {
+    text-decoration: underline;
+  }
+
+  .index-link:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: -2px;
+  }
+
+  .index-count {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  /* ---------- Dải từng hướng ---------- */
+  /* Nhảy tới #<slug>: tiêu đề hướng dừng ngay dưới header dính */
+  .band {
+    scroll-margin-top: calc(-1 * var(--section-pad) + var(--sp-6));
+  }
+
+  /* Phần bên phải (mô tả, số đếm, link) cao hơn tên hướng: tên hướng đứng ở đầu hàng */
+  .band :global(.head--split) {
+    align-items: start;
+  }
+
+  .band-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-5);
+    margin-top: var(--sp-4);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .band-facts:empty {
+    display: none;
+  }
+
+  .band-link {
+    min-height: 44px;
+    margin-top: var(--sp-2);
+  }
+
+  .projects {
+    display: grid;
+    gap: var(--sp-5);
+    list-style: none;
+  }
+
+  @media (max-width: 899px) {
+    .index {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .index li + li {
+      border-left: 0;
+      border-top: 1px solid var(--c-line);
+    }
+
+    .index-link,
+    .index li + li .index-link {
+      padding: var(--sp-4) 0;
+    }
+  }
+</style>

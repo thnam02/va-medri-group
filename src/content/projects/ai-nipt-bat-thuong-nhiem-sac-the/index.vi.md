@@ -8,6 +8,7 @@ level: institutional
 area: ai-sang-loc-truoc-sinh
 cover: ./fig1-overview.png
 coverAlt: Sơ đồ nghiên cứu NIPT gồm quy trình xác nhận thể ba nhiễm, phát triển và thẩm định mô hình, nguyên mẫu dự báo cho từng thai kỳ và phạm vi sử dụng.
+coverCaption: 'Hình 1. Thiết kế nghiên cứu ước tính xác suất xác nhận thể ba nhiễm sau kết quả NIPT nguy cơ cao. Các đường cong và ước tính cho từng thai kỳ trong hình chỉ mang tính minh họa.'
 art: chromosome
 leads:
   - nguyen-van-an
@@ -24,8 +25,6 @@ endDate: 2027-11-01
 featured: true
 updated: 2026-11-28
 ---
-
-**Hình 1.** Thiết kế nghiên cứu ước tính xác suất xác nhận thể ba nhiễm sau kết quả NIPT nguy cơ cao. Các đường cong và ước tính cho từng thai kỳ trong hình chỉ mang tính minh họa.
 
 **Lĩnh vực nghiên cứu:** Trí tuệ nhân tạo trong sàng lọc trước sinh · Di truyền y học · Y học chính xác
 

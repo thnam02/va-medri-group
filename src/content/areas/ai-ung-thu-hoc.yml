@@ -3,7 +3,11 @@ name_en: Artificial Intelligence in Oncology
 summary: Phát triển các phương pháp trí tuệ nhân tạo và phân tích dữ liệu đa phương thức nhằm khám phá đặc điểm sinh học của ung thư, hỗ trợ chẩn đoán, tiên lượng và định hướng điều trị cá thể hóa.
 summary_en: We develop artificial intelligence methods for analysing multimodal data to investigate cancer biology and support diagnosis, prognosis and personalised treatment planning.
 icon: microscope
-# Ảnh minh họa: Mikael Häggström — Histopathology of invasive ductal carcinoma, intermediate magnification.
-# https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg
+# Ảnh: Mikael Häggström, M.D., giấy phép CC0 (tra trên Wikimedia Commons ngày 05/12/2026).
 cover: ./ai-ung-thu-hoc.jpg
+coverCaption: Mô bệnh học ung thư biểu mô ống tuyến vú xâm nhập, nhuộm H&E, độ phóng đại trung bình.
+coverCaption_en: Histopathology of invasive ductal carcinoma of the breast, H&E stain, intermediate magnification.
+coverCredit: Mikael Häggström, M.D., CC0, qua Wikimedia Commons
+coverCredit_en: Mikael Häggström, M.D., CC0, via Wikimedia Commons
+coverSource: https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg
 order: 1

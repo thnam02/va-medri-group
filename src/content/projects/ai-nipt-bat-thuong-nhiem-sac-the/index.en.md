@@ -2,9 +2,8 @@
 title: Artificial Intelligence for Individualised Probability Estimation of Fetal Chromosomal Abnormalities Following High-Risk NIPT
 summary: This project develops and calibrates a model that combines laboratory and clinical data to estimate the probability that diagnostic testing will confirm a fetal chromosomal abnormality in an individual pregnancy after a high-risk NIPT result. The aim is to inform prenatal counselling and diagnosis.
 coverAlt: NIPT study overview showing trisomy confirmation, model development and internal validation, the prediction prototype and its intended use.
+coverCaption: 'Figure 1. Study design for estimating the probability of trisomy confirmation after a high-risk NIPT result. The curves and individual pregnancy estimates are illustrative.'
 ---
-
-**Figure 1.** Study design for estimating the probability of trisomy confirmation after a high-risk NIPT result. The curves and individual pregnancy estimates are illustrative.
 
 **Research Areas:** AI in Prenatal Screening · Medical Genetics · Precision Medicine
 

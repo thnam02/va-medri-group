@@ -5,7 +5,7 @@ export const otherLang = (lang: Lang): Lang => (lang === 'vi' ? 'en' : 'vi');
 
 export type RouteKey =
   | 'home'
-  | 'projects'
+  | 'research'
   | 'outputs'
   | 'people'
   | 'notes'
@@ -23,7 +23,7 @@ export type RouteKey =
  */
 export const ROUTES: Record<RouteKey, { vi: string; en: string }> = {
   home: { vi: '/', en: '/en/' },
-  projects: { vi: '/du-an/', en: '/en/projects/' },
+  research: { vi: '/nghien-cuu/', en: '/en/research/' },
   outputs: { vi: '/ket-qua/', en: '/en/outputs/' },
   people: { vi: '/thanh-vien/', en: '/en/people/' },
   notes: { vi: '/ghi-chep/', en: '/en/notes/' },
@@ -41,8 +41,11 @@ export const withBase = (path: string): string => (path.startsWith('/') ? `${BAS
 
 export const route = (key: RouteKey, lang: Lang): string => withBase(ROUTES[key][lang]);
 
-/** Một hướng nghiên cứu: neo trên trang Dự án (trang này gộp cả trang Nghiên cứu cũ). */
-export const areaUrl = (slug: string, lang: Lang): string => `${route('projects', lang)}#${slug}`;
+/** Trang riêng của một hướng nghiên cứu, dưới trang Nghiên cứu (bản EN dùng slug tiếng Việt). */
+export const areaUrl = (slug: string, lang: Lang): string =>
+  withBase(lang === 'vi' ? `/nghien-cuu/${slug}/` : `/en/research/${slug}/`);
+
+/** Trang dự án giữ địa chỉ cũ /du-an/<slug>/ dù trang danh mục /du-an/ đã chuyển sang trang Nghiên cứu. */
 
 export const projectUrl = (slug: string, lang: Lang): string =>
   withBase(lang === 'vi' ? `/du-an/${slug}/` : `/en/projects/${slug}/`);
@@ -57,4 +60,4 @@ export const personUrl = (slug: string, lang: Lang): string =>
   withBase(lang === 'vi' ? `/thanh-vien/${slug}/` : `/en/people/${slug}/`);
 
 /** Menu chính, theo thứ tự trên header. */
-export const NAV: RouteKey[] = ['about', 'projects', 'outputs', 'people', 'notes', 'opportunities', 'medseed'];
+export const NAV: RouteKey[] = ['about', 'research', 'outputs', 'people', 'notes', 'opportunities', 'medseed'];

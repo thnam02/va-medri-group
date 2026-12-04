@@ -11,8 +11,8 @@ const base = process.env.BASE_PATH ?? '/';
 const baseNoSlash = base.replace(/\/$/, '');
 
 // Địa chỉ cũ của các trang đã gộp: chỉ còn trang chuyển hướng (src/views/RedirectView.astro),
-// không đưa vào sitemap. Trang Nghiên cứu đã gộp vào trang Dự án.
-const MOVED = ['/nghien-cuu/', '/en/research/'];
+// không đưa vào sitemap. Trang danh mục Dự án đã gộp vào trang Nghiên cứu (trang từng dự án vẫn ở /du-an/<slug>/).
+const MOVED = ['/du-an/', '/en/projects/'];
 
 // Bộ chữ (chọn trên trang mẫu ngày 05/12/2026): Newsreader cho tiêu đề (bản có trục cỡ quang học, tự đổi nét theo
 // cỡ chữ), Inter cho thân bài, JetBrains Mono cho ngày, nơi công bố, nhãn. Chỉ nạp phần Latin và tiếng Việt: phần

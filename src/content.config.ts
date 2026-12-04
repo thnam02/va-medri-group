@@ -40,6 +40,9 @@ const venueRank = {
 
 /* ---------- Bài dài, hai ngôn ngữ ---------- */
 
+/** Một số liệu nổi bật của dự án: con số (ví dụ "0,91") và nhãn ngắn (ví dụ "AUC dự đoán trạng thái HER2"). */
+const projectResult = z.object({ value: z.string(), label: z.string() });
+
 const projects = defineCollection({
   loader: longForm('projects', 'vi'),
   schema: ({ image }) =>
@@ -59,6 +62,12 @@ const projects = defineCollection({
       endDate: z.coerce.date().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      /** Chú thích hình lớn ở trang dự án; bỏ trống thì mô tả ảnh (coverAlt) làm chú thích. */
+      coverCaption: z.string().optional(),
+      /** Nguồn kinh phí, ví dụ "Quỹ MEDSEED 2026"; hiện ở hàng thông tin chính của trang dự án. */
+      funding: z.string().optional(),
+      /** Số liệu nổi bật (tối đa 4) hiện thành dải ở trang dự án; trống thì ẩn dải. */
+      results: z.array(projectResult).max(4).default([]),
       /** Hình minh hoạ tự sinh khi chưa có ảnh bìa. */
       art: z.enum(['cells', 'ultrasound', 'chromosome', 'network']).optional(),
       featured: z.boolean().default(false),
@@ -81,6 +90,10 @@ const projectsEn = defineCollection({
     title: z.string(),
     summary: z.string().optional(),
     coverAlt: z.string().optional(),
+    coverCaption: z.string().optional(),
+    funding: z.string().optional(),
+    /** Bản EN của số liệu nổi bật; bỏ trống thì dùng bản VI. */
+    results: z.array(projectResult).max(4).optional(),
   }),
 });
 
@@ -153,8 +166,16 @@ const areas = defineCollection({
       summary: z.string(),
       summary_en: z.string().optional(),
       icon: icon.default('flask'),
-      /** Ảnh ô lĩnh vực ở trang chủ và đầu mục của hướng ở trang Dự án (ngang, ~1600×1000). Không có thì dùng hình minh hoạ tự sinh. */
+      /** Ảnh thẻ hướng (trang chủ) và hình lớn ở trang hướng (ngang, ~1600×1000). Không có thì dùng hình minh hoạ tự sinh. */
       cover: image().optional(),
+      /** Chú thích hình ở trang hướng: ảnh chụp gì. */
+      coverCaption: z.string().optional(),
+      coverCaption_en: z.string().optional(),
+      /** Tác giả và giấy phép ảnh, ví dụ "Mikael Häggström, M.D., CC0, qua Wikimedia Commons". */
+      coverCredit: z.string().optional(),
+      coverCredit_en: z.string().optional(),
+      /** Trang gốc của ảnh; dòng ghi nguồn dẫn tới đây. */
+      coverSource: z.url().optional(),
       lead: reference('people').optional(),
       recruiting: z.boolean().default(false),
       order: z.number().default(0),
@@ -527,7 +548,7 @@ const aboutPage = defineCollection({
     focus: z
       .array(
         aboutItem.extend({
-          link: z.enum(['projects', 'outputs', 'people', 'notes', 'opportunities', 'medseed', 'join']).optional(),
+          link: z.enum(['research', 'outputs', 'people', 'notes', 'opportunities', 'medseed', 'join']).optional(),
         }),
       )
       .default([]),

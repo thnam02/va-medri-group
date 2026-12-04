@@ -1,21 +1,45 @@
 ---
+// Trang một dự án (/du-an/<slug>/, /en/projects/<slug>/).
+// Đầu trang (PageHero, đường dẫn Trang chủ / Nghiên cứu / hướng) kèm hàng thông tin chính (trạng thái, hướng, cấp
+// đề tài, thời gian, nguồn kinh phí, đơn vị phối hợp; mục trống thì bỏ) và nút hành động (ứng tuyển, bài báo, mã
+// nguồn, dữ liệu, poster) → dải số liệu nổi bật (`results`, chỉ khi có) → cột chính: hình lớn có chú thích (bấm mở
+// ảnh đầy đủ; chưa có ảnh thì dùng hình tự sinh), thân bài; cột phải: mục lục "Trên trang này" (từ 1024px), nhóm
+// thực hiện, kết quả của dự án → dự án liên quan (cùng hướng trước, tối đa 3).
 import { Image } from 'astro:assets';
-import { getEntry, render, type CollectionEntry } from 'astro:content';
+import { getEntries, getEntry, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Avatar from '../components/Avatar.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import ProjectArt from '../components/ProjectArt.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHead from '../components/SectionHead.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import '../styles/prose.css';
-import { otherLang, projectUrl, route, type Lang } from '../i18n/routes';
+import { areaUrl, otherLang, personUrl, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
-  getOpenOpportunities, getPeopleById, getProjectOutputs, getProjectText, getSettings, loc, outputHref, profileUrl,
-  projectApplyHref, projectLevel } from '../lib/content';
+  getAreas,
+  getOpenOpportunities,
+  getPeopleById,
+  getProjectOutputs,
+  getProjectText,
+  getProjects,
+  getSettings,
+  hasProfile,
+  loc,
+  outputHref,
+  profileUrl,
+  projectApplyHref,
+  projectLevel,
+  projectTeam,
+  type Localized,
+} from '../lib/content';
 import { projectPeriod, yearOf } from '../lib/dates';
 import { outputNote, outputTitle, outputVenue } from '../lib/citation';
 import type { IconName } from '../lib/icons';
+import ogPages from '../lib/og-pages.json';
+import { breadcrumbJsonLd, projectJsonLd } from '../lib/seo';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -26,15 +50,25 @@ const { project, lang } = Astro.props;
 const { data } = project;
 const settings = await getSettings();
 const text = await getProjectText(project, lang);
-const { Content } = await render(text.body);
-/** Mô tả ảnh bìa theo ngôn ngữ trang: bản EN dùng coverAlt của bản dịch nếu có. */
-const coverAlt =
-  (text.translated ? (text.body.data as { coverAlt?: string }).coverAlt : undefined) ??
-  data.coverAlt ??
-  t(lang, 'project.coverAlt', { title: text.title.text });
+const { Content, headings } = await render(text.body);
 const area = await getEntry(data.area);
 const people = await getPeopleById();
 const outputs = await getProjectOutputs(project.id);
+const partners = data.partners.length > 0 ? await getEntries(data.partners) : [];
+const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
+
+/* Hình lớn: chú thích là `coverCaption`, không có thì dùng mô tả ảnh `coverAlt` (khi đó ảnh mang alt ngắn để trình đọc
+   màn hình không đọc hai lần). Bản EN lấy chữ từ bản dịch nếu có. */
+type Result = { value: string; label: string };
+const bodyData = text.body.data as { coverAlt?: string; coverCaption?: string; funding?: string; results?: Result[] };
+const pick = (field: 'coverAlt' | 'coverCaption' | 'funding'): Localized | undefined =>
+  bodyData[field] ? { text: bodyData[field]!, lang: text.bodyLang } : data[field] ? { text: data[field]!, lang: 'vi' } : undefined;
+const coverAlt = pick('coverAlt');
+const coverCaption = pick('coverCaption');
+const caption = coverCaption ?? coverAlt;
+const imageAlt: Localized = (coverCaption && coverAlt) || { text: t(lang, 'project.coverAlt', { title: text.title.text }), lang };
+/** Số hình ở đầu chú thích ("Hình 1.", "Figure 1.") in đậm. */
+const captionParts = caption?.text.match(/^((?:Hình|Figure|Fig\.)\s*\d+\.)\s*(.*)$/s);
 
 type Person = CollectionEntry<'people'>;
 const leadRole = t(lang, data.leads.length > 1 ? 'project.colead' : 'project.lead');
@@ -54,9 +88,15 @@ const team: { person: Person; role: string; lead?: boolean }[] = [
   }),
 ];
 
+/* Hàng thông tin chính */
+const areaName = area ? loc(area.data, 'name', lang) : undefined;
 const level = projectLevel(project, lang);
 const period = projectPeriod(data, lang);
+const funding = pick('funding');
+const partnerNames = partners.map((partner) => loc(partner.data, 'name', lang));
 
+/* Nút hành động: ứng tuyển (vị trí đang mở của dự án trên trang Cơ hội) rồi các liên kết của dự án */
+const applyHref = projectApplyHref(project, lang, settings, await getOpenOpportunities());
 const linkDefs: { key: keyof typeof data.links; icon: IconName }[] = [
   { key: 'paper', icon: 'file-description' },
   { key: 'code', icon: 'code' },
@@ -68,10 +108,52 @@ const links = linkDefs.flatMap(({ key, icon }) => {
   return href ? [{ href, icon, label: t(lang, `link.${key}` as UIKey) }] : [];
 });
 
-// Dự án có vị trí đang mở thì nút dẫn tới vị trí đó trên trang Cơ hội.
-const applyHref = projectApplyHref(project, lang, settings, await getOpenOpportunities());
-const areaName = area ? loc(area.data, 'name', lang) : undefined;
-const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
+/* Số liệu nổi bật: bản EN có danh sách riêng thì dùng, không thì dùng bản VI */
+const resultLang: Lang = bodyData.results?.length ? text.bodyLang : 'vi';
+const results = (bodyData.results?.length ? bodyData.results : data.results).map((result) => ({
+  value: result.value,
+  label: { text: result.label, lang: resultLang },
+}));
+const toc = headings.filter((heading) => heading.depth === 2);
+
+/* Dự án liên quan: cùng hướng trước, rồi các dự án khác theo thứ tự chung (getProjects); tối đa 3 */
+const [allProjects, areas] = await Promise.all([getProjects(), getAreas()]);
+const areaById = new Map(areas.map((item) => [item.id, item]));
+const related = allProjects
+  .filter((item) => item.id !== project.id)
+  .sort((a, b) => Number(b.data.area.id === data.area.id) - Number(a.data.area.id === data.area.id))
+  .slice(0, 3);
+
+/* Ảnh chia sẻ riêng và dữ liệu có cấu trúc */
+const path = projectUrl(project.id, lang);
+const labName = loc(settings, 'labName', lang).text;
+const shareVersion = (ogPages as Record<string, string>)[`projects/${project.id}-${lang}`];
+const shareImage = shareVersion ? `/og/projects/${project.id}-${lang}.jpg?v=${shareVersion}` : undefined;
+const crumbs = [
+  { href: route('home', lang), label: t(lang, 'nav.home') },
+  { href: route('research', lang), label: t(lang, 'nav.research') },
+  ...(area && areaName ? [{ href: areaUrl(area.id, lang), label: areaName.text }] : []),
+];
+const jsonLd = [
+  projectJsonLd(lang, Astro.site!, {
+    name: text.title.text,
+    description: text.summary?.text,
+    path,
+    image: shareImage,
+    area: areaName?.text,
+    funding: funding?.text,
+    startDate: data.startDate,
+    labName,
+    members: projectTeam(project, people).map((person) => ({
+      name: person.data.name,
+      path: hasProfile(person) ? personUrl(person.id, lang) : undefined,
+    })),
+  }),
+  breadcrumbJsonLd(
+    [...crumbs.map((crumb) => ({ name: crumb.label, path: crumb.href })), { name: text.title.text, path }],
+    Astro.site!,
+  ),
+];
 ---
 
 <BaseLayout
@@ -79,6 +161,9 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
   title={text.title.text}
   description={text.summary?.text}
   alternate={projectUrl(project.id, otherLang(lang))}
+  image={shareImage}
+  imageAlt={shareImage && `${labName} — ${text.title.text}`}
+  jsonLd={jsonLd}
 >
   <PageHero
     lang={lang}
@@ -86,18 +171,109 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     titleLang={text.title.lang}
     lede={text.summary?.text}
     ledeLang={text.summary?.lang}
-    breadcrumb={[
-      { href: route('home', lang), label: t(lang, 'nav.home') },
-      { href: route('projects', lang), label: t(lang, 'nav.projects') },
-    ]}
+    eyebrow={t(lang, 'project.kind')}
+    breadcrumb={crumbs}
   >
-    <div slot="meta" class="hero-meta">
-      <StatusBadge status={data.status} lang={lang} />
-      {areaName && <span class="mono" lang={differs(areaName.lang)}>{areaName.text}</span>}
-      {level && <span class="mono">{level}</span>}
-      {period && <span class="mono">{period}</span>}
+    <div slot="after-title" class="hero-foot">
+      <dl class="facts" aria-label={t(lang, 'project.facts')}>
+        <div class="fact">
+          <dt>{t(lang, 'project.status')}</dt>
+          <dd><StatusBadge status={data.status} lang={lang} /></dd>
+        </div>
+        {
+          area && areaName && (
+            <div class="fact">
+              <dt>{t(lang, 'project.area')}</dt>
+              <dd>
+                <a href={areaUrl(area.id, lang)} lang={differs(areaName.lang)}>
+                  {areaName.text}
+                </a>
+              </dd>
+            </div>
+          )
+        }
+        {
+          level && (
+            <div class="fact">
+              <dt>{t(lang, 'project.level')}</dt>
+              <dd>{level}</dd>
+            </div>
+          )
+        }
+        {
+          period && (
+            <div class="fact">
+              <dt>{t(lang, 'project.period')}</dt>
+              <dd>{period}</dd>
+            </div>
+          )
+        }
+        {
+          funding && (
+            <div class="fact">
+              <dt>{t(lang, 'project.funding')}</dt>
+              <dd lang={differs(funding.lang)}>{funding.text}</dd>
+            </div>
+          )
+        }
+        {
+          partnerNames.length > 0 && (
+            <div class="fact">
+              <dt>{t(lang, 'project.partners')}</dt>
+              <dd>
+                {partnerNames.map((partner, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <span lang={differs(partner.lang)}>{partner.text}</span>
+                  </>
+                ))}
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+      {
+        (applyHref || links.length > 0) && (
+          <div class="actions">
+            {applyHref && (
+              <a class="btn btn--primary" href={applyHref}>
+                {t(lang, 'project.apply')}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            )}
+            {links.map((link) => (
+              <a class="btn btn--outline" href={link.href}>
+                <Icon name={link.icon} size={18} />
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )
+      }
     </div>
   </PageHero>
+
+  {
+    results.length > 0 && (
+      <section class="results" aria-labelledby="results-title">
+        <div class="wrap">
+          <h2 id="results-title" class="eyebrow results-title">
+            {t(lang, 'project.results')}
+          </h2>
+          <ul class="results-list" role="list">
+            {results.map((result) => (
+              <li>
+                <span class="result-value">{result.value}</span>
+                <span class="result-label" lang={differs(result.label.lang)}>
+                  {result.label.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   {
     !text.translated && (
@@ -111,19 +287,39 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     <div class="main">
       {
         data.cover ? (
-          <a class="cover-link" href={data.cover.src} title={t(lang, 'project.fullImage')}>
-            <Image
-              class="cover"
-              src={data.cover}
-              alt={coverAlt}
-              widths={[640, 1280]}
-              sizes="(min-width: 1024px) 760px, 100vw"
-              priority
-            />
-            <span class="sr-only">{t(lang, 'project.fullImage')}</span>
-          </a>
+          <figure class="figure">
+            <a class="figure-link" href={data.cover.src}>
+              <Image
+                class="figure-img"
+                src={data.cover}
+                alt={imageAlt.text}
+                lang={differs(imageAlt.lang)}
+                widths={[640, 960, 1280, 1720]}
+                sizes="(min-width: 1240px) 860px, (min-width: 1024px) 66vw, 100vw"
+                priority
+              />
+              <span class="sr-only">{t(lang, 'project.fullImage')}</span>
+            </a>
+            <figcaption class="caption">
+              {caption && (
+                <span lang={differs(caption.lang)}>
+                  {captionParts ? (
+                    <>
+                      <strong>{captionParts[1]}</strong> {captionParts[2]}
+                    </>
+                  ) : (
+                    caption.text
+                  )}
+                </span>
+              )}
+              <a class="caption-link" href={data.cover.src}>
+                {t(lang, 'project.fullImage')}
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            </figcaption>
+          </figure>
         ) : (
-          <div class="cover cover--art">
+          <div class="figure figure--art">
             <ProjectArt seed={project.id} variant={data.art} />
           </div>
         )
@@ -135,6 +331,23 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
     <aside class="side">
       {
+        toc.length > 1 && (
+          <nav class="toc" aria-labelledby="toc-title">
+            <h2 id="toc-title" class="side-title eyebrow">
+              {t(lang, 'project.onThisPage')}
+            </h2>
+            <ol class="toc-list" role="list" lang={differs(text.bodyLang)}>
+              {toc.map((heading) => (
+                <li>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      {
         team.length > 0 && (
           <section class="side-card surface" aria-labelledby="team-title">
             <h2 id="team-title" class="side-title eyebrow">
@@ -143,12 +356,13 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
             <ul class="people" role="list">
               {team.map(({ person, role, lead }) => {
                 const affiliation = person.data.affiliation ? loc(person.data, 'affiliation', lang) : undefined;
+                const url = profileUrl(person, lang);
                 return (
                   <li>
                     <Avatar person={person} size={40} />
                     <span class="person">
-                      {profileUrl(person, lang) ? (
-                        <a class="person-name" href={profileUrl(person, lang)}>
+                      {url ? (
+                        <a class="person-name" href={url}>
                           {person.data.name}
                         </a>
                       ) : (
@@ -164,26 +378,6 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
                   </li>
                 );
               })}
-            </ul>
-          </section>
-        )
-      }
-
-      {
-        links.length > 0 && (
-          <section class="side-card surface" aria-labelledby="links-title">
-            <h2 id="links-title" class="side-title eyebrow">
-              {t(lang, 'project.links')}
-            </h2>
-            <ul class="links" role="list">
-              {links.map((link) => (
-                <li>
-                  <a href={link.href}>
-                    <Icon name={link.icon} size={18} />
-                    {link.label}
-                  </a>
-                </li>
-              ))}
             </ul>
           </section>
         )
@@ -228,28 +422,130 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
           </section>
         )
       }
-
-      {
-        applyHref && (
-          <a class="btn btn--primary apply" href={applyHref}>
-            {t(lang, 'project.apply')}
-            <Icon name="arrow-right" size={16} />
-          </a>
-        )
-      }
     </aside>
   </div>
+
+  {
+    related.length > 0 && (
+      <section class="section section--alt" aria-labelledby="related-title">
+        <div class="wrap">
+          <SectionHead title={t(lang, 'project.related')} id="related-title">
+            <a class="arrow-link" href={route('research', lang)}>
+              {t(lang, 'home.allProjects')}
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </SectionHead>
+          <ul class="related" role="list">
+            {related.map((item) => (
+              <li>
+                <ProjectCard project={item} area={areaById.get(item.data.area.id)} people={people} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>
-  .hero-meta {
+  /* ---------- Thông tin chính và nút hành động dưới câu dẫn ---------- */
+  .hero-foot {
+    display: grid;
+    gap: var(--sp-5);
+    width: 100%;
+    margin-top: var(--sp-3);
+  }
+
+  .facts {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-2) var(--sp-4);
+    gap: var(--sp-4) 0;
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .fact {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-2);
+    padding-right: var(--sp-6);
+    margin-right: var(--sp-6);
+    border-right: 1px solid var(--c-line);
+  }
+
+  .fact:last-child {
+    margin-right: 0;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .fact dt {
     font-family: var(--font-mono);
     font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
     color: var(--c-text-3);
+  }
+
+  .fact dd {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--c-ink);
+  }
+
+  .fact dd a {
+    color: var(--c-primary);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+
+  /* ---------- Số liệu nổi bật ---------- */
+  .results {
+    padding-block: var(--sp-7);
+    background: var(--c-ink);
+    color: var(--c-on-ink);
+  }
+
+  .results-title {
+    margin-bottom: var(--sp-5);
+    color: var(--c-highlight-soft);
+  }
+
+  .results-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--sp-6);
+    list-style: none;
+  }
+
+  .results-list li {
+    display: grid;
+    gap: var(--sp-2);
+    padding-top: var(--sp-4);
+    border-top: 2px solid var(--c-highlight);
+  }
+
+  .result-value {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-display);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-on-ink);
+  }
+
+  .result-label {
+    max-width: 32ch;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--c-on-ink-2, var(--c-on-ink));
   }
 
   .notice {
@@ -260,6 +556,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     color: var(--c-text-2);
   }
 
+  /* ---------- Cột chính và cột phải ---------- */
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
@@ -267,26 +564,48 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     padding-block: var(--sp-7) var(--section-pad);
   }
 
-  /* Ảnh bìa (thường là sơ đồ khoa học) đặt trọn, không cắt; viền mảnh thay cho bóng đổ */
-  .main :global(.cover) {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-bottom: var(--sp-7);
-    overflow: hidden;
-    box-shadow: var(--hairline);
+  /* Hình lớn (thường là sơ đồ khoa học): đặt trọn, không cắt, viền mảnh; chú thích dưới hình */
+  .figure {
+    margin: 0 0 var(--sp-7);
   }
 
-  .cover-link {
+  .figure-link {
     display: block;
     cursor: zoom-in;
   }
 
-  .cover--art {
-    aspect-ratio: 16 / 9;
+  .figure :global(.figure-img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: var(--hairline);
   }
 
-  /* ---------- Cột phải: khung thông tin viền mảnh ---------- */
+  .figure--art {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .caption {
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-2);
+    margin-top: var(--sp-3);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--c-text-2);
+  }
+
+  .caption-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    color: var(--c-primary);
+  }
+
   .side {
     display: grid;
     align-content: start;
@@ -301,8 +620,30 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     margin-bottom: var(--sp-4);
   }
 
+  /* Mục lục: vạch dọc bên trái, mỗi mục là một link */
+  .toc-list {
+    display: grid;
+    list-style: none;
+    border-left: 1px solid var(--c-line);
+  }
+
+  .toc-list a {
+    display: block;
+    padding: var(--sp-2) var(--sp-4);
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    color: var(--c-text-2);
+    text-decoration: none;
+  }
+
+  .toc-list a:hover {
+    border-left-color: var(--accent);
+    color: var(--c-primary);
+  }
+
   .people,
-  .links,
   .outputs {
     display: grid;
     list-style: none;
@@ -363,15 +704,6 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     color: var(--c-text-3);
   }
 
-  .links a {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    min-height: 44px;
-    font-weight: 600;
-    color: var(--c-primary);
-  }
-
   /* Kết quả của dự án: ô icon vuông, loại kết quả (eyebrow), tên chữ có chân, nơi công bố và năm chữ đơn cách */
   .output-icon {
     display: grid;
@@ -405,14 +737,41 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     text-decoration-color: currentColor;
   }
 
-  .apply {
-    justify-self: start;
+  /* ---------- Dự án liên quan ---------- */
+  .related {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-5);
+    list-style: none;
   }
 
   @media (max-width: 1023px) {
     .layout {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--sp-7);
+    }
+
+    /* Cột phải xuống dưới thân bài: mục lục không còn ích */
+    .toc {
+      display: none;
+    }
+
+    .related {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-4) var(--sp-5);
+    }
+
+    .fact {
+      margin-right: 0;
+      padding-right: 0;
+      border-right: 0;
     }
   }
 </style>

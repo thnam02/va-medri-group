@@ -256,7 +256,7 @@ const contact = getContactChannels(settings);
         </h1>
         <p class="hero-lede" lang={differs(heroLede.lang)}>{heroFirst}</p>
         <div class="ctas">
-          <a class="btn btn--light" href={route('projects', lang)}>
+          <a class="btn btn--light" href={route('research', lang)}>
             {t(lang, 'home.ctaProjects')}
             <Icon name="arrow-right" size={18} />
           </a>
@@ -343,7 +343,7 @@ const contact = getContactChannels(settings);
                         </span>
                       )}
                       <a class="arrow-link area-link" href={areaUrl(area.id, lang)}>
-                        {t(lang, 'home.ctaProjects')}
+                        {t(lang, 'research.visitArea')}
                         <span class="sr-only" lang={differs(name.lang)}>
                           {' '}
                           — {name.text}
@@ -367,7 +367,7 @@ const contact = getContactChannels(settings);
       <section class="section" aria-labelledby="projects-title">
         <div class="wrap">
           <SectionHead title={t(lang, 'projects.title')} id="projects-title">
-            <a class="arrow-link" href={route('projects', lang)}>
+            <a class="arrow-link" href={route('research', lang)}>
               {t(lang, 'home.allProjects')}
               <Icon name="arrow-right" size={16} />
             </a>
@@ -1002,7 +1002,7 @@ const contact = getContactChannels(settings);
     font-variant-numeric: tabular-nums;
   }
 
-  /* ---------- Thẻ hướng nghiên cứu (AreaCard): cả thẻ dẫn tới hướng đó ở trang Dự án ---------- */
+  /* ---------- Thẻ hướng nghiên cứu (AreaCard): cả thẻ dẫn tới trang riêng của hướng ---------- */
   .areas {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1020,7 +1020,7 @@ const contact = getContactChannels(settings);
     color: var(--c-text-2);
   }
 
-  /* Số dự án: nhãn chữ đơn cách in hoa (như chân thẻ hướng ở trang Dự án) */
+  /* Số dự án: nhãn chữ đơn cách in hoa */
   .area-count {
     font-family: var(--font-mono);
     font-size: var(--fs-meta);
