@@ -1,8 +1,8 @@
 ---
-// Danh sách công bố, preprint, sản phẩm khác trên trang Kết quả: mỗi mục một thẻ trắng gồm nơi công
-// bố, trạng thái (ghi chú `note`), tiêu đề (dẫn tới DOI/bài khi có, kèm icon link ngoài), tác giả
-// (thành viên nhóm có link hồ sơ), chi tiết tập/trang; chân thẻ có nút viền DOI, Xem bài, PDF và
-// link dự án.
+// Danh sách công bố, preprint, sản phẩm khác trên trang Kết quả: mỗi mục một hàng kiểu tạp chí, ngăn bằng
+// vạch mảnh, gồm nơi công bố và trạng thái (ghi chú `note`) bằng chữ đơn cách, tiêu đề chữ có chân (dẫn tới
+// DOI/bài khi có, kèm icon link ngoài), tác giả (thành viên nhóm có link hồ sơ), chi tiết tập/trang; cuối hàng
+// có nút viền DOI, Xem bài, PDF và link dự án.
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
 import { projectUrl, type Lang } from '../i18n/routes';
@@ -56,7 +56,7 @@ const items = await Promise.all(
 <ul class="pubs" role="list">
   {
     items.map((item) => (
-      <li class="pub surface">
+      <li class="pub">
         <div class="pub-meta">
           {item.venue && (
             <span class="pub-venue" lang={differs(item.venue.lang)}>
@@ -139,37 +139,44 @@ const items = await Promise.all(
 
 <style>
   .pubs {
-    display: grid;
-    gap: var(--sp-4);
     list-style: none;
   }
 
-  /* Thẻ trắng không viền, bóng đổ đậm lên nhẹ khi rê chuột */
+  /* Mỗi mục một hàng, ngăn nhau bằng vạch mảnh */
   .pub {
-    padding: var(--sp-5) var(--sp-6);
-    transition: box-shadow 0.2s var(--ease);
+    padding-block: var(--sp-5);
   }
 
-  .pub:hover {
-    box-shadow: var(--shadow-md);
+  .pub:first-child {
+    padding-top: 0;
   }
 
+  .pub:last-child {
+    padding-bottom: 0;
+  }
+
+  .pub + .pub {
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  /* Nơi công bố, năm, trạng thái: chữ đơn cách cỡ nhỏ */
   .pub-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--sp-2) var(--sp-3);
     margin-bottom: var(--sp-2);
-    font-size: var(--fs-small);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
   }
 
   .pub-venue {
-    font-weight: 700;
     color: var(--accent);
   }
 
   .pub-year {
-    font-weight: 600;
     color: var(--c-text-3);
   }
 
@@ -181,10 +188,8 @@ const items = await Promise.all(
   .pub-status {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 4px 10px 4px 8px;
-    font-size: 0.75rem;
-    font-weight: 600;
+    gap: 6px;
+    padding: 2px 10px 2px 8px;
     line-height: 1.35;
   }
 
@@ -199,17 +204,14 @@ const items = await Promise.all(
   }
 
   .pub-title {
-    max-width: 75ch;
-    font-family: var(--font-heading);
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--c-primary);
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.35;
+    color: var(--c-ink);
     text-wrap: pretty;
   }
 
   .pub-title a {
-    color: inherit;
+    color: var(--c-primary);
     text-decoration: none;
   }
 
@@ -225,13 +227,16 @@ const items = await Promise.all(
     color: var(--c-text-3);
   }
 
+  /* Tiêu đề, tác giả, chi tiết chung một bề rộng đọc */
+  .pub-title,
   .pub-authors,
   .pub-details {
-    max-width: 90ch;
+    max-width: 50rem;
   }
 
   .pub-authors {
     margin-top: var(--sp-2);
+    font-size: var(--fs-small);
     line-height: 1.6;
     color: var(--c-text-2);
   }
@@ -249,20 +254,19 @@ const items = await Promise.all(
 
   .pub-details {
     margin-top: var(--sp-1);
-    font-size: var(--fs-small);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
     line-height: 1.6;
     color: var(--c-text-3);
   }
 
-  /* Chân thẻ: nút viền DOI / Xem bài / PDF, rồi link dự án (xuống dòng khi không đủ chỗ, vẫn thẳng lề trái) */
+  /* Cuối hàng: nút viền DOI / Xem bài / PDF, rồi link dự án (xuống dòng khi không đủ chỗ, vẫn thẳng lề trái) */
   .pub-foot {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--sp-3) var(--sp-5);
-    margin-top: var(--sp-4);
-    padding-top: var(--sp-4);
-    border-top: 1px solid var(--c-line);
+    gap: var(--sp-2) var(--sp-5);
+    margin-top: var(--sp-3);
   }
 
   .pub-actions {
@@ -277,16 +281,17 @@ const items = await Promise.all(
     align-items: center;
     gap: 6px;
     min-height: 44px;
-    padding: 6px var(--sp-4);
+    padding: 6px var(--sp-4) 6px var(--sp-3);
     border: 1px solid var(--c-line-strong);
-    font-size: var(--fs-small);
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
     line-height: 1.35;
     color: var(--c-primary);
     text-decoration: none;
     transition:
-      border-color 0.15s var(--ease),
-      background-color 0.15s var(--ease);
+      border-color var(--dur-fast) var(--ease),
+      background-color var(--dur-fast) var(--ease);
   }
 
   .pub-btn:hover {
@@ -323,12 +328,7 @@ const items = await Promise.all(
 
   @media (max-width: 639px) {
     .pub {
-      padding: var(--sp-4);
-    }
-
-    .pub-foot {
-      margin-top: var(--sp-3);
-      padding-top: var(--sp-3);
+      padding-block: var(--sp-4);
     }
   }
 </style>

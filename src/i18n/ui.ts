@@ -49,7 +49,7 @@ const vi = {
   'research.lede': 'Các nhóm nghiên cứu cách sử dụng dữ liệu lâm sàng và hình ảnh y khoa để phân loại khối u và ước tính nguy cơ bất thường nhiễm sắc thể. Ở cấp độ phân tử, các nhà nghiên cứu khảo sát mối liên hệ giữa RNA không mã hóa dài và bệnh.',
   'research.projects': 'Dự án',
   'research.people': 'Người tham gia',
-  'projects.title': 'DỰ ÁN NGHIÊN CỨU',
+  'projects.title': 'Dự án nghiên cứu',
   'projects.lede': 'Từ những câu hỏi khoa học đến những giải pháp thực tiễn, VA-MedRI Group kết nối tri thức liên ngành, phát huy sức mạnh của khoa học và công nghệ, hướng tới những tiến bộ mới trong y học và chăm sóc sức khỏe con người.',
   'projects.directory': 'Danh mục dự án',
   'projects.all': 'Tất cả',
@@ -60,7 +60,7 @@ const vi = {
   'projects.showing': 'Đang hiện {n}/{total} dự án',
   'projects.none': 'Không có dự án phù hợp với bộ lọc.',
   'projects.reset': 'Xoá bộ lọc',
-  'outputs.title': 'KẾT QUẢ NGHIÊN CỨU',
+  'outputs.title': 'Kết quả nghiên cứu',
   'outputs.lede': 'Những đóng góp khoa học của VA-MedRI Group thông qua các công bố học thuật, công trình nghiên cứu, sản phẩm đổi mới sáng tạo và thành tựu khoa học, phản ánh nỗ lực khám phá tri thức và kiến tạo giá trị vì sự phát triển của y học.',
   'outputs.papers': 'Công bố khoa học',
   'outputs.preprints': 'Bản thảo công bố trước (preprint)',
@@ -108,7 +108,7 @@ const vi = {
   'join.openCta': 'Xem vị trí và cách ứng tuyển',
   'join.medseedTitle': 'Hỗ trợ đề tài nghiên cứu',
   'join.medseedText': 'Quỹ MEDSEED hỗ trợ kinh phí khởi tạo và kết nối nhóm nghiên cứu với cố vấn chuyên môn. Đối tượng tham gia gồm người học tại Trường Đại học Y Hà Nội và du học sinh Việt Nam tại Australia.',
-  'people.title': 'ĐỘI NGŨ NGHIÊN CỨU',
+  'people.title': 'Đội ngũ nghiên cứu',
   'people.tagline':
     'Hội tụ các nhà khoa học, chuyên gia và thế hệ trí thức trẻ Việt Nam trong và ngoài nước, cùng chia sẻ niềm đam mê khám phá, phát huy sức mạnh của tri thức liên ngành và nuôi dưỡng khát vọng cống hiến cho tương lai y học.',
   'people.intro':
@@ -340,7 +340,7 @@ const en: Record<UIKey, string> = {
   'research.lede': 'The teams study how clinical and imaging data can inform tumour classification and estimates of chromosomal abnormality risk. At the molecular level, their work examines associations between long non-coding RNAs and disease.',
   'research.projects': 'Projects',
   'research.people': 'People',
-  'projects.title': 'RESEARCH PROJECTS',
+  'projects.title': 'Research projects',
   'projects.lede': 'From scientific questions to practical solutions, VA-MedRI Group brings together interdisciplinary expertise and harnesses the power of science and technology to advance medicine and human health.',
   'projects.directory': 'Project Directory',
   'projects.all': 'All',
@@ -351,7 +351,7 @@ const en: Record<UIKey, string> = {
   'projects.showing': 'Showing {n} of {total} projects',
   'projects.none': 'No projects match these filters.',
   'projects.reset': 'Clear filters',
-  'outputs.title': 'RESEARCH OUTPUTS',
+  'outputs.title': 'Research outputs',
   'outputs.lede': "Showcasing VA-MedRI Group's scientific contributions through academic publications, research outcomes, innovations and scientific achievements, reflecting our commitment to advancing knowledge and creating meaningful value for medicine.",
   'outputs.papers': 'Publications',
   'outputs.preprints': 'Preprints',
@@ -399,7 +399,7 @@ const en: Record<UIKey, string> = {
   'join.openCta': 'View positions and how to apply',
   'join.medseedTitle': 'Support for research projects',
   'join.medseedText': 'The MEDSEED Fund provides seed funding and connects research teams with academic mentors. Eligible participants include undergraduate and postgraduate students at Hanoi Medical University and Vietnamese students studying in Australia.',
-  'people.title': 'OUR PEOPLE',
+  'people.title': 'Our people',
   'people.tagline':
     'Bringing together Vietnamese scientists, experts and emerging researchers across borders, united by a shared passion for scientific discovery, the strength of interdisciplinary collaboration and a commitment to shaping the future of medicine.',
   'people.intro':

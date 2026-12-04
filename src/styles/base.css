@@ -25,14 +25,20 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: var(--fw-display);
   line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
 
 h3,
 h4 {
-  font-weight: 600;
+  font-weight: var(--fw-title);
+  letter-spacing: 0;
+}
+
+html {
+  scroll-padding-top: var(--anchor-offset);
 }
 
 p {
@@ -127,7 +133,7 @@ a:hover {
   padding: 10px 30px;
   border: 1px solid transparent;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -184,12 +190,31 @@ a:hover {
   font-size: var(--fs-small);
 }
 
+/* Nhãn nhỏ phía trên tiêu đề: chữ đơn cách in hoa, đỏ thẫm (trên nền tối dùng vàng nhạt) */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Thông tin phụ: ngày, nơi công bố, số liệu nhỏ */
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--c-text-3);
+}
+
 /* Link "Xem thêm →" màu đỏ, đậm */
 .arrow-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent);
   text-decoration: none;
 }
@@ -207,10 +232,10 @@ a:hover {
   background: var(--c-paper-2);
 }
 
-/* Nút "xem tất cả" đặt giữa, dưới nội dung mục */
+/* Nút "xem tất cả" dưới nội dung mục, căn trái như tiêu đề mục */
 .section-more {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: var(--sp-7);
 }
 
@@ -261,21 +286,23 @@ a:hover {
   color: var(--c-text-3);
 }
 
-/* Thẻ trắng đổ bóng, không viền */
+/* Thẻ trắng viền mảnh; thẻ bấm được nhấc nhẹ và có bóng khi rê chuột */
 .surface {
   background: var(--c-paper);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--hairline);
 }
 
 .lift {
   transition:
-    transform 0.2s var(--ease),
-    box-shadow 0.2s var(--ease);
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
 
 .lift:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    0 0 0 1px var(--c-line-strong),
+    var(--shadow-md);
 }
 
 .clamp-2,

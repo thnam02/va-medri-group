@@ -1,6 +1,6 @@
 ---
-// Footer theo CEI / Smart Health: vạch màu SVAU × HMU ở đỉnh, nền navy, cột link có mũi tên,
-// cột Liên hệ, dải đỏ thẫm bản quyền ở đáy.
+// Footer: vạch màu SVAU × HMU ở đỉnh, nền navy; nhãn nhóm chữ đơn cách in hoa; cột link mỗi mục một hàng ngăn bằng
+// vạch mảnh, mũi tên cuối hàng; cột giới thiệu (Liên hệ); dải đỏ thẫm bản quyền ở đáy.
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import PartnerLogos from './PartnerLogos.astro';
@@ -20,6 +20,8 @@ const tagline = settings.tagline ? loc(settings, 'tagline', lang).text : undefin
 const affiliation = loc(settings, 'affiliation', lang);
 const founders = await getFounders();
 const patrons = await getPatrons();
+/** Có email hoặc mạng xã hội thì cột cuối mang nhãn "Liên hệ", không thì mang tên nhóm. */
+const hasContact = Boolean(settings.contactEmail) || settings.socials.length > 0;
 
 const columns = [
   [
@@ -93,8 +95,8 @@ const columns = [
     </nav>
 
     <div class="contact">
-      <h2 class="col-title">
-        {settings.contactEmail || settings.socials.length > 0 ? t(lang, 'footer.contact') : labName.text}
+      <h2 class:list={['col-title', { 'col-title--name': !hasContact }]}>
+        {hasContact ? t(lang, 'footer.contact') : labName.text}
       </h2>
       <p lang={affiliation.lang !== lang ? affiliation.lang : undefined}>{affiliation.text}</p>
       {
@@ -131,7 +133,8 @@ const columns = [
 <style>
   .site-footer {
     background: var(--c-ink);
-    color: #ffffff;
+    color: var(--c-on-ink);
+    font-family: var(--font-body);
     font-size: var(--fs-small);
   }
 
@@ -139,7 +142,7 @@ const columns = [
   .site-footer::before {
     content: '';
     display: block;
-    height: 4px;
+    height: 3px;
     background: var(--grad-bridge);
   }
 
@@ -147,20 +150,33 @@ const columns = [
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.5fr);
     gap: var(--sp-7);
-    padding-block: var(--sp-7);
+    padding-block: var(--sp-8) var(--sp-7);
   }
 
   .founded {
     margin-top: var(--sp-6);
   }
 
-  .founded-label {
-    margin-bottom: var(--sp-2);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+  /* Nhãn nhóm ("Bảo trợ", "Đồng sáng lập", "Liên hệ"): chữ đơn cách in hoa, vàng nhạt trên navy */
+  .founded-label,
+  .col-title {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
-    color: var(--c-on-ink-2);
+    color: var(--c-highlight-soft);
+  }
+
+  .founded-label {
+    margin-bottom: var(--sp-3);
+  }
+
+  /* Tên nhóm giữ đúng cách viết hoa của tên riêng ("VA-MedRI") */
+  .col-title--name {
+    text-transform: none;
+    letter-spacing: 0.02em;
   }
 
   /* Logo ở footer sát nhau hơn ở thân trang */
@@ -171,58 +187,88 @@ const columns = [
   .link-cols {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
     gap: var(--sp-5);
   }
 
+  /* Cột link: mỗi mục một hàng cao 44px, ngăn bằng vạch mảnh; mũi tên ở cuối hàng nhích sang khi rê chuột */
   .links {
     display: grid;
     align-content: start;
-    gap: var(--sp-3);
     list-style: none;
+    border-top: 1px solid var(--c-ink-line);
   }
 
   .links a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 10px;
-    padding-block: 3px;
-    color: #ffffff;
+    gap: var(--sp-3);
+    min-height: 44px;
+    padding-block: var(--sp-1);
+    border-bottom: 1px solid var(--c-ink-line);
+    color: var(--c-on-ink);
+    font-size: 0.9375rem;
+    line-height: 1.35;
     text-decoration: none;
+  }
+
+  .links a :global(.icon) {
+    order: 1;
+    margin-left: auto;
+    color: var(--c-on-ink-2);
+    transition:
+      transform var(--dur) var(--ease),
+      color var(--dur-fast) var(--ease);
   }
 
   .links a:hover {
     text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
-  .col-title {
-    margin-bottom: var(--sp-3);
-    font-size: 1rem;
-    font-weight: 700;
-    color: #ffffff;
+  .links a:hover :global(.icon) {
+    color: var(--c-highlight-soft);
+    transform: translateX(3px);
   }
 
   .contact {
     display: grid;
     align-content: start;
     gap: var(--sp-3);
-    line-height: 1.6;
+    line-height: 1.65;
+  }
+
+  /* Đoạn giới thiệu nhóm: chữ không chân, xám xanh nhạt trên navy */
+  .contact p {
+    max-width: 44ch;
+    font-size: 0.9375rem;
+    color: var(--c-on-ink-2);
   }
 
   .contact a {
-    color: #ffffff;
+    color: var(--c-on-ink);
   }
 
   .socials {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sp-2) var(--sp-4);
+    gap: 0 var(--sp-4);
     list-style: none;
   }
 
-  /* Dải đỏ thẫm (màu nhấn) bản quyền ở đáy; chữ trắng đạt 5.6:1 */
+  .socials a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Dải đỏ thẫm (màu nhấn) bản quyền ở đáy, chữ đơn cách; chữ trắng đạt 5.6:1 */
   .copyright {
     background: var(--accent);
-    color: #ffffff;
+    color: var(--c-on-ink);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    letter-spacing: 0.02em;
   }
 
   .copyright-row {
@@ -230,19 +276,20 @@ const columns = [
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--sp-1) var(--sp-5);
-    padding-block: 10px;
+    padding-block: var(--sp-3);
   }
 
   .copyright a {
     display: inline-block;
     padding-block: 2px;
-    color: #ffffff;
+    color: var(--c-on-ink);
   }
 
   @media (max-width: 899px) {
     .top {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--sp-6);
+      padding-block: var(--sp-7);
     }
   }
 </style>

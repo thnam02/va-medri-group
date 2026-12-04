@@ -98,6 +98,12 @@ const { partners, lang, size = 80, align = 'center', captions = true, tone = 'li
     text-decoration: none;
   }
 
+  /* Căn trái: logo và tên thẳng mép trái của ô, ô đầu sát mép nội dung */
+  .partner-logos--start .item {
+    align-items: flex-start;
+    text-align: left;
+  }
+
   .partner-logos--start li:first-child .item {
     padding-left: 0;
   }
@@ -111,11 +117,15 @@ const { partners, lang, size = 80, align = 'center', captions = true, tone = 'li
     height: var(--logo-box);
   }
 
+  .partner-logos--start .mark {
+    justify-content: flex-start;
+  }
+
   .name {
     max-width: 24ch;
     font-size: var(--fs-small);
-    font-weight: 600;
-    line-height: 1.4;
+    font-weight: 500;
+    line-height: 1.45;
     color: var(--c-text-2);
   }
 
@@ -136,10 +146,13 @@ const { partners, lang, size = 80, align = 'center', captions = true, tone = 'li
       grid-auto-flow: column;
     }
 
-    .partner-logos--captions .item,
-    .partner-logos--start.partner-logos--captions li:first-child .item {
+    .partner-logos--captions .item {
       width: 100%;
       padding-inline: var(--sp-3);
+    }
+
+    .partner-logos--start.partner-logos--captions li:first-child .item {
+      padding-left: 0;
     }
 
     .partner-logos--captions .mark {

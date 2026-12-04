@@ -333,11 +333,12 @@ const rings = [1.16, 1.42, 1.8, 2.3];
   }
 
   /* ---------- Nhãn hai đầu cầu ---------- */
-  /* Ô nhỏ có vạch màu bên trái: đỏ thẫm cho Việt Nam, vàng cho Australia (như logo) */
+  /* Ô nhỏ có vạch màu bên trái: đỏ thẫm cho Việt Nam, vàng cho Australia (như logo).
+     Tên thành phố chữ có chân, tên nước chữ đơn cách in hoa. */
   .place {
     position: absolute;
     display: grid;
-    gap: 1px;
+    gap: 2px;
     padding: 6px 12px 6px 10px;
     border-left: 3px solid;
     background: color-mix(in srgb, var(--c-ink) 80%, transparent);
@@ -348,14 +349,16 @@ const rings = [1.16, 1.42, 1.8, 2.3];
   }
 
   .place strong {
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: var(--fw-title);
   }
 
   .place span {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
     color: var(--c-on-ink-2);
   }

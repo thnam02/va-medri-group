@@ -1,6 +1,6 @@
 ---
-// Thẻ dự án theo Smart Health (trang chủ, trang Tham gia): ảnh, tiêu đề đầy đủ, nhóm thực hiện màu navy
-// ngăn bằng "|" (3 người đầu, còn lại gộp thành "+N"), tóm tắt, link "Đọc tiếp →" màu đỏ căn phải.
+// Thẻ dự án (trang chủ, trang Tham gia), căn trái đọc từ trên xuống: ảnh, tiêu đề đầy đủ chữ có chân, nhóm
+// thực hiện màu navy ngăn bằng "|" (3 người đầu, còn lại gộp thành "+N"), tóm tắt, link "Đọc tiếp →" màu đỏ.
 // Ảnh bìa là sơ đồ khoa học thì đặt trọn trên nền nhạt, không cắt, như danh mục ở trang Dự án.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
@@ -138,14 +138,14 @@ const more = team.length - TEAM_SHOWN;
     flex: 1;
     flex-direction: column;
     gap: var(--sp-3);
-    padding: 20px;
+    padding: var(--sp-5);
   }
 
   h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.5;
-    color: var(--c-text-2);
+    font-size: var(--fs-title);
+    line-height: 1.3;
+    color: var(--c-ink);
+    transition: color var(--dur-fast) var(--ease);
   }
 
   h3 a {
@@ -173,14 +173,15 @@ const more = team.length - TEAM_SHOWN;
     color: var(--c-primary);
   }
 
-  /* Số người còn lại của nhóm, sau 3 tên đầu */
+  /* Số người còn lại của nhóm, sau 3 tên đầu: chữ đơn cách trên nền xanh nhạt */
   .team-more {
     display: inline-block;
     margin-left: var(--sp-1);
     padding: 0 6px;
     background: var(--c-primary-soft);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.6;
     white-space: nowrap;
   }
@@ -192,7 +193,6 @@ const more = team.length - TEAM_SHOWN;
 
   .more {
     display: flex;
-    justify-content: flex-end;
     margin-top: auto;
     padding-top: var(--sp-2);
     font-size: var(--fs-small);

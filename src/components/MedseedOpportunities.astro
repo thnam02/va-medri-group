@@ -22,9 +22,9 @@ const expenses = [
 ].filter(({ items }) => items.length > 0);
 ---
 
-<section class="section" aria-labelledby="fund-explore">
+<section class="section section--alt" aria-labelledby="fund-explore">
   <div class="wrap">
-    <SectionHead title={t(lang, 'medseed.explore')} id="fund-explore" align="left" />
+    <SectionHead title={t(lang, 'medseed.explore')} id="fund-explore" />
     {data.statusNote && <p class="notice">{data.statusNote}</p>}
 
     <details>
@@ -32,13 +32,13 @@ const expenses = [
       <div class="guide">
         {programme.map(({ title, items }) => (
           <div>
-            <h3>{title}</h3>
+            <h3 class="eyebrow">{title}</h3>
             <ul>{items.map((item) => <li>{item}</li>)}</ul>
           </div>
         ))}
         {expenses.length > 0 && (
           <div>
-            <h3>{t(lang, 'medseed.funding')}</h3>
+            <h3 class="eyebrow">{t(lang, 'medseed.funding')}</h3>
             {expenses.map(({ title, items }) => (
               <div>
                 <h4>{title}</h4>
@@ -49,7 +49,7 @@ const expenses = [
         )}
         {data.governance.length > 0 && (
           <div>
-            <h3>{t(lang, 'medseed.governance')}</h3>
+            <h3 class="eyebrow">{t(lang, 'medseed.governance')}</h3>
             <dl>
               {data.governance.map(({ title, text }) => (
                 <div><dt>{title}</dt><dd>{text}</dd></div>
@@ -59,7 +59,7 @@ const expenses = [
         )}
         {(data.acknowledgementVi || data.acknowledgementEn) && (
           <div>
-            <h3>{t(lang, 'medseed.ack')}</h3>
+            <h3 class="eyebrow">{t(lang, 'medseed.ack')}</h3>
             <p>{t(lang, 'medseed.ackLede')}</p>
             {data.acknowledgementVi && <blockquote lang="vi">{data.acknowledgementVi}</blockquote>}
             {data.acknowledgementEn && <blockquote lang="en">{data.acknowledgementEn}</blockquote>}
@@ -73,7 +73,7 @@ const expenses = [
       <div class="guide">
         {data.steps.length > 0 && (
           <div>
-            <h3>{t(lang, 'medseed.steps')}</h3>
+            <h3 class="eyebrow">{t(lang, 'medseed.steps')}</h3>
             <ol>
               {data.steps.map(({ title, text }) => (
                 <li><strong>{title}</strong><p>{text}</p></li>
@@ -95,7 +95,7 @@ const expenses = [
       <div class="guide">
         {data.sponsors.length > 0 && (
           <div>
-            <h3>{t(lang, 'medseed.sponsors')}</h3>
+            <h3 class="eyebrow">{t(lang, 'medseed.sponsors')}</h3>
             <ul>{data.sponsors.map((item) => <li>{item}</li>)}</ul>
           </div>
         )}
@@ -108,38 +108,74 @@ const expenses = [
 
 <style>
   .notice {
-    max-width: 78ch;
-    margin-bottom: var(--sp-5);
+    max-width: 70ch;
+    margin-bottom: var(--sp-6);
     color: var(--c-text-2);
     font-size: var(--fs-small);
   }
+  /* Mỗi mục đóng mở là một hàng ngăn bằng vạch mảnh */
   details {
-    border-top: 1px solid var(--c-line-strong);
+    border-top: 1px solid var(--c-line);
   }
   details:last-of-type {
-    border-bottom: 1px solid var(--c-line-strong);
-  }
-  summary, .connect {
-    color: var(--c-primary);
-    font-weight: 650;
+    border-bottom: 1px solid var(--c-line);
   }
   summary {
-    padding-block: var(--sp-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    min-height: 44px;
+    padding-block: var(--sp-5);
+    list-style: none;
+    font-family: var(--font-heading);
+    font-size: var(--fs-title);
+    font-weight: var(--fw-title);
+    line-height: var(--lh-heading);
+    color: var(--c-ink);
     cursor: pointer;
   }
-  summary:hover, .connect:hover {
-    color: var(--c-primary-hover);
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Dấu cộng bên phải, thành dấu trừ khi mục đang mở */
+  summary::after {
+    content: '';
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background:
+      linear-gradient(var(--c-primary), var(--c-primary)) center / 16px 2px no-repeat,
+      linear-gradient(var(--c-primary), var(--c-primary)) center / 2px 16px no-repeat;
+    transition: background-size var(--dur-fast) var(--ease);
+  }
+  details[open] > summary::after {
+    background-size:
+      16px 2px,
+      2px 0;
+  }
+  summary:hover {
+    color: var(--c-primary);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
   }
   .guide {
     display: grid;
-    gap: var(--sp-5);
-    max-width: 78ch;
-    padding-bottom: var(--sp-5);
+    gap: var(--sp-6);
+    max-width: 72ch;
+    padding-bottom: var(--sp-6);
   }
-  h3 {
+  /* Nhãn nhóm kiểu .eyebrow */
+  .guide h3 {
+    margin-bottom: var(--sp-3);
+  }
+  h4 {
     margin-bottom: var(--sp-2);
-    font-size: var(--fs-title);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--c-ink);
   }
   h4, dl > div + div {
     margin-top: var(--sp-3);
@@ -152,23 +188,35 @@ const expenses = [
     margin-top: var(--sp-2);
   }
   li::marker {
-    color: var(--c-primary);
+    color: var(--accent);
+  }
+  ol strong {
+    font-weight: 600;
+    color: var(--c-ink);
   }
   dl, dd {
     margin: 0;
   }
   dt {
-    font-weight: 650;
+    font-weight: 600;
+    color: var(--c-ink);
   }
   blockquote {
     margin: var(--sp-3) 0 0;
     padding-inline-start: var(--sp-4);
-    border-inline-start: 3px solid var(--c-line-strong);
+    border-inline-start: 2px solid var(--c-line-strong);
   }
   .connect {
     display: inline-flex;
     align-items: center;
     gap: var(--sp-2);
-    padding-block: var(--sp-4);
+    min-height: 44px;
+    margin-top: var(--sp-5);
+    font-weight: 600;
+    color: var(--c-primary);
+  }
+  .connect:hover {
+    color: var(--c-primary-hover);
+    text-decoration: underline;
   }
 </style>

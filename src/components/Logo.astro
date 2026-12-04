@@ -41,8 +41,9 @@ const suffix = match ? match[2].trim() : '';
     line-height: 1.15;
   }
 
+  /* Tên nhóm giữ chữ Montserrat của bộ nhận diện (bản cắt nhỏ --font-logo), không theo chữ tiêu đề */
   .name {
-    font-family: var(--font-heading);
+    font-family: var(--font-logo);
     font-size: 1.625rem;
     font-weight: 800;
     letter-spacing: -0.01em;
@@ -55,6 +56,7 @@ const suffix = match ? match[2].trim() : '';
 
   .tagline {
     margin-top: 3px;
+    font-family: var(--font-logo);
     font-size: 0.75rem;
     font-weight: 500;
     white-space: nowrap;

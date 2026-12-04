@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import { NAV, route, type Lang, type RouteKey } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 
-const KEYS: RouteKey[] = ['home', ...NAV, 'join', 'about'];
+const KEYS: RouteKey[] = ['home', ...NAV, 'join'];
 const links = (lang: Lang) => KEYS.map((key) => ({ href: route(key, lang), label: t(lang, `nav.${key}` as UIKey) }));
 ---
 
@@ -37,24 +37,32 @@ const links = (lang: Lang) => KEYS.map((key) => ({ href: route(key, lang), label
   }
 
   h2 {
-    margin-bottom: var(--sp-3);
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--c-primary);
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-title);
+    font-weight: var(--fw-title);
+    letter-spacing: 0;
+    color: var(--c-ink);
   }
 
   p {
-    margin-bottom: var(--sp-3);
+    max-width: 62ch;
+    margin-bottom: var(--sp-4);
   }
 
+  /* Danh sách mục: mỗi link một hàng, ngăn bằng vạch mảnh */
   ul {
-    display: grid;
-    gap: var(--sp-1);
+    max-width: 30rem;
+    border-top: 1px solid var(--c-line);
     list-style: none;
   }
 
+  li {
+    border-bottom: 1px solid var(--c-line);
+  }
+
   ul a {
-    min-height: 44px;
+    display: flex;
+    min-height: 48px;
   }
 
   @media (max-width: 767px) {

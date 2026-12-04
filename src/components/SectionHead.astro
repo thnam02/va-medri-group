@@ -1,62 +1,83 @@
 ---
-// Tiêu đề mục theo hai web tham khảo: chữ đỏ in hoa 18px đậm, gạch chân đỏ 50×3px.
-// Trang chủ căn giữa, trang con căn trái.
+// Tiêu đề mục kiểu viện nghiên cứu: căn trái, chữ có chân cỡ lớn, gạch chân ngắn bằng dải "cầu nối".
+// Có câu dẫn thì từ 900px tiêu đề nằm bên trái, câu dẫn bên phải cùng hàng (như Stanford HAI, Arc Institute).
+// Nhãn nhỏ phía trên (`eyebrow`) bằng chữ đơn cách in hoa. Slot mặc định cho link "xem tất cả" ở cuối câu dẫn.
 interface Props {
   title: string;
   id?: string;
   lede?: string;
-  align?: 'center' | 'left';
+  eyebrow?: string;
   /** light = trên nền sáng; dark = trên nền navy */
   tone?: 'light' | 'dark';
 }
 
-const { title, id, lede, align = 'center', tone = 'light' } = Astro.props;
+const { title, id, lede, eyebrow, tone = 'light' } = Astro.props;
+const hasAside = Boolean(lede) || Astro.slots.has('default');
 ---
 
-<div class:list={['head', `head--${align}`, `head--${tone}`]}>
-  <h2 id={id}>{title}</h2>
-  {lede && <p class="lede">{lede}</p>}
+<div class:list={['head', `head--${tone}`, hasAside && 'head--split']}>
+  <div class="head-main">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 id={id}>{title}</h2>
+  </div>
+  {
+    hasAside && (
+      <div class="head-aside">
+        {lede && <p class="lede">{lede}</p>}
+        <slot />
+      </div>
+    )
+  }
 </div>
 
 <style>
   .head {
-    margin-bottom: var(--sp-6);
+    display: grid;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-7);
+  }
+
+  .head-main {
+    display: grid;
+    gap: var(--sp-2);
   }
 
   h2 {
-    padding-bottom: 15px;
-    font-size: var(--fs-title);
-    font-weight: 700;
-    line-height: 1.35;
-    text-transform: uppercase;
+    max-width: 30ch;
+    padding-bottom: var(--sp-4);
+    font-size: var(--fs-h2);
     background-repeat: no-repeat;
-    background-size: 50px 3px;
+    background-position: left bottom;
+    background-size: 48px 3px;
+  }
+
+  .head-aside {
+    display: grid;
+    gap: var(--sp-3);
+    justify-items: start;
   }
 
   .lede {
-    max-width: 70ch;
-    margin-top: var(--sp-5);
+    max-width: 62ch;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
   }
 
-  .head--center {
-    text-align: center;
-  }
+  @media (min-width: 900px) {
+    .head--split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: end;
+      gap: var(--sp-7);
+    }
 
-  .head--center h2 {
-    background-position: center bottom;
-  }
-
-  .head--center .lede {
-    margin-inline: auto;
-  }
-
-  .head--left h2 {
-    background-position: left bottom;
+    .head--split .head-aside {
+      padding-bottom: var(--sp-4);
+    }
   }
 
   /* Gạch chân là dải "cầu nối" SVAU × HMU (đỏ thẫm → cam → vàng) */
   .head--light h2 {
-    color: var(--accent);
+    color: var(--c-ink);
     background-image: var(--grad-bridge);
   }
 
@@ -65,8 +86,12 @@ const { title, id, lede, align = 'center', tone = 'light' } = Astro.props;
   }
 
   .head--dark h2 {
-    color: #ffffff;
+    color: var(--c-on-ink);
     background-image: var(--grad-bridge-on-dark);
+  }
+
+  .head--dark .eyebrow {
+    color: var(--c-highlight-soft);
   }
 
   .head--dark .lede {

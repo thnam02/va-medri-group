@@ -201,8 +201,7 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
           y={lesion.y - 33}
           text-anchor="middle"
           font-size="9"
-          font-weight="700"
-          font-family="ui-monospace, monospace"
+          class="art-label"
           style="fill: var(--c-ink)"
         >
           ROI
@@ -237,8 +236,7 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
                 y={group.labelY}
                 text-anchor="middle"
                 font-size="9"
-                font-weight="700"
-                font-family="ui-monospace, monospace"
+                class="art-label"
                 fill={HOT}
               >
                 21
@@ -281,5 +279,11 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
     width: 100%;
     height: 100%;
     color: var(--c-highlight);
+  }
+
+  /* Nhãn nhỏ trong hình (ROI, số nhiễm sắc thể): chữ đơn cách của web */
+  .art-label {
+    font-family: var(--font-mono);
+    font-weight: 700;
   }
 </style>

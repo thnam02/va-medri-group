@@ -78,7 +78,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   {/* 02. Về chúng tôi */}
   <section class="about" aria-labelledby="about-title">
     <div class="wrap">
-      <SectionHead align="left" title={t(lang, 'about.title')} id="about-title" />
+      <SectionHead title={t(lang, 'about.title')} id="about-title" />
       <div class="about-grid">
         {
           introLead && (
@@ -106,7 +106,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   {/* 03. Tầm nhìn và sứ mệnh */}
   <section class="section vm" aria-labelledby="vm-title">
     <div class="wrap">
-      <SectionHead align="left" tone="dark" title={t(lang, 'about.visionMission')} id="vm-title" />
+      <SectionHead tone="dark" title={t(lang, 'about.visionMission')} id="vm-title" />
       <div class="vm-grid">
         {
           statements.map((item) => (
@@ -115,7 +115,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
                 <span class="vm-icon">
                   <Icon name={item.icon} size={24} />
                 </span>
-                <h3 id={`vm-${item.key}`} class="vm-label">
+                <h3 id={`vm-${item.key}`} class="eyebrow vm-label">
                   {t(lang, `about.${item.key}` as UIKey)}
                 </h3>
               </div>
@@ -135,7 +135,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
       <section class="section" aria-labelledby="values-title">
         <div class="wrap split">
           <div class="split-head">
-            <SectionHead align="left" title={t(lang, 'about.values')} id="values-title" />
+            <SectionHead title={t(lang, 'about.values')} id="values-title" />
           </div>
           <ul class="values" role="list">
             {values.map((value) => (
@@ -164,7 +164,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
     focus.length > 0 && (
       <section class="section section--alt" aria-labelledby="focus-title">
         <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'about.focus')} id="focus-title" />
+          <SectionHead title={t(lang, 'about.focus')} id="focus-title" />
           <ul class="grid-3 focus" role="list">
             {focus.map((item) => (
               <li class:list={['focus-card', 'surface', item.link && 'lift']}>
@@ -199,7 +199,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
       <section class="section" aria-labelledby="alignment-title">
         <div class="wrap split">
           <div class="split-head">
-            <SectionHead align="left" title={t(lang, 'about.alignment')} id="alignment-title" />
+            <SectionHead title={t(lang, 'about.alignment')} id="alignment-title" />
           </div>
           <div class="align-body">
             {alignment && (
@@ -228,7 +228,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
             )}
             {documents.length > 0 && (
               <div class="docs surface">
-                <h3 class="docs-title">{t(lang, 'about.documents')}</h3>
+                <h3 class="eyebrow docs-title">{t(lang, 'about.documents')}</h3>
                 <ol class="docs-list" role="list">
                   {documents.map((doc) => (
                     <li class="doc">
@@ -240,7 +240,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
                           {doc.url ? <a href={doc.url}>{doc.name.text}</a> : doc.name.text}
                         </h4>
                         {doc.issuer && (
-                          <p class="doc-issuer" lang={differs(doc.issuer.lang)}>
+                          <p class="meta doc-issuer" lang={differs(doc.issuer.lang)}>
                             {doc.issuer.text}
                           </p>
                         )}
@@ -272,7 +272,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
             .map((group) => (
               <section class="split org-row" aria-labelledby={`${group.id}-title`}>
                 <div class="split-head">
-                  <SectionHead align="left" title={group.title} id={`${group.id}-title`} />
+                  <SectionHead title={group.title} id={`${group.id}-title`} />
                   {group.lede && (
                     <p class="org-lede" lang={differs(group.lede.lang)}>
                       {group.lede.text}
@@ -328,12 +328,12 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   /* Tiêu đề đứng yên dưới header khi cuộn qua phần nội dung */
   .split-head {
     position: sticky;
-    top: 104px;
+    top: var(--anchor-offset);
   }
 
   /* ---------- 02. Về chúng tôi ---------- */
   .about {
-    padding-block: var(--sp-5) var(--section-pad);
+    padding-block: clamp(var(--sp-7), 6vw, var(--sp-8)) var(--section-pad);
   }
 
   .about-grid {
@@ -343,17 +343,18 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
     gap: var(--sp-7);
   }
 
+  /* Câu giới thiệu: cỡ câu dẫn, chữ không chân màu mực */
   .about-lead {
-    font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.375rem);
-    font-weight: 500;
-    line-height: 1.5;
-    color: var(--c-primary);
+    max-width: 40ch;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+    color: var(--c-ink);
   }
 
   .about-rest {
     display: grid;
     gap: var(--sp-4);
-    max-width: 75ch;
+    max-width: 70ch;
   }
 
   .about-rest p {
@@ -400,21 +401,18 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
     place-items: center;
     width: 48px;
     height: 48px;
-    border: 2px solid var(--vm-accent);
+    border: 1px solid var(--vm-accent);
     color: var(--c-on-ink);
   }
 
+  /* Nhãn kiểu .eyebrow, màu nhạt cho nền navy */
   .vm-label {
-    font-size: var(--fs-small);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--c-on-ink-2);
   }
 
   .vm-text {
-    font-size: 1.25rem;
-    font-weight: 500;
+    max-width: 60ch;
+    font-size: var(--fs-lead);
     line-height: 1.6;
     color: var(--c-on-ink);
   }
@@ -446,10 +444,8 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   }
 
   .value-title {
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.35;
-    color: var(--c-primary);
+    font-size: var(--fs-title);
+    color: var(--c-ink);
   }
 
   .value-text {
@@ -489,10 +485,8 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   }
 
   .focus-title {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    line-height: 1.35;
-    color: var(--c-primary);
+    font-size: var(--fs-title);
+    color: var(--c-ink);
   }
 
   .focus-text {
@@ -539,12 +533,11 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   .align-paras {
     display: grid;
     gap: var(--sp-5);
-    max-width: 75ch;
+    max-width: 70ch;
   }
 
   .align-paras p {
-    font-size: 1.0625rem;
-    line-height: 1.8;
+    line-height: 1.75;
     color: var(--c-text-2);
   }
 
@@ -552,14 +545,10 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
     padding: var(--sp-5) var(--sp-6);
   }
 
+  /* Nhãn kiểu .eyebrow, vạch mảnh bên dưới */
   .docs-title {
     padding-bottom: var(--sp-3);
     border-bottom: 1px solid var(--c-line);
-    font-size: var(--fs-small);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-text-3);
   }
 
   .doc {
@@ -583,26 +572,20 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   }
 
   .doc-name {
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--c-primary);
+    font-size: var(--fs-title);
+    color: var(--c-ink);
   }
 
   .doc-name a {
-    color: inherit;
-    text-underline-offset: 0.2em;
+    color: var(--c-primary);
   }
 
   .doc-issuer {
-    margin-top: 2px;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--accent);
+    margin-top: var(--sp-1);
   }
 
   .doc-text {
-    margin-top: var(--sp-1);
+    margin-top: var(--sp-2);
     font-size: 0.9375rem;
     line-height: 1.6;
     color: var(--c-text-2);
@@ -621,14 +604,20 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
     list-style: none;
   }
 
+  /* Cụm chủ đề: khung vạch mảnh, không nền màu */
   .themes-list li {
     display: inline-flex;
     align-items: center;
     gap: var(--sp-2);
     padding: 10px 16px;
-    background: var(--c-primary-soft);
+    border: 1px solid var(--c-line-strong);
+    background: var(--c-paper);
     font-size: var(--fs-small);
-    font-weight: 600;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .themes-list :global(svg) {
     color: var(--c-primary);
   }
 
@@ -681,10 +670,8 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   }
 
   .org-name {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--c-primary);
+    font-size: var(--fs-title);
+    color: var(--c-ink);
   }
 
   .org-blurb {
@@ -708,8 +695,17 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
       gap: var(--sp-5);
     }
 
+    /* Tiêu đề mục đã có khoảng cách dưới, không cộng thêm khoảng cách lưới */
+    .split {
+      gap: 0;
+    }
+
     .split-head {
       position: static;
+    }
+
+    .org-lede {
+      margin-bottom: var(--sp-6);
     }
   }
 
@@ -724,7 +720,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
     }
 
     .vm-text {
-      font-size: 1.0625rem;
+      font-size: var(--fs-body);
     }
 
     .orgs {

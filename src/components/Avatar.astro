@@ -31,11 +31,15 @@ const style = `width:${size}px;height:${size}px;font-size:${Math.max(11, Math.ro
     object-fit: cover;
   }
 
+  /* Chữ cái đầu tên bằng chữ có chân như tiêu đề */
   .avatar--initials {
     display: inline-grid;
     place-items: center;
     background: var(--c-primary);
     color: #ffffff;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-weight: var(--fw-title);
+    line-height: 1;
+    letter-spacing: 0.02em;
   }
 </style>

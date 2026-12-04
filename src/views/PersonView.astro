@@ -234,7 +234,8 @@ const periodText = (period: string) =>
    Gồm dự án của nhóm đã đăng ký thành đề tài (tên có link tới trang dự án) rồi các nhiệm vụ ngoài nhóm tự khai trong
    hồ sơ (`grants`, theo thứ tự khai). Mỗi dòng: tên, trong ngoặc mã số, cấp, cơ quan quản lý, vai trò, thời gian và
    trạng thái kèm icon. Nhiệm vụ không ghi vai trò xếp vào nhóm Tham gia và dòng không ghi vai trò. */
-type Fact = { text: string; lang?: Lang };
+/** `mono`: thời gian, in chữ đơn cách như các mốc năm khác trên trang. */
+type Fact = { text: string; lang?: Lang; mono?: boolean };
 type GrantItem = {
   lead: boolean;
   title: Localized;
@@ -282,7 +283,7 @@ const grantGroups = [true, false]
 const grantFacts = (item: GrantItem): Fact[] => [
   ...item.facts,
   ...(item.role && !(item.role.plainLead && grantGroups.length > 1) ? [{ text: lower(item.role.text) }] : []),
-  ...(item.period ? [{ text: item.period }] : []),
+  ...(item.period ? [{ text: item.period, mono: true }] : []),
   ...(item.rating && !item.status ? [{ text: item.rating }] : []),
 ];
 
@@ -467,7 +468,7 @@ const shareAlt = shareImage
       {
         bioParagraphs.length > 0 && (
           <section id="sec-about" aria-labelledby="about-title">
-            <SectionHead title={t(lang, 'person.about')} id="about-title" align="left" />
+            <SectionHead title={t(lang, 'person.about')} id="about-title" />
             <div class="bio" lang={differs(bio.lang)}>
               {bioParagraphs.map((para) => (
                 <p>{para}</p>
@@ -480,7 +481,7 @@ const shareAlt = shareImage
       {
         interests.items.length > 0 && (
           <section id="sec-interests" aria-labelledby="interests-title">
-            <SectionHead title={t(lang, 'person.interests')} id="interests-title" align="left" />
+            <SectionHead title={t(lang, 'person.interests')} id="interests-title" />
             <ul class:list={['bullets', interests.items.length >= 4 && 'bullets--cols']} lang={differs(interests.lang)}>
               {interests.items.map((item) => (
                 <li>{item}</li>
@@ -493,7 +494,7 @@ const shareAlt = shareImage
       {
         data.education.length > 0 && (
           <section id="sec-education" aria-labelledby="education-title">
-            <SectionHead title={t(lang, 'person.education')} id="education-title" align="left" />
+            <SectionHead title={t(lang, 'person.education')} id="education-title" />
             <ul class="bullets">
               {data.education.map((item) => {
                 const degree = loc(item, 'degree', lang);
@@ -513,12 +514,12 @@ const shareAlt = shareImage
       {
         grantItems.length > 0 && (
           <section id="sec-grants" aria-labelledby="grants-title">
-            <SectionHead title={t(lang, 'person.grants')} id="grants-title" align="left" />
+            <SectionHead title={t(lang, 'person.grants')} id="grants-title" />
             <div class="groups">
               {grantGroups.map((group) => (
                 <div>
                   {grantGroups.length > 1 && (
-                    <h3 class="group-label">
+                    <h3 class="group-label eyebrow">
                       {t(lang, group.lead ? 'person.projectGroup.lead' : 'person.projectGroup.member')}
                     </h3>
                   )}
@@ -535,7 +536,7 @@ const shareAlt = shareImage
                             <strong lang={differs(item.title.lang)}>{item.title.text}</strong>
                           )}
                           {(facts.length > 0 || item.status) && (
-                            <span class="item-meta"> {facts.length > 0 && '('}{facts.map((fact, i) => <>{i > 0 && ', '}{fact.lang && differs(fact.lang) ? <span lang={differs(fact.lang)}>{fact.text}</span> : fact.text}</>)}{item.status ? <>{facts.length > 0 && ', '}<span class="item-status">{facts.length === 0 && '('}<Icon name={STATUS_ICONS[item.status]} size={14} /> {lower(t(lang, `status.${item.status}` as UIKey))}{item.rating && `, ${item.rating}`})</span></> : ')'}</span>
+                            <span class="item-meta"> {facts.length > 0 && '('}{facts.map((fact, i) => <>{i > 0 && ', '}{fact.mono ? <span class="fact-period">{fact.text}</span> : fact.lang && differs(fact.lang) ? <span lang={differs(fact.lang)}>{fact.text}</span> : fact.text}</>)}{item.status ? <>{facts.length > 0 && ', '}<span class="item-status">{facts.length === 0 && '('}<Icon name={STATUS_ICONS[item.status]} size={14} /> {lower(t(lang, `status.${item.status}` as UIKey))}{item.rating && `, ${item.rating}`})</span></> : ')'}</span>
                           )}
                         </li>
                       );
@@ -551,7 +552,7 @@ const shareAlt = shareImage
       {
         refLists.map((list) => (
           <section id={`sec-${list.id}`} aria-labelledby={`${list.id}-title`}>
-            <SectionHead title={t(lang, list.key)} id={`${list.id}-title`} align="left" />
+            <SectionHead title={t(lang, list.key)} id={`${list.id}-title`} />
             <ol class="refs">
               {list.items.map((item) => {
                 // Mục tự gom đã là một link trọn dòng: không lồng thêm link DOI bên trong.
@@ -582,12 +583,12 @@ const shareAlt = shareImage
       {
         awardList.length > 0 && (
           <section id="sec-awards" aria-labelledby="awards-title">
-            <SectionHead title={t(lang, awardsTitle)} id="awards-title" align="left" />
+            <SectionHead title={t(lang, awardsTitle)} id="awards-title" />
             <div class="groups">
               {awardGroups.map((group) => (
                 <div>
                   {awardGroups.length > 1 && (
-                    <h3 class="group-label">
+                    <h3 class="group-label eyebrow">
                       {t(lang, group.commendation ? 'person.awardGroup.commendations' : 'person.awardGroup.awards')}
                     </h3>
                   )}
@@ -613,7 +614,7 @@ const shareAlt = shareImage
       {
         notes.length > 0 && (
           <section id="sec-notes" aria-labelledby="notes-title">
-            <SectionHead title={t(lang, 'person.notes')} id="notes-title" align="left" />
+            <SectionHead title={t(lang, 'person.notes')} id="notes-title" />
             <ul class="rows" role="list">
               {notes.map(({ note, text }) => (
                 <li class="row row--link surface lift">
@@ -642,7 +643,7 @@ const shareAlt = shareImage
       {
         roles.length > 1 && (
           <section id="sec-history" aria-labelledby="history-title">
-            <SectionHead title={t(lang, 'person.history')} id="history-title" align="left" />
+            <SectionHead title={t(lang, 'person.history')} id="history-title" />
             <ul class="cv" role="list">
               {roles.map((role) => {
                 const title = roleTitle(role);
@@ -680,11 +681,12 @@ const shareAlt = shareImage
 
 <style>
   .hero-meta {
-    font-size: var(--fs-small);
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
-    color: var(--c-on-hero-2);
+    color: var(--accent);
   }
 
   .notice {
@@ -715,7 +717,7 @@ const shareAlt = shareImage
   @media (min-width: 768px) {
     .side {
       position: sticky;
-      top: var(--side-top, calc(80px + var(--sp-5)));
+      top: var(--side-top, var(--anchor-offset));
     }
   }
 
@@ -760,13 +762,20 @@ const shareAlt = shareImage
     border-top: 1px solid var(--c-line);
   }
 
+  /* Nhãn trong cột trái ("Tại VA-MedRI Group", "Liên kết"): chữ đơn cách in hoa, xám */
   .facts dt,
   .side-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
     color: var(--c-text-3);
+  }
+
+  .fact-group dt {
+    margin-bottom: var(--sp-1);
   }
 
   .fact-lines {
@@ -823,7 +832,7 @@ const shareAlt = shareImage
     align-items: center;
     gap: var(--sp-3);
     min-height: 44px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--c-primary);
     text-decoration: none;
   }
@@ -851,15 +860,10 @@ const shareAlt = shareImage
     margin-bottom: var(--sp-5);
   }
 
-  /* Nhảy tới mục: tiêu đề không bị header dính che */
-  .main > section {
-    scroll-margin-top: 104px;
-  }
-
-  /* Hàng link tới các mục của hồ sơ */
+  /* Hàng link tới các mục của hồ sơ: chữ đơn cách in hoa, kẹp giữa hai vạch mảnh */
   .toc {
     margin-bottom: calc(-1 * var(--sp-3));
-    border-bottom: 1px solid var(--c-line);
+    border-block: 1px solid var(--c-line);
   }
 
   .toc ul {
@@ -873,14 +877,17 @@ const shareAlt = shareImage
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: var(--fs-small);
-    font-weight: 600;
-    color: var(--c-primary);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--c-text-2);
     text-decoration: none;
   }
 
   .toc a:hover {
-    color: var(--accent);
+    color: var(--c-primary);
     text-decoration: underline;
   }
 
@@ -904,22 +911,25 @@ const shareAlt = shareImage
     counter-reset: ref;
   }
 
+  /* Số thứ tự chữ đơn cách, thẳng dòng chữ đầu của trích dẫn */
   .refs li {
     display: grid;
-    grid-template-columns: 2.75rem minmax(0, 1fr);
+    grid-template-columns: 3rem minmax(0, 1fr);
+    align-items: baseline;
     line-height: 1.65;
     counter-increment: ref;
   }
 
   .refs li::before {
     content: '[' counter(ref) ']';
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
     color: var(--c-text-3);
   }
 
   .refs strong {
-    font-weight: 700;
+    font-weight: 600;
     color: var(--c-ink);
   }
 
@@ -928,10 +938,18 @@ const shareAlt = shareImage
     overflow-wrap: anywhere;
   }
 
-  /* Xếp hạng nơi công bố sau trích dẫn: chữ xám trong ngoặc, không tách dòng giữa ngoặc */
+  /* Năm, thời gian và xếp hạng nơi công bố (trong ngoặc): chữ đơn cách xám */
+  .period,
+  .fact-period,
+  .ref-rank {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    color: var(--c-text-3);
+  }
+
+  /* Không tách dòng giữa ngoặc */
   .ref-rank {
     white-space: nowrap;
-    color: var(--c-text-3);
   }
 
   .bio {
@@ -980,13 +998,13 @@ const shareAlt = shareImage
   }
 
   .year {
-    font-size: var(--fs-small);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
     color: var(--c-text-3);
   }
 
   .row h3 {
-    font-size: 1.0625rem;
-    line-height: 1.4;
+    font-size: var(--fs-title);
     color: var(--c-primary);
   }
 
@@ -1006,11 +1024,6 @@ const shareAlt = shareImage
     color: var(--c-text-3);
   }
 
-  .muted a {
-    color: var(--c-primary);
-    font-weight: 600;
-  }
-
   /* Cả thẻ bấm được: link tiêu đề phủ kín thẻ */
   .cover-link::after {
     content: '';
@@ -1018,15 +1031,13 @@ const shareAlt = shareImage
     inset: 0;
   }
 
-  /* Học vấn: thời gian trong ngoặc đi liền với chữ cuối của nơi học, không tách dòng giữa chừng */
+  /* Học vấn, giải thưởng: thời gian trong ngoặc đi liền với chữ cuối, không tách dòng giữa chừng */
   .period {
     white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    color: var(--c-text-3);
   }
 
   /* Nhiệm vụ KH&CN và giải thưởng: chia nhóm như mẫu lý lịch khoa học (Chủ nhiệm / Tham gia,
-     Giải thưởng / Khen thưởng), mỗi nhóm một nhãn nhỏ */
+     Giải thưởng / Khen thưởng), mỗi nhóm một nhãn chữ đơn cách in hoa (.eyebrow) */
   .groups {
     display: grid;
     gap: var(--sp-6);
@@ -1034,13 +1045,6 @@ const shareAlt = shareImage
 
   .group-label {
     margin-bottom: var(--sp-3);
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-primary);
   }
 
   /* Giải lấy từ mục Kết quả có link: phần in đậm giữ màu link */
@@ -1079,19 +1083,20 @@ const shareAlt = shareImage
     border-bottom: 1px solid var(--c-line);
   }
 
+  /* Cột năm chữ đơn cách, thẳng dòng chữ đầu của tên vai trò */
   .cv li {
     display: grid;
     grid-template-columns: 124px minmax(0, 1fr);
+    align-items: baseline;
     column-gap: var(--sp-4);
-    padding-block: var(--sp-3);
+    padding-block: var(--sp-4);
     border-top: 1px solid var(--c-line);
   }
 
   .when {
-    font-size: var(--fs-small);
-    font-weight: 700;
-    line-height: 1.75;
-    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
     color: var(--c-text-3);
   }
 
@@ -1104,9 +1109,8 @@ const shareAlt = shareImage
   }
 
   .what h3 {
-    font-size: 1.0625rem;
-    line-height: 1.4;
-    color: var(--c-primary);
+    font-size: 1.1875rem;
+    color: var(--c-ink);
   }
 
   .what p {

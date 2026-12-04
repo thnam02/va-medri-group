@@ -1,7 +1,7 @@
 ---
-// Giải thưởng trên trang Kết quả: mỗi giải một thẻ trắng gồm ô huy chương (nền navy, icon vàng SVAU),
-// năm, hạng giải, tên hội nghị/cuộc thi, đơn vị trao, thành viên nhóm (ảnh đại diện và tên có link
-// hồ sơ) và dự án liên quan ở chân thẻ.
+// Giải thưởng trên trang Kết quả: mỗi giải một thẻ trắng viền mảnh gồm ô huy chương (nền navy, icon vàng SVAU),
+// năm (chữ đơn cách), hạng giải (nhãn eyebrow), tên hội nghị/cuộc thi (chữ có chân), đơn vị trao, thành viên
+// nhóm (ảnh đại diện và tên có link hồ sơ) và dự án liên quan ở chân thẻ.
 import type { CollectionEntry } from 'astro:content';
 import Avatar from './Avatar.astro';
 import Icon from './Icon.astro';
@@ -52,7 +52,7 @@ const items = await Promise.all(
           <span class="award-medal" aria-hidden="true">
             <Icon name="award" size={26} />
           </span>
-          <span class="award-year">{item.year}</span>
+          <span class="award-year meta">{item.year}</span>
         </div>
         <h3 class="award-title" lang={differs(item.titleLang)}>
           {item.rank && <span class="award-rank">{item.rank}</span>}
@@ -65,7 +65,7 @@ const items = await Promise.all(
         )}
         {item.members.length > 0 && (
           <div class="award-team">
-            <p class="award-label">{t(lang, 'outputs.members')}</p>
+            <p class="award-label eyebrow">{t(lang, 'outputs.members')}</p>
             <span class="avatars" aria-hidden="true">
               {item.members.slice(0, AVATARS).map((person) => (
                 <Avatar person={person} size={28} />
@@ -107,16 +107,11 @@ const items = await Promise.all(
     list-style: none;
   }
 
-  /* Thẻ trắng không viền, cao bằng nhau; chân thẻ nằm sát đáy */
+  /* Thẻ trắng viền mảnh, cao bằng nhau; chân thẻ nằm sát đáy */
   .award {
     display: flex;
     flex-direction: column;
     padding: var(--sp-5) var(--sp-5) var(--sp-4);
-    transition: box-shadow 0.2s var(--ease);
-  }
-
-  .award:hover {
-    box-shadow: var(--shadow-md);
   }
 
   .award-top {
@@ -137,32 +132,28 @@ const items = await Promise.all(
   }
 
   .award-year {
-    font-family: var(--font-heading);
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1;
     font-variant-numeric: tabular-nums;
-    color: var(--c-text-3);
   }
 
   .award-title {
     display: grid;
     gap: var(--sp-2);
-    font-family: var(--font-heading);
   }
 
+  /* Hạng giải: nhãn chữ đơn cách in hoa đỏ thẫm, vạch ngắn phía trước */
   .award-rank {
     display: flex;
     align-items: center;
     gap: var(--sp-2);
-    font-size: var(--fs-small);
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
     color: var(--accent);
   }
 
-  /* Vạch ngắn trước hạng giải */
   .award-rank::before {
     content: '';
     flex: none;
@@ -172,16 +163,16 @@ const items = await Promise.all(
   }
 
   .award-event {
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.4;
+    font-size: var(--fs-title);
+    line-height: 1.3;
     color: var(--c-primary);
     text-wrap: pretty;
   }
 
   .award-venue {
     margin-top: var(--sp-2);
-    font-size: var(--fs-small);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
     line-height: 1.55;
     color: var(--c-text-3);
   }
@@ -196,10 +187,6 @@ const items = await Promise.all(
   }
 
   .award-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--c-text-3);
   }
 

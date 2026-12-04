@@ -55,7 +55,7 @@ const title = t(lang, 'nav.join');
     settings.joinTracks.length > 0 && (
       <section class="section" aria-labelledby="tracks-title">
         <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'join.tracksTitle')} id="tracks-title" />
+          <SectionHead title={t(lang, 'join.tracksTitle')} id="tracks-title" />
           <ul class="tracks" role="list">
             {settings.joinTracks.map((track) => {
               const trackTitle = loc(track, 'title', lang);
@@ -83,7 +83,7 @@ const title = t(lang, 'nav.join');
           <div class="medseed surface">
             <div>
               <h2 id="open-title">{t(lang, 'join.openTitle')}</h2>
-              <p>{t(lang, 'opp.count', { n: openPositions.length })}</p>
+              <p class="meta">{t(lang, 'opp.count', { n: openPositions.length })}</p>
             </div>
             <a class="btn btn--primary" href={route('opportunities', lang)}>
               {t(lang, 'join.openCta')}
@@ -97,7 +97,7 @@ const title = t(lang, 'nav.join');
 
   <section class="section section--alt" aria-labelledby="contact-title">
     <div class="wrap">
-      <SectionHead align="left" title={t(lang, 'join.contactTitle')} id="contact-title" />
+      <SectionHead title={t(lang, 'join.contactTitle')} id="contact-title" />
       {
         channels.any ? (
           <div class="contact">
@@ -141,7 +141,7 @@ const title = t(lang, 'nav.join');
             </a>
             {founders.length > 0 && (
               <div class="founders">
-                <p class="founders-label">{t(lang, 'home.founders')}</p>
+                <p class="eyebrow founders-label">{t(lang, 'home.founders')}</p>
                 <PartnerLogos partners={founders} lang={lang} size={72} align="start" />
               </div>
             )}
@@ -153,9 +153,9 @@ const title = t(lang, 'nav.join');
 
   {
     recruiting.length > 0 && (
-      <section class="section" aria-labelledby="recruiting-title">
+      <section class="section recruiting" aria-labelledby="recruiting-title">
         <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'join.recruiting')} id="recruiting-title" />
+          <SectionHead title={t(lang, 'join.recruiting')} id="recruiting-title" />
           <ul class="grid-3" role="list">
             {recruiting.map((project) => (
               <li>
@@ -168,7 +168,7 @@ const title = t(lang, 'nav.join');
     )
   }
 
-  <section class="section" aria-labelledby="medseed-title">
+  <section class="section medseed-cta" aria-labelledby="medseed-title">
     <div class="wrap">
       <div class="medseed surface">
         <div>
@@ -203,9 +203,8 @@ const title = t(lang, 'nav.join');
   }
 
   .track h3 {
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--c-primary);
+    font-size: var(--fs-title);
+    color: var(--c-ink);
   }
 
   .track p {
@@ -261,17 +260,15 @@ const title = t(lang, 'nav.join');
     margin-top: var(--sp-3);
   }
 
+  /* Nhãn kiểu .eyebrow */
   .founders-label {
-    margin-bottom: var(--sp-2);
-    font-size: var(--fs-small);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-text-3);
+    margin-bottom: var(--sp-3);
   }
 
-  /* Thẻ vị trí đang mở nằm ngay dưới ba hình thức tham gia, cùng nền trắng */
-  .open-positions {
+  /* Thẻ vị trí đang mở nằm ngay dưới ba hình thức tham gia, thẻ Quỹ MEDSEED ngay dưới dự án đang tuyển:
+     cùng nền trắng nên bỏ khoảng đệm trên */
+  .open-positions,
+  .recruiting + .medseed-cta {
     padding-top: 0;
   }
 
@@ -287,9 +284,9 @@ const title = t(lang, 'nav.join');
 
   .medseed h2 {
     margin-bottom: var(--sp-2);
-    font-size: 1.375rem;
-    font-weight: 700;
-    color: var(--c-primary);
+    font-size: var(--fs-title);
+    font-weight: var(--fw-title);
+    color: var(--c-ink);
   }
 
   .medseed p {
@@ -297,9 +294,20 @@ const title = t(lang, 'nav.join');
     line-height: 1.7;
   }
 
+  .medseed .meta {
+    line-height: 1.5;
+  }
+
   @media (max-width: 899px) {
     .tracks {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .track,
+    .medseed {
+      padding: var(--sp-5);
     }
   }
 </style>

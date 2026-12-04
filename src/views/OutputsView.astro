@@ -59,7 +59,7 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
   {
     sections.length > 1 && (
       <nav class="wrap summary" aria-label={t(lang, 'outputs.jump')}>
-        <ul class="summary-list surface" role="list">
+        <ul class="summary-list" role="list">
           {sections.map((section) => (
             <li>
               <a href={`#${section.id}`}>
@@ -80,7 +80,7 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
     papers.length > 0 && (
       <section id="papers" class:list={['section', alt('papers') && 'section--alt']} aria-labelledby="papers-title">
         <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'outputs.papers')} id="papers-title" />
+          <SectionHead title={t(lang, 'outputs.papers')} id="papers-title" />
           <OutputTimeline outputs={papers} lang={lang} />
           {hasEqual(papers) && <p class="footnote">{t(lang, 'person.equal')}</p>}
         </div>
@@ -92,7 +92,7 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
     preprints.length > 0 && (
       <section id="preprints" class:list={['section', alt('preprints') && 'section--alt']} aria-labelledby="preprints-title">
         <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'outputs.preprints')} id="preprints-title" />
+          <SectionHead title={t(lang, 'outputs.preprints')} id="preprints-title" />
           <OutputTimeline outputs={preprints} lang={lang} />
           {hasEqual(preprints) && <p class="footnote">{t(lang, 'person.equal')}</p>}
         </div>
@@ -104,7 +104,7 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
     awards.length > 0 && (
       <section id="awards" class:list={['section', alt('awards') && 'section--alt']} aria-labelledby="awards-title">
         <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'outputs.awards')} id="awards-title" />
+          <SectionHead title={t(lang, 'outputs.awards')} id="awards-title" />
           <AwardList outputs={awards} lang={lang} />
         </div>
       </section>
@@ -115,7 +115,7 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
     other.length > 0 && (
       <section id="other" class:list={['section', alt('other') && 'section--alt']} aria-labelledby="other-title">
         <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'outputs.other')} id="other-title" />
+          <SectionHead title={t(lang, 'outputs.other')} id="other-title" />
           <OutputTimeline outputs={other} lang={lang} />
         </div>
       </section>
@@ -124,15 +124,17 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
 </BaseLayout>
 
 <style>
-  /* Dải tóm tắt: icon, số lượng từng mục, bấm để nhảy tới mục đó */
+  /* Dải tóm tắt: số lượng từng mục (chữ có chân), nhãn chữ đơn cách, icon; bấm để nhảy tới mục đó.
+     Kẻ vạch mảnh trên dưới và giữa các ô, căn trái. */
   .summary {
-    padding-top: var(--sp-6);
+    padding-top: var(--sp-7);
   }
 
   .summary-list {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
+    border-block: 1px solid var(--c-line-strong);
     list-style: none;
   }
 
@@ -142,13 +144,16 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
 
   .summary-list a {
     display: grid;
-    justify-items: center;
-    gap: var(--sp-2);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'num icon'
+      'label label';
+    align-items: start;
+    gap: var(--sp-2) var(--sp-4);
     height: 100%;
-    padding: var(--sp-5) var(--sp-4);
-    text-align: center;
+    padding: var(--sp-5);
     text-decoration: none;
-    transition: background-color 0.2s var(--ease);
+    transition: background-color var(--dur) var(--ease);
   }
 
   .summary-list a:hover {
@@ -161,60 +166,48 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
   }
 
   .summary-icon {
+    grid-area: icon;
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
-    margin-bottom: var(--sp-1);
     background: var(--c-primary-soft);
     color: var(--c-primary);
   }
 
   .summary-num {
+    grid-area: num;
     font-family: var(--font-heading);
-    font-size: 2.25rem;
-    font-weight: 700;
+    font-size: clamp(2.25rem, 1.8rem + 1.2vw, 3rem);
+    font-weight: var(--fw-display);
     line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: var(--c-primary);
-  }
-
-  /* Vạch đỏ thẫm dưới số, dài ra khi rê chuột như dải số liệu ở trang chủ */
-  .summary-num::after {
-    content: '';
-    display: block;
-    width: 28px;
-    height: 3px;
-    margin: var(--sp-2) auto 0;
-    background: var(--accent);
-    transition: width 0.25s var(--ease);
-  }
-
-  .summary-list a:hover .summary-num::after {
-    width: 48px;
+    letter-spacing: var(--tracking-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--c-ink);
   }
 
   .summary-label {
-    font-size: var(--fs-small);
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.04em;
+    grid-area: label;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
-    color: var(--c-text-2);
+    color: var(--c-text-3);
   }
 
   .summary-list a:hover .summary-label {
     color: var(--c-primary);
   }
 
+  /* Neo #mục: đầu mục dừng ngay dưới header dính (html đã chừa --anchor-offset) */
   section[id] {
-    scroll-margin-top: 80px;
+    scroll-margin-top: calc(var(--header-h) - var(--anchor-offset));
   }
 
   .footnote {
     margin-top: var(--sp-5);
-    font-size: var(--fs-small);
-    color: var(--c-text-3);
   }
 
   @media (max-width: 639px) {
@@ -230,30 +223,16 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
     /* Mỗi ô một hàng: icon, số, nhãn */
     .summary-list a {
       grid-template-columns: 44px 48px minmax(0, 1fr);
+      grid-template-areas: 'icon num label';
       align-items: center;
-      justify-items: start;
       gap: var(--sp-3);
       min-height: 56px;
-      padding: var(--sp-2) var(--sp-4);
-      text-align: left;
-    }
-
-    .summary-icon {
-      margin-bottom: 0;
+      padding: var(--sp-2) 0;
     }
 
     .summary-num {
       justify-self: center;
-      font-size: 1.625rem;
-    }
-
-    .summary-num::after {
-      display: none;
-    }
-
-    .summary-label {
-      text-transform: none;
-      letter-spacing: 0;
+      font-size: 1.75rem;
     }
   }
 </style>

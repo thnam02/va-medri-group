@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/montserrat';
+import { Font } from 'astro:assets';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Header from '../components/Header.astro';
@@ -51,7 +51,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(withBase(image ?? `/og/default-${lang}.jpg`), Astro.site);
 // Tăng số này mỗi lần làm lại ảnh chia sẻ chung (npm run og) để mạng xã hội tải ảnh mới thay vì ảnh cũ đã
 // lưu. Ảnh riêng từng hồ sơ đã tự mang ?v= (mã băm ảnh) nên giữ nguyên.
-const OG_VERSION = '2';
+const OG_VERSION = '3';
 if (imageUrl.pathname.includes('/og/') && !imageUrl.searchParams.has('v')) imageUrl.searchParams.set('v', OG_VERSION);
 const imageText = imageAlt ?? `${labName} — ${loc(settings, 'heroTitle', lang).text.replace(/\s*\n\s*/g, ' ')}`;
 // Chặn </script> trong JSON-LD.
@@ -85,6 +85,10 @@ const enUrl = lang === 'en' ? canonical : alternateUrl;
     <meta property="og:image:alt" content={imageText} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
+    <Font cssVariable="--font-display" />
+    <Font cssVariable="--font-text" />
+    <Font cssVariable="--font-meta" />
+    <Font cssVariable="--font-logo" />
     <link rel="icon" href={withBase('/favicon-32.png')} type="image/png" sizes="32x32" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />

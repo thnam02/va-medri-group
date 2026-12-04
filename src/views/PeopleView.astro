@@ -154,7 +154,7 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
           <div class="tools">
             {groups.length > 1 && (
               <nav class="tool-row" aria-labelledby="jump-label">
-                <p class="tool-label" id="jump-label">
+                <p class="tool-label eyebrow" id="jump-label">
                   {t(lang, 'outputs.jump')}
                 </p>
                 <ul class="jump" role="list">
@@ -173,7 +173,7 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
             )}
             {showFilter && (
               <div class="tool-row" data-people-filter hidden>
-                <p class="tool-label" id="area-filter-label">
+                <p class="tool-label eyebrow" id="area-filter-label">
                   {t(lang, 'projects.filterArea')}
                 </p>
                 <div>
@@ -221,13 +221,11 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
           data-people-group={group}
         >
           <div class="wrap">
-            <header class="group-head">
-              <SectionHead
-                align="left"
-                title={groupLabel(group)}
-                id={`group-${group}`}
-                lede={description && t(lang, description)}
-              />
+            <SectionHead
+              title={groupLabel(group)}
+              id={`group-${group}`}
+              lede={description && t(lang, description)}
+            >
               <p
                 class="group-count"
                 data-count-one={t(lang, 'people.countOne', { n: '{n}' })}
@@ -235,7 +233,7 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
               >
                 {countLabel(items.length)}
               </p>
-            </header>
+            </SectionHead>
 
             {FEATURED.includes(group) ? (
               <ul class="features" role="list">
@@ -415,14 +413,13 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
         data-people-section
       >
         <div class="wrap">
-          <header class="group-head">
-            <SectionHead align="left" title={t(lang, 'people.alumni')} id="group-alumni" />
+          <SectionHead title={t(lang, 'people.alumni')} id="group-alumni">
             <p class="group-count">{countLabel(alumni.length)}</p>
-          </header>
+          </SectionHead>
           <div class="alumni">
             {alumniTerms.map(({ term: alumniTerm, items }) => (
               <div class="alumni-term">
-                <h3 class="alumni-term-title">{t(lang, 'people.term', { term: alumniTerm.replace('-', '–') })}</h3>
+                <h3 class="alumni-term-title eyebrow">{t(lang, 'people.term', { term: alumniTerm.replace('-', '–') })}</h3>
                 <ul class="alumni-list" role="list">
                   {items.map(({ person, role }) => {
                     const title = roleTitle(role);
@@ -469,8 +466,7 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
   }
 
   .intro-text {
-    max-width: 75ch;
-    font-size: 1.0625rem;
+    max-width: 72ch;
     line-height: 1.7;
     color: var(--c-text);
   }
@@ -478,14 +474,14 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
   .tools {
     display: grid;
     gap: var(--sp-3);
-    margin-top: var(--sp-5);
+    margin-top: var(--sp-6);
     padding-top: var(--sp-4);
     border-top: 1px solid var(--c-line);
   }
 
   .tool-row {
     display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr);
     align-items: start;
     gap: var(--sp-2) var(--sp-5);
   }
@@ -494,13 +490,9 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     display: none;
   }
 
+  /* Nhãn hàng (chữ đơn cách in hoa, .eyebrow) thẳng hàng với chữ trong nút cao 44px */
   .tool-label {
-    padding-top: 13px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-text-3);
+    padding-top: 12px;
   }
 
   /* Link tới từng nhóm: chữ xanh kèm số, ngăn bằng vạch mảnh */
@@ -520,12 +512,12 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
 
   .jump-link {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: var(--sp-2);
-    min-height: 44px;
-    padding-inline: var(--sp-4);
+    padding: 11px var(--sp-4);
     font-size: var(--fs-small);
-    font-weight: 600;
+    font-weight: 500;
+    line-height: 22px;
     color: var(--c-primary);
     text-decoration: none;
   }
@@ -543,16 +535,16 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     outline-offset: 2px;
   }
 
+  /* Số người: chữ đơn cách xám, không nền */
   .count {
-    min-width: 24px;
-    padding: 1px 6px;
-    background: var(--c-primary-soft);
-    font-size: 0.75rem;
-    text-align: center;
-    color: var(--c-primary);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-text-3);
   }
 
-  /* Nút lọc theo hướng: viền xanh, nút đang chọn nền xanh đậm */
+  /* Nút lọc theo hướng: ô vuông viền mảnh, nút đang chọn nền navy */
   .chips {
     display: flex;
     flex-wrap: wrap;
@@ -561,25 +553,28 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
 
   .chip {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: var(--sp-2);
     min-height: 44px;
-    padding: 0 var(--sp-4);
-    border: 1px solid var(--c-primary);
+    padding: 11px var(--sp-4);
+    border: 1px solid var(--c-line-strong);
     background: var(--c-paper);
-    color: var(--c-primary);
+    color: var(--c-text);
     font: inherit;
     font-size: var(--fs-small);
-    font-weight: 600;
+    font-weight: 500;
+    line-height: 20px;
     text-align: left;
     cursor: pointer;
     transition:
-      background-color 0.15s var(--ease),
-      color 0.15s var(--ease);
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
   }
 
   .chip:hover {
-    background: var(--c-primary-soft);
+    border-color: var(--c-primary);
+    color: var(--c-primary);
   }
 
   .chip:focus-visible {
@@ -588,26 +583,27 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
   }
 
   .chip[aria-pressed='true'] {
-    background: var(--c-primary);
-    color: var(--c-paper);
+    border-color: var(--c-ink);
+    background: var(--c-ink);
+    color: var(--c-on-ink);
   }
 
   .chip[aria-pressed='true'] .count {
-    background: color-mix(in srgb, var(--c-paper) 18%, transparent);
-    color: inherit;
+    color: var(--c-on-ink-2);
   }
 
   .filter-status {
     margin-top: var(--sp-2);
-    font-size: var(--fs-small);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
     color: var(--c-text-3);
   }
 
-  /* ---------- Nhóm: dải nền xen kẽ, tiêu đề căn trái, số người bên phải ---------- */
+  /* ---------- Nhóm: dải nền xen kẽ; tiêu đề trái, mô tả và số người phải (SectionHead) ---------- */
   .group {
     padding-block: var(--section-pad);
-    /* Nhảy tới nhóm: tiêu đề nằm ngay dưới header dính */
-    scroll-margin-top: calc(96px - var(--section-pad));
+    /* Nhảy tới nhóm: tiêu đề nằm ngay dưới header dính (html đã có scroll-padding-top) */
+    scroll-margin-top: calc(-1 * var(--section-pad));
   }
 
   .group[hidden] {
@@ -616,35 +612,18 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
 
   .group--first {
     padding-top: var(--sp-7);
-    scroll-margin-top: calc(96px - var(--sp-7));
+    scroll-margin-top: calc(-1 * var(--sp-7));
   }
 
   .group--alt {
     background: var(--c-paper-2);
   }
 
-  .group-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--sp-5);
-    margin-bottom: var(--sp-6);
-  }
-
-  .group-head :global(.head) {
-    margin-bottom: 0;
-  }
-
-  .group-head :global(.lede) {
-    margin-top: var(--sp-3);
-  }
-
   .group-count {
-    flex: none;
-    font-size: var(--fs-small);
-    font-weight: 600;
-    line-height: 1.75;
-    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
     color: var(--c-text-3);
   }
 
@@ -691,42 +670,40 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     gap: var(--sp-1);
   }
 
-  .feature .name {
-    font-size: 1.25rem;
-    line-height: 1.3;
-  }
-
   .supervisor-details {
     display: grid;
-    gap: var(--sp-2);
-    margin: var(--sp-3) 0 0;
+    gap: var(--sp-3);
+    margin: var(--sp-4) 0 0;
     color: var(--c-text-2);
     font-size: var(--fs-small);
     line-height: 1.5;
   }
 
-  .supervisor-details dt {
-    font-weight: 650;
-    color: var(--c-text);
-  }
-
   .supervisor-details dd {
-    margin: 0;
+    margin: 2px 0 0;
   }
 
   .feature-interests {
     margin-top: var(--sp-4);
-    padding-top: var(--sp-3);
+    padding-top: var(--sp-4);
     border-top: 1px solid var(--c-line);
+  }
+
+  /* Nhãn trên thẻ (học vị, chức vụ, lĩnh vực quan tâm…): chữ đơn cách in hoa, xám */
+  .supervisor-details dt,
+  .feature-label,
+  .alumni-now-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--c-text-3);
   }
 
   .feature-label {
     margin-bottom: var(--sp-2);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-text-3);
   }
 
   .feature-interests ul {
@@ -759,14 +736,12 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
   }
 
   /* ---------- Lưới thẻ dọc: nghiên cứu viên chính, nghiên cứu viên ---------- */
-  /* Flex thay vì grid để nhóm ít người vẫn nằm giữa */
+  /* Căn trái: nhóm ít người nằm ở đầu hàng */
   .cards {
     --per-row: 4;
-    --gap: var(--sp-5);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--gap);
+    display: grid;
+    grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
+    gap: var(--sp-5);
     list-style: none;
   }
 
@@ -774,7 +749,6 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     position: relative;
     display: flex;
     flex-direction: column;
-    flex: 0 1 calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
     overflow: hidden;
   }
 
@@ -782,9 +756,8 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--sp-1);
     padding: var(--sp-4) var(--sp-4) var(--sp-5);
-    text-align: center;
   }
 
   /* Ảnh phóng nhẹ khi rê chuột vào thẻ có hồ sơ */
@@ -826,9 +799,10 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     outline-offset: -2px;
   }
 
+  /* Icon thẳng mép chữ: ô bấm 44px, icon 20px nằm giữa */
   .card .person-links {
-    justify-content: center;
     margin-top: auto;
+    margin-left: -12px;
     padding-top: var(--sp-2);
   }
 
@@ -839,8 +813,7 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
 
   /* ---------- Chữ trên thẻ ---------- */
   .name {
-    font-size: 1.0625rem;
-    line-height: 1.35;
+    font-size: var(--fs-title);
     color: var(--c-primary);
   }
 
@@ -885,7 +858,6 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
   /* Dòng "Xem hồ sơ →" ở đáy thẻ, cho thấy thẻ bấm được */
   .profile-more {
     display: flex;
-    justify-content: center;
     margin-top: auto;
     padding-top: var(--sp-3);
     font-size: var(--fs-small);
@@ -902,13 +874,9 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     gap: var(--sp-6);
   }
 
+  /* Nhãn nhiệm kỳ: chữ đơn cách in hoa (.eyebrow) */
   .alumni-term-title {
-    margin-bottom: var(--sp-2);
-    font-size: var(--fs-small);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--c-text-3);
+    margin-bottom: var(--sp-3);
   }
 
   .alumni-list {
@@ -920,7 +888,7 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--sp-1) var(--sp-5);
-    padding-block: var(--sp-3);
+    padding-block: var(--sp-4);
     border-top: 1px solid var(--c-line);
     font-size: var(--fs-small);
     line-height: 1.55;
@@ -928,11 +896,14 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
 
   .alumni-who {
     display: grid;
+    gap: 2px;
   }
 
   .alumni-name {
-    font-size: 1rem;
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: 1.1875rem;
+    font-weight: var(--fw-title);
+    line-height: var(--lh-heading);
     color: var(--c-primary);
     text-decoration: none;
   }
@@ -947,11 +918,6 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
 
   .alumni-now-label {
     display: block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--c-text-3);
   }
 
   /* ---------- Màn hình hẹp ---------- */
@@ -994,16 +960,9 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
 
   /* Điện thoại: mỗi người một hàng, ảnh nhỏ bên trái, chữ căn trái */
   @media (max-width: 639px) {
-    /* Số người xuống dưới dòng mô tả để tiêu đề dùng hết bề ngang */
-    .group-head {
-      flex-direction: column;
-      gap: var(--sp-2);
-      margin-bottom: var(--sp-5);
-    }
-
     .cards {
       --per-row: 1;
-      --gap: var(--sp-3);
+      gap: var(--sp-3);
     }
 
     .card {
@@ -1030,19 +989,15 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     .card-body {
       justify-content: center;
       padding: var(--sp-3) var(--sp-4);
-      text-align: left;
     }
 
     .card .person-links {
-      justify-content: flex-start;
       margin-top: var(--sp-1);
-      margin-left: -12px;
       padding-top: 0;
     }
 
     .profile-more,
     .feature .profile-more {
-      justify-content: flex-start;
       margin-top: 0;
       padding-top: var(--sp-2);
     }
@@ -1067,10 +1022,6 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     .feature-id {
       align-content: center;
       padding: var(--sp-3) var(--sp-4);
-    }
-
-    .feature .name {
-      font-size: 1.125rem;
     }
 
     .feature-interests,

@@ -87,12 +87,14 @@ const background = gradients[hashString(person.id) % gradients.length];
     object-fit: cover;
   }
 
+  /* Chữ cái đầu tên bằng chữ có chân như tiêu đề, nét vừa */
   .initials {
     position: relative;
     z-index: 1;
     font-family: var(--font-heading);
     font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
-    font-weight: 700;
+    font-weight: var(--fw-title);
+    line-height: 1;
     color: #ffffff;
     letter-spacing: 0.02em;
   }

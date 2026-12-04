@@ -215,7 +215,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                   <AreaCard area={area} lang={lang} art={areaProjects[0]?.data.art} class="lift">
                     <p slot="foot" class="area-more">
                       {areaProjects.length > 0 && (
-                        <span>
+                        <span class="area-count">
                           {t(lang, 'research.projects')}: <strong>{areaProjects.length}</strong>
                         </span>
                       )}
@@ -365,7 +365,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                 <li class:list={['person', 'surface', url && 'lift']}>
                   <PersonPhoto person={person} />
                   <div class="person-body">
-                    <p class="person-role">{t(lang, `person.group.${role.group}` as UIKey)}</p>
+                    <p class="eyebrow person-role">{t(lang, `person.group.${role.group}` as UIKey)}</p>
                     <h3 class="person-name">
                       {url ? (
                         <a class="person-link" href={url}>
@@ -430,7 +430,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       <section class="fund" aria-labelledby="fund-title" lang={differs(fund.lang)}>
         <div class="wrap fund-grid">
           <div class="fund-text">
-            <p class="fund-kicker">{fund.data.fullName}</p>
+            <p class="eyebrow fund-kicker">{fund.data.fullName}</p>
             <h2 id="fund-title">{fund.data.title}</h2>
             {fund.data.tagline && <p><strong>{fund.data.tagline}</strong></p>}
             {paragraphs(fund.data.lede).map((para) => <p class="fund-lede">{para}</p>)}
@@ -440,7 +440,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
           </div>
           {fund.data.facts.length > 0 && (
             <div>
-              <h3 class="fund-kicker fund-targets-title" id="fund-targets">{t(lang, 'medseed.targets')}</h3>
+              <h3 class="eyebrow fund-kicker fund-targets-title" id="fund-targets">{t(lang, 'medseed.targets')}</h3>
               <ul class="fund-facts" role="list" aria-labelledby="fund-targets">
                 {fund.data.facts.slice(0, 4).map((fact) => (
                   <li>
@@ -483,6 +483,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                   <span class="date-day">{dateParts(leadNote.note.data.date)[0]}</span>
                 </time>
                 <div class="news-info">
+                  <p class="eyebrow news-cat">{t(lang, 'home.news')}</p>
                   <h3 lang={differs(leadNote.text.title.lang)}>
                     <a href={noteUrl(leadNote.note.id, lang)}>{leadNote.text.title.text}</a>
                   </h3>
@@ -491,7 +492,6 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                       {leadNote.text.summary.text}
                     </p>
                   )}
-                  <p class="news-cat">{t(lang, 'home.news')}</p>
                 </div>
               </div>
             </article>
@@ -504,10 +504,10 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                       <span class="date-day">{dateParts(note.data.date)[0]}</span>
                     </time>
                     <div class="news-info">
+                      <p class="eyebrow news-cat">{t(lang, 'home.news')}</p>
                       <h3 class="clamp-2" lang={differs(text.title.lang)}>
                         <a href={noteUrl(note.id, lang)}>{text.title.text}</a>
                       </h3>
-                      <p class="news-cat">{t(lang, 'home.news')}</p>
                     </div>
                   </li>
                 ))}
@@ -591,13 +591,17 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     pointer-events: auto;
   }
 
+  /* Nhãn nhỏ chữ đơn cách in hoa, mở đầu bằng vạch "cầu nối" (vạch ngang dòng đầu khi nhãn xuống dòng) */
   .hero-kicker {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--sp-3);
-    font-size: var(--fs-small);
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
     color: var(--c-on-hero-2);
   }
 
@@ -606,16 +610,23 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     flex: none;
     width: 32px;
     height: 2px;
+    margin-top: calc(0.75em - 1px);
     background: var(--grad-bridge-on-dark);
   }
 
+  /* Cỡ --fs-display, nhưng thu theo cột chữ (--edge) để mỗi dòng khẩu hiệu (các cụm nối bằng dấu cách không
+     ngắt, như "Kiến tạo tương lai y học.") nằm gọn một dòng và không tràn sang địa cầu */
   .hero h1 {
-    margin-top: var(--sp-4);
-    font-size: clamp(2rem, 0.75rem + 2.6vw, 3.25rem);
-    font-weight: 700;
-    line-height: 1.16;
-    letter-spacing: -0.015em;
+    margin-top: var(--sp-5);
+    font-size: min(var(--fs-display), calc(var(--edge) / 11));
     color: var(--c-on-hero);
+  }
+
+  /* Điện thoại: cột chữ là cả bề ngang, thu cỡ theo đó để dòng dài nhất vẫn nằm trên một dòng */
+  @media (max-width: 639px) {
+    .hero h1 {
+      font-size: calc((100vw - 2 * var(--gutter)) / 10.5);
+    }
   }
 
   /* Mỗi dòng khẩu hiệu một khối để trồi lên lần lượt */
@@ -703,18 +714,15 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     margin-bottom: var(--sp-7);
   }
 
-  /* Chỉ có một đoạn: căn giữa dưới tiêu đề */
+  /* Chỉ có một đoạn: một cột căn trái dưới tiêu đề */
   .about-grid--single {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 800px;
-    margin-inline: auto;
-    text-align: center;
   }
 
   .about-lead {
+    max-width: 60ch;
     font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.375rem);
-    font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.55;
     color: var(--c-primary);
   }
 
@@ -742,7 +750,18 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     color: var(--c-text-2);
   }
 
-  .area-more strong {
+  /* Số dự án: nhãn chữ đơn cách in hoa (như chân thẻ hướng ở trang Dự án) */
+  .area-count {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .area-count strong {
+    font-weight: 500;
     color: var(--c-text);
   }
 
@@ -777,22 +796,16 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     }
   }
 
-  /* Hai cột; thẻ lẻ cuối nằm giữa thay vì lệch trái */
+  /* Hai cột từ 640px; thẻ lẻ cuối đứng bên trái như mọi lưới khác */
   @media (min-width: 640px) and (max-width: 1023px) {
     .projects {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .projects > li {
-      flex: 0 1 calc((100% - var(--sp-5)) / 2);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   /* ---------- Công bố và giải thưởng ---------- */
   /* Tối giản: không khung, không ô màu; tiêu đề cột có vạch mảnh xanh đậm, mỗi mục một dòng ngăn bằng vạch mảnh,
-     cột năm chữ xám bên trái */
+     cột năm chữ xám bên trái. Năm, nơi công bố, hạng giải bằng chữ đơn cách; tên mục chữ có chân. */
   .results {
     display: grid;
     gap: var(--sp-7);
@@ -803,12 +816,15 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     align-content: start;
   }
 
+  /* Tiêu đề cột: nhãn chữ đơn cách in hoa */
   .results-heading {
     padding-bottom: var(--sp-3);
     border-bottom: 1px solid var(--c-primary);
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
     color: var(--c-primary);
   }
@@ -827,12 +843,11 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     border-bottom: 1px solid var(--c-line);
   }
 
-  /* Năm thẳng hàng với dòng nhãn bên cạnh */
+  /* Năm thẳng hàng với dòng nhãn bên cạnh (cùng cỡ chữ, cùng giãn dòng) */
   .result-year {
-    font-family: var(--font-heading);
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.5;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    line-height: 1.6;
     color: var(--c-text-3);
     font-variant-numeric: tabular-nums;
   }
@@ -846,13 +861,14 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
 
   /* Dòng nhãn: nơi công bố hoặc hạng giải (đỏ thẫm), ghi chú như "đã được chấp nhận đăng" (xám) */
   .result-meta {
-    font-size: 0.8125rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
     line-height: 1.6;
     color: var(--c-text-3);
   }
 
   .result-label {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--accent);
   }
 
@@ -862,10 +878,8 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   }
 
   .result-title {
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.45;
+    font-size: 1.125rem;
+    line-height: 1.35;
     color: var(--c-primary);
     text-wrap: pretty;
   }
@@ -907,14 +921,12 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     }
   }
 
-  /* ---------- Đội ngũ: thẻ trắng như lưới thẻ ở trang Thành viên ---------- */
-  /* Flex thay vì grid để khi ít người các thẻ vẫn nằm giữa */
+  /* ---------- Đội ngũ: thẻ trắng viền mảnh như lưới thẻ ở trang Thành viên, chữ căn trái ---------- */
   .people {
     --per-row: 4;
     --gap: var(--sp-5);
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: var(--gap);
     list-style: none;
   }
@@ -931,24 +943,17 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 2px;
-    padding: var(--sp-4) var(--sp-4) var(--sp-5);
-    text-align: center;
+    gap: var(--sp-1);
+    padding: var(--sp-5);
   }
 
   .person-role {
     margin-bottom: var(--sp-1);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     text-wrap: balance;
-    color: var(--c-primary);
   }
 
   .person-name {
-    font-size: 1.0625rem;
-    line-height: 1.35;
+    font-size: var(--fs-title);
     color: var(--c-primary);
   }
 
@@ -991,7 +996,6 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   /* Dòng "Xem hồ sơ →" ở đáy thẻ, cho thấy thẻ bấm được */
   .person-more {
     display: flex;
-    justify-content: center;
     margin-top: auto;
     padding-top: var(--sp-3);
     font-size: var(--fs-small);
@@ -1016,14 +1020,17 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     padding-block: var(--section-pad);
     overflow: hidden;
     background: var(--c-ink);
-    color: #ffffff;
+    color: var(--c-on-ink);
   }
 
   .fund::before {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1.3px);
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--c-on-ink) 10%, transparent) 1px,
+      transparent 1.3px
+    );
     background-size: 22px 22px;
     -webkit-mask-image: linear-gradient(to left, #000, transparent 60%);
     mask-image: linear-gradient(to left, #000, transparent 60%);
@@ -1044,10 +1051,8 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     gap: var(--sp-4);
   }
 
+  /* Nhãn (.eyebrow) trên nền navy dùng vàng nhạt */
   .fund-kicker {
-    font-size: var(--fs-small);
-    font-weight: 700;
-    text-transform: uppercase;
     color: var(--c-highlight-soft);
   }
 
@@ -1060,31 +1065,35 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   }
 
   .fund-lede {
+    max-width: 65ch;
     color: var(--c-on-ink-2);
   }
 
+  /* Lưới ô mục tiêu ngăn bằng vạch mảnh */
   .fund-facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
     list-style: none;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: var(--c-ink-line);
+    border: 1px solid var(--c-ink-line);
   }
 
   .fund-facts li {
     display: grid;
     align-content: start;
-    gap: var(--sp-1);
+    gap: var(--sp-2);
     padding: var(--sp-5);
     background: var(--c-ink);
   }
 
   .fund-value {
     font-family: var(--font-heading);
-    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+    font-weight: var(--fw-display);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-display);
+    font-variant-numeric: tabular-nums;
   }
 
   .fund-label {
@@ -1135,20 +1144,22 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     min-height: 220px;
   }
 
+  /* Khối chữ nằm giữa theo chiều dọc; ô ngày thẳng mép trên với nhãn */
   .news--single .news-content {
-    align-items: center;
+    align-self: center;
+    padding: var(--sp-6);
   }
 
   .news-content,
   .news-item {
     display: flex;
-    gap: var(--sp-4);
-    padding: 15px;
+    gap: var(--sp-5);
+    padding: var(--sp-4);
   }
 
   .news-content {
     flex: 1;
-    padding: 20px;
+    padding: var(--sp-5);
   }
 
   .news-list {
@@ -1169,30 +1180,34 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     outline-offset: 3px;
   }
 
-  /* Ô ngày màu navy: tháng nhỏ ở trên, ngày lớn ở dưới */
+  /* Ô ngày viền mảnh: ngày là số lớn chữ có chân ở trên, tháng năm chữ đơn cách ở dưới
+     (trong mã tháng năm đứng trước nên đảo thứ tự hiển thị) */
   .date-box {
-    display: grid;
+    display: flex;
     flex: none;
-    align-content: center;
-    justify-items: center;
-    width: 80px;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-1);
+    width: 84px;
     height: 84px;
-    padding: 6px;
-    background: var(--c-primary);
-    color: #ffffff;
-  }
-
-  .date-rest {
-    padding-bottom: 2px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-    font-size: 0.75rem;
+    border: 1px solid var(--c-line-strong);
+    color: var(--c-ink);
   }
 
   .date-day {
     font-family: var(--font-heading);
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.25rem;
+    font-weight: var(--fw-display);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .date-rest {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
     line-height: 1.2;
+    color: var(--c-text-3);
   }
 
   .news-info {
@@ -1202,10 +1217,14 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   }
 
   .news-info h3 {
+    font-size: var(--fs-title);
+    line-height: 1.3;
+    color: var(--c-ink);
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .news-item h3 {
     font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.5;
-    color: var(--c-text-2);
   }
 
   .news-info h3 a {
@@ -1228,13 +1247,9 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   }
 
   .news-summary {
+    max-width: 65ch;
     font-size: var(--fs-small);
     line-height: 1.6;
-  }
-
-  .news-cat {
-    font-size: var(--fs-small);
-    color: var(--c-text-3);
   }
 
   /* ---------- Đơn vị bảo trợ và đồng sáng lập (nền trắng sau mục tin tức xám) ---------- */
@@ -1316,11 +1331,9 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     .person-body {
       justify-content: center;
       padding: var(--sp-3) var(--sp-4);
-      text-align: left;
     }
 
     .person-more {
-      justify-content: flex-start;
       margin-top: 0;
       padding-top: var(--sp-2);
     }
@@ -1349,6 +1362,11 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       min-height: 0;
       aspect-ratio: 16 / 8;
     }
+
+    .news--single .news-content {
+      align-self: stretch;
+      padding: var(--sp-5);
+    }
   }
 
   @media (max-width: 639px) {
@@ -1363,8 +1381,30 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       min-height: 120px;
     }
 
+    /* Tin: ô ngày thu thành một dòng nhỏ phía trên nhãn để tên tin đủ rộng */
+    .news-content,
+    .news-item {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--sp-3);
+    }
+
+    .date-box {
+      flex-direction: row-reverse;
+      align-self: flex-start;
+      align-items: baseline;
+      gap: var(--sp-2);
+      width: auto;
+      height: auto;
+      padding: var(--sp-1) var(--sp-3);
+    }
+
+    .date-day {
+      font-size: 1.25rem;
+    }
+
     /* Thẻ hướng và thẻ dự án thành hàng vuốt ngang tràn sát mép màn hình; thẻ kế tiếp lộ một phần
-       để người xem biết còn nữa. Lề trên dưới chừa chỗ cho bóng đổ của thẻ. */
+       để người xem biết còn nữa. Lề trên dưới chừa chỗ cho thẻ nhấc lên và vòng focus. */
     .rail {
       display: flex;
       gap: var(--sp-4);

@@ -50,7 +50,7 @@ const founders = await getEntries(data.founders);
 
   <section class="section intro" aria-labelledby="fund-about">
     <div class="wrap editorial">
-      <SectionHead align="left" title={t(lang, 'medseed.about')} id="fund-about" />
+      <SectionHead title={t(lang, 'medseed.about')} id="fund-about" />
       <div class="copy" lang={contentLang}>
         {paragraphs(data.about).map((para) => <p>{para}</p>)}
       </div>
@@ -59,14 +59,14 @@ const founders = await getEntries(data.founders);
 
   <section class="section section--alt" aria-labelledby="fund-vision-mission">
     <div class="wrap">
-      <SectionHead align="left" title={t(lang, 'medseed.visionMission')} id="fund-vision-mission" />
-      <div class="paired">
+      <SectionHead title={t(lang, 'medseed.visionMission')} id="fund-vision-mission" />
+      <div class="paired aims">
         <div>
-          <h3>{t(lang, 'medseed.vision')}</h3>
+          <h3 class="eyebrow">{t(lang, 'medseed.vision')}</h3>
           <p lang={contentLang}>{data.vision}</p>
         </div>
         <div>
-          <h3>{t(lang, 'medseed.mission')}</h3>
+          <h3 class="eyebrow">{t(lang, 'medseed.mission')}</h3>
           <p lang={contentLang}>{data.mission}</p>
         </div>
       </div>
@@ -75,7 +75,7 @@ const founders = await getEntries(data.founders);
 
   <section class="section" aria-labelledby="fund-support">
     <div class="wrap">
-      <SectionHead align="left" title={t(lang, 'medseed.support')} id="fund-support" />
+      <SectionHead title={t(lang, 'medseed.support')} id="fund-support" />
       <ul class="grid-3 entries" role="list" lang={contentLang}>
         {data.support.map((item) => (
           <li>
@@ -89,7 +89,7 @@ const founders = await getEntries(data.founders);
 
   <section class="section section--alt" aria-labelledby="fund-audience">
     <div class="wrap editorial">
-      <SectionHead align="left" title={t(lang, 'medseed.audience')} id="fund-audience" />
+      <SectionHead title={t(lang, 'medseed.audience')} id="fund-audience" />
       <div class="copy" lang={contentLang}>
         {paragraphs(data.audience).map((para) => <p>{para}</p>)}
       </div>
@@ -98,7 +98,7 @@ const founders = await getEntries(data.founders);
 
   <section class="section targets" aria-labelledby="fund-goals">
     <div class="wrap">
-      <SectionHead align="left" tone="dark" title={t(lang, 'medseed.targets')} id="fund-goals" />
+      <SectionHead tone="dark" title={t(lang, 'medseed.targets')} id="fund-goals" />
       <ul class="facts" role="list" lang={contentLang}>
         {data.facts.map((fact) => (
           <li>
@@ -112,7 +112,7 @@ const founders = await getEntries(data.founders);
 
   <section class="section" aria-labelledby="fund-principles">
     <div class="wrap">
-      <SectionHead align="left" title={t(lang, 'medseed.principles')} id="fund-principles" />
+      <SectionHead title={t(lang, 'medseed.principles')} id="fund-principles" />
       <ul class="paired entries" role="list" lang={contentLang}>
         {data.principles.map((item) => (
           <li>
@@ -128,10 +128,10 @@ const founders = await getEntries(data.founders);
     <div class="wrap">
       <section class="fund-founders" aria-labelledby="fund-founders">
         <SectionHead title={t(lang, 'medseed.founders')} id="fund-founders" />
-        <PartnerLogos partners={founders} lang={lang} size={80} />
+        <PartnerLogos partners={founders} lang={lang} size={80} align="start" />
       </section>
       <section class="fund-manager" aria-labelledby="fund-manager">
-        <h2 id="fund-manager">{t(lang, 'medseed.manager')}</h2>
+        <h2 id="fund-manager" class="eyebrow">{t(lang, 'medseed.manager')}</h2>
         <p lang={contentLang}>{data.manager}</p>
       </section>
     </div>
@@ -139,7 +139,7 @@ const founders = await getEntries(data.founders);
 
   <section class="section" aria-labelledby="fund-together">
     <div class="wrap editorial">
-      <SectionHead align="left" title={t(lang, 'medseed.together')} id="fund-together" />
+      <SectionHead title={t(lang, 'medseed.together')} id="fund-together" />
       <div class="copy" lang={contentLang}>
         <p class="statement"><strong>{data.closing.opening}</strong></p>
         {paragraphs(data.closing.text).map((para) => <p>{para}</p>)}
@@ -152,31 +152,41 @@ const founders = await getEntries(data.founders);
 </BaseLayout>
 
 <style>
+  /* Khẩu hiệu dưới tiêu đề, trên nền giấy nhạt của đầu trang */
   .taglines {
     display: grid;
     gap: var(--sp-1);
+    max-width: 62ch;
     font-size: var(--fs-lead);
+    line-height: 1.5;
     text-wrap: balance;
   }
 
+  .taglines strong {
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+
   .translation {
-    color: var(--c-on-hero-2);
+    color: var(--c-text-3);
   }
 
   .intro {
-    padding-top: var(--sp-6);
+    padding-top: clamp(var(--sp-7), 6vw, var(--sp-8));
   }
 
+  /* Tiêu đề mục bên trái, nội dung bên phải; căn đầu để gạch chân tiêu đề không bị kéo xuống */
   .editorial {
     display: grid;
     grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.3fr);
+    align-items: start;
     gap: var(--sp-7);
   }
 
   .copy {
     display: grid;
     gap: 1em;
-    max-width: 74ch;
+    max-width: 70ch;
   }
 
   .paired {
@@ -185,55 +195,66 @@ const founders = await getEntries(data.founders);
     gap: var(--sp-6) var(--sp-7);
   }
 
-  .fund-founders,
-  .fund-manager {
-    max-width: 42rem;
-    margin-inline: auto;
+  /* Tầm nhìn, sứ mệnh: nhãn đơn cách, câu cỡ câu dẫn, vạch mảnh phía trên */
+  .aims > div {
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-line-strong);
   }
 
-  #fund-governance,
-  .fund-founders :global(#fund-founders),
-  #fund-manager {
-    scroll-margin-block-start: 6rem;
+  .aims .eyebrow {
+    margin-bottom: var(--sp-3);
   }
 
+  .aims p {
+    max-width: 60ch;
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--c-ink);
+  }
+
+  /* Logo đơn vị sáng lập căn trái (align="start"), hai ô bằng nhau */
   .fund-founders :global(.partner-logos) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-flow: row;
+    max-width: 42rem;
     row-gap: var(--sp-4);
   }
 
   .fund-founders :global(.item) {
     width: 100%;
-    padding-inline: clamp(var(--sp-2), 2vw, var(--sp-5));
+    padding-inline: clamp(var(--sp-4), 3vw, var(--sp-6));
   }
 
   .fund-founders :global(li:nth-child(odd)) {
     border-inline-start: 0;
   }
 
+  .fund-founders :global(li:nth-child(odd) .item) {
+    padding-inline-start: 0;
+  }
+
+  /* Đơn vị quản lý: nhãn đơn cách và tên trên một hàng, vạch mảnh phía trên */
   .fund-manager {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    justify-content: center;
-    gap: var(--sp-1) var(--sp-3);
+    gap: var(--sp-1) var(--sp-4);
+    max-width: 42rem;
     margin-top: var(--sp-6);
     padding-top: var(--sp-4);
     border-top: 1px solid var(--c-line);
-    text-align: center;
   }
 
-  .fund-manager h2 {
-    font-size: 1rem;
-    color: var(--c-primary);
+  .fund-manager p {
+    font-weight: 500;
+    color: var(--c-ink);
   }
 
-  h3 {
-    color: var(--c-primary);
-    font-size: var(--fs-h3);
+  /* Tên mục trong Định hướng hỗ trợ, Nguyên tắc hoạt động */
+  .entries h3 {
     margin-bottom: var(--sp-2);
+    font-size: var(--fs-title);
+    color: var(--c-ink);
   }
 
   .entries {
@@ -264,11 +285,17 @@ const founders = await getEntries(data.founders);
     gap: var(--sp-2);
     padding-top: var(--sp-3);
     border-top: 1px solid var(--c-ink-line);
+    color: var(--c-on-ink-2);
   }
 
+  /* Số lớn: chữ có chân, chữ số đều cột */
   .facts strong {
+    font-family: var(--font-heading);
     font-size: var(--fs-display);
+    font-weight: var(--fw-display);
+    font-variant-numeric: tabular-nums;
     line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-display);
     color: var(--c-highlight-soft);
   }
 
@@ -277,9 +304,18 @@ const founders = await getEntries(data.founders);
     color: var(--c-ink);
   }
 
+  /* Câu mở đầu phần kết: chữ có chân cỡ tiêu đề mục */
   .statement {
+    font-family: var(--font-heading);
     font-size: var(--fs-h2);
-    line-height: 1.45;
+    font-weight: var(--fw-display);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  .statement strong {
+    font-weight: inherit;
   }
 
   @media (max-width: 767px) {

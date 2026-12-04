@@ -42,7 +42,7 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     </nav>
 
     <div class="tools">
-      {/* Ngôn ngữ đang chọn nằm trong ô đỏ, như hai web tham khảo */}
+      {/* Ngôn ngữ đang chọn nằm trong ô viền mảnh, chữ đơn cách */}
       <div class="lang-switch" role="group" aria-label={t(lang, 'nav.language')}>
         {
           LANGS.map((code) =>
@@ -69,6 +69,8 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
           <span class="i-close"><Icon name="close" size={24} /></span>
           <span class="sr-only">{t(lang, 'nav.menu')}</span>
         </summary>
+        {/* Lớp nền mờ dưới header khi menu mở; bấm vào đó thì đóng menu */}
+        <div class="nav-backdrop" aria-hidden="true"></div>
         <nav aria-label={t(lang, 'nav.main')}>
           <ul>
             {
@@ -99,10 +101,20 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     menu.open = false;
     menu.querySelector('summary')?.focus();
   });
+
+  // Bấm ra ngoài menu (lớp nền mờ, logo, nút ngôn ngữ…) cũng đóng menu. Bấm nút menu thì để trình duyệt tự đóng.
+  document.addEventListener('click', (event) => {
+    const menu = document.querySelector<HTMLDetailsElement>('.nav-mobile[open]');
+    const target = event.target;
+    if (!menu || !(target instanceof Element)) return;
+    if (menu.contains(target) && !target.closest('.nav-backdrop')) return;
+    menu.open = false;
+  });
 </script>
 
 <style>
-  /* Header trắng, dính trên đầu trang, đổ bóng mềm */
+  /* Header trắng, dính trên đầu trang, ngăn với nội dung bằng vạch mảnh. Cao đúng --header-h ở mọi cỡ màn hình để
+     neo #id (scroll-padding), lớp nền mờ và khung menu điện thoại tính theo cùng một số. */
   .site-header {
     position: sticky;
     top: 0;
@@ -115,8 +127,8 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
   .bar {
     display: flex;
     align-items: center;
-    gap: var(--sp-5);
-    min-height: 80px;
+    gap: var(--sp-6);
+    min-height: var(--header-h);
   }
 
   .nav-desktop {
@@ -126,17 +138,36 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
   .nav-desktop ul {
     display: flex;
     justify-content: flex-end;
-    gap: 0 18px;
+    gap: 0 var(--sp-5);
     list-style: none;
   }
 
+  /* Chữ không chân, cỡ 15px; vùng bấm cao 44px. Trang đang xem có vạch 2px xanh đậm dưới chữ, rê chuột hiện vạch xám. */
   .nav-desktop a {
-    display: inline-block;
-    padding-block: 28px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--c-text);
-    font-size: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
     white-space: nowrap;
     text-decoration: none;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .nav-desktop a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 2px;
+    background: var(--c-line-strong);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur) var(--ease);
   }
 
   .nav-desktop a:hover,
@@ -144,9 +175,13 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     color: var(--c-primary);
   }
 
-  .nav-desktop a[aria-current='page'] {
-    font-weight: 600;
-    box-shadow: inset 0 -3px 0 var(--accent);
+  .nav-desktop a:hover::after,
+  .nav-desktop a[aria-current='page']::after {
+    transform: none;
+  }
+
+  .nav-desktop a[aria-current='page']::after {
+    background: var(--c-primary);
   }
 
   .tools {
@@ -156,26 +191,30 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     margin-left: auto;
   }
 
+  /* VI / EN bằng chữ đơn cách; ngôn ngữ đang chọn nằm trong ô viền mảnh */
   .lang-switch {
     display: flex;
     align-items: center;
     gap: 2px;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
+    line-height: 1;
   }
 
   .lang-switch .current,
   .lang-switch a {
     display: inline-grid;
     place-items: center;
-    min-width: 32px;
-    height: 26px;
+    min-width: 34px;
+    height: 28px;
     padding: 0 6px;
   }
 
   .lang-switch .current {
-    background: var(--accent);
-    color: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--c-ink);
+    color: var(--c-ink);
   }
 
   .lang-switch a {
@@ -183,19 +222,28 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     position: relative;
     color: var(--c-text-3);
     text-decoration: none;
+    transition: color var(--dur-fast) var(--ease);
   }
 
   .lang-switch a::after {
     content: '';
     position: absolute;
-    inset: -9px -6px;
+    inset: -8px -5px;
   }
 
   .lang-switch a:hover {
     color: var(--c-primary);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
 
+  .join {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  /* ---------- Menu điện thoại ---------- */
   .nav-mobile {
     display: none;
   }
@@ -223,15 +271,25 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     display: block;
   }
 
+  /* Lớp navy mờ phủ trang bên dưới header; khung menu (đứng sau trong mã) nằm trên lớp này */
+  .nav-backdrop {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    background: color-mix(in srgb, var(--c-ink) 45%, transparent);
+  }
+
+  /* Khung menu cuộn được khi màn hình thấp hơn danh sách */
   .nav-mobile nav {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    padding: var(--sp-2) var(--gutter) var(--sp-5);
+    max-height: calc(100dvh - var(--header-h));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--sp-2) var(--gutter) var(--sp-6);
     background: var(--c-paper);
     border-top: 1px solid var(--c-line);
-    box-shadow: 0 16px 24px color-mix(in srgb, var(--c-ink) 12%, transparent);
   }
 
   .nav-mobile ul {
@@ -239,35 +297,70 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
   }
 
   .nav-mobile a {
-    display: block;
-    padding: 14px 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding-block: var(--sp-3);
     border-bottom: 1px solid var(--c-line);
     color: var(--c-text);
     font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.4;
     text-decoration: none;
   }
 
+  .nav-mobile a:hover,
   .nav-mobile a[aria-current='page'] {
     color: var(--c-primary);
+  }
+
+  .nav-mobile a[aria-current='page'] {
     font-weight: 600;
   }
 
-  .join {
-    white-space: nowrap;
+  /* Trang đang xem: vạch 2px xanh đậm sát mép trái màn hình */
+  .nav-mobile a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    left: calc(-1 * var(--gutter));
+    width: 2px;
+    background: var(--c-primary);
   }
 
-  /* Màn 1140–1279px: tám mục menu cần chữ nhỏ và sát hơn để vừa một dòng, không tràn lề */
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-mobile[open] .nav-backdrop {
+      animation: header-fade var(--dur) var(--ease);
+    }
+
+    .nav-mobile[open] nav {
+      animation: header-drop var(--dur) var(--ease);
+    }
+  }
+
+  @keyframes header-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes header-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  /* Màn 1140–1279px: bảy mục menu cần sát hơn để vừa một dòng, không tràn lề */
   @media (max-width: 1279px) {
     .bar {
       gap: var(--sp-4);
     }
 
     .nav-desktop ul {
-      gap: 0 13px;
-    }
-
-    .nav-desktop a {
-      font-size: 0.9375rem;
+      gap: 0 14px;
     }
   }
 
@@ -278,10 +371,6 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
 
     .nav-mobile {
       display: block;
-    }
-
-    .bar {
-      min-height: 68px;
     }
   }
 

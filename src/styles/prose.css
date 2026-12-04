@@ -1,4 +1,4 @@
-/* Thân bài Markdown (dự án, ghi chép, trang tĩnh) */
+/* Thân bài Markdown (dự án, ghi chép, trang tĩnh): cột chữ 70ch, tiêu đề chữ có chân, chữ thân không chân */
 .prose {
   max-width: 70ch;
   font-size: 1.0625rem;
@@ -11,17 +11,30 @@
 
 .prose h2 {
   margin-top: 1.8em;
-  font-size: var(--fs-h2);
-  color: var(--c-primary);
+  font-size: clamp(1.5rem, 1.15rem + 1vw, 2rem);
+  font-weight: var(--fw-display);
+  color: var(--c-ink);
 }
 
 .prose h3 {
   margin-top: 1.6em;
-  font-size: 1.25rem;
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  color: var(--c-ink);
+}
+
+.prose h4 {
+  margin-top: 1.4em;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--c-ink);
 }
 
 .prose h2 + *,
-.prose h3 + * {
+.prose h3 + *,
+.prose h4 + * {
   margin-top: 0.6em;
 }
 
@@ -34,15 +47,31 @@
   margin-top: 0.35em;
 }
 
-.prose a {
-  text-decoration: underline;
+.prose ul li::marker {
+  color: var(--accent);
 }
 
+.prose ol li::marker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--c-text-3);
+}
+
+.prose a {
+  color: var(--c-primary);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* Trích dẫn: chữ có chân cỡ câu dẫn, vạch đỏ thẫm bên trái */
 .prose blockquote {
   margin-inline: 0;
-  padding-left: var(--sp-4);
-  border-left: 3px solid var(--accent);
-  color: var(--c-text-2);
+  padding-left: var(--sp-5);
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-heading);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--c-ink);
 }
 
 .prose figure {
@@ -55,12 +84,17 @@
   color: var(--c-text-3);
 }
 
+.prose hr {
+  margin-block: var(--sp-7);
+  border: 0;
+  border-top: 1px solid var(--c-line);
+}
+
 .prose code {
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: 0.875em;
   padding: 0.1em 0.35em;
   background: var(--c-paper-2);
-  border-radius: 4px;
 }
 
 .prose pre {
@@ -68,7 +102,6 @@
   padding: var(--sp-4);
   background: var(--c-ink);
   color: var(--c-on-ink);
-  border-radius: var(--radius-sm);
 }
 
 .prose pre code {
@@ -87,4 +120,10 @@
   padding: var(--sp-2) var(--sp-3);
   border-bottom: 1px solid var(--c-line);
   text-align: left;
+}
+
+.prose th {
+  border-bottom-color: var(--c-line-strong);
+  font-weight: 600;
+  color: var(--c-ink);
 }

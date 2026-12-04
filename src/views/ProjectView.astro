@@ -137,7 +137,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
       {
         team.length > 0 && (
           <section class="side-card surface" aria-labelledby="team-title">
-            <h2 id="team-title" class="side-title">
+            <h2 id="team-title" class="side-title eyebrow">
               {t(lang, 'project.team')}
             </h2>
             <ul class="people" role="list">
@@ -172,7 +172,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
       {
         links.length > 0 && (
           <section class="side-card surface" aria-labelledby="links-title">
-            <h2 id="links-title" class="side-title">
+            <h2 id="links-title" class="side-title eyebrow">
               {t(lang, 'project.links')}
             </h2>
             <ul class="links" role="list">
@@ -192,7 +192,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
       {
         outputs.length > 0 && (
           <section class="side-card surface" aria-labelledby="outputs-title">
-            <h2 id="outputs-title" class="side-title">
+            <h2 id="outputs-title" class="side-title eyebrow">
               {t(lang, 'project.outputs')}
             </h2>
             <ul class="outputs" role="list">
@@ -207,7 +207,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
                       <Icon name={output.data.type === 'award' ? 'award' : 'file-description'} size={18} />
                     </span>
                     <span class="output-text">
-                      <span class="output-type">{t(lang, `output.${output.data.type}` as UIKey)}</span>
+                      <span class="eyebrow">{t(lang, `output.${output.data.type}` as UIKey)}</span>
                       {href ? (
                         <a class="output-title" href={href} lang={differs(title.lang)}>
                           {title.text}
@@ -217,7 +217,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
                           {title.text}
                         </span>
                       )}
-                      <span class="output-venue">
+                      <span class="output-venue meta">
                         {[venue?.text, yearOf(output.data.date), note?.text].filter(Boolean).join(' · ')}
                       </span>
                     </span>
@@ -246,16 +246,16 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: var(--sp-2) var(--sp-4);
-    color: var(--c-on-hero-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    color: var(--c-text-3);
   }
 
   .notice {
     margin-top: var(--sp-5);
     padding: var(--sp-3) var(--sp-4);
     background: var(--c-paper-2);
-    border-radius: var(--radius-sm);
     font-size: var(--fs-small);
     color: var(--c-text-2);
   }
@@ -264,17 +264,17 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: var(--sp-8);
-    padding-block: var(--sp-5) var(--section-pad);
+    padding-block: var(--sp-7) var(--section-pad);
   }
 
+  /* Ảnh bìa (thường là sơ đồ khoa học) đặt trọn, không cắt; viền mảnh thay cho bóng đổ */
   .main :global(.cover) {
     display: block;
     width: 100%;
     height: auto;
-    margin-bottom: var(--sp-6);
+    margin-bottom: var(--sp-7);
     overflow: hidden;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--hairline);
   }
 
   .cover-link {
@@ -286,90 +286,39 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     aspect-ratio: 16 / 9;
   }
 
+  /* ---------- Cột phải: khung thông tin viền mảnh ---------- */
+  .side {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-5);
+  }
+
   .side-card {
     padding: var(--sp-5);
   }
 
-  .outputs {
-    display: grid;
-    gap: var(--sp-4);
-    list-style: none;
-  }
-
-  .outputs li {
-    display: flex;
-    gap: var(--sp-3);
-  }
-
-  .output-icon {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--c-primary-soft);
-    color: var(--c-primary);
-  }
-
-  .output-text {
-    display: grid;
-    gap: 2px;
-  }
-
-  .output-type {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .output-title {
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--c-text);
-  }
-
-  .output-venue {
-    font-size: var(--fs-small);
-    color: var(--c-text-3);
-  }
-
-  .side {
-    display: grid;
-    align-content: start;
-    gap: var(--sp-6);
-  }
-
   .side-title {
     margin-bottom: var(--sp-4);
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--c-primary);
   }
 
   .people,
-  .links {
+  .links,
+  .outputs {
     display: grid;
-    gap: var(--sp-3);
     list-style: none;
   }
 
-  /* Mỗi người: ảnh, tên, nhãn vai trò, đơn vị; ngăn nhau bằng vạch mảnh */
-  .people {
-    gap: var(--sp-4);
-  }
-
-  .people li {
+  /* Mỗi người, mỗi kết quả: ngăn nhau bằng vạch mảnh */
+  .people li,
+  .outputs li {
     display: flex;
     align-items: flex-start;
     gap: var(--sp-3);
   }
 
-  .people li + li {
+  .people li + li,
+  .outputs li + li {
+    margin-top: var(--sp-4);
     padding-top: var(--sp-4);
     border-top: 1px solid var(--c-line);
   }
@@ -381,6 +330,8 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
   .person-name {
     font-weight: 600;
+    line-height: 1.4;
+    color: var(--c-text);
     text-decoration: none;
   }
 
@@ -389,13 +340,14 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     text-decoration: underline;
   }
 
-  /* Vai trò trong dự án: nhãn nền xanh nhạt; chủ nhiệm nền xanh đậm chữ trắng */
+  /* Vai trò trong dự án: nhãn chữ đơn cách nền xanh nhạt; chủ nhiệm nền xanh đậm chữ trắng */
   .person-role {
-    margin-block: var(--sp-1);
+    margin-block: 6px;
     padding: 2px var(--sp-2);
     background: var(--c-primary-soft);
-    font-size: 0.8125rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
     line-height: 1.5;
     color: var(--c-primary);
   }
@@ -415,8 +367,42 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     display: inline-flex;
     align-items: center;
     gap: var(--sp-2);
+    min-height: 44px;
     font-weight: 600;
     color: var(--c-primary);
+  }
+
+  /* Kết quả của dự án: ô icon vuông, loại kết quả (eyebrow), tên chữ có chân, nơi công bố và năm chữ đơn cách */
+  .output-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+  }
+
+  .output-text {
+    display: grid;
+    gap: var(--sp-1);
+  }
+
+  .output-title {
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: var(--fw-title);
+    line-height: 1.3;
+    color: var(--c-ink);
+  }
+
+  a.output-title {
+    color: var(--c-primary);
+    text-decoration-color: var(--c-line-strong);
+  }
+
+  a.output-title:hover {
+    text-decoration-color: currentColor;
   }
 
   .apply {

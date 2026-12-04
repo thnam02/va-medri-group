@@ -81,7 +81,7 @@ const positions = await Promise.all(
   {/* Vị trí đang mở */}
   <section class="section" aria-labelledby="open-title">
     <div class="wrap">
-      <SectionHead align="left" title={t(lang, 'opp.openTitle')} id="open-title" />
+      <SectionHead title={t(lang, 'opp.openTitle')} id="open-title" />
       {positions.length > 0 && !channels.form && !channels.email && data.applyNote && (
         <p class="callout intake-note" lang={pageLang}>
           <Icon name="calendar-event" size={20} />
@@ -97,10 +97,10 @@ const positions = await Promise.all(
                   <summary class="position-head">
                     <span class="position-heading">
                       {position.mode && (
-                        <span class="mode" lang={differs(position.mode.lang)}>{position.mode.text}</span>
+                        <span class="eyebrow" lang={differs(position.mode.lang)}>{position.mode.text}</span>
                       )}
                       <strong class="position-title" lang={differs(position.title.lang)}>{position.title.text}</strong>
-                      {position.englishTitle && <span lang="en">{position.englishTitle}</span>}
+                      {position.englishTitle && <span class="position-en" lang="en">{position.englishTitle}</span>}
                       {position.project && (
                         <span class="position-project">
                           <span class="label">{t(lang, 'opp.project')}</span>
@@ -113,7 +113,7 @@ const positions = await Promise.all(
 
                   <div class="position-body">
                     <div class="position-summary">
-                      <h3>{t(lang, 'opp.overview')}</h3>
+                      <h3 class="eyebrow">{t(lang, 'opp.overview')}</h3>
                       {paragraphs(position.summary.text).map((para) => <p lang={differs(position.summary.lang)}>{para}</p>)}
                     </div>
 
@@ -139,7 +139,7 @@ const positions = await Promise.all(
                     <div class="position-lists">
                       {position.lists.map((group) => (
                         <div>
-                          <h3>{t(lang, group.key)}</h3>
+                          <h3 class="eyebrow">{t(lang, group.key)}</h3>
                           <ul class="bullets" lang={differs(group.list.lang)}>
                             {group.list.items.map((item) => (
                               <li>{item}</li>
@@ -187,9 +187,9 @@ const positions = await Promise.all(
   {/* Quyền lợi */}
   {
     data.benefits.length > 0 && (
-      <section class="section" aria-labelledby="benefits-title">
+      <section class="section benefits-section" aria-labelledby="benefits-title">
         <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'opp.benefitsTitle')} id="benefits-title" />
+          <SectionHead title={t(lang, 'opp.benefitsTitle')} id="benefits-title" />
           <ul class="benefits" role="list" lang={pageLang}>
             {data.benefits.map((benefit) => (
               <li class="benefit surface">
@@ -228,9 +228,8 @@ const positions = await Promise.all(
     list-style: none;
   }
 
+  /* Neo #id dừng dưới header nhờ scroll-padding-top của html */
   .position {
-    /* Neo #id không bị header dính che */
-    scroll-margin-top: 100px;
     border-left: 4px solid var(--accent);
   }
 
@@ -250,8 +249,9 @@ const positions = await Promise.all(
   }
 
   .position-head:hover .position-title {
-    color: var(--c-primary-hover);
+    color: var(--c-primary);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
   }
 
   .position-head:focus-visible {
@@ -265,33 +265,35 @@ const positions = await Promise.all(
     gap: var(--sp-2);
   }
 
-  .mode {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px 4px 8px;
-    background: var(--c-primary-soft);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--c-primary);
+  /* Tên vị trí: chữ có chân cỡ tên thẻ */
+  .position-title {
+    max-width: 52ch;
+    font-family: var(--font-heading);
+    font-size: var(--fs-title);
+    font-weight: var(--fw-title);
+    line-height: var(--lh-heading);
+    color: var(--c-ink);
+    text-wrap: balance;
   }
 
-  .position-title {
-    font-size: var(--fs-h2);
-    line-height: var(--lh-heading);
-    color: var(--c-primary);
+  .position-en {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
   }
 
   .position-project {
+    max-width: 75ch;
+    margin-top: var(--sp-1);
     font-size: var(--fs-small);
     color: var(--c-text-2);
   }
 
   .position-project .label {
     margin-right: var(--sp-2);
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
     color: var(--c-text-3);
   }
@@ -302,7 +304,7 @@ const positions = await Promise.all(
     flex: none;
     width: 44px;
     height: 44px;
-    background: var(--c-primary-soft);
+    border: 1px solid var(--c-line-strong);
   }
 
   .toggle::before,
@@ -339,31 +341,37 @@ const positions = await Promise.all(
   .position-summary {
     display: grid;
     gap: var(--sp-3);
-    max-width: 75ch;
+    max-width: 70ch;
   }
 
+  /* Đối tượng, thời gian, hạn nộp: nhãn đơn cách, giữa hai vạch mảnh */
   .position-meta {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: var(--sp-4) var(--sp-6);
     margin: 0;
-    padding: var(--sp-4) var(--sp-5);
-    background: var(--c-paper-2);
+    padding-block: var(--sp-4);
+    border-block: 1px solid var(--c-line);
   }
 
   .position-meta dt {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
     color: var(--c-text-3);
   }
 
   .position-meta dd {
-    margin: 2px 0 0;
-    font-weight: 600;
-    line-height: 1.45;
-    color: var(--c-primary);
+    margin: var(--sp-1) 0 0;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--c-ink);
+  }
+
+  .position-meta time {
+    font-family: var(--font-mono);
   }
 
   .position-lists {
@@ -372,14 +380,15 @@ const positions = await Promise.all(
     gap: var(--sp-6);
   }
 
+  /* Nhãn nhóm kiểu .eyebrow */
   .position-lists h3 {
-    margin-bottom: var(--sp-2);
-    font-size: var(--fs-title);
-    color: var(--c-text);
+    margin-bottom: var(--sp-3);
   }
 
+  /* Danh sách lồng trong danh sách vị trí: giữ chấm tròn đặc như .bullets ở nơi khác */
   .position-lists .bullets {
     font-size: 0.9375rem;
+    list-style-type: disc;
   }
 
   .position-foot {
@@ -392,6 +401,11 @@ const positions = await Promise.all(
   }
 
   /* ---------- Quyền lợi ---------- */
+  /* Nối tiếp mục vị trí cùng nền trắng: bỏ khoảng đệm trên để không thành hai lần */
+  .benefits-section {
+    padding-top: 0;
+  }
+
   .benefits {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -402,21 +416,18 @@ const positions = await Promise.all(
   .benefit {
     display: grid;
     align-content: start;
-    gap: var(--sp-2);
+    gap: var(--sp-3);
     padding: var(--sp-5);
   }
 
   .benefit h3 {
     font-size: var(--fs-title);
-    color: var(--c-primary);
+    color: var(--c-ink);
   }
 
   .benefit p {
     font-size: 0.9375rem;
-  }
-
-  .callout {
-    margin-top: var(--sp-6);
+    line-height: 1.6;
   }
 
   .actions {
@@ -429,6 +440,7 @@ const positions = await Promise.all(
     display: flex;
     gap: var(--sp-3);
     max-width: 82ch;
+    margin-top: var(--sp-6);
     padding: var(--sp-4) var(--sp-5);
     border-left: 4px solid var(--c-primary);
     background: var(--c-paper);
@@ -457,7 +469,7 @@ const positions = await Promise.all(
 
   .other h2 {
     font-size: var(--fs-h2);
-    color: var(--c-primary);
+    color: var(--c-ink);
   }
 
   .other p {

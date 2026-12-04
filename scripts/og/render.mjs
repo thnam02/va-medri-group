@@ -7,7 +7,7 @@
 //    hoặc chức vụ, đơn vị và hướng nghiên cứu bên trái; ảnh chân dung (chỉ khi photoConsent) trên nền địa
 //    cầu bên phải. Mã băm từng ảnh ghi vào src/lib/og-people.json để trang hồ sơ gắn ?v= (mạng xã hội tải
 //    lại khi ảnh đổi). Bỏ qua hồ sơ mẫu, người tạm ẩn và người chưa có trang hồ sơ (như hasProfile()).
-// Dựng trang HTML (font Montserrat, logo, ảnh và địa cầu nhúng thẳng vào trang), chụp bằng Chrome không giao
+// Dựng trang HTML (chữ của web, logo, ảnh và địa cầu nhúng thẳng vào trang), chụp bằng Chrome không giao
 // diện, rồi nén sang JPEG bằng sharp. Chạy tay khi đổi chữ, logo hoặc hồ sơ thành viên: npm run og
 // Cần Node đọc được TypeScript (từ 22.18 / 23.6) để nạp globe.ts và ui.ts. Chrome mặc định ở đường dẫn
 // macOS; máy khác đặt biến CHROME=/đường/dẫn/tới/chrome.
@@ -23,7 +23,10 @@ import { buildGlobe } from '../../src/lib/globe.ts';
 import { cards } from './cards.mjs';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const FONTS = 'node_modules/@fontsource-variable/montserrat/files';
+/** Chữ của web (bộ A): Newsreader tiêu đề, Inter chữ thường, JetBrains Mono nhãn; Montserrat chỉ cho tên nhóm
+ *  trong logo. Mỗi họ hai phần Latin và tiếng Việt, nhúng thẳng vào trang. */
+const fontFile = (pkg, subset, axis = 'wght') =>
+  `node_modules/@fontsource-variable/${pkg}/files/${pkg}-${subset}-${axis}-normal.woff2`;
 const b64 = (file) => readFileSync(file).toString('base64');
 const dataUri = (file) => `data:${file.endsWith('.svg') ? 'image/svg+xml' : 'image/png'};base64,${b64(file)}`;
 const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -93,17 +96,26 @@ ${dot(saigon, 3.2, 'minor')}${dot(hanoi, 17, 'halo-vn')}${dot(hanoi, 6, 'core-vn
    --c-on-ink-2, điểm nhấn đỏ sáng / vàng SVAU (--c-brand-vn-on-ink, --c-brand-au-on-ink, --c-highlight-soft),
    dải "cầu nối". gx, gy, size: tâm và đường kính địa cầu. */
 const MARK = dataUri('public/brand/va-medri-mark-reverse.svg');
-const FONT_VI = b64(`${FONTS}/montserrat-vietnamese-wght-normal.woff2`);
-const FONT_LATIN = b64(`${FONTS}/montserrat-latin-wght-normal.woff2`);
+const VI_RANGE =
+  'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB';
+/** @font-face cho một họ chữ: phần tiếng Việt khai báo trước kèm dải ký tự, phần Latin sau. */
+const faces = (family, pkg, weights, axis) =>
+  `@font-face{font-family:${family};src:url(data:font/woff2;base64,${b64(fontFile(pkg, 'vietnamese', axis))}) format('woff2');font-weight:${weights};unicode-range:${VI_RANGE}}\n` +
+  `@font-face{font-family:${family};src:url(data:font/woff2;base64,${b64(fontFile(pkg, 'latin', axis))}) format('woff2');font-weight:${weights}}`;
+const FONT_CSS = [
+  faces('M', 'montserrat', '100 900'),
+  faces('D', 'newsreader', '200 800', 'opsz'),
+  faces('T', 'inter', '100 900'),
+  faces('K', 'jetbrains-mono', '100 800'),
+].join('\n');
 
 function page({ lang, gx, gy, size, css, body }) {
   const art = (size / (2 * R)) * SIZE;
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
-@font-face{font-family:M;src:url(data:font/woff2;base64,${FONT_VI}) format('woff2');font-weight:100 900;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
-@font-face{font-family:M;src:url(data:font/woff2;base64,${FONT_LATIN}) format('woff2');font-weight:100 900}
+${FONT_CSS}
 *{margin:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{position:relative;font-family:M,sans-serif;color:#fff;background:
+body{position:relative;font-family:T,sans-serif;color:#fff;background:
  radial-gradient(60% 80% at 0% 0%,color-mix(in srgb,#fff 12%,transparent) 0,transparent 70%),
  radial-gradient(circle at ${gx}px ${gy}px,#0e2a4f 0,#0e2a4f ${size * 0.6}px,#15365f ${size * 0.74}px,#0a4785 ${size}px,#0c5aa8 ${size * 1.5}px)}
 .art{position:absolute;left:${gx - art / 2}px;top:${gy - art / 2}px;width:${art}px;height:${art}px}
@@ -124,19 +136,19 @@ body{position:relative;font-family:M,sans-serif;color:#fff;background:
 .halo-vn{fill:#ff8fab;fill-opacity:.3}.core-vn{fill:#ff8fab;stroke:#fff;stroke-width:1.5}.eye{fill:#fff}
 .halo-au{fill:#ffa507;fill-opacity:.26}.core-au{fill:#ffa507;stroke:#fff;stroke-width:1}.minor{fill:#ff8fab;stroke:#fff;stroke-width:1}
 .place{position:absolute;display:grid;gap:1px;padding:7px 14px 7px 11px;border-left:3px solid;background:rgba(14,42,79,.82);line-height:1.25;white-space:nowrap}
-.place strong{font-size:17px;font-weight:700}
-.place span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#c3d2e6}
+.place strong{font-size:17px;font-weight:600}
+.place span{font-family:K,monospace;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#c3d2e6}
 .place--vn{border-color:#ff8fab;transform:translate(calc(-100% - 18px),calc(-100% - 6px))}
 .place--au{border-color:#ffa507;transform:translate(calc(-100% - 18px),16px)}
 .main{position:absolute;left:72px;top:60px}
 .lockup{display:flex;align-items:center;gap:16px}
 .lockup img{width:58px;height:58px}
-.name{font-size:40px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.name{font-family:M,sans-serif;font-size:40px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .name span{font-weight:400;color:#ff8fab}
 .bar{width:88px;height:5px;margin:34px 0 26px;background:linear-gradient(90deg,#ff8fab 0%,#ffa507 100%)}
-.headline{font-weight:800;line-height:1.16;letter-spacing:-.015em}
+.headline{font-family:D,serif;font-weight:420;line-height:1.23;letter-spacing:-.012em}
 .headline span{display:block;white-space:nowrap}
-.sub{margin-top:18px;font-size:26px;font-weight:600;line-height:1.35;text-wrap:balance}
+.sub{margin-top:18px;font-size:25px;font-weight:500;line-height:1.35;text-wrap:balance}
 .line{margin-top:12px;font-size:20px;font-weight:500;line-height:1.45;text-wrap:balance;color:#c3d2e6}
 ${css}
 </style></head><body>${body}
@@ -165,11 +177,11 @@ function brandCard(card) {
     gy: 318,
     size: 520,
     css: `.main{width:580px}
-.kicker{margin-top:14px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#c3d2e6}
+.kicker{margin-top:14px;font-family:K,monospace;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#c3d2e6}
 .headline{font-size:${card.headline.length === 1 ? 80 : 54}px}
 .partners{position:absolute;left:72px;bottom:52px;display:flex;align-items:center;gap:22px;padding:14px 24px;background:#fff}
 .partners::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#c61e54 0%,#f04f01 55%,#ffa507 100%)}
-.partners span{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0e2a4f}
+.partners span{font-family:K,monospace;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#0e2a4f}
 .partners img{height:48px;width:auto}`,
     body: `<div class="art">${globeSvg}${place('vn', hanoi, card.places.vn)}${place('au', sydney, card.places.au)}</div>
 <div class="main">${lockup}${card.kicker ? `<p class="kicker">${esc(card.kicker)}</p>` : ''}<div class="bar"></div>
@@ -265,8 +277,8 @@ async function personCard({ dir, data }, lang) {
     size: photo ? 500 : 520,
     css: `.main{width:640px}
 .lockup img{width:46px;height:46px}.lockup .name{font-size:30px}
-.role{margin-top:48px;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffcc66}
-.headline{margin-top:10px;font-size:64px}
+.role{margin-top:48px;font-family:K,monospace;font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#ffcc66}
+.headline{margin-top:10px;font-size:68px}
 .bar{margin:28px 0 4px}
 .sub,.line{text-wrap:pretty}
 .seg{display:inline-block}
@@ -275,8 +287,8 @@ async function personCard({ dir, data }, lang) {
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
 .photo::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:linear-gradient(90deg,#ff8fab 0%,#ffa507 100%)}
 .area{position:absolute;left:72px;bottom:60px;display:grid;gap:6px;padding-left:16px;border-left:4px solid #ffa507}
-.area span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#c3d2e6}
-.area strong{font-size:22px;font-weight:700}`,
+.area span{font-family:K,monospace;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#c3d2e6}
+.area strong{font-family:D,serif;font-size:26px;font-weight:500}`,
     body: `${photo ? `<div class="art art--dim">${globeSvg}</div><figure class="photo"><img src="${photo}" alt=""></figure>` : `<div class="art">${globeSvg}</div>`}
 <div class="main">${lockup}${status ? `<p class="role">${esc(status)}</p>` : ''}
 <h1 class="headline"><span>${esc(data.name)}</span></h1><div class="bar"></div>

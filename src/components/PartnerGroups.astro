@@ -1,6 +1,6 @@
 ---
-// Các nhóm logo, mỗi nhóm có nhãn nhỏ phía trên: đơn vị bảo trợ, rồi đơn vị đồng sáng lập.
-// Từ 1024px hai nhóm đặt cạnh nhau, ngăn bằng vạch dọc; hẹp hơn thì xếp chồng. Nhóm trống thì ẩn.
+// Các nhóm logo căn trái, mỗi nhóm có nhãn chữ đơn cách in hoa phía trên: đơn vị bảo trợ, rồi đơn vị đồng
+// sáng lập. Từ 1024px hai nhóm đặt cạnh nhau, ngăn bằng vạch dọc; hẹp hơn thì xếp chồng. Nhóm trống thì ẩn.
 import type { CollectionEntry } from 'astro:content';
 import PartnerLogos from './PartnerLogos.astro';
 import type { Lang } from '../i18n/routes';
@@ -23,10 +23,10 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
     <div class="partner-groups">
       {shown.map((group) => (
         <section class="partner-group" aria-labelledby={`partners-${group.id}`}>
-          <Heading id={`partners-${group.id}`} class="partner-group-label">
+          <Heading id={`partners-${group.id}`} class="eyebrow partner-group-label">
             {group.label}
           </Heading>
-          <PartnerLogos partners={group.partners} lang={lang} size={size} />
+          <PartnerLogos partners={group.partners} lang={lang} size={size} align="start" />
         </section>
       ))}
     </div>
@@ -38,25 +38,20 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
   .partner-groups {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--sp-7);
   }
 
   .partner-group {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     max-width: 100%;
   }
 
+  /* Nhãn nhóm (.eyebrow) màu xám để dải logo nhẹ nhàng */
   .partner-group-label {
     margin-bottom: var(--sp-4);
-    font-size: var(--fs-small);
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: 0.06em;
-    text-align: center;
-    text-transform: uppercase;
     color: var(--c-text-3);
   }
 
@@ -66,7 +61,6 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
     .partner-groups {
       flex-direction: row;
       align-items: stretch;
-      justify-content: center;
       gap: 0;
     }
 

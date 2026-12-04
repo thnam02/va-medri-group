@@ -76,7 +76,7 @@ const AVATARS = 4;
     details.length > 0 && (
       <section class="section" aria-labelledby="areas-title">
         <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'research.title')} id="areas-title" />
+          <SectionHead title={t(lang, 'research.title')} id="areas-title" />
           <ul class="areas" role="list">
             {details.map(({ area, projects: areaProjects, people }) => {
               const name = loc(area.data, 'name', lang);
@@ -117,7 +117,7 @@ const AVATARS = 4;
                       )}
                       {areaProjects.length > 0 && (
                         <p class="area-projects">
-                          <span>
+                          <span class="area-count">
                             {t(lang, 'research.projects')}: <strong>{areaProjects.length}</strong>
                           </span>
                           <a class="arrow-link" href="#directory" data-filter-area={area.id}>
@@ -145,13 +145,13 @@ const AVATARS = 4;
     entries.length > 0 && (
       <section id="directory" class="section section--alt directory-section" aria-labelledby="directory-title">
         <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'projects.directory')} id="directory-title" />
+          <SectionHead title={t(lang, 'projects.directory')} id="directory-title" />
 
           {showFilters && (
             <div class="toolbar" data-filters hidden>
               {details.length > 1 && (
                 <div class="field">
-                  <label class="field-label" for="filter-area">
+                  <label class="field-label eyebrow" for="filter-area">
                     {t(lang, 'projects.filterArea')}
                   </label>
                   <span class="select">
@@ -172,7 +172,7 @@ const AVATARS = 4;
               )}
               {statuses.length > 1 && (
                 <div class="field">
-                  <span class="field-label" id="filter-status-label">
+                  <span class="field-label eyebrow" id="filter-status-label">
                     {t(lang, 'projects.filterStatus')}
                   </span>
                   <div class="chips" role="group" aria-labelledby="filter-status-label">
@@ -194,7 +194,7 @@ const AVATARS = 4;
                 </div>
               )}
               <p
-                class="result"
+                class="result meta"
                 aria-live="polite"
                 data-result
                 data-template={t(lang, 'projects.showing', { n: '{n}', total: entries.length })}
@@ -372,10 +372,20 @@ const AVATARS = 4;
     justify-content: space-between;
     gap: var(--sp-2) var(--sp-4);
     font-size: var(--fs-small);
-    color: var(--c-text-2);
   }
 
-  .area-projects strong {
+  /* Số dự án: nhãn chữ đơn cách in hoa */
+  .area-count {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .area-count strong {
+    font-weight: 500;
     color: var(--c-text);
   }
 
@@ -384,9 +394,9 @@ const AVATARS = 4;
   }
 
   /* ---------- Thanh lọc ---------- */
-  /* Nhảy tới #directory: tiêu đề mục nằm ngay dưới header dính */
+  /* Nhảy tới #directory: tiêu đề mục dừng ngay dưới header dính (html đã chừa --anchor-offset) */
   .directory-section {
-    scroll-margin-top: calc(96px - var(--section-pad));
+    scroll-margin-top: calc(-1 * var(--section-pad));
   }
 
   .toolbar:not([hidden]) {
@@ -397,13 +407,10 @@ const AVATARS = 4;
     margin-bottom: var(--sp-6);
   }
 
+  /* Nhãn nhóm lọc: giọng eyebrow, màu xám */
   .field-label {
     display: block;
     margin-bottom: var(--sp-2);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--c-text-3);
   }
 
@@ -479,11 +486,15 @@ const AVATARS = 4;
     color: var(--c-paper);
   }
 
+  /* Số đếm trong nút lọc: chữ đơn cách */
   .chip-count {
     min-width: 24px;
     padding: 1px 6px;
     background: var(--c-primary-soft);
-    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     text-align: center;
   }
 
@@ -493,8 +504,6 @@ const AVATARS = 4;
 
   .result {
     flex-basis: 100%;
-    font-size: var(--fs-small);
-    color: var(--c-text-3);
   }
 
   /* ---------- Danh mục: mỗi dự án một hàng ---------- */
@@ -562,18 +571,25 @@ const AVATARS = 4;
     padding: var(--sp-6) var(--sp-7) var(--sp-6) var(--sp-6);
   }
 
+  /* Hướng, cấp đề tài, thời gian: chữ đơn cách cỡ nhỏ */
   .entry-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--sp-2) var(--sp-5);
-    font-size: 0.8125rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
   }
 
+  /* Vùng bấm cao 44px mà không đổi bố cục */
   .entry-area {
     position: relative;
     z-index: 1;
+    display: inline-block;
+    padding-block: 13px;
+    margin-block: -13px;
     color: var(--accent);
     text-decoration: none;
   }
@@ -582,7 +598,6 @@ const AVATARS = 4;
     text-decoration: underline;
   }
 
-  /* Cấp đề tài và thời gian: icon kèm chữ, màu chữ phụ */
   .entry-fact {
     display: inline-flex;
     align-items: center;
@@ -591,9 +606,8 @@ const AVATARS = 4;
   }
 
   .entry-title {
-    font-size: 1.375rem;
-    font-weight: 700;
-    line-height: 1.35;
+    font-size: var(--fs-title);
+    line-height: 1.3;
     color: var(--c-primary);
   }
 
@@ -624,7 +638,6 @@ const AVATARS = 4;
 
   .entry-summary {
     max-width: 70ch;
-    line-height: 1.7;
     color: var(--c-text-2);
   }
 
@@ -633,9 +646,9 @@ const AVATARS = 4;
     align-items: flex-start;
     gap: var(--sp-2);
     font-size: var(--fs-small);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.6;
-    color: var(--c-primary);
+    color: var(--c-text-2);
   }
 
   .entry-team :global(.icon) {
@@ -700,10 +713,6 @@ const AVATARS = 4;
 
     .entry-body {
       padding: var(--sp-5);
-    }
-
-    .entry-title {
-      font-size: 1.1875rem;
     }
 
     .select select {

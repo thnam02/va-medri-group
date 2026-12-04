@@ -1,7 +1,7 @@
 ---
-// Dải số liệu (trang chủ, trang Giới thiệu): nền xám nhạt tràn hết bề ngang, mỗi ô một số lớn màu
-// xanh đậm, vạch đỏ thẫm và nhãn in hoa. Số luôn in giá trị thật, không đếm từ 0 lên (người xem từng
-// thấy số 0 khi ảnh chụp hay trình duyệt chưa chạy xong hiệu ứng).
+// Dải số liệu (trang chủ, trang Giới thiệu): nền xám nhạt tràn hết bề ngang, các ô căn trái ngăn bằng vạch
+// mảnh, mỗi ô một số lớn chữ có chân màu xanh đậm, vạch đỏ thẫm và nhãn chữ đơn cách in hoa. Số luôn in giá
+// trị thật, không đếm từ 0 lên (người xem từng thấy số 0 khi ảnh chụp hay trình duyệt chưa chạy xong hiệu ứng).
 // Số liệu tự đếm từ nội dung (getStats() trong src/lib/content.ts).
 import type { Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
@@ -50,13 +50,17 @@ const { stats, lang, title, id = 'stats-title' } = Astro.props;
     margin: 0;
   }
 
+  /* Ô đầu sát mép trái của nội dung; các ô sau mở đầu bằng vạch dọc mảnh */
   .stat {
     display: flex;
     flex-direction: column-reverse;
-    align-items: center;
-    gap: 2px;
-    padding: var(--sp-6) var(--sp-3);
-    text-align: center;
+    justify-content: flex-end;
+    gap: var(--sp-1);
+    padding: var(--sp-6) var(--sp-5);
+  }
+
+  .stat:first-child {
+    padding-left: 0;
   }
 
   .stat + .stat {
@@ -66,12 +70,13 @@ const { stats, lang, title, id = 'stats-title' } = Astro.props;
   .stat dd {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: clamp(2.25rem, 1.6rem + 1.8vw, 3.25rem);
+    font-weight: var(--fw-display);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
     font-variant-numeric: tabular-nums;
     color: var(--c-primary);
-    transition: color 0.2s var(--ease);
+    transition: color var(--dur) var(--ease);
   }
 
   /* Vạch đỏ nhỏ dưới số, dài thêm khi rê chuột */
@@ -80,9 +85,9 @@ const { stats, lang, title, id = 'stats-title' } = Astro.props;
     display: block;
     width: 28px;
     height: 3px;
-    margin: var(--sp-2) auto var(--sp-1);
+    margin: var(--sp-3) 0 var(--sp-2);
     background: var(--accent);
-    transition: width 0.25s var(--ease);
+    transition: width var(--dur) var(--ease);
   }
 
   .stat:hover dd {
@@ -93,11 +98,14 @@ const { stats, lang, title, id = 'stats-title' } = Astro.props;
     width: 48px;
   }
 
+  /* Nhãn: chữ đơn cách in hoa */
   .stat dt {
-    font-size: var(--fs-small);
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
     color: var(--c-text-2);
   }
 
@@ -108,6 +116,10 @@ const { stats, lang, title, id = 'stats-title' } = Astro.props;
 
     .stat {
       padding-block: var(--sp-5);
+    }
+
+    .stat:nth-child(odd) {
+      padding-left: 0;
     }
 
     .stat + .stat:nth-child(odd) {

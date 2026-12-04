@@ -1,7 +1,7 @@
 ---
-// Dòng thời gian theo năm trên trang Kết quả: năm ở cột trái và đứng yên khi cuộn qua nhóm của nó,
-// một đường dọc chạy suốt danh sách với ô đánh dấu ngang số năm, các thẻ công bố ở cột phải.
-// Dưới 768px năm nằm trên nhóm thẻ.
+// Dòng thời gian theo năm trên trang Kết quả: năm chữ có chân ở cột trái và đứng yên khi cuộn qua nhóm của nó,
+// một vạch dọc mảnh chạy suốt danh sách với ô đánh dấu ngang số năm, các hàng công bố ở cột phải.
+// Dưới 768px năm nằm trên nhóm hàng.
 import type { CollectionEntry } from 'astro:content';
 import OutputList from './OutputList.astro';
 import type { Lang } from '../i18n/routes';
@@ -33,21 +33,21 @@ const years = [...new Set(outputs.map((output) => yearOf(output.data.date)))].ma
 
 <style>
   .timeline {
-    --year-col: 112px;
-    --year-gap: var(--sp-6);
+    --year-col: 120px;
+    --year-gap: var(--sp-7);
     position: relative;
     display: grid;
-    gap: var(--sp-6);
+    gap: var(--sp-8);
   }
 
-  /* Đường dọc giữa cột năm và cột thẻ */
+  /* Vạch dọc mảnh giữa cột năm và cột hàng */
   .timeline::before {
     content: '';
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(var(--year-col) + var(--year-gap) / 2 - 1px);
-    width: 2px;
+    left: calc(var(--year-col) + var(--year-gap) / 2 - 0.5px);
+    width: 1px;
     background: var(--c-line-strong);
   }
 
@@ -57,28 +57,24 @@ const years = [...new Set(outputs.map((output) => yearOf(output.data.date)))].ma
     column-gap: var(--year-gap);
   }
 
-  /* Số năm đứng yên dưới header khi cuộn qua nhóm của nó; ô đỏ thẫm trượt theo trên đường dọc */
+  /* Số năm đứng yên dưới header khi cuộn qua nhóm của nó; ô đỏ thẫm trượt theo trên vạch dọc */
   .year-title {
     position: sticky;
-    top: 104px;
+    top: var(--anchor-offset);
     align-self: start;
-    padding-top: var(--sp-4);
-    font-family: var(--font-heading);
-    font-size: 1.75rem;
-    font-weight: 700;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-    color: var(--c-primary);
+    font-size: clamp(1.75rem, 1.4rem + 0.9vw, 2.25rem);
+    line-height: var(--lh-heading);
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--c-ink);
   }
 
   .year-title::after {
     content: '';
     position: absolute;
-    top: calc(var(--sp-4) + 0.6em - 6px);
-    right: calc(-1 * var(--year-gap) / 2 - 6px);
-    width: 12px;
-    height: 12px;
+    top: calc(var(--lh-heading) * 0.5em - 5px);
+    right: calc(-1 * var(--year-gap) / 2 - 5px);
+    width: 10px;
+    height: 10px;
     background: var(--accent);
     box-shadow: 0 0 0 4px var(--c-paper);
   }
@@ -90,7 +86,7 @@ const years = [...new Set(outputs.map((output) => yearOf(output.data.date)))].ma
 
   @media (max-width: 767px) {
     .timeline {
-      gap: var(--sp-5);
+      gap: var(--sp-7);
     }
 
     .timeline::before {
@@ -99,23 +95,24 @@ const years = [...new Set(outputs.map((output) => yearOf(output.data.date)))].ma
 
     .year {
       grid-template-columns: minmax(0, 1fr);
-      row-gap: var(--sp-3);
+      row-gap: var(--sp-4);
     }
 
+    /* Năm nằm trên nhóm hàng, vạch ngắn đỏ thẫm bên phải */
     .year-title {
       position: static;
       display: flex;
       align-items: center;
       gap: var(--sp-3);
-      padding-top: 0;
-      font-size: 1.375rem;
-      text-align: left;
+      padding-bottom: var(--sp-3);
+      border-bottom: 1px solid var(--c-line-strong);
+      font-size: 1.75rem;
     }
 
     .year-title::after {
       position: static;
       width: 28px;
-      height: 3px;
+      height: 2px;
       box-shadow: none;
     }
 

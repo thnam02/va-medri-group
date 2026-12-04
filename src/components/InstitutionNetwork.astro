@@ -377,7 +377,8 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
     background: var(--c-hero);
   }
 
-  /* Thanh nút phóng to: chữ trắng viền mảnh, nút đang chọn nền trắng chữ xanh; vùng bấm 44px */
+  /* Thanh nút phóng to: ô vuông viền mảnh, chữ đơn cách in hoa màu trắng; nút đang chọn nền trắng chữ xanh;
+     vùng bấm 44px */
   .inet-zoombar {
     display: flex;
     flex-wrap: wrap;
@@ -392,12 +393,20 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
     min-height: 44px;
     padding: 0 var(--sp-4);
     border: 1px solid var(--c-hero-line);
+    border-radius: 0;
     background: transparent;
-    font: inherit;
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
     color: var(--c-on-hero);
     cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
   }
 
   .inet-zoombar button:hover {
@@ -539,12 +548,19 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
     stroke-width: 1.5;
   }
 
+  /* Chữ trên bản đồ: tên thành phố, tên cơ sở bằng chữ không chân; tên khung thành phố, số ghim và thước tỷ lệ bằng
+     chữ đơn cách */
   .inet-pin-label,
-  .inet-dpin-label,
+  .inet-dpin-label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    fill: var(--c-on-hero);
+  }
+
   .inet-detail-title,
   .inet-scale text {
-    font-family: var(--font-heading);
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-weight: 500;
     fill: var(--c-on-hero);
   }
 
@@ -559,13 +575,15 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
   }
 
   .inet-detail-title {
-    font-size: 24px;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .inet-dpin-num {
-    font-family: var(--font-heading);
+    font-family: var(--font-mono);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     fill: var(--c-ink);
   }
 
@@ -589,7 +607,7 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
   }
 
   .inet-scale text {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   /* ---------- Danh sách cơ sở ---------- */
@@ -603,30 +621,34 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
     gap: var(--sp-4);
   }
 
+  /* Tên nước: nhãn chữ đơn cách in hoa (như .eyebrow) trên vạch mảnh */
   .inet-country-name {
     padding-bottom: var(--sp-2);
-    border-bottom: 1px solid var(--c-primary);
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--c-line-strong);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-meta);
     text-transform: uppercase;
-    color: var(--c-primary);
+    color: var(--accent);
   }
 
   .inet-city {
     display: grid;
-    gap: var(--sp-2);
+    gap: var(--sp-1);
   }
 
+  /* Tên thành phố chữ có chân; số cơ sở chữ đơn cách xám ở cuối hàng */
   .inet-city-name {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--sp-2);
+    gap: var(--sp-1) var(--sp-2);
     font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.3;
+    font-size: 1.25rem;
+    font-weight: var(--fw-title);
+    line-height: var(--lh-heading);
     color: var(--c-ink);
   }
 
@@ -647,8 +669,11 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
   }
 
   .inet-city-count {
-    font-size: var(--fs-small);
-    font-weight: 600;
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 400;
+    letter-spacing: 0;
     color: var(--c-text-3);
   }
 
@@ -661,12 +686,12 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
     display: grid;
     grid-template-columns: 24px minmax(0, 1fr);
     align-items: start;
-    gap: var(--sp-2);
-    padding-block: var(--sp-2);
+    gap: var(--sp-3);
+    padding-block: 10px;
     border-bottom: 1px solid var(--c-line);
   }
 
-  /* Số trùng với số trên ghim khi phóng vào thành phố; viền màu theo nước */
+  /* Số trùng với số trên ghim khi phóng vào thành phố; ô vuông viền màu theo nước, chữ đơn cách */
   .inet-num {
     display: grid;
     place-items: center;
@@ -674,8 +699,10 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
     height: 22px;
     margin-top: 1px;
     border: 1.5px solid;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 500;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
     color: var(--c-ink);
   }
@@ -693,9 +720,11 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
     gap: 2px;
   }
 
+  /* Tên cơ sở chữ không chân; số thành viên chữ đơn cách xám */
   .inet-institutions a,
   .inet-name {
-    font-weight: 600;
+    font-family: var(--font-body);
+    font-weight: 500;
     line-height: 1.4;
     color: var(--c-primary);
   }
@@ -711,7 +740,9 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
   }
 
   .inet-members {
-    font-size: var(--fs-small);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    line-height: 1.5;
     color: var(--c-text-3);
   }
 
@@ -731,6 +762,15 @@ const memberCount = (n: number) => t(lang, n === 1 ? 'home.networkMember' : 'hom
       transform-box: fill-box;
       transform-origin: center;
       transform: scale(1.6);
+    }
+
+    /* Tên thành phố và thước tỷ lệ cũng to hơn (khung thu còn khoảng một nửa) */
+    .inet-detail-title {
+      font-size: 24px;
+    }
+
+    .inet-scale text {
+      font-size: 20px;
     }
   }
 

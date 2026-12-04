@@ -1,8 +1,8 @@
 ---
-// Đầu trang con theo CEI / Smart Health: banner xanh có tiêu đề căn giữa,
-// bên dưới là hàng đường dẫn "Trang chủ / … / trang hiện tại".
-// Trang Giới thiệu dùng bản lớn (`feature`): dòng tên đầy đủ phía trên, câu khẩu hiệu làm tiêu đề,
-// các cụm ngắn (`tags`) bên dưới.
+// Đầu trang con kiểu viện nghiên cứu: nền giấy nhạt có trường chấm mờ ở bên phải (cùng ngôn ngữ với địa cầu
+// chấm ở trang chủ), hàng đường dẫn "Trang chủ / … / trang hiện tại" ở trên, tiêu đề chữ có chân cỡ lớn căn trái,
+// câu dẫn bên dưới. Trang Giới thiệu dùng bản lớn (`feature`): dòng tên đầy đủ phía trên, câu khẩu hiệu làm tiêu
+// đề cỡ hero, các cụm ngắn (`tags`) bên dưới.
 import type { Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 
@@ -46,8 +46,24 @@ const differs = (l?: Lang) => (l && l !== lang ? l : undefined);
 const lines = title.split('\n');
 ---
 
-<section class:list={['banner', { 'banner--feature': feature }]}>
-  <div class="wrap banner-inner">
+<section class:list={['page-head', { 'page-head--feature': feature }]}>
+  <div class="wrap page-head-inner">
+    {
+      breadcrumb.length > 0 && (
+        <nav class="crumbs-bar" aria-label={t(lang, 'breadcrumb')}>
+          <ol class="crumbs">
+            {breadcrumb.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+            <li aria-current="page" lang={crumb ? undefined : differs(titleLang)}>
+              {crumb ?? lines.join(' ')}
+            </li>
+          </ol>
+        </nav>
+      )
+    }
     <slot name="meta" />
     {
       eyebrow && (
@@ -56,7 +72,11 @@ const lines = title.split('\n');
         </p>
       )
     }
-    <h1 lang={differs(titleLang)}>{lines.map((line, i) => (i === 0 ? line : [<br />, line]))}</h1>
+    <h1 lang={differs(titleLang)}>
+      {lines.map((line) => (
+        <span class="line">{line}</span>
+      ))}
+    </h1>
     {
       lede && (
         <p class="lede" lang={differs(ledeLang)}>
@@ -77,106 +97,78 @@ const lines = title.split('\n');
   </div>
 </section>
 
-{
-  breadcrumb.length > 0 && (
-    <nav class="wrap crumbs-bar" aria-label={t(lang, 'breadcrumb')}>
-      <ol class="crumbs">
-        {breadcrumb.map((item) => (
-          <li>
-            <a href={item.href}>{item.label}</a>
-          </li>
-        ))}
-        <li aria-current="page" lang={crumb ? undefined : differs(titleLang)}>
-          {crumb ?? lines.join(' ')}
-        </li>
-      </ol>
-    </nav>
-  )
-}
-
 <style>
-  /* Nền xanh Y Hà Nội loang mềm, gợi ảnh banner mờ của CEI. Chỗ sáng nhất pha tối đa 10% trắng
-     để chữ trắng vẫn đạt 4.5:1. */
-  .banner {
-    background:
-      radial-gradient(60% 130% at 12% 15%, color-mix(in srgb, var(--c-hero) 90%, #ffffff) 0%, transparent 60%),
-      radial-gradient(45% 110% at 88% 85%, color-mix(in srgb, var(--c-hero) 94%, #ffffff) 0%, transparent 60%),
-      linear-gradient(
-        120deg,
-        var(--c-hero-2) 0%,
-        var(--c-hero) 55%,
-        color-mix(in srgb, var(--c-hero-2) 80%, var(--c-ink)) 100%
-      );
-    color: var(--c-on-hero);
+  .page-head {
+    position: relative;
+    overflow: hidden;
+    background: var(--c-paper-2);
+    border-bottom: 1px solid var(--c-line);
   }
 
-  .banner-inner {
+  /* Trường chấm mờ ở bên phải, nhạt dần về bên trái */
+  .page-head::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(color-mix(in srgb, var(--c-hero) 30%, transparent) 1.2px, transparent 1.5px);
+    background-size: 18px 18px;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 55%);
+    mask-image: linear-gradient(to left, #000 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .page-head-inner {
+    position: relative;
     display: grid;
-    justify-items: center;
-    align-content: center;
+    justify-items: start;
     gap: var(--sp-4);
-    min-height: 240px;
-    padding-block: var(--sp-7);
-    text-align: center;
+    padding-block: clamp(32px, 5vw, 56px) clamp(48px, 7vw, 88px);
+  }
+
+  .crumbs-bar {
+    margin-bottom: clamp(var(--sp-4), 3vw, var(--sp-6));
   }
 
   h1 {
-    max-width: 26ch;
+    max-width: 24ch;
     font-size: var(--fs-h1);
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    color: #ffffff;
+    color: var(--c-ink);
+  }
+
+  .line {
+    display: block;
   }
 
   .lede {
     max-width: 62ch;
     font-size: var(--fs-lead);
-    color: var(--c-on-hero-2);
+    line-height: 1.55;
+    color: var(--c-text-2);
   }
 
-  .eyebrow {
-    font-size: var(--fs-small);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--c-on-hero-2);
-  }
-
-  /* Ba cụm ngắn ngăn bằng dấu chấm giữa, phía trên có vạch mảnh */
+  /* Các cụm ngắn ngăn bằng dấu chấm giữa, phía trên có vạch mảnh */
   .tags {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: var(--sp-2) 0;
     margin-top: var(--sp-2);
     padding-top: var(--sp-4);
-    border-top: 1px solid var(--c-hero-line);
+    border-top: 1px solid var(--c-line-strong);
     list-style: none;
     font-size: var(--fs-lead);
-    font-weight: 600;
-    color: var(--c-on-hero);
+    font-weight: 500;
+    color: var(--c-ink);
   }
 
   .tags li + li::before {
     content: '·';
     margin-inline: var(--sp-3);
-    color: var(--c-on-hero-2);
+    color: var(--accent);
   }
 
-  .banner--feature .banner-inner {
-    min-height: 360px;
-    padding-block: var(--sp-8);
-  }
-
-  .banner--feature h1 {
-    max-width: none;
+  .page-head--feature h1 {
+    max-width: 20ch;
     font-size: var(--fs-display);
-    font-weight: 600;
-    line-height: 1.22;
-    letter-spacing: 0.01em;
-  }
-
-  .crumbs-bar {
-    padding-block: var(--sp-4);
   }
 
   .crumbs {
@@ -184,14 +176,16 @@ const lines = title.split('\n');
     flex-wrap: wrap;
     gap: 4px 0;
     list-style: none;
-    font-size: var(--fs-small);
-    color: var(--c-text-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    letter-spacing: 0.02em;
+    color: var(--c-text-3);
   }
 
   .crumbs li + li::before {
     content: '/';
     margin-inline: 10px;
-    color: var(--c-text-3);
+    color: var(--c-line-strong);
   }
 
   /* Vùng bấm cao 44px mà không đổi bố cục */
@@ -199,6 +193,7 @@ const lines = title.split('\n');
     display: inline-block;
     padding-block: 12px;
     margin-block: -12px;
+    color: var(--c-text-2);
     text-decoration: none;
   }
 
@@ -208,20 +203,10 @@ const lines = title.split('\n');
   }
 
   .crumbs [aria-current='page'] {
-    font-weight: 600;
-    color: var(--c-primary);
+    color: var(--c-ink);
   }
 
   @media (max-width: 639px) {
-    .banner--feature .banner-inner {
-      min-height: 300px;
-      padding-block: var(--sp-7);
-    }
-
-    .banner--feature h1 {
-      font-size: clamp(1.75rem, 1.2rem + 3vw, 2.25rem);
-    }
-
     /* Các cụm xếp dọc, không để dấu chấm giữa rơi xuống đầu dòng */
     .tags {
       flex-direction: column;

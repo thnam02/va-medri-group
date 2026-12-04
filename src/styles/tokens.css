@@ -1,7 +1,7 @@
 /* Design tokens — mọi màu, chữ, khoảng cách lấy từ đây.
-   Bố cục theo hai web VinUni CEI và VinUni-Illinois Smart Health Center: font Montserrat,
-   header trắng đổ bóng, tiêu đề mục in hoa có gạch chân 50×3px, thẻ trắng góc vuông đổ bóng
-   mềm, nút chữ nhật, footer navy có dải màu ở đáy.
+   Diện mạo kiểu viện nghiên cứu (đại tu từ 12/2026, tham khảo Arc Institute, Francis Crick, WEHI): tiêu đề
+   chữ có chân cỡ lớn căn trái, thân bài chữ không chân, nhãn nhỏ bằng chữ đơn cách; nền trắng và giấy nhạt,
+   vạch mảnh thay cho bóng đổ; góc vuông; nhiều khoảng trắng.
    Màu theo nhận diện SVAU × HMU, lấy từ logo các đơn vị (src/content/partners/): xanh và đỏ
    thẫm của Trường ĐH Y Hà Nội, xanh da trời của Hội Sinh viên Việt Nam, dải đỏ – cam – vàng
    của SVAU.
@@ -81,23 +81,33 @@
   --c-done-bg: #eef0f3;
   --c-done-fg: #45484d;
 
-  /* Chữ: một họ Montserrat cho cả tiêu đề và thân bài */
-  --font-heading: 'Montserrat Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Montserrat Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: var(--font-body);
+  /* Chữ (bộ A, chọn trên trang mẫu ngày 05/12/2026): Newsreader cho tiêu đề, Inter cho thân bài và giao diện,
+     JetBrains Mono cho ngày, nơi công bố, nhãn nhỏ. --font-display, --font-text, --font-meta, --font-logo do
+     Astro sinh từ fonts trong astro.config.mjs, kèm chữ dự phòng đã chỉnh số đo để trang không giật khi chữ tải. */
+  --font-heading: var(--font-display);
+  --font-body: var(--font-text);
+  --font-mono: var(--font-meta);
 
-  --fs-display: clamp(2rem, 1.35rem + 2.7vw, 2.8125rem);
-  --fs-h1: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
-  --fs-h2: clamp(1.25rem, 1.12rem + 0.6vw, 1.5rem);
-  --fs-title: 1.125rem;
-  --fs-h3: 1.125rem;
-  --fs-lead: 1.0625rem;
-  --fs-body: 1rem;
+  --fs-display: clamp(2.375rem, 1.2rem + 4.2vw, 4.25rem); /* 38 → 68px: hero, tiêu đề lớn */
+  --fs-h1: clamp(2rem, 1.1rem + 3vw, 3.25rem); /* 32 → 52px: tiêu đề trang con */
+  --fs-h2: clamp(1.625rem, 1.05rem + 1.9vw, 2.5rem); /* 26 → 40px: tiêu đề mục */
+  --fs-title: clamp(1.1875rem, 0.95rem + 0.6vw, 1.5rem); /* 19 → 24px: tên thẻ, tên hàng */
+  --fs-h3: var(--fs-title);
+  --fs-lead: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem); /* 18 → 21px: câu dẫn */
+  --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem); /* 16 → 17px */
   --fs-small: 0.875rem;
-  --fs-mono: 0.8125rem;
+  --fs-meta: 0.8125rem; /* chữ đơn cách: ngày, nơi công bố, nhãn */
+  --fs-mono: var(--fs-meta);
 
-  /* Tiêu đề tiếng Việt có dấu chồng (Ẩ, Ỗ, Ữ): line-height không dưới 1.15 để không bị cắt dấu */
-  --lh-heading: 1.3;
+  /* Newsreader nét thanh: tiêu đề lớn ở độ đậm vừa, chữ nhỏ hơn đậm hơn một chút */
+  --fw-display: 420;
+  --fw-title: 500;
+  --tracking-display: -0.012em;
+  --tracking-meta: 0.06em;
+
+  /* Tiêu đề tiếng Việt có dấu chồng (Ẫ, Ậ, Ỗ, Ữ): Newsreader cần giãn dòng tối thiểu 1,23 để dấu của chữ hoa
+     không chạm đuôi chữ ở dòng trên (đo bằng fontTools trên trang mẫu chữ) */
+  --lh-heading: 1.25;
   --lh-body: 1.65;
 
   /* Khoảng cách (gốc 4px) */
@@ -110,17 +120,33 @@
   --sp-7: 48px;
   --sp-8: 64px;
   --sp-9: 96px;
-  --section-pad: clamp(56px, 6vw, 80px);
+  --section-pad: clamp(64px, 8vw, 112px);
 
-  /* Góc vuông như hai web tham khảo */
+  /* Góc vuông */
   --radius: 0px;
   --radius-sm: 0px;
-  --container: 1140px;
+  --container: 1240px;
   --gutter: clamp(16px, 4vw, 32px);
 
-  /* Bóng đổ mềm thay cho viền thẻ */
-  --shadow-sm: 0 5px 20px rgba(14, 42, 79, 0.1);
-  --shadow-md: 0 10px 30px rgba(14, 42, 79, 0.18);
-  --shadow-header: 0 1px 25px rgba(0, 0, 0, 0.16);
+  /* Thẻ dùng vạch mảnh; bóng đổ chỉ hiện khi rê chuột */
+  --hairline: 0 0 0 1px var(--c-line);
+  --shadow-sm: 0 5px 20px rgba(14, 42, 79, 0.08);
+  --shadow-md: 0 14px 32px rgba(14, 42, 79, 0.1);
+  --shadow-header: 0 1px 0 var(--c-line);
+
+  /* Chuyển động */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 0.15s;
+  --dur: 0.25s;
+
+  /* Header dính ở đầu trang: neo #id cuộn tới dừng bên dưới header */
+  --header-h: 80px;
+  --anchor-offset: calc(var(--header-h) + var(--sp-5));
+}
+
+/* Màn hẹp (menu thu thành nút): header thấp hơn; panel menu, nền mờ và neo #id đều theo biến này */
+@media (max-width: 1139px) {
+  :root {
+    --header-h: 68px;
+  }
 }

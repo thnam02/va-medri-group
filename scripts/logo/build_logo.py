@@ -21,6 +21,7 @@ không phụ thuộc font. Sau khi chạy xong, script gọi render-png.mjs đ�
 import os
 import subprocess
 
+from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -31,6 +32,9 @@ FONT = os.path.join(ROOT, 'node_modules/@fontsource-variable/montserrat/files/mo
 BRAND = os.path.join(ROOT, 'public/brand')
 PUBLIC = os.path.join(ROOT, 'public')
 COMPONENT = os.path.join(ROOT, 'src/components/LogoMark.astro')
+# Chữ Montserrat chỉ còn dùng cho tên nhóm trong logo trên web (Logo.astro): cắt còn các ký tự Latin cơ bản
+# (U+0020–007E), giữ trục độ đậm, khoảng vài KB thay vì cả họ chữ. Khai báo trong astro.config.mjs (fonts).
+LOGO_FONT = os.path.join(ROOT, 'src/assets/fonts/montserrat-logo.woff2')
 
 # ---------- Màu (khớp nhóm --c-brand-* trong src/styles/tokens.css) ----------
 INK = '#0e2a4f'         # --c-brand-core: phần giao, tên nhóm
@@ -323,6 +327,16 @@ if __name__ == '__main__':
     write(os.path.join(PUBLIC, 'favicon.svg'), favicon_svg())
     tile = write(os.path.join(BRAND, 'va-medri-icon.svg'), tile_svg(512))
     write(COMPONENT, component())
+    os.makedirs(os.path.dirname(LOGO_FONT), exist_ok=True)
+    opts = subset.Options()
+    opts.flavor = 'woff2'
+    opts.layout_features = ['kern', 'liga']
+    sub_font = TTFont(FONT)
+    subsetter = subset.Subsetter(opts)
+    subsetter.populate(unicodes=range(0x20, 0x7F))
+    subsetter.subset(sub_font)
+    sub_font.flavor = 'woff2'
+    sub_font.save(LOGO_FONT)
     jobs = [f'{p}:{w}' for p, w in pngs]
     jobs += [f'{tile}:180:{os.path.join(PUBLIC, "apple-touch-icon.png")}',
              f'{tile}:512:{os.path.join(BRAND, "va-medri-icon-512.png")}',
