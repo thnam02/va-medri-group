@@ -19,7 +19,7 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import YAML from 'yaml';
 import { t } from '../../src/i18n/ui.ts';
-import { buildGlobe } from '../../src/lib/globe.ts';
+import { buildArcs, buildGlobe } from '../../src/lib/globe.ts';
 import { cards } from './cards.mjs';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -41,7 +41,7 @@ function partnerLogo(id) {
   throw new Error(`Không tìm thấy logo của đối tác "${id}"`);
 }
 
-/* ---------- Địa cầu: cùng phép chiếu, thành phố và cung nối với HeroArt.astro (bản tĩnh) ---------- */
+/* ---------- Địa cầu: cùng phép chiếu và cung nối (buildArcs) với HeroArt.astro (bản tĩnh) ---------- */
 const SIZE = 800;
 const R = 300;
 const globe = buildGlobe({ size: SIZE, radius: R, lon0: 128, lat0: -8, step: 1.5 });
@@ -50,20 +50,23 @@ const r1 = (n) => Math.round(n * 10) / 10;
 const pct = (n) => `${r1((n / SIZE) * 100)}%`;
 const hanoi = globe.project(105.85, 21.03);
 const saigon = globe.project(106.66, 10.78);
-const cities = [
-  { lon: 115.86, lat: -31.95, bow: -0.2, main: false },
-  { lon: 138.6, lat: -34.93, bow: -0.08, main: false },
-  { lon: 144.96, lat: -37.81, bow: 0.05, main: false },
-  { lon: 151.21, lat: -33.87, bow: 0.18, main: true },
-  { lon: 153.03, lat: -27.47, bow: 0.32, main: false },
-].map((city) => {
-  const p = globe.project(city.lon, city.lat);
-  const dx = p.x - hanoi.x;
-  const dy = p.y - hanoi.y;
-  const cx = (hanoi.x + p.x) / 2 + dy * city.bow;
-  const cy = (hanoi.y + p.y) / 2 - dx * city.bow;
-  return { ...city, ...p, d: `M${r1(hanoi.x)} ${r1(hanoi.y)}Q${r1(cx)} ${r1(cy)} ${r1(p.x)} ${r1(p.y)}` };
-});
+/** Đầu cung tại Australia: thành phố của các cơ sở trong src/content/institutions (như trên hero, nhưng không lọc
+ *  theo thành viên hiện tại), tọa độ là trung bình các cơ sở, trọng số là số cơ sở. */
+const auCities = new Map();
+for (const file of readdirSync('src/content/institutions').filter((name) => name.endsWith('.yml'))) {
+  const data = YAML.parse(readFileSync(join('src/content/institutions', file), 'utf8'));
+  if (data.country !== 'au') continue;
+  const city = auCities.get(data.city) ?? { name: data.city, lon: 0, lat: 0, weight: 0 };
+  city.lon += data.lon;
+  city.lat += data.lat;
+  city.weight += 1;
+  auCities.set(data.city, city);
+}
+const cities = buildArcs(
+  globe.project,
+  hanoi,
+  [...auCities.values()].map((city) => ({ ...city, lon: city.lon / city.weight, lat: city.lat / city.weight })),
+);
 const sydney = cities.find((city) => city.main);
 const arcs = [...cities].sort((a, b) => Number(a.main) - Number(b.main));
 const rings = [1.16, 1.42, 1.8, 2.3];

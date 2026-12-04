@@ -284,6 +284,39 @@ export function buildGlobe(view: GlobeView) {
   return { bands: bands.map((b) => b.join('')), islets, graticule: lines.join(''), project, center: c };
 }
 
+/** Một đầu cung trên địa cầu; `weight` (số cơ sở) lớn nhất là đầu cung chính. */
+export interface ArcEnd {
+  name: string;
+  lon: number;
+  lat: number;
+  weight: number;
+}
+
+/**
+ * Cung nối điểm gốc (Hà Nội) với các thành phố: đường cong bậc hai, độ cong tăng dần theo kinh độ từ tây sang đông
+ * (dương = võng về phía đông) để các cung xoè ra như nan quạt. `i` là thứ tự đó, dùng cho độ trễ của hiệu ứng.
+ */
+export function buildArcs(project: (lon: number, lat: number) => Projected, origin: Projected, ends: ArcEnd[]) {
+  const main = ends.reduce((best, end) => (end.weight > best.weight ? end : best), ends[0]);
+  return [...ends]
+    .sort((a, b) => a.lon - b.lon)
+    .map((end, i, sorted) => {
+      const bow = sorted.length === 1 ? 0.18 : 0.04 + (0.28 * i) / (sorted.length - 1);
+      const p = project(end.lon, end.lat);
+      const dx = p.x - origin.x;
+      const dy = p.y - origin.y;
+      const cx = (origin.x + p.x) / 2 + dy * bow;
+      const cy = (origin.y + p.y) / 2 - dx * bow;
+      return {
+        ...end,
+        ...p,
+        i,
+        main: end === main,
+        d: `M${r1(origin.x)} ${r1(origin.y)}Q${r1(cx)} ${r1(cy)} ${r1(p.x)} ${r1(p.y)}`,
+      };
+    });
+}
+
 export interface DotMapView {
   /** Vùng vẽ theo kinh/vĩ độ (kinh độ 0–360 như dữ liệu đất liền). */
   west: number;

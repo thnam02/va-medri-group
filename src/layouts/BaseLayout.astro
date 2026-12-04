@@ -51,7 +51,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(withBase(image ?? `/og/default-${lang}.jpg`), Astro.site);
 // Tăng số này mỗi lần làm lại ảnh chia sẻ chung (npm run og) để mạng xã hội tải ảnh mới thay vì ảnh cũ đã
 // lưu. Ảnh riêng từng hồ sơ đã tự mang ?v= (mã băm ảnh) nên giữ nguyên.
-const OG_VERSION = '3';
+const OG_VERSION = '4';
 if (imageUrl.pathname.includes('/og/') && !imageUrl.searchParams.has('v')) imageUrl.searchParams.set('v', OG_VERSION);
 const imageText = imageAlt ?? `${labName} — ${loc(settings, 'heroTitle', lang).text.replace(/\s*\n\s*/g, ' ')}`;
 // Chặn </script> trong JSON-LD.

@@ -1,17 +1,20 @@
 ---
 // Minh hoạ cho hero trang chủ: địa cầu chấm điểm nhìn vào vùng Việt Nam – Australia,
-// các cung nối Hà Nội với những thành phố có sinh viên Việt Nam tại Australia (đỏ thẫm = Việt Nam,
-// vàng = Australia, như hai cánh của logo) và nhãn hai đầu cầu. Hình vẽ chỉ trang trí (aria-hidden).
+// các cung nối Hà Nội với những thành phố Australia có thành viên (`cities`, lấy từ cơ sở trên bản đồ
+// "Nơi thành viên học tập và công tác"; đỏ thẫm = Việt Nam, vàng = Australia, như hai cánh của logo) và nhãn
+// hai đầu cầu (đầu Australia là thành phố nhiều cơ sở nhất). Hình vẽ chỉ trang trí (aria-hidden).
 // Chuyển động (vẽ cung, xung chạy trên cung, nút nhấp nháy) chỉ chạy khi người xem không tắt chuyển động.
 import type { Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
-import { buildGlobe } from '../lib/globe';
+import { buildArcs, buildGlobe, type ArcEnd } from '../lib/globe';
 
 interface Props {
   lang: Lang;
+  /** Thành phố Australia có thành viên; trọng số là số cơ sở. Trống thì chỉ nối tới Sydney. */
+  cities: ArcEnd[];
 }
 
-const { lang } = Astro.props;
+const { lang, cities: ends } = Astro.props;
 
 const SIZE = 800;
 const R = 300;
@@ -23,21 +26,12 @@ const pct = (n: number) => `${r1((n / SIZE) * 100)}%`;
 const hanoi = globe.project(105.85, 21.03);
 const saigon = globe.project(106.66, 10.78);
 
-/** Điểm đến tại Australia; `bow` là độ cong của cung (dương = võng về phía đông). */
-const cities = [
-  { name: 'Perth', lon: 115.86, lat: -31.95, bow: -0.2, main: false },
-  { name: 'Adelaide', lon: 138.6, lat: -34.93, bow: -0.08, main: false },
-  { name: 'Melbourne', lon: 144.96, lat: -37.81, bow: 0.05, main: false },
-  { name: 'Sydney', lon: 151.21, lat: -33.87, bow: 0.18, main: true },
-  { name: 'Brisbane', lon: 153.03, lat: -27.47, bow: 0.32, main: false },
-].map((city, i) => {
-  const p = globe.project(city.lon, city.lat);
-  const dx = p.x - hanoi.x;
-  const dy = p.y - hanoi.y;
-  const cx = (hanoi.x + p.x) / 2 + dy * city.bow;
-  const cy = (hanoi.y + p.y) / 2 - dx * city.bow;
-  return { ...city, ...p, i, d: `M${r1(hanoi.x)} ${r1(hanoi.y)}Q${r1(cx)} ${r1(cy)} ${r1(p.x)} ${r1(p.y)}` };
-});
+const cities = buildArcs(
+  globe.project,
+  hanoi,
+  ends.length > 0 ? ends : [{ name: 'Sydney', lon: 151.21, lat: -33.87, weight: 1 }],
+);
+/** Đầu cung chính: cung sáng nhất, có nhãn. */
 const sydney = cities.find((city) => city.main)!;
 /** Vẽ cung chính sau cùng để nằm trên các cung phụ. */
 const arcs = [...cities].sort((a, b) => Number(a.main) - Number(b.main));
@@ -143,7 +137,7 @@ const rings = [1.16, 1.42, 1.8, 2.3];
     <span>{t(lang, 'home.heroVietnam')}</span>
   </p>
   <p class="place place--au" style={`left: ${pct(sydney.x)}; top: ${pct(sydney.y)}`} aria-hidden="true">
-    <strong>Sydney</strong>
+    <strong>{sydney.name}</strong>
     <span>Australia</span>
   </p>
 </div>

@@ -1,35 +1,41 @@
 ---
-// Trang chủ theo bố cục VinUni-Illinois Smart Health Center, phần nghiên cứu lên trước:
-// hero xanh có địa cầu Việt Nam – Australia → số liệu → giới thiệu (hai đoạn, hai cột) và thẻ hướng nghiên
-// cứu → dự án → công bố và giải thưởng → đội ngũ → cơ sở hợp tác (bản đồ) → Quỹ MEDSEED → tin tức → đơn vị bảo
-// trợ và đồng sáng lập. Nền các mục xen kẽ trắng / xám; dưới 640px thẻ hướng và thẻ dự án thành hàng vuốt ngang.
+// Trang chủ kiểu viện nghiên cứu, tám phần:
+// 1. hero xanh có địa cầu: khẩu hiệu, câu đầu của đoạn giới thiệu, hai nút; ngay dưới là dải "Mới nhất" (ba tin hoặc
+//    kết quả mới nhất, getLatestUpdates);
+// 2–3. giới thiệu: đoạn định nghĩa nhóm (đoạn đầu mục "Về chúng tôi") và cả đoạn giới thiệu của hero, một câu số liệu
+//    tự đếm (thay dải số liệu, dải này vẫn ở trang Giới thiệu), ba thẻ hướng nghiên cứu;
+// 4. dự án: một dự án tiêu biểu có hình, các dự án còn lại thành hàng;
+// 5. công bố và giải thưởng (tối giản);
+// 6. đội ngũ (4 người) rồi nơi thành viên học tập và công tác (bản đồ);
+// 7. Quỹ MEDSEED và vị trí đang tuyển (dải navy);
+// 8. dải kết mời tham gia (thêm nút email khi nhóm có kênh liên hệ).
+// Link "xem tất cả" nằm ở đầu mục (slot của SectionHead). Nền các mục xen kẽ trắng / xám; logo đơn vị bảo trợ và
+// đồng sáng lập ở chân trang. Dưới 640px thẻ hướng thành hàng vuốt ngang.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AreaCard from '../components/AreaCard.astro';
 import HeroArt from '../components/HeroArt.astro';
-import InstitutionNetwork from '../components/InstitutionNetwork.astro';
-import PartnerGroups from '../components/PartnerGroups.astro';
 import Icon from '../components/Icon.astro';
+import InstitutionNetwork from '../components/InstitutionNetwork.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
 import ProjectArt from '../components/ProjectArt.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import SectionHead from '../components/SectionHead.astro';
-import StatsBand from '../components/StatsBand.astro';
-import { areaUrl, noteUrl, otherLang, route, type Lang } from '../i18n/routes';
+import StatusBadge from '../components/StatusBadge.astro';
+import { areaUrl, opportunityUrl, otherLang, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
   asWritten,
   cardAffiliation,
   getAboutPage,
   getAreas,
-  getFounders,
+  getContactChannels,
   getHighlights,
   getInstitutionNetwork,
-  getLatestNotes,
   getMedseed,
-  getPatrons,
+  getOpenOpportunities,
   getPeopleById,
+  getProjectText,
   getProjects,
   getSettings,
   getStats,
@@ -37,9 +43,11 @@ import {
   outputHref,
   paragraphs,
   profileUrl,
+  projectTeam,
 } from '../lib/content';
-import { dateParts as datePartsOf, isoDate, yearOf } from '../lib/dates';
+import { dateParts, formatDate, isoDate, projectPeriod, yearOf } from '../lib/dates';
 import { outputNote, outputTitle, outputVenue } from '../lib/citation';
+import { getLatestUpdates, type LatestUpdate } from '../lib/latest';
 import { homeJsonLd } from '../lib/seo';
 
 interface Props {
@@ -48,35 +56,140 @@ interface Props {
 
 const { lang } = Astro.props;
 const settings = await getSettings();
-const [areas, projects, people, stats, highlights, notes, founders, about, fund, network] = await Promise.all([
+const [areas, projects, people, stats, highlights, latest, about, fund, network, openings] = await Promise.all([
   // (thứ tự phần tử phải khớp với danh sách bên dưới)
   getAreas(),
   getProjects(),
   getPeopleById(),
   getStats(settings),
   getHighlights(),
-  getLatestNotes(lang, 4),
-  getFounders(),
+  getLatestUpdates(lang, 3),
   getAboutPage(),
   getMedseed(lang),
   getInstitutionNetwork(settings),
+  getOpenOpportunities(),
 ]);
-
+const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 const labName = loc(settings, 'labName', lang).text;
-/** Giới thiệu ngắn: hai đoạn đầu của mục "Về chúng tôi" trên trang Giới thiệu (đoạn đầu cỡ lớn bên trái). */
+
+/* ---------- 1. Hero và dải "Mới nhất" ---------- */
+const eyebrow = asWritten(loc(settings, 'heroEyebrow', lang));
+const heroTitle = loc(settings, 'heroTitle', lang);
+const heroLede = loc(settings, 'heroLede', lang);
+/** Hero chỉ hiện câu đầu của đoạn giới thiệu; cả đoạn nằm ở mục "Về …" ngay bên dưới. */
+const heroFirst = heroLede.text.match(/^.+?[.!?](?=\s|$)/su)?.[0] ?? heroLede.text;
+/** Thành phố Australia có thành viên: đầu các cung nối trên địa cầu. */
+const arcCities = network.cities
+  .filter((city) => city.country === 'au')
+  .map((city) => ({
+    name: loc(city.source, 'city', lang).text,
+    lon: city.lon,
+    lat: city.lat,
+    weight: city.institutions.length,
+  }));
+const kindLabel = (kind: LatestUpdate['kind']) => t(lang, kind === 'news' ? 'home.news' : (`output.${kind}` as UIKey));
+
+/* ---------- 2–3. Giới thiệu, câu số liệu, hướng nghiên cứu ---------- */
 const aboutIntro = loc(about, 'intro', lang);
-const [aboutLead, aboutNext] = aboutIntro.text ? paragraphs(aboutIntro.text).slice(0, 2) : [];
-const patrons = await getPatrons();
-const areaById = new Map(areas.map((area) => [area.id, area]));
-const featured = projects.filter((project) => project.data.featured);
-const shownProjects = (featured.length > 0 ? featured : projects).slice(0, 3);
-/** Dự án thuộc một hướng; hình minh hoạ của thẻ hướng lấy theo dự án đầu tiên. */
+const aboutParas = aboutIntro.text ? paragraphs(aboutIntro.text) : [];
+/** Cột phải: cả đoạn giới thiệu của hero khi hero chỉ hiện câu đầu, không thì đoạn hai của mục "Về chúng tôi". */
+const aboutSide =
+  heroFirst !== heroLede.text
+    ? heroLede
+    : aboutParas[1]
+      ? { text: aboutParas[1], lang: aboutIntro.lang }
+      : undefined;
+const stat = (key: UIKey) => stats.find((item) => item.key === key)?.value ?? 0;
+const figures = {
+  people: stat('stats.people'),
+  institutions: stat('stats.universities'),
+  projects: stat('stats.projects'),
+  papers: stat('stats.papers'),
+  awards: stat('stats.awards'),
+};
+/** Câu số liệu tách thành chữ và số (số in đậm); thiếu một con số thì dùng câu ngắn chỉ có thành viên và cơ sở. */
+const figureParts =
+  figures.people > 0 && figures.institutions > 0
+    ? t(lang, Object.values(figures).every((n) => n > 0) ? 'home.figures' : 'home.figuresShort')
+        .split(/(\{\w+\})/)
+        .filter(Boolean)
+        .map((part) => {
+          const key = part.match(/^\{(\w+)\}$/)?.[1] as keyof typeof figures | undefined;
+          return key ? { n: figures[key] } : { text: part };
+        })
+    : [];
 const projectsIn = (areaId: string) => projects.filter((project) => project.data.area.id === areaId);
 
-// Con người: tối đa 4 người. Người có hồ sơ trước, rồi người có học hàm, học vị cao nhất (GS > PGS > TSKH > TS > ThS >
-// cử nhân, bác sĩ), rồi người có ảnh, rồi theo thứ tự ở trang Thành viên (supervisorCard.order), nhóm (ban điều hành,
-// người hướng dẫn khoa học, nghiên cứu viên chính, nghiên cứu viên) và tên. Chỉ thêm người chưa có hồ sơ khi có ít hơn
-// 3 người có hồ sơ.
+/* ---------- 4. Dự án: một dự án tiêu biểu (ưu tiên dự án nổi bật có hình), các dự án còn lại thành hàng ---------- */
+const areaById = new Map(areas.map((area) => [area.id, area]));
+const TEAM_SHOWN = 3;
+const projectInfo = async (project: CollectionEntry<'projects'>) => {
+  const text = await getProjectText(project, lang);
+  const area = areaById.get(project.data.area.id);
+  const team = projectTeam(project, people).map((person) => person.data.name);
+  return {
+    project,
+    text,
+    area: area ? loc(area.data, 'name', lang) : undefined,
+    team: team.slice(0, TEAM_SHOWN).join(', '),
+    more: team.length - TEAM_SHOWN,
+  };
+};
+const leadProject =
+  projects.find((project) => project.data.featured && project.data.cover) ??
+  projects.find((project) => project.data.featured) ??
+  projects[0];
+const lead = leadProject ? await projectInfo(leadProject) : undefined;
+const leadPeriod = leadProject ? projectPeriod(leadProject.data, lang) : undefined;
+/** Mô tả hình bìa theo ngôn ngữ trang (bản EN của dự án có coverAlt riêng). */
+const bodyAlt = lead && 'coverAlt' in lead.text.body.data ? (lead.text.body.data.coverAlt as string | undefined) : undefined;
+const leadAlt = lead
+  ? bodyAlt
+    ? { text: bodyAlt, lang: lead.text.bodyLang }
+    : { text: lead.project.data.coverAlt ?? '', lang: 'vi' as Lang }
+  : undefined;
+const projectRows = await Promise.all(
+  projects
+    .filter((project) => project !== leadProject)
+    .slice(0, 4)
+    .map(projectInfo),
+);
+
+/* ---------- 5. Công bố và giải thưởng ---------- */
+const AUTHORS_SHOWN = 3;
+/** Tác giả rút gọn: ba tên đầu (bỏ dấu † và *) rồi "và cộng sự" nếu còn người khác. */
+const shortAuthors = (authors: string | undefined) => {
+  const names = (authors ?? '').split(',').map((name) => name.replace(/[†*]/g, '').trim()).filter(Boolean);
+  const shown = names.slice(0, AUTHORS_SHOWN).join(', ');
+  return names.length > AUTHORS_SHOWN ? t(lang, 'home.etAl', { names: shown }) : shown || undefined;
+};
+const paperItems = highlights.papers.slice(0, 3).map((paper) => ({
+  year: yearOf(paper.data.date),
+  href: outputHref(paper),
+  title: outputTitle(paper, lang),
+  authors: shortAuthors(paper.data.authors),
+  venue: outputVenue(paper, lang),
+  note: outputNote(paper, lang),
+}));
+/** Giải thưởng ghi "Hạng giải, Tên hội nghị": tách hạng giải làm nhãn như trang Kết quả. */
+const awardItems = highlights.awards.slice(0, 4).map((award) => {
+  const title = outputTitle(award, lang);
+  const comma = title.text.indexOf(', ');
+  return {
+    year: yearOf(award.data.date),
+    titleLang: title.lang,
+    rank: comma > 0 ? title.text.slice(0, comma) : undefined,
+    event: comma > 0 ? title.text.slice(comma + 2) : title.text,
+  };
+});
+/** Số hàng của mục: hai cột chia chung hàng (subgrid) để vạch ngăn các mục thẳng nhau. */
+const resultRows = Math.max(paperItems.length, awardItems.length);
+
+/* ---------- 6. Đội ngũ ---------- */
+// Tối đa 4 người. Người có hồ sơ trước, rồi người có học hàm, học vị cao nhất (GS > PGS > TSKH > TS > ThS > cử nhân,
+// bác sĩ), rồi người có ảnh, rồi theo thứ tự ở trang Thành viên (supervisorCard.order), nhóm (ban điều hành, người
+// hướng dẫn khoa học, nghiên cứu viên chính, nghiên cứu viên) và tên. Chỉ thêm người chưa có hồ sơ khi có ít hơn 3
+// người có hồ sơ.
 const GROUP_ORDER = ['committee', 'mentor', 'lead', 'member'] as const;
 /** Bậc học hàm, học vị đọc từ danh xưng trên thẻ ("PGS.TS.NGƯT. …"), học vị khai trong hồ sơ và chức danh theo nhiệm kỳ. */
 const ACADEMIC_RANK: [RegExp, number][] = [
@@ -116,50 +229,17 @@ const currentPeople = [...people.values()]
 const withProfile = currentPeople.filter((item) => item.url);
 const shownPeople = (withProfile.length >= 3 ? withProfile : currentPeople).slice(0, 4);
 
-const papers = highlights.papers.slice(0, 3);
-const awards = highlights.awards.slice(0, 4);
-/** Tác giả rút gọn: ba tên đầu (bỏ dấu † và *) rồi "và cộng sự" nếu còn người khác. */
-const AUTHORS_SHOWN = 3;
-const shortAuthors = (authors: string | undefined) => {
-  const names = (authors ?? '').split(',').map((name) => name.replace(/[†*]/g, '').trim()).filter(Boolean);
-  const shown = names.slice(0, AUTHORS_SHOWN).join(', ');
-  return names.length > AUTHORS_SHOWN ? t(lang, 'home.etAl', { names: shown }) : shown || undefined;
-};
-const paperItems = papers.map((paper) => ({
-  year: yearOf(paper.data.date),
-  href: outputHref(paper),
-  title: outputTitle(paper, lang),
-  authors: shortAuthors(paper.data.authors),
-  venue: outputVenue(paper, lang),
-  note: outputNote(paper, lang),
+/* ---------- 7–8. Quỹ MEDSEED, vị trí đang tuyển, dải kết ---------- */
+const openingItems = openings.slice(0, 3).map((item) => ({
+  id: item.id,
+  title: loc(item.data, 'title', lang),
+  deadline: item.data.deadline,
 }));
-/** Giải thưởng ghi "Hạng giải, Tên hội nghị": tách hạng giải làm nhãn như trang Kết quả. */
-const awardItems = awards.map((award) => {
-  const title = outputTitle(award, lang);
-  const comma = title.text.indexOf(', ');
-  return {
-    year: yearOf(award.data.date),
-    titleLang: title.lang,
-    rank: comma > 0 ? title.text.slice(0, comma) : undefined,
-    event: comma > 0 ? title.text.slice(comma + 2) : title.text,
-  };
-});
-/** Số hàng của mục: hai cột chia chung hàng (subgrid) để vạch ngăn các mục thẳng nhau. */
-const resultRows = Math.max(paperItems.length, awardItems.length);
-
-const [leadNote, ...otherNotes] = notes;
-
-const eyebrow = asWritten(loc(settings, 'heroEyebrow', lang));
-const heroTitle = loc(settings, 'heroTitle', lang);
-const heroLede = loc(settings, 'heroLede', lang);
-const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
-
-/** Ngày tách thành ["15", "11.2026"] (VI) hoặc ["15", "Nov 2026"] (EN) cho ô ngày của tin. */
-const dateParts = (date: Date) => datePartsOf(date, lang);
+const contact = getContactChannels(settings);
 ---
 
 <BaseLayout lang={lang} alternate={route('home', otherLang(lang))} jsonLd={homeJsonLd(settings, lang, Astro.site!)} intro>
-  {/* Hero */}
+  {/* 1. Hero */}
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <div class="hero-text">
@@ -174,7 +254,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
             </>
           ))}
         </h1>
-        <p class="hero-lede" lang={differs(heroLede.lang)}>{heroLede.text}</p>
+        <p class="hero-lede" lang={differs(heroLede.lang)}>{heroFirst}</p>
         <div class="ctas">
           <a class="btn btn--light" href={route('projects', lang)}>
             {t(lang, 'home.ctaProjects')}
@@ -185,23 +265,66 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       </div>
     </div>
     <div class="hero-visual">
-      <HeroArt lang={lang} />
+      <HeroArt lang={lang} cities={arcCities} />
     </div>
   </section>
 
-  {/* Số liệu */}
-  <StatsBand stats={stats} lang={lang} title={t(lang, 'home.stats')} />
+  {/* Mới nhất: ba tin hoặc kết quả gần đây nhất, mỗi mục một cột ngăn bằng vạch mảnh */}
+  {
+    latest.length > 0 && (
+      <section class="latest" aria-labelledby="latest-title">
+        <div class="wrap latest-inner">
+          <h2 class="eyebrow latest-label" id="latest-title">
+            {t(lang, 'home.latest')}
+          </h2>
+          <ul class="latest-list" role="list">
+            {latest.map((item) => (
+              <li class="latest-item">
+                <p class="meta latest-meta">
+                  <span class="latest-kind">{kindLabel(item.kind)}</span>
+                  <time datetime={isoDate(item.date)}>{dateParts(item.date, lang)[1]}</time>
+                </p>
+                <h3 class="latest-title clamp-3" lang={differs(item.title.lang)}>
+                  <a href={item.href}>{item.title.text}</a>
+                </h3>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
-  {/* Giới thiệu + thẻ hướng nghiên cứu */}
-  <section class="section" aria-labelledby="about-title">
+  {/* 2–3. Giới thiệu, câu số liệu và ba hướng nghiên cứu */}
+  <section class="section section--alt" aria-labelledby="about-title">
     <div class="wrap">
-      <SectionHead title={t(lang, 'home.aboutTitle', { name: labName })} id="about-title" />
+      <SectionHead title={t(lang, 'home.aboutTitle', { name: labName })} id="about-title">
+        <a class="arrow-link" href={route('about', lang)}>
+          {t(lang, 'home.aboutMore', { name: labName })}
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </SectionHead>
       {
-        aboutLead && (
-          <div class:list={['about-grid', !aboutNext && 'about-grid--single']} lang={differs(aboutIntro.lang)}>
-            <p class="about-lead">{aboutLead}</p>
-            {aboutNext && <p class="about-next">{aboutNext}</p>}
+        (aboutParas[0] || aboutSide) && (
+          <div class:list={['about-grid', !(aboutParas[0] && aboutSide) && 'about-grid--single']}>
+            {aboutParas[0] && (
+              <p class="about-lead" lang={differs(aboutIntro.lang)}>
+                {aboutParas[0]}
+              </p>
+            )}
+            {aboutSide && (
+              <p class="about-next" lang={differs(aboutSide.lang)}>
+                {aboutSide.text}
+              </p>
+            )}
           </div>
+        )
+      }
+      {
+        figureParts.length > 0 && (
+          <p class="figures">
+            {figureParts.map((part) => ('n' in part ? <strong class="figure">{part.n}</strong> : part.text))}
+          </p>
         )
       }
       {
@@ -235,45 +358,116 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
           </ul>
         )
       }
-      <div class="section-more">
-        <a class="btn btn--primary" href={route('about', lang)}>
-          {t(lang, 'home.aboutMore', { name: labName })}
-        </a>
-      </div>
     </div>
   </section>
 
-  {/* Dự án */}
+  {/* 4. Dự án: một dự án tiêu biểu có hình (sơ đồ khoa học đặt trọn, không cắt), các dự án còn lại thành hàng */}
   {
-    shownProjects.length > 0 && (
-      <section class="section section--alt" aria-labelledby="projects-title">
+    lead && (
+      <section class="section" aria-labelledby="projects-title">
         <div class="wrap">
-          <SectionHead title={t(lang, 'projects.title')} id="projects-title" lede={t(lang, 'projects.lede')} />
-          <ul class="grid-3 projects rail" role="list">
-            {shownProjects.map((project) => (
-              <li>
-                <ProjectCard project={project} area={areaById.get(project.data.area.id)} people={people} lang={lang} />
-              </li>
-            ))}
-          </ul>
-          <div class="section-more">
-            <a class="btn btn--primary" href={route('projects', lang)}>
+          <SectionHead title={t(lang, 'projects.title')} id="projects-title">
+            <a class="arrow-link" href={route('projects', lang)}>
               {t(lang, 'home.allProjects')}
+              <Icon name="arrow-right" size={16} />
             </a>
-          </div>
+          </SectionHead>
+          <article class="lead-project">
+            <div class:list={['lead-art', lead.project.data.cover && 'lead-art--figure']}>
+              {lead.project.data.cover ? (
+                <Image
+                  src={lead.project.data.cover}
+                  alt={leadAlt?.text ?? ''}
+                  lang={leadAlt && differs(leadAlt.lang)}
+                  widths={[560, 880, 1320]}
+                  sizes="(min-width: 1240px) 680px, (min-width: 1024px) 56vw, 100vw"
+                  loading="lazy"
+                />
+              ) : (
+                <ProjectArt seed={lead.project.id} variant={lead.project.data.art} />
+              )}
+            </div>
+            <div class="lead-body">
+              <p class="eyebrow">
+                {t(lang, 'home.featured')}
+                {lead.area && (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    <span lang={differs(lead.area.lang)}>{lead.area.text}</span>
+                  </>
+                )}
+              </p>
+              <h3 class="lead-title" lang={differs(lead.text.title.lang)}>
+                <a href={projectUrl(lead.project.id, lang)}>{lead.text.title.text}</a>
+              </h3>
+              {lead.text.summary?.text && (
+                <p class="lead-summary" lang={differs(lead.text.summary.lang)}>
+                  {lead.text.summary.text}
+                </p>
+              )}
+              <p class="lead-facts">
+                <StatusBadge status={lead.project.data.status} lang={lang} />
+                {leadPeriod && <span class="meta">{leadPeriod}</span>}
+              </p>
+              {lead.team && (
+                <p class="project-team">
+                  {lead.team}
+                  {lead.more > 0 && <span class="team-more"> +{lead.more}</span>}
+                </p>
+              )}
+              <p class="lead-more" aria-hidden="true">
+                <span class="arrow-link">
+                  {t(lang, 'home.readMore')}
+                  <Icon name="arrow-right" size={16} />
+                </span>
+              </p>
+            </div>
+          </article>
+          {projectRows.length > 0 && (
+            <ul class="project-rows" role="list">
+              {projectRows.map((row) => (
+                <li class="project-row">
+                  <div class="row-main">
+                    {row.area && (
+                      <p class="meta row-area" lang={differs(row.area.lang)}>
+                        {row.area.text}
+                      </p>
+                    )}
+                    <h3 class="row-title" lang={differs(row.text.title.lang)}>
+                      <a href={projectUrl(row.project.id, lang)}>{row.text.title.text}</a>
+                    </h3>
+                  </div>
+                  {row.team && (
+                    <p class="project-team row-team">
+                      {row.team}
+                      {row.more > 0 && <span class="team-more"> +{row.more}</span>}
+                    </p>
+                  )}
+                  <span class="row-status">
+                    <StatusBadge status={row.project.data.status} lang={lang} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
     )
   }
 
-  {/* Công bố và giải thưởng: hai cột không khung, kiểu danh sách tối giản: cột năm chữ xám bên trái, nhãn nơi
+  {/* 5. Công bố và giải thưởng: hai cột không khung, kiểu danh sách tối giản: cột năm chữ xám bên trái, nhãn nơi
       công bố hoặc hạng giải, tên mục (công bố có thêm dòng tác giả), vạch mảnh ngăn các dòng; từ 1024px hai cột
       chia chung hàng nên vạch ngăn thẳng nhau. */}
   {
-    papers.length + awards.length > 0 && (
-      <section class="section" aria-labelledby="results-title">
+    resultRows > 0 && (
+      <section class="section section--alt" aria-labelledby="results-title">
         <div class="wrap">
-          <SectionHead title={t(lang, 'home.resultsTitle')} id="results-title" />
+          <SectionHead title={t(lang, 'home.resultsTitle')} id="results-title">
+            <a class="arrow-link" href={route('outputs', lang)}>
+              {t(lang, 'home.allOutputs')}
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </SectionHead>
           <div
             class:list={['results', paperItems.length > 0 && awardItems.length > 0 && 'results--two']}
             style={`--rows: ${resultRows}`}
@@ -341,22 +535,22 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
               </div>
             )}
           </div>
-          <div class="section-more">
-            <a class="btn btn--primary" href={route('outputs', lang)}>
-              {t(lang, 'home.allOutputs')}
-            </a>
-          </div>
         </div>
       </section>
     )
   }
 
-  {/* Đội ngũ */}
+  {/* 6. Đội ngũ */}
   {
     shownPeople.length > 0 && (
-      <section class="section section--alt" aria-labelledby="people-title">
+      <section class="section" aria-labelledby="people-title">
         <div class="wrap">
-          <SectionHead title={t(lang, 'people.title')} id="people-title" lede={t(lang, 'people.tagline')} />
+          <SectionHead title={t(lang, 'people.title')} id="people-title">
+            <a class="arrow-link" href={route('people', lang)}>
+              {t(lang, 'home.allPeople')}
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </SectionHead>
           <ul class="people" role="list">
             {shownPeople.map(({ person, role, url }) => {
               const title = role.title ? loc(role, 'title', lang) : undefined;
@@ -398,20 +592,15 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
               );
             })}
           </ul>
-          <div class="section-more">
-            <a class="btn btn--primary" href={route('people', lang)}>
-              {t(lang, 'home.allPeople')}
-            </a>
-          </div>
         </div>
       </section>
     )
   }
 
-  {/* Cơ sở hợp tác: bản đồ chấm và danh sách cơ sở theo thành phố (nền trắng, giữa đội ngũ nền xám và Quỹ navy) */}
+  {/* Nơi thành viên học tập và công tác: bản đồ chấm và danh sách cơ sở theo thành phố */}
   {
     network.cities.length > 0 && (
-      <section class="section" aria-labelledby="network-title">
+      <section class="section section--alt" aria-labelledby="network-title">
         <div class="wrap">
           <SectionHead
             title={t(lang, 'home.networkTitle')}
@@ -424,123 +613,97 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     )
   }
 
-  {/* Quỹ MEDSEED */}
+  {/* 7. Quỹ MEDSEED (trái) và vị trí đang tuyển (phải; không có vị trí nào thì hiện mục tiêu của Quỹ) */}
   {
     fund && (
-      <section class="fund" aria-labelledby="fund-title" lang={differs(fund.lang)}>
+      <section class="fund" aria-labelledby="fund-title">
         <div class="wrap fund-grid">
-          <div class="fund-text">
+          <div class="fund-text" lang={differs(fund.lang)}>
             <p class="eyebrow fund-kicker">{fund.data.fullName}</p>
             <h2 id="fund-title">{fund.data.title}</h2>
-            {fund.data.tagline && <p><strong>{fund.data.tagline}</strong></p>}
-            {paragraphs(fund.data.lede).map((para) => <p class="fund-lede">{para}</p>)}
+            {fund.data.tagline && (
+              <p>
+                <strong>{fund.data.tagline}</strong>
+              </p>
+            )}
+            {paragraphs(fund.data.lede).map((para) => (
+              <p class="fund-lede">{para}</p>
+            ))}
             <a class="btn btn--light" href={route('medseed', lang)}>
               {t(lang, 'medseed.more')}
             </a>
           </div>
-          {fund.data.facts.length > 0 && (
-            <div>
-              <h3 class="eyebrow fund-kicker fund-targets-title" id="fund-targets">{t(lang, 'medseed.targets')}</h3>
-              <ul class="fund-facts" role="list" aria-labelledby="fund-targets">
-                {fund.data.facts.slice(0, 4).map((fact) => (
-                  <li>
-                    <span class="fund-value">{fact.value}</span>
-                    <span class="fund-label">{fact.label}</span>
+          {openingItems.length > 0 ? (
+            <div class="openings">
+              <h3 class="eyebrow fund-kicker" id="openings-title">
+                {t(lang, 'join.openTitle')}
+              </h3>
+              <ul class="opening-list" role="list" aria-labelledby="openings-title">
+                {openingItems.map((item) => (
+                  <li class="opening">
+                    <h4 class="opening-title" lang={differs(item.title.lang)}>
+                      <a href={opportunityUrl(item.id, lang)}>{item.title.text}</a>
+                    </h4>
+                    <p class="opening-meta">
+                      {t(lang, 'opp.deadline')}:{' '}
+                      {item.deadline ? (
+                        <time datetime={isoDate(item.deadline)}>{formatDate(item.deadline, lang)}</time>
+                      ) : (
+                        t(lang, 'opp.untilFilled')
+                      )}
+                    </p>
                   </li>
                 ))}
               </ul>
+              <a class="fund-link" href={route('opportunities', lang)}>
+                {t(lang, 'join.openCta')}
+                <Icon name="arrow-right" size={16} />
+              </a>
             </div>
+          ) : (
+            fund.data.facts.length > 0 && (
+              <div lang={differs(fund.lang)}>
+                <h3 class="eyebrow fund-kicker fund-targets-title" id="fund-targets">
+                  {t(lang, 'medseed.targets')}
+                </h3>
+                <ul class="fund-facts" role="list" aria-labelledby="fund-targets">
+                  {fund.data.facts.slice(0, 4).map((fact) => (
+                    <li>
+                      <span class="fund-value">{fact.value}</span>
+                      <span class="fund-label">{fact.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
           )}
         </div>
       </section>
     )
   }
 
-  {/* Tin tức và ghi chép */}
-  {
-    leadNote && (
-      <section class="section section--alt" aria-labelledby="news-title">
-        <div class="wrap">
-          <SectionHead title={t(lang, 'home.newsTitle')} id="news-title" />
-          <div class:list={['news', otherNotes.length === 0 && 'news--single']}>
-            <article class="news-lead surface lift">
-              <div class="news-art">
-                {leadNote.note.data.cover ? (
-                  <Image
-                    src={leadNote.note.data.cover}
-                    alt=""
-                    widths={[480, 820]}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    loading="lazy"
-                  />
-                ) : (
-                  <ProjectArt seed={leadNote.note.id} variant="network" />
-                )}
-              </div>
-              <div class="news-content">
-                <time class="date-box" datetime={isoDate(leadNote.note.data.date)}>
-                  <span class="date-rest">{dateParts(leadNote.note.data.date)[1]}</span>
-                  <span class="date-day">{dateParts(leadNote.note.data.date)[0]}</span>
-                </time>
-                <div class="news-info">
-                  <p class="eyebrow news-cat">{t(lang, 'home.news')}</p>
-                  <h3 lang={differs(leadNote.text.title.lang)}>
-                    <a href={noteUrl(leadNote.note.id, lang)}>{leadNote.text.title.text}</a>
-                  </h3>
-                  {leadNote.text.summary && (
-                    <p class="news-summary clamp-3" lang={differs(leadNote.text.summary.lang)}>
-                      {leadNote.text.summary.text}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </article>
-            {otherNotes.length > 0 && (
-              <ul class="news-list" role="list">
-                {otherNotes.map(({ note, text }) => (
-                  <li class="news-item surface lift">
-                    <time class="date-box" datetime={isoDate(note.data.date)}>
-                      <span class="date-rest">{dateParts(note.data.date)[1]}</span>
-                      <span class="date-day">{dateParts(note.data.date)[0]}</span>
-                    </time>
-                    <div class="news-info">
-                      <p class="eyebrow news-cat">{t(lang, 'home.news')}</p>
-                      <h3 class="clamp-2" lang={differs(text.title.lang)}>
-                        <a href={noteUrl(note.id, lang)}>{text.title.text}</a>
-                      </h3>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-          <div class="section-more">
-            <a class="btn btn--primary" href={route('notes', lang)}>
-              {t(lang, 'home.allNotes')}
+  {/* 8. Dải kết: mời tham gia; nút email chỉ khi nhóm đã có địa chỉ liên hệ */}
+  <section class="join" aria-labelledby="join-title">
+    <div class="wrap join-inner">
+      <div class="join-text">
+        <h2 id="join-title">{t(lang, 'home.joinTitle')}</h2>
+        <p class="join-lede">{t(lang, 'join.lede')}</p>
+      </div>
+      <div class="join-actions">
+        <a class="btn btn--primary" href={route('join', lang)}>
+          {t(lang, 'opp.otherCta')}
+          <Icon name="arrow-right" size={18} />
+        </a>
+        {
+          contact.email && (
+            <a class="btn btn--outline" href={`mailto:${contact.email}`}>
+              {t(lang, 'join.email')}
             </a>
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  {/* Đơn vị bảo trợ và đồng sáng lập */}
-  {
-    (patrons.length > 0 || founders.length > 0) && (
-      <section class="founders" aria-label={t(lang, 'about.partners')}>
-        <div class="wrap">
-          <PartnerGroups
-            lang={lang}
-            size={112}
-            groups={[
-              { id: 'patrons', label: t(lang, 'home.patrons'), partners: patrons },
-              { id: 'founders', label: t(lang, 'home.founders'), partners: founders },
-            ]}
-          />
-        </div>
-      </section>
-    )
-  }
+          )
+        }
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -635,10 +798,10 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   }
 
   .hero-lede {
-    max-width: 33em;
+    max-width: 32em;
     margin-top: var(--sp-5);
     font-size: var(--fs-lead);
-    line-height: 1.7;
+    line-height: 1.65;
     color: var(--c-on-hero-2);
   }
 
@@ -657,7 +820,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     transform: translateX(3px);
   }
 
-  /* Chuỗi hiệu ứng "Cầu nối" khi mở trang: vạch màu kéo ra, hai dòng khẩu hiệu, đoạn giới thiệu và hai nút
+  /* Chuỗi hiệu ứng "Cầu nối" khi mở trang: vạch màu kéo ra, hai dòng khẩu hiệu, câu giới thiệu và hai nút
      trồi nhẹ lên; địa cầu chạy cùng lúc (HeroArt). Chỉ dịch chuyển, không làm mờ: chữ hiện rõ ngay từ khung
      hình đầu tiên. Chỉ giữ khung đầu (backwards) vì khung cuối là trạng thái tĩnh. */
   @media (prefers-reduced-motion: no-preference) {
@@ -705,13 +868,99 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     }
   }
 
-  /* ---------- Giới thiệu: đoạn đầu cỡ lớn bên trái, đoạn hai bên phải (như trang Giới thiệu) ---------- */
+  /* Trang chủ nhiều mục nên lề trên dưới mỗi mục gọn hơn trang con (--section-pad); dải Quỹ cũng vậy */
+  .section {
+    padding-block: clamp(56px, 6vw, 88px);
+  }
+
+  /* ---------- Mới nhất: nhãn bên trái, ba mục ngăn bằng vạch mảnh ---------- */
+  .latest {
+    padding-block: var(--sp-7);
+    background: var(--c-paper);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .latest-inner {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--sp-5) var(--sp-7);
+    align-items: start;
+  }
+
+  .latest-label {
+    padding-top: var(--sp-4);
+    border-top: 2px solid var(--c-primary);
+  }
+
+  .latest-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-6);
+    list-style: none;
+  }
+
+  .latest-item {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--sp-2);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .latest-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-3);
+  }
+
+  .latest-kind {
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-meta);
+    color: var(--accent);
+  }
+
+  .latest-title {
+    font-size: 1.1875rem;
+    line-height: 1.35;
+    color: var(--c-ink);
+    text-wrap: pretty;
+  }
+
+  /* Cả mục bấm được: link ở tên phủ kín mục; vòng focus hiện trên mục */
+  .latest-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .latest-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .latest-title a:focus-visible {
+    outline: none;
+  }
+
+  .latest-item:has(a:focus-visible) {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 4px;
+  }
+
+  .latest-item:hover .latest-title {
+    color: var(--c-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- Giới thiệu: đoạn định nghĩa cỡ lớn bên trái, đoạn giới thiệu đầy đủ bên phải ---------- */
   .about-grid {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: start;
     gap: var(--sp-7);
-    margin-bottom: var(--sp-7);
   }
 
   /* Chỉ có một đoạn: một cột căn trái dưới tiêu đề */
@@ -730,6 +979,27 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     max-width: 75ch;
     line-height: 1.75;
     color: var(--c-text-2);
+  }
+
+  /* Câu số liệu: chữ có chân cỡ lớn, số in đậm xanh đậm; vạch mảnh phía trên */
+  .figures {
+    max-width: 46em;
+    margin-block: var(--sp-6) var(--sp-7);
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--c-line);
+    font-family: var(--font-heading);
+    font-size: clamp(1.3125rem, 1.1rem + 0.8vw, 1.75rem);
+    font-weight: var(--fw-display);
+    line-height: 1.4;
+    letter-spacing: var(--tracking-display);
+    color: var(--c-ink);
+    text-wrap: pretty;
+  }
+
+  .figure {
+    font-weight: 600;
+    color: var(--c-primary);
+    font-variant-numeric: tabular-nums;
   }
 
   /* ---------- Thẻ hướng nghiên cứu (AreaCard): cả thẻ dẫn tới hướng đó ở trang Dự án ---------- */
@@ -789,18 +1059,168 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     text-decoration: underline;
   }
 
-  /* ---------- Dự án: ba thẻ một hàng từ 1024px (lưới .grid-3 chung chỉ còn hai cột dưới 1140px) ---------- */
   @media (min-width: 1024px) {
-    .projects {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .areas :global(.area-media) {
+      aspect-ratio: 2 / 1;
     }
   }
 
-  /* Hai cột từ 640px; thẻ lẻ cuối đứng bên trái như mọi lưới khác */
-  @media (min-width: 640px) and (max-width: 1023px) {
-    .projects {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  /* ---------- Dự án tiêu biểu: hình bên trái, chữ bên phải; cả khối bấm được ---------- */
+  .lead-project {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--sp-7);
+  }
+
+  .lead-art {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--c-ink);
+  }
+
+  .lead-art :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
+  }
+
+  /* Ảnh bìa là sơ đồ khoa học: đặt trọn trên nền giấy nhạt có viền mảnh, không cắt */
+  .lead-art--figure {
+    padding: var(--sp-5);
+    background: var(--c-paper-2);
+    border: 1px solid var(--c-line);
+  }
+
+  .lead-art--figure :global(img) {
+    object-fit: contain;
+  }
+
+  .lead-body {
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-3);
+  }
+
+  .lead-title {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    line-height: 1.25;
+    color: var(--c-primary);
+    text-wrap: pretty;
+  }
+
+  .lead-title a {
+    text-decoration: none;
+  }
+
+  .lead-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .lead-title a:focus-visible {
+    outline: none;
+  }
+
+  .lead-project:has(.lead-title a:focus-visible) {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 6px;
+  }
+
+  .lead-project:hover .lead-title,
+  .lead-project:hover .arrow-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .lead-summary {
+    max-width: 60ch;
+    line-height: 1.7;
+    color: var(--c-text-2);
+  }
+
+  .lead-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-4);
+  }
+
+  /* Nhóm thực hiện: 3 tên đầu, số còn lại gộp thành "+N" */
+  .project-team {
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--c-ink);
+  }
+
+  .team-more {
+    color: var(--c-text-3);
+  }
+
+  .lead-more {
+    padding-top: var(--sp-2);
+    font-size: var(--fs-small);
+  }
+
+  /* ---------- Các dự án còn lại: mỗi dự án một hàng ngăn bằng vạch mảnh ---------- */
+  .project-rows {
+    margin-top: var(--sp-7);
+    border-top: 1px solid var(--c-primary);
+    list-style: none;
+  }
+
+  .project-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 16rem) 11rem;
+    align-items: center;
+    gap: var(--sp-3) var(--sp-6);
+    padding-block: var(--sp-4);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .row-main {
+    display: grid;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+
+  .row-title {
+    font-size: var(--fs-title);
+    line-height: 1.3;
+    color: var(--c-primary);
+    text-wrap: pretty;
+  }
+
+  .row-title a {
+    text-decoration: none;
+  }
+
+  .row-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .row-title a:focus-visible {
+    outline: none;
+  }
+
+  .project-row:has(.row-title a:focus-visible) {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+
+  .project-row:hover .row-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .row-status {
+    justify-self: end;
   }
 
   /* ---------- Công bố và giải thưởng ---------- */
@@ -1014,10 +1434,10 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     transform: scale(1.04);
   }
 
-  /* ---------- Quỹ MEDSEED (dải navy) ---------- */
+  /* ---------- Quỹ MEDSEED và vị trí đang tuyển (dải navy) ---------- */
   .fund {
     position: relative;
-    padding-block: var(--section-pad);
+    padding-block: clamp(56px, 6vw, 88px);
     overflow: hidden;
     background: var(--c-ink);
     color: var(--c-on-ink);
@@ -1069,7 +1489,81 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     color: var(--c-on-ink-2);
   }
 
-  /* Lưới ô mục tiêu ngăn bằng vạch mảnh */
+  /* Vị trí đang tuyển: mỗi vị trí một hàng ngăn bằng vạch mảnh, cả hàng bấm được */
+  .openings {
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-4);
+  }
+
+  .opening-list {
+    justify-self: stretch;
+    border-top: 1px solid var(--c-ink-line);
+    list-style: none;
+  }
+
+  .opening {
+    position: relative;
+    display: grid;
+    gap: var(--sp-2);
+    padding-block: var(--sp-5);
+    border-bottom: 1px solid var(--c-ink-line);
+  }
+
+  .opening-title {
+    font-size: var(--fs-title);
+    line-height: 1.3;
+    color: var(--c-on-ink);
+    text-wrap: pretty;
+  }
+
+  .opening-title a {
+    text-decoration: none;
+  }
+
+  .opening-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .opening-title a:focus-visible {
+    outline: none;
+  }
+
+  .opening:has(a:focus-visible) {
+    outline: 2px solid var(--c-on-ink);
+    outline-offset: 2px;
+  }
+
+  .opening:hover .opening-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .opening-meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    line-height: 1.5;
+    color: var(--c-on-ink-2);
+  }
+
+  /* Link trên nền navy: vàng nhạt (không dùng --accent làm chữ trên nền tối) */
+  .fund-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--c-highlight-soft);
+    text-decoration: none;
+  }
+
+  .fund-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Mục tiêu của Quỹ (khi chưa có vị trí đang tuyển): lưới ô ngăn bằng vạch mảnh */
   .fund-facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1102,160 +1596,54 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     color: var(--c-on-ink-2);
   }
 
-  /* ---------- Tin tức ---------- */
-  .news {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-5);
-  }
-
-  .news--single {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .news-lead {
+  /* ---------- Dải kết: nền giấy nhạt có trường chấm mờ bên phải (như đầu trang con) ---------- */
+  .join {
     position: relative;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .news-art {
-    aspect-ratio: 16 / 8;
+    padding-block: clamp(56px, 6vw, 88px);
     overflow: hidden;
-    background: var(--c-ink);
+    background: var(--c-paper-2);
   }
 
-  /* Ảnh tin thường là ảnh người: cắt lệch lên trên để giữ khuôn mặt */
-  .news-art :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 30%;
-  }
-
-  /* Chỉ có một tin: thẻ nằm ngang, ảnh bên trái */
-  .news--single .news-lead {
-    flex-direction: row;
-  }
-
-  .news--single .news-art {
-    flex: 0 0 42%;
-    aspect-ratio: auto;
-    min-height: 220px;
-  }
-
-  /* Khối chữ nằm giữa theo chiều dọc; ô ngày thẳng mép trên với nhãn */
-  .news--single .news-content {
-    align-self: center;
-    padding: var(--sp-6);
-  }
-
-  .news-content,
-  .news-item {
-    display: flex;
-    gap: var(--sp-5);
-    padding: var(--sp-4);
-  }
-
-  .news-content {
-    flex: 1;
-    padding: var(--sp-5);
-  }
-
-  .news-list {
-    display: grid;
-    align-content: start;
-    gap: var(--sp-4);
-    list-style: none;
-  }
-
-  .news-item {
-    position: relative;
-    align-items: center;
-  }
-
-  .news-lead:focus-within,
-  .news-item:focus-within {
-    outline: 2px solid var(--c-primary);
-    outline-offset: 3px;
-  }
-
-  /* Ô ngày viền mảnh: ngày là số lớn chữ có chân ở trên, tháng năm chữ đơn cách ở dưới
-     (trong mã tháng năm đứng trước nên đảo thứ tự hiển thị) */
-  .date-box {
-    display: flex;
-    flex: none;
-    flex-direction: column-reverse;
-    align-items: center;
-    justify-content: center;
-    gap: var(--sp-1);
-    width: 84px;
-    height: 84px;
-    border: 1px solid var(--c-line-strong);
-    color: var(--c-ink);
-  }
-
-  .date-day {
-    font-family: var(--font-heading);
-    font-size: 2.25rem;
-    font-weight: var(--fw-display);
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .date-rest {
-    font-family: var(--font-mono);
-    font-size: var(--fs-meta);
-    line-height: 1.2;
-    color: var(--c-text-3);
-  }
-
-  .news-info {
-    display: grid;
-    align-content: center;
-    gap: var(--sp-2);
-  }
-
-  .news-info h3 {
-    font-size: var(--fs-title);
-    line-height: 1.3;
-    color: var(--c-ink);
-    transition: color var(--dur-fast) var(--ease);
-  }
-
-  .news-item h3 {
-    font-size: 1.125rem;
-  }
-
-  .news-info h3 a {
-    text-decoration: none;
-  }
-
-  .news-info h3 a::after {
+  .join::before {
     content: '';
     position: absolute;
     inset: 0;
+    background-image: radial-gradient(color-mix(in srgb, var(--c-primary) 22%, transparent) 1px, transparent 1.3px);
+    background-size: 20px 20px;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 55%);
+    mask-image: linear-gradient(to left, #000, transparent 55%);
+    pointer-events: none;
   }
 
-  .news-info h3 a:focus-visible {
-    outline: none;
+  .join-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--sp-6) var(--sp-8);
   }
 
-  .news-lead:hover h3,
-  .news-item:hover h3 {
-    color: var(--c-primary);
+  .join-text {
+    display: grid;
+    gap: var(--sp-4);
   }
 
-  .news-summary {
-    max-width: 65ch;
-    font-size: var(--fs-small);
-    line-height: 1.6;
+  .join h2 {
+    font-size: var(--fs-h2);
+    color: var(--c-ink);
   }
 
-  /* ---------- Đơn vị bảo trợ và đồng sáng lập (nền trắng sau mục tin tức xám) ---------- */
-  .founders {
-    padding-block: var(--sp-7);
-    background: var(--c-paper);
+  .join-lede {
+    max-width: 62ch;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+    color: var(--c-text-2);
+  }
+
+  .join-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
   }
 
   /* ---------- Màn hình hẹp ---------- */
@@ -1291,6 +1679,29 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       display: none;
     }
 
+    /* Mới nhất: nhãn ở trên, ba mục thành danh sách dọc */
+    .latest-inner,
+    .latest-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .latest-inner {
+      gap: var(--sp-2);
+    }
+
+    .latest-label {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .latest-list {
+      gap: 0;
+    }
+
+    .latest-item {
+      padding-block: var(--sp-4);
+    }
+
     .about-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--sp-4);
@@ -1299,6 +1710,29 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     /* Mỗi thẻ hướng một hàng (AreaCard tự đặt ảnh bên trái từ 640–1023px) */
     .areas {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Dự án tiêu biểu: hình ở trên, chữ ở dưới */
+    .lead-project {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-5);
+    }
+
+    .project-rows {
+      margin-top: var(--sp-7);
+    }
+
+    /* Hàng dự án: tên ở trên, nhóm thực hiện và trạng thái ở dưới */
+    .project-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .row-main {
+      grid-column: 1 / -1;
+    }
+
+    .row-status {
+      justify-self: end;
     }
 
     /* Đội ngũ: hai cột thẻ nằm ngang, ảnh nhỏ bên trái, chữ căn trái */
@@ -1337,39 +1771,48 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       margin-top: 0;
       padding-top: var(--sp-2);
     }
+
+    .fund-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-7);
+    }
+
+    .join-inner {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
   }
 
   @media (max-width: 767px) {
-    .news,
-    .fund-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .fund-grid {
-      gap: var(--sp-6);
-    }
-
     .fund-facts li {
       padding: var(--sp-4);
-    }
-
-    .news--single .news-lead {
-      flex-direction: column;
-    }
-
-    .news--single .news-art {
-      flex: none;
-      min-height: 0;
-      aspect-ratio: 16 / 8;
-    }
-
-    .news--single .news-content {
-      align-self: stretch;
-      padding: var(--sp-5);
     }
   }
 
   @media (max-width: 639px) {
+    /* Điện thoại: địa cầu lộ ít hơn để cả hero (kể cả header) gọn trong một màn hình */
+    .hero {
+      --gy: calc(100% + var(--g) * 0.04);
+    }
+
+    .hero-inner {
+      padding-block: var(--sp-6) calc(var(--g) * 0.46 + var(--sp-5));
+    }
+
+    .lead-art--figure {
+      padding: var(--sp-3);
+    }
+
+    /* Hàng dự án: nhóm thực hiện và trạng thái xếp dọc */
+    .project-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-2);
+    }
+
+    .row-status {
+      justify-self: start;
+    }
+
     /* Đội ngũ: mỗi người một hàng */
     .people {
       --per-row: 1;
@@ -1381,30 +1824,8 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       min-height: 120px;
     }
 
-    /* Tin: ô ngày thu thành một dòng nhỏ phía trên nhãn để tên tin đủ rộng */
-    .news-content,
-    .news-item {
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--sp-3);
-    }
-
-    .date-box {
-      flex-direction: row-reverse;
-      align-self: flex-start;
-      align-items: baseline;
-      gap: var(--sp-2);
-      width: auto;
-      height: auto;
-      padding: var(--sp-1) var(--sp-3);
-    }
-
-    .date-day {
-      font-size: 1.25rem;
-    }
-
-    /* Thẻ hướng và thẻ dự án thành hàng vuốt ngang tràn sát mép màn hình; thẻ kế tiếp lộ một phần
-       để người xem biết còn nữa. Lề trên dưới chừa chỗ cho thẻ nhấc lên và vòng focus. */
+    /* Thẻ hướng thành hàng vuốt ngang tràn sát mép màn hình; thẻ kế tiếp lộ một phần để người xem biết còn
+       nữa. Lề trên dưới chừa chỗ cho thẻ nhấc lên và vòng focus. */
     .rail {
       display: flex;
       gap: var(--sp-4);
