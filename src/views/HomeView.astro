@@ -754,7 +754,7 @@ const contact = getContactChannels(settings);
     pointer-events: auto;
   }
 
-  /* Nhãn nhỏ chữ đơn cách in hoa, mở đầu bằng vạch "cầu nối" (vạch ngang dòng đầu khi nhãn xuống dòng) */
+  /* Nhãn nhỏ in hoa, mở đầu bằng vạch "cầu nối" (vạch ngang dòng đầu khi nhãn xuống dòng) */
   .hero-kicker {
     display: flex;
     align-items: flex-start;
@@ -778,17 +778,18 @@ const contact = getContactChannels(settings);
   }
 
   /* Cỡ --fs-display, nhưng thu theo cột chữ (--edge) để mỗi dòng khẩu hiệu (các cụm nối bằng dấu cách không
-     ngắt, như "Kiến tạo tương lai y học.") nằm gọn một dòng và không tràn sang địa cầu */
+     ngắt, như "Kiến tạo tương lai y học.", rộng khoảng 12em với Montserrat 600) nằm gọn một dòng và không tràn
+     sang địa cầu */
   .hero h1 {
     margin-top: var(--sp-5);
-    font-size: min(var(--fs-display), calc(var(--edge) / 11));
+    font-size: min(var(--fs-display), calc((var(--edge) - var(--sp-5)) / 12.2));
     color: var(--c-on-hero);
   }
 
   /* Điện thoại: cột chữ là cả bề ngang, thu cỡ theo đó để dòng dài nhất vẫn nằm trên một dòng */
   @media (max-width: 639px) {
     .hero h1 {
-      font-size: calc((100vw - 2 * var(--gutter)) / 10.5);
+      font-size: calc((100vw - 2 * var(--gutter)) / 12.2);
     }
   }
 
@@ -981,23 +982,23 @@ const contact = getContactChannels(settings);
     color: var(--c-text-2);
   }
 
-  /* Câu số liệu: chữ có chân cỡ lớn, số in đậm xanh đậm; vạch mảnh phía trên */
+  /* Câu số liệu: chữ tiêu đề cỡ lớn, số in đậm xanh đậm; vạch mảnh phía trên */
   .figures {
     max-width: 46em;
     margin-block: var(--sp-6) var(--sp-7);
     padding-top: var(--sp-5);
     border-top: 1px solid var(--c-line);
     font-family: var(--font-heading);
-    font-size: clamp(1.3125rem, 1.1rem + 0.8vw, 1.75rem);
-    font-weight: var(--fw-display);
-    line-height: 1.4;
+    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+    font-weight: 500;
+    line-height: 1.5;
     letter-spacing: var(--tracking-display);
     color: var(--c-ink);
     text-wrap: pretty;
   }
 
   .figure {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--c-primary);
     font-variant-numeric: tabular-nums;
   }
@@ -1020,7 +1021,7 @@ const contact = getContactChannels(settings);
     color: var(--c-text-2);
   }
 
-  /* Số dự án: nhãn chữ đơn cách in hoa */
+  /* Số dự án: nhãn chữ nhỏ in hoa */
   .area-count {
     font-family: var(--font-mono);
     font-size: var(--fs-meta);
@@ -1105,8 +1106,7 @@ const contact = getContactChannels(settings);
   }
 
   .lead-title {
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-    line-height: 1.25;
+    font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
     color: var(--c-primary);
     text-wrap: pretty;
   }
@@ -1225,7 +1225,7 @@ const contact = getContactChannels(settings);
 
   /* ---------- Công bố và giải thưởng ---------- */
   /* Tối giản: không khung, không ô màu; tiêu đề cột có vạch mảnh xanh đậm, mỗi mục một dòng ngăn bằng vạch mảnh,
-     cột năm chữ xám bên trái. Năm, nơi công bố, hạng giải bằng chữ đơn cách; tên mục chữ có chân. */
+     cột năm chữ xám bên trái. Năm, nơi công bố, hạng giải bằng chữ nhỏ; tên mục chữ tiêu đề. */
   .results {
     display: grid;
     gap: var(--sp-7);
@@ -1236,7 +1236,7 @@ const contact = getContactChannels(settings);
     align-content: start;
   }
 
-  /* Tiêu đề cột: nhãn chữ đơn cách in hoa */
+  /* Tiêu đề cột: nhãn chữ nhỏ in hoa */
   .results-heading {
     padding-bottom: var(--sp-3);
     border-bottom: 1px solid var(--c-primary);
@@ -1583,7 +1583,7 @@ const contact = getContactChannels(settings);
 
   .fund-value {
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
     font-weight: var(--fw-display);
     line-height: var(--lh-heading);
     letter-spacing: var(--tracking-display);

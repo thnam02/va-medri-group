@@ -1,5 +1,5 @@
 ---
-// Thẻ tin ngang: ảnh bên trái; bên phải là dòng nhãn mục và ngày (chữ đơn cách), tiêu đề chữ có chân, tóm tắt;
+// Thẻ tin ngang: ảnh bên trái; bên phải là dòng nhãn mục và ngày (chữ nhỏ), tiêu đề đậm, tóm tắt;
 // cả thẻ là một link. Trên điện thoại ảnh nằm trên.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
@@ -80,7 +80,7 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
     padding: var(--sp-6);
   }
 
-  /* Nhãn mục (eyebrow) và ngày (chữ đơn cách xám) trên cùng một dòng */
+  /* Nhãn mục (eyebrow) và ngày (chữ nhỏ xám) trên cùng một dòng */
   .note-meta {
     display: flex;
     flex-wrap: wrap;

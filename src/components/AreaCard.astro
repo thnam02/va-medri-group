@@ -1,7 +1,7 @@
 ---
 // Thẻ hướng nghiên cứu dùng chung cho trang chủ và mục "Các hướng nghiên cứu khác" ở trang hướng: ảnh khung 16:10, ô biểu tượng navy đè lên
-// mép dưới ảnh, nhãn "Đang nhận người" khi hướng đang tuyển, tên hướng chữ có chân (kèm tên tiếng Anh chữ
-// đơn cách trên bản tiếng Việt), đoạn mô tả. Chân thẻ (slot "foot") do từng trang điền và luôn nằm sát đáy
+// mép dưới ảnh, nhãn "Đang nhận người" khi hướng đang tuyển, tên hướng chữ tiêu đề (kèm tên tiếng Anh chữ
+// nhỏ trên bản tiếng Việt), đoạn mô tả. Chân thẻ (slot "foot") do từng trang điền và luôn nằm sát đáy
 // để các thẻ thẳng hàng.
 // Thẻ tự đổi bố cục theo màn hình: ảnh trên (từ 1024px và dưới 640px), một hàng ảnh trái (640–1023px).
 // Lưới chứa thẻ do trang gọi quyết định.
@@ -152,7 +152,7 @@ const foot = Astro.slots.has('foot') ? (await Astro.slots.render('foot')).trim()
     color: var(--c-primary);
   }
 
-  /* Tên tiếng Anh: chữ đơn cách xám ngay dưới tên hướng */
+  /* Tên tiếng Anh: chữ nhỏ xám ngay dưới tên hướng */
   .area-name-en {
     margin-top: calc(-1 * var(--sp-2));
     font-family: var(--font-mono);

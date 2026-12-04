@@ -26,8 +26,8 @@ import { buildArcs, buildGlobe } from '../../src/lib/globe.ts';
 import { cards } from './cards.mjs';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-/** Chữ của web (bộ A): Newsreader tiêu đề, Inter chữ thường, JetBrains Mono nhãn; Montserrat chỉ cho tên nhóm
- *  trong logo. Mỗi họ hai phần Latin và tiếng Việt, nhúng thẳng vào trang. */
+/** Chữ của web: Montserrat cho mọi chữ (tên nhóm, tiêu đề, nhãn), hai phần Latin và tiếng Việt, nhúng thẳng vào
+ *  trang. */
 const fontFile = (pkg, subset, axis = 'wght') =>
   `node_modules/@fontsource-variable/${pkg}/files/${pkg}-${subset}-${axis}-normal.woff2`;
 const b64 = (file) => readFileSync(file).toString('base64');
@@ -108,12 +108,7 @@ const VI_RANGE =
 const faces = (family, pkg, weights, axis) =>
   `@font-face{font-family:${family};src:url(data:font/woff2;base64,${b64(fontFile(pkg, 'vietnamese', axis))}) format('woff2');font-weight:${weights};unicode-range:${VI_RANGE}}\n` +
   `@font-face{font-family:${family};src:url(data:font/woff2;base64,${b64(fontFile(pkg, 'latin', axis))}) format('woff2');font-weight:${weights}}`;
-const FONT_CSS = [
-  faces('M', 'montserrat', '100 900'),
-  faces('D', 'newsreader', '200 800', 'opsz'),
-  faces('T', 'inter', '100 900'),
-  faces('K', 'jetbrains-mono', '100 800'),
-].join('\n');
+const FONT_CSS = faces('M', 'montserrat', '100 900');
 
 function page({ lang, gx, gy, size, css, body }) {
   const art = (size / (2 * R)) * SIZE;
@@ -121,7 +116,7 @@ function page({ lang, gx, gy, size, css, body }) {
 ${FONT_CSS}
 *{margin:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{position:relative;font-family:T,sans-serif;color:#fff;background:
+body{position:relative;font-family:M,sans-serif;color:#fff;background:
  radial-gradient(60% 80% at 0% 0%,color-mix(in srgb,#fff 12%,transparent) 0,transparent 70%),
  radial-gradient(circle at ${gx}px ${gy}px,#0e2a4f 0,#0e2a4f ${size * 0.6}px,#15365f ${size * 0.74}px,#0a4785 ${size}px,#0c5aa8 ${size * 1.5}px)}
 .art{position:absolute;left:${gx - art / 2}px;top:${gy - art / 2}px;width:${art}px;height:${art}px}
@@ -143,7 +138,7 @@ body{position:relative;font-family:T,sans-serif;color:#fff;background:
 .halo-au{fill:#ffa507;fill-opacity:.26}.core-au{fill:#ffa507;stroke:#fff;stroke-width:1}.minor{fill:#ff8fab;stroke:#fff;stroke-width:1}
 .place{position:absolute;display:grid;gap:1px;padding:7px 14px 7px 11px;border-left:3px solid;background:rgba(14,42,79,.82);line-height:1.25;white-space:nowrap}
 .place strong{font-size:17px;font-weight:600}
-.place span{font-family:K,monospace;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#c3d2e6}
+.place span{font-family:M,sans-serif;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#c3d2e6}
 .place--vn{border-color:#ff8fab;transform:translate(calc(-100% - 18px),calc(-100% - 6px))}
 .place--au{border-color:#ffa507;transform:translate(calc(-100% - 18px),16px)}
 .main{position:absolute;left:72px;top:60px}
@@ -152,7 +147,7 @@ body{position:relative;font-family:T,sans-serif;color:#fff;background:
 .name{font-family:M,sans-serif;font-size:40px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .name span{font-weight:400;color:#ff8fab}
 .bar{width:88px;height:5px;margin:34px 0 26px;background:linear-gradient(90deg,#ff8fab 0%,#ffa507 100%)}
-.headline{font-family:D,serif;font-weight:420;line-height:1.23;letter-spacing:-.012em}
+.headline{font-family:M,sans-serif;font-weight:600;line-height:1.3;letter-spacing:-.02em}
 .headline span{display:block;white-space:nowrap}
 .sub{margin-top:18px;font-size:25px;font-weight:500;line-height:1.35;text-wrap:balance}
 .line{margin-top:12px;font-size:20px;font-weight:500;line-height:1.45;text-wrap:balance;color:#c3d2e6}
@@ -191,11 +186,11 @@ function brandCard(card) {
     gy: 318,
     size: 520,
     css: `.main{width:580px}
-.kicker{margin-top:14px;font-family:K,monospace;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#c3d2e6}
+.kicker{margin-top:14px;font-family:M,sans-serif;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#c3d2e6}
 .headline{font-size:${card.headline.length === 1 ? 80 : 54}px}
 .partners{position:absolute;left:72px;bottom:52px;display:flex;align-items:center;gap:22px;padding:14px 24px;background:#fff}
 .partners::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#c61e54 0%,#f04f01 55%,#ffa507 100%)}
-.partners span{font-family:K,monospace;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#0e2a4f}
+.partners span{font-family:M,sans-serif;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#0e2a4f}
 .partners img{height:48px;width:auto}`,
     body: `<div class="art">${globeSvg}${place('vn', hanoi, card.places.vn)}${place('au', sydney, card.places.au)}</div>
 <div class="main">${lockup}${card.kicker ? `<p class="kicker">${esc(card.kicker)}</p>` : ''}<div class="bar"></div>
@@ -291,7 +286,7 @@ async function personCard({ dir, data }, lang) {
     size: photo ? 500 : 520,
     css: `.main{width:640px}
 .lockup img{width:46px;height:46px}.lockup .name{font-size:30px}
-.role{margin-top:48px;font-family:K,monospace;font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#ffcc66}
+.role{margin-top:48px;font-family:M,sans-serif;font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#ffcc66}
 .headline{margin-top:10px;font-size:68px}
 .bar{margin:28px 0 4px}
 .sub,.line{text-wrap:pretty}
@@ -301,8 +296,8 @@ async function personCard({ dir, data }, lang) {
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
 .photo::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:linear-gradient(90deg,#ff8fab 0%,#ffa507 100%)}
 .area{position:absolute;left:72px;bottom:60px;display:grid;gap:6px;padding-left:16px;border-left:4px solid #ffa507}
-.area span{font-family:K,monospace;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#c3d2e6}
-.area strong{font-family:D,serif;font-size:26px;font-weight:500}`,
+.area span{font-family:M,sans-serif;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#c3d2e6}
+.area strong{font-family:M,sans-serif;font-size:24px;font-weight:600}`,
     body: `${photo ? `<div class="art art--dim">${globeSvg}</div><figure class="photo"><img src="${photo}" alt=""></figure>` : `<div class="art">${globeSvg}</div>`}
 <div class="main">${lockup}${status ? `<p class="role">${esc(status)}</p>` : ''}
 <h1 class="headline"><span>${esc(data.name)}</span></h1><div class="bar"></div>
@@ -329,9 +324,9 @@ const names = Object.fromEntries(
   }),
 );
 const CARD_CSS = `.lockup img{width:46px;height:46px}.lockup .name{font-size:30px}
-.role{margin-top:44px;font-family:K,monospace;font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#ffcc66}
-.title{margin-top:12px;font-family:D,serif;font-weight:420;line-height:1.23;letter-spacing:-.012em;text-wrap:balance}
-.kicker{margin-top:10px;font-family:K,monospace;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#c3d2e6}
+.role{margin-top:44px;font-family:M,sans-serif;font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#ffcc66}
+.title{margin-top:12px;font-family:M,sans-serif;font-weight:600;line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
+.kicker{margin-top:10px;font-family:M,sans-serif;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#c3d2e6}
 .bar{margin:26px 0 4px}
 .line{text-wrap:pretty}
 .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
@@ -342,8 +337,8 @@ const CARD_CSS = `.lockup img{width:46px;height:46px}.lockup .name{font-size:30p
 .photo--figure img{object-fit:contain}
 .photo::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:linear-gradient(90deg,#ff8fab 0%,#ffa507 100%)}
 .area{position:absolute;left:72px;bottom:56px;display:grid;gap:6px;padding-left:16px;border-left:4px solid #ffa507}
-.area span{font-family:K,monospace;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#c3d2e6}
-.area strong{font-family:D,serif;font-size:26px;font-weight:500}`;
+.area span{font-family:M,sans-serif;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#c3d2e6}
+.area strong{font-family:M,sans-serif;font-size:24px;font-weight:600}`;
 
 /** Ảnh nhúng: cắt khung 4:5 (ảnh chụp) hoặc giữ trọn (sơ đồ) trên nền trắng. */
 async function embed(file, contain) {
@@ -383,7 +378,7 @@ async function projectCard(id, vi, en, lang) {
     ? `${t(lang, 'project.team')}: ${team.slice(0, SHOWN).join(', ')}${team.length > SHOWN ? ` +${team.length - SHOWN}` : ''}`
     : '';
   const area = areas[vi.area] ? loc(areas[vi.area], 'name', lang) : '';
-  const size = title.length > 130 ? 38 : title.length > 90 ? 44 : 52;
+  const size = title.length > 130 ? 34 : title.length > 90 ? 40 : 46;
   return page({
     lang,
     gx: photo ? 960 : 935,
@@ -393,7 +388,7 @@ async function projectCard(id, vi, en, lang) {
 .title{font-size:${size}px}`,
     body: `${photo ? `<div class="art art--dim">${globeSvg}</div><figure class="photo photo--figure"><img src="${photo}" alt=""></figure>` : `<div class="art">${globeSvg}</div>`}
 <div class="main">${lockup}<p class="role">${esc(`${t(lang, 'project.kind')} · ${t(lang, `status.${vi.status}`)}`)}</p>
-<h1 class="title" data-max="245">${esc(title)}</h1><div class="bar"></div>
+<h1 class="title" data-max="200">${esc(title)}</h1><div class="bar"></div>
 ${teamLine ? `<p class="line">${esc(teamLine)}</p>` : ''}</div>
 ${area ? `<div class="area"><span>${esc(t(lang, 'research.area'))}</span><strong>${esc(area)}</strong></div>` : ''}`,
   });

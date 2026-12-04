@@ -234,7 +234,7 @@ const periodText = (period: string) =>
    Gồm dự án của nhóm đã đăng ký thành đề tài (tên có link tới trang dự án) rồi các nhiệm vụ ngoài nhóm tự khai trong
    hồ sơ (`grants`, theo thứ tự khai). Mỗi dòng: tên, trong ngoặc mã số, cấp, cơ quan quản lý, vai trò, thời gian và
    trạng thái kèm icon. Nhiệm vụ không ghi vai trò xếp vào nhóm Tham gia và dòng không ghi vai trò. */
-/** `mono`: thời gian, in chữ đơn cách như các mốc năm khác trên trang. */
+/** `mono`: thời gian, in chữ nhỏ như các mốc năm khác trên trang. */
 type Fact = { text: string; lang?: Lang; mono?: boolean };
 type GrantItem = {
   lead: boolean;
@@ -762,7 +762,7 @@ const shareAlt = shareImage
     border-top: 1px solid var(--c-line);
   }
 
-  /* Nhãn trong cột trái ("Tại VA-MedRI Group", "Liên kết"): chữ đơn cách in hoa, xám */
+  /* Nhãn trong cột trái ("Tại VA-MedRI Group", "Liên kết"): chữ nhỏ in hoa, xám */
   .facts dt,
   .side-title {
     font-family: var(--font-mono);
@@ -860,7 +860,7 @@ const shareAlt = shareImage
     margin-bottom: var(--sp-5);
   }
 
-  /* Hàng link tới các mục của hồ sơ: chữ đơn cách in hoa, kẹp giữa hai vạch mảnh */
+  /* Hàng link tới các mục của hồ sơ: chữ nhỏ in hoa, kẹp giữa hai vạch mảnh */
   .toc {
     margin-bottom: calc(-1 * var(--sp-3));
     border-block: 1px solid var(--c-line);
@@ -911,7 +911,7 @@ const shareAlt = shareImage
     counter-reset: ref;
   }
 
-  /* Số thứ tự chữ đơn cách, thẳng dòng chữ đầu của trích dẫn */
+  /* Số thứ tự chữ nhỏ, thẳng dòng chữ đầu của trích dẫn */
   .refs li {
     display: grid;
     grid-template-columns: 3rem minmax(0, 1fr);
@@ -938,7 +938,7 @@ const shareAlt = shareImage
     overflow-wrap: anywhere;
   }
 
-  /* Năm, thời gian và xếp hạng nơi công bố (trong ngoặc): chữ đơn cách xám */
+  /* Năm, thời gian và xếp hạng nơi công bố (trong ngoặc): chữ nhỏ xám */
   .period,
   .fact-period,
   .ref-rank {
@@ -1037,7 +1037,7 @@ const shareAlt = shareImage
   }
 
   /* Nhiệm vụ KH&CN và giải thưởng: chia nhóm như mẫu lý lịch khoa học (Chủ nhiệm / Tham gia,
-     Giải thưởng / Khen thưởng), mỗi nhóm một nhãn chữ đơn cách in hoa (.eyebrow) */
+     Giải thưởng / Khen thưởng), mỗi nhóm một nhãn chữ nhỏ in hoa (.eyebrow) */
   .groups {
     display: grid;
     gap: var(--sp-6);
@@ -1083,7 +1083,7 @@ const shareAlt = shareImage
     border-bottom: 1px solid var(--c-line);
   }
 
-  /* Cột năm chữ đơn cách, thẳng dòng chữ đầu của tên vai trò */
+  /* Cột năm chữ nhỏ, thẳng dòng chữ đầu của tên vai trò */
   .cv li {
     display: grid;
     grid-template-columns: 124px minmax(0, 1fr);

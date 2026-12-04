@@ -195,7 +195,7 @@ const founders = await getEntries(data.founders);
     gap: var(--sp-6) var(--sp-7);
   }
 
-  /* Tầm nhìn, sứ mệnh: nhãn đơn cách, câu cỡ câu dẫn, vạch mảnh phía trên */
+  /* Tầm nhìn, sứ mệnh: nhãn nhỏ, câu cỡ câu dẫn, vạch mảnh phía trên */
   .aims > div {
     padding-top: var(--sp-4);
     border-top: 1px solid var(--c-line-strong);
@@ -233,7 +233,7 @@ const founders = await getEntries(data.founders);
     padding-inline-start: 0;
   }
 
-  /* Đơn vị quản lý: nhãn đơn cách và tên trên một hàng, vạch mảnh phía trên */
+  /* Đơn vị quản lý: nhãn nhỏ và tên trên một hàng, vạch mảnh phía trên */
   .fund-manager {
     display: flex;
     flex-wrap: wrap;
@@ -288,7 +288,7 @@ const founders = await getEntries(data.founders);
     color: var(--c-on-ink-2);
   }
 
-  /* Số lớn: chữ có chân, chữ số đều cột */
+  /* Số lớn: chữ tiêu đề, chữ số đều cột */
   .facts strong {
     font-family: var(--font-heading);
     font-size: var(--fs-display);
@@ -304,11 +304,11 @@ const founders = await getEntries(data.founders);
     color: var(--c-ink);
   }
 
-  /* Câu mở đầu phần kết: chữ có chân cỡ tiêu đề mục */
+  /* Câu mở đầu phần kết: cỡ tiêu đề mục */
   .statement {
     font-family: var(--font-heading);
     font-size: var(--fs-h2);
-    font-weight: var(--fw-display);
+    font-weight: 500;
     line-height: var(--lh-heading);
     letter-spacing: var(--tracking-display);
     text-wrap: balance;

@@ -1,6 +1,6 @@
 ---
 // Dải số liệu (trang Giới thiệu; trang chủ dùng một câu số liệu): nền xám nhạt tràn hết bề ngang, các ô căn trái ngăn bằng vạch
-// mảnh, mỗi ô một số lớn chữ có chân màu xanh đậm, vạch đỏ thẫm và nhãn chữ đơn cách in hoa. Số luôn in giá
+// mảnh, mỗi ô một số lớn chữ tiêu đề màu xanh đậm, vạch đỏ thẫm và nhãn chữ nhỏ in hoa. Số luôn in giá
 // trị thật, không đếm từ 0 lên (người xem từng thấy số 0 khi ảnh chụp hay trình duyệt chưa chạy xong hiệu ứng).
 // Số liệu tự đếm từ nội dung (getStats() trong src/lib/content.ts).
 import type { Lang } from '../i18n/routes';
@@ -98,7 +98,7 @@ const { stats, lang, title, id = 'stats-title' } = Astro.props;
     width: 48px;
   }
 
-  /* Nhãn: chữ đơn cách in hoa */
+  /* Nhãn: chữ nhỏ in hoa */
   .stat dt {
     font-family: var(--font-mono);
     font-size: var(--fs-meta);

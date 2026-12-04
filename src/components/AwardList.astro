@@ -1,6 +1,6 @@
 ---
 // Giải thưởng trên trang Kết quả: mỗi giải một thẻ trắng viền mảnh gồm ô huy chương (nền navy, icon vàng SVAU),
-// năm (chữ đơn cách), hạng giải (nhãn eyebrow), tên hội nghị/cuộc thi (chữ có chân), đơn vị trao, thành viên
+// năm (chữ nhỏ), hạng giải (nhãn eyebrow), tên hội nghị/cuộc thi (chữ tiêu đề), đơn vị trao, thành viên
 // nhóm (ảnh đại diện và tên có link hồ sơ) và dự án liên quan ở chân thẻ.
 import type { CollectionEntry } from 'astro:content';
 import Avatar from './Avatar.astro';
@@ -140,7 +140,7 @@ const items = await Promise.all(
     gap: var(--sp-2);
   }
 
-  /* Hạng giải: nhãn chữ đơn cách in hoa đỏ thẫm, vạch ngắn phía trước */
+  /* Hạng giải: nhãn chữ nhỏ in hoa đỏ thẫm, vạch ngắn phía trước */
   .award-rank {
     display: flex;
     align-items: center;

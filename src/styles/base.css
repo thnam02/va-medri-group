@@ -190,7 +190,7 @@ a:hover {
   font-size: var(--fs-small);
 }
 
-/* Nhãn nhỏ phía trên tiêu đề: chữ đơn cách in hoa, đỏ thẫm (trên nền tối dùng vàng nhạt) */
+/* Nhãn nhỏ phía trên tiêu đề: chữ nhỏ in hoa, đỏ thẫm (trên nền tối dùng vàng nhạt) */
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--fs-meta);

@@ -1,7 +1,7 @@
 ---
 // Một dự án dạng hàng có ảnh (trang Nghiên cứu, trang hướng nghiên cứu, mục "Dự án liên quan" ở trang dự án):
 // ảnh bên trái (sơ đồ khoa học đặt trọn trên nền nhạt, không cắt; chưa có ảnh thì dùng hình tự sinh) kèm nhãn
-// trạng thái, bên phải là hàng thông tin chữ đơn cách (hướng, cấp đề tài, thời gian), tên dự án, tóm tắt, nhóm
+// trạng thái, bên phải là hàng thông tin chữ nhỏ (hướng, cấp đề tài, thời gian), tên dự án, tóm tắt, nhóm
 // thực hiện và nút ứng tuyển. Cả hàng bấm được. Dưới 900px ảnh nằm trên.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
@@ -174,7 +174,7 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
     padding: var(--sp-6) var(--sp-7) var(--sp-6) var(--sp-6);
   }
 
-  /* Hướng, cấp đề tài, thời gian: chữ đơn cách cỡ nhỏ */
+  /* Hướng, cấp đề tài, thời gian: chữ nhỏ */
   .entry-meta {
     display: flex;
     flex-wrap: wrap;

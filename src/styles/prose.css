@@ -1,4 +1,4 @@
-/* Thân bài Markdown (dự án, ghi chép, trang tĩnh): cột chữ 70ch, tiêu đề chữ có chân, chữ thân không chân */
+/* Thân bài Markdown (dự án, ghi chép, trang tĩnh): cột chữ 70ch, tiêu đề và thân bài cùng chữ Montserrat */
 .prose {
   max-width: 70ch;
   font-size: 1.0625rem;
@@ -11,7 +11,7 @@
 
 .prose h2 {
   margin-top: 1.8em;
-  font-size: clamp(1.5rem, 1.15rem + 1vw, 2rem);
+  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
   font-weight: var(--fw-display);
   color: var(--c-ink);
 }
@@ -63,7 +63,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Trích dẫn: chữ có chân cỡ câu dẫn, vạch đỏ thẫm bên trái */
+/* Trích dẫn: chữ tiêu đề cỡ câu dẫn, vạch đỏ thẫm bên trái */
 .prose blockquote {
   margin-inline: 0;
   padding-left: var(--sp-5);

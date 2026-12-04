@@ -42,7 +42,7 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     </nav>
 
     <div class="tools">
-      {/* Ngôn ngữ đang chọn nằm trong ô viền mảnh, chữ đơn cách */}
+      {/* Ngôn ngữ đang chọn nằm trong ô viền mảnh, chữ nhỏ */}
       <div class="lang-switch" role="group" aria-label={t(lang, 'nav.language')}>
         {
           LANGS.map((code) =>
@@ -191,7 +191,7 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     margin-left: auto;
   }
 
-  /* VI / EN bằng chữ đơn cách; ngôn ngữ đang chọn nằm trong ô viền mảnh */
+  /* VI / EN bằng chữ nhỏ; ngôn ngữ đang chọn nằm trong ô viền mảnh */
   .lang-switch {
     display: flex;
     align-items: center;

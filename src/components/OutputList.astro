@@ -1,6 +1,6 @@
 ---
 // Danh sách công bố, preprint, sản phẩm khác trên trang Kết quả: mỗi mục một hàng kiểu tạp chí, ngăn bằng
-// vạch mảnh, gồm nơi công bố và trạng thái (ghi chú `note`) bằng chữ đơn cách, tiêu đề chữ có chân (dẫn tới
+// vạch mảnh, gồm nơi công bố và trạng thái (ghi chú `note`) bằng chữ nhỏ, tiêu đề đậm (dẫn tới
 // DOI/bài khi có, kèm icon link ngoài), tác giả (thành viên nhóm có link hồ sơ), chi tiết tập/trang; cuối hàng
 // có nút viền DOI, Xem bài, PDF và link dự án.
 import type { CollectionEntry } from 'astro:content';
@@ -159,7 +159,7 @@ const items = await Promise.all(
     border-top: 1px solid var(--c-line-strong);
   }
 
-  /* Nơi công bố, năm, trạng thái: chữ đơn cách cỡ nhỏ */
+  /* Nơi công bố, năm, trạng thái: chữ nhỏ */
   .pub-meta {
     display: flex;
     flex-wrap: wrap;

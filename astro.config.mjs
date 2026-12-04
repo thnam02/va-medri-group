@@ -14,10 +14,8 @@ const baseNoSlash = base.replace(/\/$/, '');
 // không đưa vào sitemap. Trang danh mục Dự án đã gộp vào trang Nghiên cứu (trang từng dự án vẫn ở /du-an/<slug>/).
 const MOVED = ['/du-an/', '/en/projects/'];
 
-// Bộ chữ (chọn trên trang mẫu ngày 05/12/2026): Newsreader cho tiêu đề (bản có trục cỡ quang học, tự đổi nét theo
-// cỡ chữ), Inter cho thân bài, JetBrains Mono cho ngày, nơi công bố, nhãn. Chỉ nạp phần Latin và tiếng Việt: phần
-// tiếng Việt đã có đủ ă, đ, ơ, ư và mọi dấu, không cần phần Latin mở rộng. Tên nhóm trong logo giữ Montserrat,
-// bản cắt còn các ký tự Latin cơ bản (scripts/logo/build_logo.py).
+// Chữ: Montserrat cho cả web (tiêu đề, thân bài, nhãn nhỏ, tên nhóm trong logo), bản biến thiên độ đậm 100–900.
+// Chỉ nạp phần Latin và tiếng Việt: phần tiếng Việt đã có đủ ă, đ, ơ, ư và mọi dấu, không cần phần Latin mở rộng.
 const LATIN =
   'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
 const VIETNAMESE =
@@ -25,7 +23,7 @@ const VIETNAMESE =
 /**
  * Một biến thể (phần Latin hoặc tiếng Việt) của chữ biến thiên trong gói Fontsource.
  * @param {string} pkg tên gói trong @fontsource-variable
- * @param {string} axis wght hoặc opsz
+ * @param {string} axis trục biến thiên, ví dụ wght
  * @param {string} weight dải độ đậm, ví dụ "100 900"
  * @param {'latin' | 'vietnamese'} subset
  */
@@ -53,45 +51,11 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Newsreader',
-      cssVariable: '--font-display',
-      fallbacks: ['Georgia', 'serif'],
-      options: {
-        variants: [fontsource('newsreader', 'opsz', '200 800', 'latin'), fontsource('newsreader', 'opsz', '200 800', 'vietnamese')],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'Inter',
-      cssVariable: '--font-text',
+      name: 'Montserrat',
+      cssVariable: '--font-sans',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
-        variants: [fontsource('inter', 'wght', '100 900', 'latin'), fontsource('inter', 'wght', '100 900', 'vietnamese')],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'JetBrains Mono',
-      cssVariable: '--font-meta',
-      fallbacks: ['ui-monospace', 'monospace'],
-      options: {
-        variants: [fontsource('jetbrains-mono', 'wght', '100 800', 'latin'), fontsource('jetbrains-mono', 'wght', '100 800', 'vietnamese')],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'Montserrat Logo',
-      cssVariable: '--font-logo',
-      fallbacks: ['sans-serif'],
-      options: {
-        variants: [
-          {
-            src: ['./src/assets/fonts/montserrat-logo.woff2'],
-            weight: '100 900',
-            style: 'normal',
-            unicodeRange: ['U+0020-007E'],
-          },
-        ],
+        variants: [fontsource('montserrat', 'wght', '100 900', 'latin'), fontsource('montserrat', 'wght', '100 900', 'vietnamese')],
       },
     },
   ],
