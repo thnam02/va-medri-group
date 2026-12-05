@@ -1,6 +1,7 @@
 # Theo hồ sơ của Trần Bình Minh (Minh bổ sung ngày 30/11/2026); chưa tìm thấy trang chính thức của cuộc thi.
 # Thành viên trong nhóm dự thi do nhóm xác nhận ngày 05/12/2026.
-# Cần xác nhận: dự án dự thi, đơn vị tổ chức, ngày công bố kết quả.
+# Dự án dự thi (AI NIPT) do nhóm xác nhận ngày 05/12/2026.
+# Cần xác nhận: đơn vị tổ chức, ngày công bố kết quả.
 # Ngày chỉ dùng để lấy năm và sắp thứ tự (chưa rõ tháng nên để đầu năm 2026).
 type: award
 title: Top 15, Cuộc thi 1000 ý tưởng chăm sóc sức khỏe Việt
@@ -12,3 +13,4 @@ people:
   - nguyen-the-duyet
   - nguyen-xuan-truong
 date: 2026-01-01
+project: ai-nipt-bat-thuong-nhiem-sac-the
