@@ -3,29 +3,28 @@ name: Lê Phạm Hải Phong
 # Nguồn: thông tin do nhóm gửi (05/12/2026): sinh viên Y khoa, cùng năm với Nguyễn Văn An (năm thứ năm).
 # Danh sách khen thưởng giữ nguyên câu chữ của nhóm, chỉ sửa lỗi gõ ở dòng cuối ("đã có Hoạt thành tích Hoạt động
 # đoàn thể xuất sắc"). Chưa có lĩnh vực quan tâm, hướng nghiên cứu: bổ sung khi nhóm gửi.
-# Giới thiệu VI/EN: bản soạn tạm (05/12/2026) chỉ từ các thông tin trên, chưa phải bản chính thức;
-# nhóm gửi bản chính thức thì thay nguyên văn.
+# Giới thiệu VI/EN: bản chính thức do nhóm gửi (05/12/2026), giữ nguyên văn.
 # Ảnh: chân dung do nhóm gửi (05/12/2026), cắt 4:5.
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Trường Đại học Y Hà Nội
 affiliation_en: Hanoi Medical University
 bio: |
-  Lê Phạm Hải Phong hiện là sinh viên năm thứ năm ngành Y khoa tại Trường Đại học Y Hà Nội.
+  Lê Phạm Hải Phong hiện là sinh viên năm thứ năm ngành Y khoa tại Trường Đại học Y Hà Nội, tích cực tham gia các hoạt động nghiên cứu khoa học và phong trào sinh viên.
 
-  Trong nghiên cứu khoa học, nhóm nghiên cứu mà Hải Phong tham gia đã đạt giải Xuất sắc tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII năm 2026 và được Bộ trưởng Bộ Y tế tặng Bằng khen. Nhóm cũng đạt giải Nhì tại Hội nghị Khoa học sinh viên Trường Đại học Y Hà Nội mở rộng lần thứ XII và được Hiệu trưởng Nhà trường tặng Giấy khen.
+  Trong hành trình nghiên cứu khoa học, Hải Phong cùng các cộng sự đã đạt Giải Xuất sắc tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII năm 2026, được Bộ trưởng Bộ Y tế tặng Bằng khen. Nhóm nghiên cứu cũng đạt Giải Nhì tại Hội nghị Khoa học sinh viên Trường Đại học Y Hà Nội mở rộng lần thứ XII và được Hiệu trưởng Nhà trường tặng Giấy khen.
 
-  Bên cạnh học tập và nghiên cứu, Hải Phong tích cực tham gia công tác Đoàn, Hội và phong trào sinh viên. Hải Phong được Ban Chấp hành Hội Sinh viên Việt Nam Thành phố Hà Nội tặng Bằng khen vì thành tích xuất sắc trong công tác Hội và phong trào sinh viên năm học 2025–2026, và được Hiệu trưởng Trường Đại học Y Hà Nội tặng Giấy khen vì thành tích xuất sắc trong hoạt động đoàn thể.
+  Song song với học tập và nghiên cứu, Hải Phong tích cực đóng góp cho công tác Đoàn, Hội và phong trào sinh viên. Những đóng góp này được ghi nhận bằng Bằng khen của Ban Chấp hành Hội Sinh viên Việt Nam thành phố Hà Nội vì thành tích xuất sắc trong công tác Hội và phong trào sinh viên năm học 2025–2026, cùng Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội vì thành tích xuất sắc trong hoạt động đoàn thể.
 
-  Tại VA-MedRI Group, Hải Phong là nghiên cứu viên nhiệm kỳ 2026–2028, tham gia các hoạt động nghiên cứu liên ngành của nhóm.
+  Với vai trò nghiên cứu viên tại VA-MedRI Group nhiệm kỳ 2026–2028, Hải Phong tham gia triển khai các dự án nghiên cứu liên ngành, góp phần thúc đẩy hợp tác khoa học và đổi mới sáng tạo trong lĩnh vực y học và khoa học sức khỏe.
 bio_en: |
-  Hai Phong Le is a fifth-year medical student at Hanoi Medical University, Vietnam.
+  Lê Phạm Hải Phong is a fifth-year medical student at Hanoi Medical University (HMU), Vietnam, with an active involvement in scientific research and student engagement.
 
-  In research, a team to which Hai Phong contributed received an Excellence Prize at the 23rd National Young Scientists Conference in Health Sciences in 2026, together with a Certificate of Merit from the Minister of Health. The team also received Second Prize at the 12th Hanoi Medical University Student Scientific Conference (open edition), recognised with a Rector’s Certificate of Merit.
+  His research journey has been marked by notable achievements. Together with his research collaborators, he received the Excellence Award at the 23rd National Conference on Science and Technology for Young Researchers in the Health Sector in 2026, accompanied by a Certificate of Merit from the Minister of Health of Vietnam. His team also secured Second Prize at the 12th Extended Student Scientific Conference of Hanoi Medical University and received a Certificate of Commendation from the University's Rector.
 
-  Alongside study and research, Hai Phong is actively involved in student union and student association activities, and has received a Certificate of Merit from the Executive Committee of the Hanoi Students’ Association for outstanding contributions in the 2025–2026 academic year, as well as a Rector’s Certificate of Merit from Hanoi Medical University for outstanding student union work.
+  Beyond his academic and research pursuits, Hai Phong actively contributes to student organisations and initiatives. His contributions have been recognised through a Certificate of Merit from the Executive Committee of the Vietnamese Students' Association in Hanoi for outstanding contributions to student affairs during the 2025–2026 academic year, as well as a Certificate of Commendation from the Rector of Hanoi Medical University.
 
-  At VA-MedRI Group, Hai Phong is a Researcher for the 2026–2028 term, contributing to the group’s interdisciplinary research activities.
+  As a Researcher at VA-MedRI Group for the 2026–2028 term, Hai Phong contributes to interdisciplinary research projects, fostering scientific collaboration and innovation in medicine and health sciences.
 education:
   - degree: Bác sĩ Y khoa (đang học, năm thứ năm)
     degree_en: Doctor of Medicine (in progress, fifth year)
