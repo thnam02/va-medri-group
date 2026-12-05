@@ -66,6 +66,6 @@ awards_en:
   - Certificate of Merit, Hanoi Students’ Association, Vietnamese Student of Five Merits at the municipal level
 roles:
   - term: '2026-2028'
-    group: lead
+    group: member
     area: ai-ung-thu-hoc
 ---

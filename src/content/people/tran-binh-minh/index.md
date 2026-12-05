@@ -111,6 +111,6 @@ links:
   linkedin: https://www.linkedin.com/in/binhminh2003
 roles:
   - term: '2026-2028'
-    group: lead
+    group: member
     area: ai-ung-thu-hoc
 ---
