@@ -40,9 +40,6 @@ const vi = {
   'home.awards': 'Giải thưởng',
   'home.readMore': 'Đọc tiếp',
   'home.etAl': '{names} và cộng sự',
-  'home.figures':
-    '{people} thành viên cùng {mentors} người hướng dẫn khoa học đang thực hiện {projects} dự án, với {papers} công bố khoa học và {awards} giải thưởng.',
-  'home.figuresShort': '{people} thành viên cùng {mentors} người hướng dẫn khoa học.',
   'home.featured': 'Dự án tiêu biểu',
   'home.joinTitle': 'Cùng nghiên cứu với chúng tôi',
   'project.outputs': 'Kết quả của dự án',
@@ -345,9 +342,6 @@ const en: Record<UIKey, string> = {
   'home.awards': 'Awards',
   'home.readMore': 'Read more',
   'home.etAl': '{names}, et al.',
-  'home.figures':
-    '{people} members and {mentors} research supervisors working together on {projects} projects, with {papers} publications and {awards} awards to date.',
-  'home.figuresShort': '{people} members and {mentors} research supervisors.',
   'home.featured': 'Featured project',
   'home.joinTitle': 'Research with us',
   'project.outputs': 'Project outputs',

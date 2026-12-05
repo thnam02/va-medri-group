@@ -2,8 +2,8 @@
 // Trang chủ kiểu viện nghiên cứu, tám phần:
 // 1. hero xanh có địa cầu: khẩu hiệu, câu đầu của đoạn giới thiệu, hai nút; ngay dưới là dải "Mới nhất" (ba tin hoặc
 //    kết quả mới nhất, getLatestUpdates);
-// 2–3. giới thiệu: đoạn định nghĩa nhóm (đoạn đầu mục "Về chúng tôi") và cả đoạn giới thiệu của hero, một câu số liệu
-//    tự đếm (thay dải số liệu, dải này vẫn ở trang Giới thiệu), ba thẻ hướng nghiên cứu;
+// 2–3. giới thiệu: đoạn định nghĩa nhóm (đoạn đầu mục "Về chúng tôi") và cả đoạn giới thiệu của hero, hàng số liệu
+//    nổi bật tự đếm (mỗi số một ô bấm được, khác dải số liệu ở trang Giới thiệu), ba thẻ hướng nghiên cứu;
 // 4. dự án: một dự án tiêu biểu có hình, các dự án còn lại thành hàng;
 // 5. công bố và giải thưởng (tối giản);
 // 6. người hướng dẫn khoa học (4 người) rồi thành viên (4 người; thành viên không gồm người hướng dẫn);
@@ -89,7 +89,7 @@ const arcCities = network.cities
   }));
 const kindLabel = (kind: LatestUpdate['kind']) => t(lang, kind === 'news' ? 'home.news' : (`output.${kind}` as UIKey));
 
-/* ---------- 2–3. Giới thiệu, câu số liệu, hướng nghiên cứu ---------- */
+/* ---------- 2–3. Giới thiệu, số liệu nổi bật (dựng ở mục 3 bên dưới), hướng nghiên cứu ---------- */
 const aboutIntro = loc(about, 'intro', lang);
 const aboutParas = aboutIntro.text ? paragraphs(aboutIntro.text) : [];
 /** Cột phải: cả đoạn giới thiệu của hero khi hero chỉ hiện câu đầu, không thì đoạn hai của mục "Về chúng tôi". */
@@ -99,26 +99,6 @@ const aboutSide =
     : aboutParas[1]
       ? { text: aboutParas[1], lang: aboutIntro.lang }
       : undefined;
-const stat = (key: UIKey) => stats.find((item) => item.key === key)?.value ?? 0;
-const figures = {
-  people: stat('stats.people'),
-  mentors: stat('stats.mentors'),
-  projects: stat('stats.projects'),
-  papers: stat('stats.papers'),
-  awards: stat('stats.awards'),
-};
-/** Câu số liệu tách thành chữ và số (số in đậm); thiếu một con số thì dùng câu ngắn chỉ có thành viên và người
- *  hướng dẫn khoa học (thành viên không gồm người hướng dẫn). */
-const figureParts =
-  figures.people > 0 && figures.mentors > 0
-    ? t(lang, Object.values(figures).every((n) => n > 0) ? 'home.figures' : 'home.figuresShort')
-        .split(/(\{\w+\})/)
-        .filter(Boolean)
-        .map((part) => {
-          const key = part.match(/^\{(\w+)\}$/)?.[1] as keyof typeof figures | undefined;
-          return key ? { n: figures[key] } : { text: part };
-        })
-    : [];
 const projectsIn = (areaId: string) => projects.filter((project) => project.data.area.id === areaId);
 
 /* ---------- 4. Dự án: một dự án tiêu biểu (ưu tiên dự án nổi bật có hình), các dự án còn lại thành hàng ---------- */
@@ -278,6 +258,24 @@ const teamSections = [
   },
 ].filter((section) => section.items.length > 0);
 
+/* ---------- 3. Số liệu nổi bật (đặt trong mục giới thiệu, trên ba thẻ hướng) ----------
+   Tham khảo trang chủ Garvan Institute và trang "Facts at a Glance" của MIT McGovern: mỗi số một ô, số rất lớn,
+   nhãn ngắn bên dưới, cả ô dẫn tới trang hoặc mục tương ứng. Số tự đếm từ getStats() (thành viên không gồm người
+   hướng dẫn khoa học); số 0 đã bị bỏ trong getStats(). */
+const FIGURE_LINKS: Partial<Record<UIKey, string>> = {
+  'stats.projects': route('research', lang),
+  'stats.people': `${route('people', lang)}${firstMemberGroup ? `#people-${firstMemberGroup}` : ''}`,
+  'stats.mentors': `${route('people', lang)}#people-mentor`,
+  'stats.papers': `${route('outputs', lang)}#papers`,
+  'stats.awards': `${route('outputs', lang)}#awards`,
+};
+const upperFirst = (text: string) => text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
+const figures = stats.map((item) => ({
+  value: item.value,
+  label: upperFirst(t(lang, item.key)),
+  href: FIGURE_LINKS[item.key],
+}));
+
 /* ---------- 7–8. Quỹ MEDSEED, vị trí đang tuyển, dải kết ---------- */
 const openingItems = openings.slice(0, 3).map((item) => ({
   id: item.id,
@@ -354,7 +352,7 @@ const contact = getContactChannels(settings);
     )
   }
 
-  {/* 2–3. Giới thiệu, câu số liệu và ba hướng nghiên cứu */}
+  {/* 2–3. Giới thiệu, số liệu nổi bật và ba hướng nghiên cứu */}
   <section class="section section--alt" aria-labelledby="about-title">
     <div class="wrap">
       <SectionHead title={t(lang, 'home.aboutTitle', { name: labName })} id="about-title">
@@ -380,10 +378,34 @@ const contact = getContactChannels(settings);
         )
       }
       {
-        figureParts.length > 0 && (
-          <p class="figures">
-            {figureParts.map((part) => ('n' in part ? <strong class="figure">{part.n}</strong> : part.text))}
-          </p>
+        figures.length > 0 && (
+          <div class="figures">
+            <h3 class="sr-only">{t(lang, 'about.glance')}</h3>
+            <ul class="figure-list" role="list" style={`--n: ${figures.length}`}>
+              {figures.map((figure) => {
+                const body = (
+                  <>
+                    <span class="figure-num">{figure.value}</span>
+                    <span class="figure-label">
+                      {figure.label}
+                      {figure.href && <Icon name="arrow-right" size={16} />}
+                    </span>
+                  </>
+                );
+                return (
+                  <li>
+                    {figure.href ? (
+                      <a class="figure" href={figure.href}>
+                        {body}
+                      </a>
+                    ) : (
+                      <div class="figure">{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         )
       }
       {
@@ -1030,25 +1052,98 @@ const contact = getContactChannels(settings);
     color: var(--c-text-2);
   }
 
-  /* Câu số liệu: chữ tiêu đề cỡ lớn, số in đậm xanh đậm; vạch mảnh phía trên */
+  /* Số liệu nổi bật: mỗi số một ô mở đầu bằng vạch mảnh, có đoạn "cầu nối" ngắn ở đầu vạch (kéo dài hết ô khi rê
+     chuột hoặc focus); số rất lớn nét mảnh màu xanh đậm, nhãn ngắn bên dưới kèm mũi tên */
   .figures {
-    max-width: 46em;
-    margin-block: var(--sp-6) var(--sp-7);
-    padding-top: var(--sp-5);
-    border-top: 1px solid var(--c-line);
-    font-family: var(--font-heading);
-    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: var(--tracking-display);
-    color: var(--c-ink);
-    text-wrap: pretty;
+    margin-block: var(--sp-7);
+  }
+
+  .figure-list {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+    gap: var(--sp-6) var(--sp-5);
+    list-style: none;
   }
 
   .figure {
-    font-weight: 700;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    height: 100%;
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--c-line-strong);
     color: var(--c-primary);
-    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+
+  .figure::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 48px;
+    height: 3px;
+    background: var(--grad-bridge);
+    transition: width var(--dur) var(--ease);
+  }
+
+  a.figure:hover::before,
+  a.figure:focus-visible::before {
+    width: 100%;
+  }
+
+  .figure-num {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 2rem + 2.8vw, 4.5rem); /* 48 → 72px */
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Mũi tên đi liền sau chữ cuối của nhãn, kể cả khi nhãn xuống dòng */
+  .figure-label {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--c-text-2);
+    text-wrap: balance;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .figure-label :global(svg) {
+    display: inline-block;
+    margin-left: var(--sp-1);
+    vertical-align: -3px;
+    color: var(--accent);
+    transition: transform var(--dur-fast) var(--ease);
+  }
+
+  a.figure:hover .figure-label {
+    color: var(--c-primary);
+  }
+
+  a.figure:hover .figure-label :global(svg) {
+    transform: translateX(3px);
+  }
+
+  /* 640–1023px: ba ô một hàng; dưới 640px: hai ô một hàng */
+  @media (max-width: 1023px) {
+    .figure-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .figure-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-5) var(--sp-4);
+    }
+
+    .figure {
+      padding-top: var(--sp-4);
+    }
   }
 
   /* ---------- Thẻ hướng nghiên cứu (AreaCard): cả thẻ dẫn tới trang riêng của hướng ---------- */
