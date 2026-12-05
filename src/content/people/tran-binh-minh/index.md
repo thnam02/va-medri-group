@@ -3,6 +3,7 @@ name: Trần Bình Minh
 qualifications: Cử nhân Khoa học máy tính nâng cao (hệ Danh dự)
 qualifications_en: Bachelor of Advanced Computing (Honours)
 # Giới thiệu VI/EN: bản chính thức do Minh cung cấp (cập nhật 02/12/2026). Ảnh, học vấn, công bố, giải thưởng: trang cá nhân https://binhminhtran203.github.io/.
+# 05/12/2026: theo yêu cầu, giới thiệu đổi "nghiên cứu viên chính (Lead Researcher)" thành "nghiên cứu viên (Researcher)".
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Viện Nghiên cứu Y khoa John Curtin, Đại học Quốc gia Australia
@@ -16,7 +17,7 @@ bio: |
 
   Các công trình nghiên cứu của Minh tập trung vào phát triển phương pháp học sâu đa phương thức trong dự đoán trạng thái thụ thể ER, PR và HER2 của ung thư vú; học biểu diễn đồ thị phân cấp và chưng cất tri thức đa phương thức trong tiên lượng sống còn; dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh lý; cũng như ứng dụng học sâu trong phân tích hình ảnh siêu âm y khoa. Kết quả nghiên cứu đã được công bố hoặc chấp nhận công bố tại các hội nghị khoa học như IUKM, IEEE SSCI, ACIIDS, FJCAI và Tạp chí Nghiên cứu Y học.
 
-  Tại VA-MedRI Group, Trần Bình Minh đảm nhiệm vai trò nghiên cứu viên chính (Lead Researcher), tham gia phát triển ý tưởng, thiết kế phương pháp và dẫn dắt các nghiên cứu liên ngành về trí tuệ nhân tạo trong y học. Minh đồng thời là đồng chủ nhiệm đề tài nghiên cứu khoa học cấp cơ sở tại Trường Đại học Y Hà Nội giai đoạn 2026–2027, tập trung vào phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao.
+  Tại VA-MedRI Group, Trần Bình Minh đảm nhiệm vai trò nghiên cứu viên (Researcher), tham gia phát triển ý tưởng, thiết kế phương pháp và dẫn dắt các nghiên cứu liên ngành về trí tuệ nhân tạo trong y học. Minh đồng thời là đồng chủ nhiệm đề tài nghiên cứu khoa học cấp cơ sở tại Trường Đại học Y Hà Nội giai đoạn 2026–2027, tập trung vào phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao.
 
   Năm 2026, các công trình nghiên cứu của nhóm đã đạt Giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII, Giải Nhì tại Diễn đàn Trí thức trẻ Việt Nam tại Australia và Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội. Minh cũng từng được trao Giải thưởng Sao Tháng Giêng, Sydney International Student Award của Đại học Sydney và lọt vào Top 15 Cuộc thi 1000 ý tưởng chăm sóc sức khỏe Việt.
 
@@ -30,7 +31,7 @@ bio_en: |
 
   His research contributions include multimodal deep learning for ER, PR and HER2 status prediction in breast cancer; hierarchical graph representation learning and multimodal knowledge distillation for survival prediction; long non-coding RNA (lncRNA)–disease association prediction; and deep learning-based medical ultrasound image analysis. His work has been published or accepted for publication at scientific venues including IUKM, IEEE SSCI, ACIIDS, FJCAI and the Journal of Medical Research.
 
-  At VA-MedRI Group, Binh Minh serves as a Lead Researcher, contributing to scientific idea development, methodological design and the leadership of interdisciplinary research in artificial intelligence for medicine. He also co-leads an institutional research project at Hanoi Medical University (2026–2027), focusing on the development and calibration of an AI-based model for individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
+  At VA-MedRI Group, Binh Minh serves as a Researcher, contributing to scientific idea development, methodological design and the leadership of interdisciplinary research in artificial intelligence for medicine. He also co-leads an institutional research project at Hanoi Medical University (2026–2027), focusing on the development and calibration of an AI-based model for individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
 
   In 2026, his research team's work received an Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences, Second Prize at the Vietnamese Young Intellectuals Forum in Australia, and Third Prize at the Hanoi Medical University Young Scientists Conference. His other distinctions include the January Star Award (Sao Thang Gieng), the Sydney International Student Award from the University of Sydney, and a Top 15 placement in the 1000 Ideas for Vietnamese Healthcare Competition.
 

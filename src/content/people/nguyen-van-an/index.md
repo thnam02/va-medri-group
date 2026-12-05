@@ -3,6 +3,7 @@ name: Nguyễn Văn An
 # Nguồn: CV do nhóm gửi (27/11/2026); giới thiệu VI/EN là bản chính thức do nhóm gửi (cập nhật 02/12/2026).
 # Giải thưởng không ghi ngày theo yêu cầu của nhóm. Không đưa giấy khen của Đảng bộ (cuộc thi chính luận).
 # Ảnh: chân dung do nhóm gửi (27/11/2026), cắt 4:5.
+# 05/12/2026: theo yêu cầu, giới thiệu đổi "nghiên cứu viên chính (Lead Researcher)" thành "nghiên cứu viên (Researcher)".
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Trường Đại học Y Hà Nội
@@ -20,7 +21,7 @@ bio: |
 
   Bên cạnh hoạt động học thuật và nghiên cứu khoa học, Nguyễn Văn An tích cực đóng góp cho công tác Đoàn, Hội và phong trào sinh viên. An là thành viên đội thi đạt Giải Nhì cuộc thi Sinh viên Thế hệ mới 2024, được Bộ trưởng Bộ Giáo dục và Đào tạo tặng Bằng khen. Với những đóng góp trong công tác Hội và phong trào thanh niên ngành Y tế, An được nhận Bằng khen của Ban Chấp hành Trung ương Hội Thầy thuốc trẻ Việt Nam, Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam và được công nhận danh hiệu Sinh viên 5 tốt cấp Thành phố Hà Nội.
 
-  Tại VA-MedRI Group, Nguyễn Văn An đảm nhiệm vai trò nghiên cứu viên chính (Lead Researcher), tham gia phát triển ý tưởng khoa học, thiết kế và điều phối các nghiên cứu liên ngành, đồng thời đồng chủ nhiệm dự án ứng dụng trí tuệ nhân tạo trong sàng lọc trước sinh. Với nền tảng chuyên môn y khoa và kinh nghiệm nghiên cứu, An hướng tới thúc đẩy sự kết nối giữa thực tiễn lâm sàng và khoa học công nghệ, góp phần phát triển các phương pháp nghiên cứu dựa trên dữ liệu phục vụ y học chính xác và chăm sóc sức khỏe con người.
+  Tại VA-MedRI Group, Nguyễn Văn An đảm nhiệm vai trò nghiên cứu viên (Researcher), tham gia phát triển ý tưởng khoa học, thiết kế và điều phối các nghiên cứu liên ngành, đồng thời đồng chủ nhiệm dự án ứng dụng trí tuệ nhân tạo trong sàng lọc trước sinh. Với nền tảng chuyên môn y khoa và kinh nghiệm nghiên cứu, An hướng tới thúc đẩy sự kết nối giữa thực tiễn lâm sàng và khoa học công nghệ, góp phần phát triển các phương pháp nghiên cứu dựa trên dữ liệu phục vụ y học chính xác và chăm sóc sức khỏe con người.
 bio_en: |
   Van An Nguyen is a fifth-year medical student at Hanoi Medical University, Vietnam. With a strong academic foundation in natural sciences, he received Third Prize in Vietnam's National Physics Competition for Gifted High School Students before pursuing his medical education.
 
@@ -34,7 +35,7 @@ bio_en: |
 
   Beyond his academic and research activities, An actively contributes to student leadership and community engagement initiatives. He was a member of the runner-up team in the 2024 New Generation Students competition and received a Certificate of Merit from the Minister of Education and Training. In recognition of his contributions to student engagement and youth initiatives in healthcare, he has also received Certificates of Merit from the Central Executive Committees of the Vietnam Young Physicians Association and the Vietnamese Students' Association, and has been recognised with the Vietnamese Student of Five Merits title at the Hanoi municipal level.
 
-  At VA-MedRI Group, An serves as a Lead Researcher, contributing to scientific idea development, research design and interdisciplinary project coordination. He also co-leads the research project on artificial intelligence in prenatal screening. Drawing on his medical background and research experience, he seeks to bridge clinical medicine with scientific and technological innovation, advancing data-driven research approaches for precision medicine and human health.
+  At VA-MedRI Group, An serves as a Researcher, contributing to scientific idea development, research design and interdisciplinary project coordination. He also co-leads the research project on artificial intelligence in prenatal screening. Drawing on his medical background and research experience, he seeks to bridge clinical medicine with scientific and technological innovation, advancing data-driven research approaches for precision medicine and human health.
 interests:
   - Trí tuệ nhân tạo trong y học
   - Nghiên cứu lâm sàng
