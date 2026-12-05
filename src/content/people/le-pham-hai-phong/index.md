@@ -5,6 +5,8 @@ name: Lê Phạm Hải Phong
 # đoàn thể xuất sắc"). Chưa có lĩnh vực quan tâm, hướng nghiên cứu: bổ sung khi nhóm gửi.
 # Giới thiệu VI/EN: bản chính thức do nhóm gửi (05/12/2026), giữ nguyên văn.
 # Ảnh: chân dung do nhóm gửi (05/12/2026), cắt 4:5.
+# Công bố: theo hồ sơ OpenAlex A5054254517 do nhóm gửi (05/12/2026), tên tác giả, tập, trang đối chiếu Crossref;
+# tên trên bài là "P. H. P. Le". Chưa ghi xếp hạng tạp chí (chưa tra được Scimago, IF).
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Trường Đại học Y Hà Nội
@@ -40,6 +42,10 @@ awards_en:
   - Certificate of Merit, Executive Committee of the Hanoi Students’ Association, for outstanding contributions to student association activities in the 2025–2026 academic year
   - Rector’s Certificate of Merit, Hanoi Medical University, for the research team awarded Second Prize at the 12th Hanoi Medical University Student Scientific Conference (open edition)
   - Rector’s Certificate of Merit, Hanoi Medical University, for outstanding contributions to student union activities
+publications:
+  - text: "T. N. Vu, P. H. P. Le, T. T. T. Truong, P. T. Nguyen, T. D. Dinh, T. K. Tran, T. H. Hoang, T. D. Pham, “Highly adsorptive removal of antibiotic and bacteria using lysozyme protein modified nanomaterials”, Journal of Molecular Liquids, 382, 121903, 2023. doi:10.1016/j.molliq.2023.121903"
+  - text: "T. N. Vu, P. H. P. Le, D. N. P. Pham, T. H. Hoang, A. K. Nadda, T. S. Le, T. D. Pham, “Highly adsorptive protein inorganic nanohybrid of Moringa seeds protein and rice husk nanosilica for effective adsorption of pharmaceutical contaminants”, Chemosphere, 307, 135856, 2022. doi:10.1016/j.chemosphere.2022.135856"
+  - text: "T. D. Pham, T. N. Vu, H. L. Nguyen, P. H. P. Le, T. S. Hoang, “Adsorptive Removal of Antibiotic Ciprofloxacin from Aqueous Solution Using Protein-Modified Nanosilica”, Polymers, 12(1), 57, 2020. doi:10.3390/polym12010057"
 roles:
   - term: '2026-2028'
     group: member
