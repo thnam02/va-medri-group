@@ -419,12 +419,16 @@ const partners = defineCollection({
       blurb: z.string().optional(),
       blurb_en: z.string().optional(),
       order: z.number().default(0),
+      /** Tạm ẩn khỏi các mục đơn vị của nhóm (bảo trợ, đồng sáng lập; chân trang, trang Giới thiệu). Trang Quỹ MEDSEED
+       *  gọi đơn vị theo id riêng nên vẫn hiện. */
+      hidden: z.boolean().default(false),
     }),
 });
 
-/** Cơ sở nghiên cứu (trường, viện, bệnh viện) nơi thành viên học tập, làm việc: bản đồ "Cơ sở hợp tác" ở trang chủ
- *  và số "cơ sở nghiên cứu" ở dải số liệu. Thành viên được tính vào cơ sở khi phần sau dấu phẩy cuối của một đơn vị
- *  trong `affiliation` trùng một tên trong `match`. */
+/** Cơ sở (trường, viện, bệnh viện) nơi thành viên học tập, làm việc. Hiện chỉ dùng tọa độ thành phố cho các cung nối
+ *  trên địa cầu hero và ảnh chia sẻ (thành phố Australia có thành viên); bản đồ cơ sở và số "cơ sở nghiên cứu" đã bỏ
+ *  khỏi web (dễ bị hiểu nhầm là cơ sở nghiên cứu của nhóm). Thành viên được tính vào cơ sở khi phần sau dấu phẩy cuối
+ *  của một đơn vị trong `affiliation` trùng một tên trong `match`. */
 const institutions = defineCollection({
   loader: dataFiles('institutions'),
   schema: z.object({
@@ -617,6 +621,10 @@ const settings = defineCollection({
     currentTerm: term,
     /** Bật khi trang còn dùng nội dung mẫu: hiện dải thông báo trên đầu mọi trang. */
     sampleContent: z.boolean().default(false),
+    /** Tính năng Tham gia và ứng tuyển (nút Tham gia, trang Tham gia, trang Cơ hội, nút ứng tuyển ở dự án, vị trí đang
+     *  tuyển, dải mời tham gia ở trang chủ). Tắt từ 05/12/2026 theo góp ý của nhóm: mọi nút và mục đều ẩn, bốn trang
+     *  /tham-gia/, /co-hoi/ (và bản EN) chuyển về trang chủ. Code và nội dung giữ nguyên để bật lại. */
+    joinEnabled: z.boolean().default(false),
     joinTracks: z
       .array(
         z.object({

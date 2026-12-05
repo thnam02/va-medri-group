@@ -6,9 +6,9 @@
 //    tự đếm (thay dải số liệu, dải này vẫn ở trang Giới thiệu), ba thẻ hướng nghiên cứu;
 // 4. dự án: một dự án tiêu biểu có hình, các dự án còn lại thành hàng;
 // 5. công bố và giải thưởng (tối giản);
-// 6. đội ngũ (4 người) rồi nơi thành viên học tập và công tác (bản đồ);
-// 7. Quỹ MEDSEED và vị trí đang tuyển (dải navy);
-// 8. dải kết mời tham gia (thêm nút email khi nhóm có kênh liên hệ).
+// 6. người hướng dẫn khoa học (4 người) rồi thành viên (4 người; thành viên không gồm người hướng dẫn);
+// 7. Quỹ MEDSEED và vị trí đang tuyển (dải navy; khi tắt Tham gia thì hiện mục tiêu của Quỹ);
+// 8. dải kết mời tham gia (chỉ khi bật Tham gia, `joinEnabled`; thêm nút email khi nhóm có kênh liên hệ).
 // Link "xem tất cả" nằm ở đầu mục (slot của SectionHead). Nền các mục xen kẽ trắng / xám; logo đơn vị bảo trợ và
 // đồng sáng lập ở chân trang. Dưới 640px thẻ hướng thành hàng vuốt ngang.
 import { Image } from 'astro:assets';
@@ -17,7 +17,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AreaCard from '../components/AreaCard.astro';
 import HeroArt from '../components/HeroArt.astro';
 import Icon from '../components/Icon.astro';
-import InstitutionNetwork from '../components/InstitutionNetwork.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
 import ProjectArt from '../components/ProjectArt.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -39,6 +38,7 @@ import {
   getProjects,
   getSettings,
   getStats,
+  isMentor,
   loc,
   outputHref,
   paragraphs,
@@ -102,14 +102,15 @@ const aboutSide =
 const stat = (key: UIKey) => stats.find((item) => item.key === key)?.value ?? 0;
 const figures = {
   people: stat('stats.people'),
-  institutions: stat('stats.universities'),
+  mentors: stat('stats.mentors'),
   projects: stat('stats.projects'),
   papers: stat('stats.papers'),
   awards: stat('stats.awards'),
 };
-/** Câu số liệu tách thành chữ và số (số in đậm); thiếu một con số thì dùng câu ngắn chỉ có thành viên và cơ sở. */
+/** Câu số liệu tách thành chữ và số (số in đậm); thiếu một con số thì dùng câu ngắn chỉ có thành viên và người
+ *  hướng dẫn khoa học (thành viên không gồm người hướng dẫn). */
 const figureParts =
-  figures.people > 0 && figures.institutions > 0
+  figures.people > 0 && figures.mentors > 0
     ? t(lang, Object.values(figures).every((n) => n > 0) ? 'home.figures' : 'home.figuresShort')
         .split(/(\{\w+\})/)
         .filter(Boolean)
@@ -185,11 +186,11 @@ const awardItems = highlights.awards.slice(0, 4).map((award) => {
 /** Số hàng của mục: hai cột chia chung hàng (subgrid) để vạch ngăn các mục thẳng nhau. */
 const resultRows = Math.max(paperItems.length, awardItems.length);
 
-/* ---------- 6. Đội ngũ ---------- */
-// Tối đa 4 người. Người có hồ sơ trước, rồi người có học hàm, học vị cao nhất (GS > PGS > TSKH > TS > ThS > cử nhân,
-// bác sĩ), rồi người có ảnh, rồi theo thứ tự ở trang Thành viên (supervisorCard.order), nhóm (ban điều hành, người
-// hướng dẫn khoa học, nghiên cứu viên chính, nghiên cứu viên) và tên. Chỉ thêm người chưa có hồ sơ khi có ít hơn 3
-// người có hồ sơ.
+/* ---------- 6. Người hướng dẫn khoa học và thành viên ---------- */
+// Hai mục, mỗi mục tối đa 4 người; "thành viên" không gồm người hướng dẫn khoa học (isMentor). Người có hồ sơ trước.
+// Người hướng dẫn: học hàm, học vị cao nhất (GS > PGS > TSKH > TS > ThS > cử nhân, bác sĩ), rồi người có ảnh, rồi thứ
+// tự ở trang Thành viên (supervisorCard.order) và tên. Thành viên: theo nhóm (ban điều hành, nghiên cứu viên chính,
+// nghiên cứu viên), rồi người có ảnh và tên. Chỉ thêm người chưa có hồ sơ khi mục có ít hơn 3 người có hồ sơ.
 const GROUP_ORDER = ['committee', 'mentor', 'lead', 'member'] as const;
 /** Bậc học hàm, học vị đọc từ danh xưng trên thẻ ("PGS.TS.NGƯT. …"), học vị khai trong hồ sơ và chức danh theo nhiệm kỳ. */
 const ACADEMIC_RANK: [RegExp, number][] = [
@@ -206,28 +207,76 @@ const academicRank = (person: CollectionEntry<'people'>, title?: string) => {
     .join(' · ');
   return ACADEMIC_RANK.find(([pattern]) => pattern.test(text))?.[1] ?? 0;
 };
-const currentPeople = [...people.values()]
-  .flatMap((person) => {
-    const roles = person.data.roles
-      .filter((role) => role.term === settings.currentTerm)
-      .sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
-    return roles.length > 0
-      ? [{ person, role: roles[0], url: profileUrl(person, lang), rank: academicRank(person, roles[0].title) }]
-      : [];
-  })
-  .sort(
+const currentPeople = [...people.values()].flatMap((person) => {
+  const roles = person.data.roles
+    .filter((role) => role.term === settings.currentTerm)
+    .sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
+  return roles.length > 0
+    ? [
+        {
+          person,
+          role: roles[0],
+          url: profileUrl(person, lang),
+          rank: academicRank(person, roles[0].title),
+          mentor: isMentor(person, settings.currentTerm),
+        },
+      ]
+    : [];
+});
+type TeamItem = (typeof currentPeople)[number];
+const byProfile = (a: TeamItem, b: TeamItem) => Number(Boolean(b.url)) - Number(Boolean(a.url));
+const byPhoto = (a: TeamItem, b: TeamItem) =>
+  Number(Boolean(b.person.data.photo && b.person.data.photoConsent)) -
+  Number(Boolean(a.person.data.photo && a.person.data.photoConsent));
+const byName = (a: TeamItem, b: TeamItem) => a.person.data.name.localeCompare(b.person.data.name, 'vi');
+const pick = (items: TeamItem[]) => {
+  const withProfile = items.filter((item) => item.url);
+  return (withProfile.length >= 3 ? withProfile : items).slice(0, 4);
+};
+const shownMentors = pick(
+  currentPeople
+    .filter((item) => item.mentor)
+    .sort(
+      (a, b) =>
+        byProfile(a, b) ||
+        b.rank - a.rank ||
+        byPhoto(a, b) ||
+        (a.person.data.supervisorCard?.order ?? Number.MAX_SAFE_INTEGER) -
+          (b.person.data.supervisorCard?.order ?? Number.MAX_SAFE_INTEGER) ||
+        byName(a, b),
+    ),
+);
+const memberItems = currentPeople.filter((item) => !item.mentor);
+const shownMembers = pick(
+  [...memberItems].sort(
     (a, b) =>
-      Number(Boolean(b.url)) - Number(Boolean(a.url)) ||
-      b.rank - a.rank ||
-      Number(Boolean(b.person.data.photo && b.person.data.photoConsent)) -
-        Number(Boolean(a.person.data.photo && a.person.data.photoConsent)) ||
-      (a.person.data.supervisorCard?.order ?? Number.MAX_SAFE_INTEGER) -
-        (b.person.data.supervisorCard?.order ?? Number.MAX_SAFE_INTEGER) ||
+      byProfile(a, b) ||
       GROUP_ORDER.indexOf(a.role.group) - GROUP_ORDER.indexOf(b.role.group) ||
-      a.person.data.name.localeCompare(b.person.data.name, 'vi'),
-  );
-const withProfile = currentPeople.filter((item) => item.url);
-const shownPeople = (withProfile.length >= 3 ? withProfile : currentPeople).slice(0, 4);
+      byPhoto(a, b) ||
+      byName(a, b),
+  ),
+);
+/** Nhóm đầu tiên của thành viên trên trang Thành viên (neo #people-<nhóm>) cho link "Tất cả thành viên". */
+const firstMemberGroup = GROUP_ORDER.find((group) => memberItems.some((item) => item.role.group === group));
+const teamSections = [
+  {
+    id: 'mentors-title',
+    title: t(lang, 'home.mentorsTitle'),
+    href: `${route('people', lang)}#people-mentor`,
+    more: t(lang, 'home.allMentors'),
+    items: shownMentors,
+    // Nhãn vai trò trên thẻ trùng tên mục: bỏ
+    showRole: false,
+  },
+  {
+    id: 'members-title',
+    title: t(lang, 'home.membersTitle'),
+    href: `${route('people', lang)}${firstMemberGroup ? `#people-${firstMemberGroup}` : ''}`,
+    more: t(lang, 'home.allPeople'),
+    items: shownMembers,
+    showRole: true,
+  },
+].filter((section) => section.items.length > 0);
 
 /* ---------- 7–8. Quỹ MEDSEED, vị trí đang tuyển, dải kết ---------- */
 const openingItems = openings.slice(0, 3).map((item) => ({
@@ -260,7 +309,17 @@ const contact = getContactChannels(settings);
             {t(lang, 'home.ctaProjects')}
             <Icon name="arrow-right" size={18} />
           </a>
-          <a class="btn btn--ghost-dark" href={route('join', lang)}>{t(lang, 'home.ctaJoin')}</a>
+          {
+            settings.joinEnabled ? (
+              <a class="btn btn--ghost-dark" href={route('join', lang)}>
+                {t(lang, 'home.ctaJoin')}
+              </a>
+            ) : (
+              <a class="btn btn--ghost-dark" href={route('about', lang)}>
+                {t(lang, 'nav.about')}
+              </a>
+            )
+          }
         </div>
       </div>
     </div>
@@ -540,26 +599,26 @@ const contact = getContactChannels(settings);
     )
   }
 
-  {/* 6. Đội ngũ */}
+  {/* 6. Người hướng dẫn khoa học, rồi thành viên (không gồm người hướng dẫn) */}
   {
-    shownPeople.length > 0 && (
-      <section class="section" aria-labelledby="people-title">
+    teamSections.map(({ id, title, href, more, items, showRole }, index) => (
+      <section class:list={['section', index % 2 === 1 && 'section--alt']} aria-labelledby={id}>
         <div class="wrap">
-          <SectionHead title={t(lang, 'people.title')} id="people-title">
-            <a class="arrow-link" href={route('people', lang)}>
-              {t(lang, 'home.allPeople')}
+          <SectionHead title={title} id={id}>
+            <a class="arrow-link" href={href}>
+              {more}
               <Icon name="arrow-right" size={16} />
             </a>
           </SectionHead>
           <ul class="people" role="list">
-            {shownPeople.map(({ person, role, url }) => {
-              const title = role.title ? loc(role, 'title', lang) : undefined;
+            {items.map(({ person, role, url }) => {
+              const roleTitle = role.title ? loc(role, 'title', lang) : undefined;
               const affiliation = cardAffiliation(person, lang);
               return (
                 <li class:list={['person', 'surface', url && 'lift']}>
                   <PersonPhoto person={person} />
                   <div class="person-body">
-                    <p class="eyebrow person-role">{t(lang, `person.group.${role.group}` as UIKey)}</p>
+                    {showRole && <p class="eyebrow person-role">{t(lang, `person.group.${role.group}` as UIKey)}</p>}
                     <h3 class="person-name">
                       {url ? (
                         <a class="person-link" href={url}>
@@ -569,9 +628,9 @@ const contact = getContactChannels(settings);
                         person.data.name
                       )}
                     </h3>
-                    {title && (
-                      <p class="person-title" lang={differs(title.lang)}>
-                        {title.text}
+                    {roleTitle && (
+                      <p class="person-title" lang={differs(roleTitle.lang)}>
+                        {roleTitle.text}
                       </p>
                     )}
                     {affiliation.text && (
@@ -594,23 +653,7 @@ const contact = getContactChannels(settings);
           </ul>
         </div>
       </section>
-    )
-  }
-
-  {/* Nơi thành viên học tập và công tác: bản đồ chấm và danh sách cơ sở theo thành phố */}
-  {
-    network.cities.length > 0 && (
-      <section class="section section--alt" aria-labelledby="network-title">
-        <div class="wrap">
-          <SectionHead
-            title={t(lang, 'home.networkTitle')}
-            id="network-title"
-            lede={t(lang, 'home.networkLede', { name: labName, n: network.institutions.length })}
-          />
-          <InstitutionNetwork lang={lang} cities={network.cities} />
-        </div>
-      </section>
-    )
+    ))
   }
 
   {/* 7. Quỹ MEDSEED (trái) và vị trí đang tuyển (phải; không có vị trí nào thì hiện mục tiêu của Quỹ) */}
@@ -682,28 +725,33 @@ const contact = getContactChannels(settings);
     )
   }
 
-  {/* 8. Dải kết: mời tham gia; nút email chỉ khi nhóm đã có địa chỉ liên hệ */}
-  <section class="join" aria-labelledby="join-title">
-    <div class="wrap join-inner">
-      <div class="join-text">
-        <h2 id="join-title">{t(lang, 'home.joinTitle')}</h2>
-        <p class="join-lede">{t(lang, 'join.lede')}</p>
-      </div>
-      <div class="join-actions">
-        <a class="btn btn--primary" href={route('join', lang)}>
-          {t(lang, 'opp.otherCta')}
-          <Icon name="arrow-right" size={18} />
-        </a>
-        {
-          contact.email && (
-            <a class="btn btn--outline" href={`mailto:${contact.email}`}>
-              {t(lang, 'join.email')}
+  {/* 8. Dải kết: mời tham gia, chỉ khi bật Tham gia và ứng tuyển (joinEnabled); nút email chỉ khi nhóm đã có
+       địa chỉ liên hệ */}
+  {
+    settings.joinEnabled && (
+      <section class="join" aria-labelledby="join-title">
+        <div class="wrap join-inner">
+          <div class="join-text">
+            <h2 id="join-title">{t(lang, 'home.joinTitle')}</h2>
+            <p class="join-lede">{t(lang, 'join.lede')}</p>
+          </div>
+          <div class="join-actions">
+            <a class="btn btn--primary" href={route('join', lang)}>
+              {t(lang, 'opp.otherCta')}
+              <Icon name="arrow-right" size={18} />
             </a>
-          )
-        }
-      </div>
-    </div>
-  </section>
+            {
+              contact.email && (
+                <a class="btn btn--outline" href={`mailto:${contact.email}`}>
+                  {t(lang, 'join.email')}
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>

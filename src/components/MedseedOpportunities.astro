@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
+import { getSettings } from '../lib/content';
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
 
@@ -11,6 +12,8 @@ interface Props {
 }
 
 const { data, lang } = Astro.props;
+// Link "Kết nối" dẫn sang trang Tham gia: chỉ hiện khi bật Tham gia và ứng tuyển (Cài đặt chung → joinEnabled).
+const { joinEnabled } = await getSettings();
 const programme = [
   { title: t(lang, 'medseed.requirements'), items: data.requirements },
   { title: t(lang, 'medseed.benefits'), items: data.benefits },
@@ -102,7 +105,13 @@ const expenses = [
       </div>
     </details>
 
-    <a class="connect" href={route('join', lang)}>{t(lang, 'medseed.connect')} <Icon name="arrow-right" size={18} /></a>
+    {
+      joinEnabled && (
+        <a class="connect" href={route('join', lang)}>
+          {t(lang, 'medseed.connect')} <Icon name="arrow-right" size={18} />
+        </a>
+      )
+    }
   </div>
 </section>
 

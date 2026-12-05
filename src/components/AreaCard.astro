@@ -1,6 +1,6 @@
 ---
 // Thẻ hướng nghiên cứu dùng chung cho trang chủ và mục "Các hướng nghiên cứu khác" ở trang hướng: ảnh khung 16:10, ô biểu tượng navy đè lên
-// mép dưới ảnh, nhãn "Đang nhận người" khi hướng đang tuyển, tên hướng chữ tiêu đề (kèm tên tiếng Anh chữ
+// mép dưới ảnh, nhãn "Đang nhận người" khi hướng đang tuyển (và đang bật Tham gia), tên hướng chữ tiêu đề (kèm tên tiếng Anh chữ
 // nhỏ trên bản tiếng Việt), đoạn mô tả. Chân thẻ (slot "foot") do từng trang điền và luôn nằm sát đáy
 // để các thẻ thẳng hàng.
 // Thẻ tự đổi bố cục theo màn hình: ảnh trên (từ 1024px và dưới 640px), một hàng ảnh trái (640–1023px).
@@ -11,7 +11,7 @@ import Icon from './Icon.astro';
 import ProjectArt, { type ArtVariant } from './ProjectArt.astro';
 import StatusBadge from './StatusBadge.astro';
 import type { Lang } from '../i18n/routes';
-import { loc } from '../lib/content';
+import { getSettings, loc } from '../lib/content';
 
 interface Props {
   area: CollectionEntry<'areas'>;
@@ -28,6 +28,8 @@ const { area, lang, art, id, class: className } = Astro.props;
 const name = loc(area.data, 'name', lang);
 const summary = loc(area.data, 'summary', lang);
 const differs = (l: Lang) => (l !== lang ? l : undefined);
+// Nhãn "Đang nhận người" chỉ hiện khi bật Tham gia và ứng tuyển (Cài đặt chung → joinEnabled).
+const recruiting = area.data.recruiting && (await getSettings()).joinEnabled;
 // Dựng trước chân thẻ để bỏ hẳn khung (và vạch ngăn) khi trang gọi không có gì để đặt vào.
 const foot = Astro.slots.has('foot') ? (await Astro.slots.render('foot')).trim() : '';
 ---
@@ -49,7 +51,7 @@ const foot = Astro.slots.has('foot') ? (await Astro.slots.render('foot')).trim()
       }
     </div>
     {
-      area.data.recruiting && (
+      recruiting && (
         <span class="area-badge">
           <StatusBadge status="recruiting" lang={lang} />
         </span>

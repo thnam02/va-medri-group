@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readFileSync } from 'node:fs';
 
 // Địa chỉ web và thư mục gốc đặt bằng biến môi trường lúc build:
 // - GitHub Pages với tên miền riêng (.github/workflows/deploy.yml): SITE_URL=https://vamri-group.com, BASE_PATH=/
@@ -12,7 +13,14 @@ const baseNoSlash = base.replace(/\/$/, '');
 
 // Địa chỉ cũ của các trang đã gộp: chỉ còn trang chuyển hướng (src/views/RedirectView.astro),
 // không đưa vào sitemap. Trang danh mục Dự án đã gộp vào trang Nghiên cứu (trang từng dự án vẫn ở /du-an/<slug>/).
-const MOVED = ['/du-an/', '/en/projects/'];
+// Khi tắt Tham gia và ứng tuyển (joinEnabled trong src/content/settings/site.yml), bốn trang Tham gia và Cơ hội
+// cũng chỉ còn là trang chuyển về trang chủ.
+const JOIN_ENABLED = /^joinEnabled:\s*true\b/m.test(readFileSync('src/content/settings/site.yml', 'utf8'));
+const MOVED = [
+  '/du-an/',
+  '/en/projects/',
+  ...(JOIN_ENABLED ? [] : ['/tham-gia/', '/en/join/', '/co-hoi/', '/en/opportunities/']),
+];
 
 // Chữ: Montserrat cho cả web (tiêu đề, thân bài, nhãn nhỏ, tên nhóm trong logo), bản biến thiên độ đậm 100–900.
 // Chỉ nạp phần Latin và tiếng Việt: phần tiếng Việt đã có đủ ă, đ, ơ, ư và mọi dấu, không cần phần Latin mở rộng.

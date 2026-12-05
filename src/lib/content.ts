@@ -90,6 +90,7 @@ export function projectApplyHref(
   settings: Settings,
   openings: CollectionEntry<'opportunities'>[],
 ): string | undefined {
+  if (!settings.joinEnabled) return undefined;
   const opening = openings.find((item) => item.data.project.id === project.id);
   if (opening) return opportunityUrl(opening.id, lang);
   if (project.data.status !== 'recruiting') return undefined;
@@ -152,6 +153,8 @@ export async function getAboutPage() {
 
 /** Vị trí đang mở: status open và chưa quá hạn nộp; xếp theo order rồi hạn nộp. */
 export async function getOpenOpportunities(now: Date = BUILD_TIME) {
+  // Tắt Tham gia và ứng tuyển (Cài đặt chung → joinEnabled): không có vị trí nào hiện trên web
+  if (!(await getSettings()).joinEnabled) return [];
   const items = await getCollection('opportunities');
   return items
     .filter((item) => item.data.status === 'open' && !(item.data.deadline && isPast(item.data.deadline, now)))
@@ -283,6 +286,12 @@ export function isCurrent(person: CollectionEntry<'people'>, term: string): bool
   return person.data.roles.some((role) => role.term === term);
 }
 
+/** Người hướng dẫn khoa học trong nhiệm kỳ: có vai trò `mentor`. Quy ước của web: "thành viên" là những người còn
+ *  lại (nghiên cứu viên chính, nghiên cứu viên…), không gồm người hướng dẫn khoa học. */
+export function isMentor(person: CollectionEntry<'people'>, term: string): boolean {
+  return person.data.roles.some((role) => role.term === term && role.group === 'mentor');
+}
+
 /** Chữ cái đầu cho ô thay ảnh: họ + tên ("Nguyễn Văn A" → "NA"). */
 export function initials(name: string): string {
   const words = name.trim().split(/\s+/);
@@ -316,7 +325,7 @@ export interface NetworkCity {
 /**
  * Cơ sở có thành viên hiện tại (không tính người tạm ẩn, hồ sơ mẫu, cựu thành viên), kèm số người, gom theo thành
  * phố: Việt Nam trước, rồi thành phố nhiều cơ sở trước. `unmatched` là tên cơ sở trong `affiliation` chưa có trong
- * collection institutions (vẫn được tính vào số "cơ sở nghiên cứu").
+ * collection institutions. Dùng cho các cung nối Hà Nội – Australia trên địa cầu hero và ảnh chia sẻ.
  */
 export async function getInstitutionNetwork(settings: Settings) {
   const [entries, people] = await Promise.all([getCollection('institutions'), getPeople()]);
@@ -366,22 +375,17 @@ export async function getInstitutionNetwork(settings: Settings) {
 /* ---------- Số liệu trang chủ (tự đếm, không gõ tay) ---------- */
 
 export async function getStats(settings: Settings): Promise<{ key: UIKey; value: number }[]> {
-  const [projects, people, outputs, network] = await Promise.all([
-    getCollection('projects'),
-    getPeople(),
-    getCollection('outputs'),
-    getInstitutionNetwork(settings),
-  ]);
+  const [projects, people, outputs] = await Promise.all([getCollection('projects'), getPeople(), getCollection('outputs')]);
   const current = people.filter((person) => isCurrent(person, settings.currentTerm));
-  // Số cơ sở (viện, trường, bệnh viện) của thành viên: các cơ sở trên bản đồ Cơ sở hợp tác, cộng tên cơ sở chưa khai
-  // tọa độ, để con số khớp với bản đồ.
-  const institutionCount = network.institutions.length + network.unmatched.length;
+  // Thành viên và người hướng dẫn khoa học đếm riêng (thành viên không gồm người hướng dẫn). Không đếm cơ sở nơi
+  // thành viên học tập, công tác: con số này dễ bị hiểu nhầm là cơ sở nghiên cứu của nhóm.
+  const mentors = current.filter((person) => isMentor(person, settings.currentTerm)).length;
   const count = (type: string) => outputs.filter((output) => output.data.type === type).length;
 
   const stats: { key: UIKey; value: number }[] = [
     { key: 'stats.projects', value: projects.length },
-    { key: 'stats.people', value: current.length },
-    { key: 'stats.universities', value: institutionCount },
+    { key: 'stats.people', value: current.length - mentors },
+    { key: 'stats.mentors', value: mentors },
     { key: 'stats.papers', value: count('paper') },
     { key: 'stats.awards', value: count('award') },
   ];
@@ -408,7 +412,6 @@ export async function getProjectOutputs(projectId: string) {
   return outputs.filter((output) => output.data.project?.id === projectId).sort(byPriority);
 }
 
-/** Đơn vị đồng sáng lập = đối tác hạng "strategic". */
 /** Tách đoạn văn theo dòng trống (dùng cho các trường text nhiều đoạn như lede). */
 export function paragraphs(text: string): string[] {
   return text
@@ -417,18 +420,19 @@ export function paragraphs(text: string): string[] {
     .filter(Boolean);
 }
 
-/** Đơn vị bảo trợ = đối tác hạng "patron" (ví dụ Đại sứ quán). */
+/** Đơn vị bảo trợ = đối tác hạng "patron" (ví dụ Đại sứ quán), bỏ đơn vị đang tạm ẩn (`hidden`). */
 export async function getPatrons() {
   const partners = await getCollection('partners');
   return partners
-    .filter((partner) => partner.data.tier === 'patron')
+    .filter((partner) => partner.data.tier === 'patron' && !partner.data.hidden)
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'vi'));
 }
 
+/** Đơn vị đồng sáng lập = đối tác hạng "strategic", bỏ đơn vị đang tạm ẩn (`hidden`). */
 export async function getFounders() {
   const partners = await getCollection('partners');
   return partners
-    .filter((partner) => partner.data.tier === 'strategic')
+    .filter((partner) => partner.data.tier === 'strategic' && !partner.data.hidden)
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'vi'));
 }
 

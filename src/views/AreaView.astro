@@ -108,9 +108,12 @@ const sections = [
 const alt = (key: string) => sections.indexOf(key) % 2 === 0;
 
 const count = (one: UIKey, many: UIKey, n: number) => t(lang, n === 1 ? one : many, { n });
+// Người hướng dẫn khoa học và thành viên đếm riêng (thành viên không gồm người hướng dẫn), cùng dẫn tới mục người.
+const mentorCount = members.filter((member) => member.group === 'mentor').length;
 const facts = [
   { key: 'projects', n: projects.length, label: t(lang, 'area.projects') },
-  { key: 'people', n: members.length, label: t(lang, 'area.people') },
+  { key: 'people', n: mentorCount, label: t(lang, 'area.mentors') },
+  { key: 'people', n: members.length - mentorCount, label: t(lang, 'area.members') },
   { key: 'outputs', n: publications.length, label: t(lang, 'home.publications') },
   { key: 'outputs', n: awards.length, label: t(lang, 'home.awards') },
   { key: 'openings', n: openings.length, label: t(lang, 'area.openings') },

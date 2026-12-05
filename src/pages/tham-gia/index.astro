@@ -1,5 +1,11 @@
 ---
+// Tắt Tham gia và ứng tuyển (Cài đặt chung → joinEnabled) thì trang chuyển về trang chủ; astro.config.mjs đưa
+// địa chỉ này ra khỏi sitemap.
 import JoinView from '../../views/JoinView.astro';
+import RedirectView from '../../views/RedirectView.astro';
+import { getSettings } from '../../lib/content';
+
+const { joinEnabled } = await getSettings();
 ---
 
-<JoinView lang="vi" />
+{joinEnabled ? <JoinView lang="vi" /> : <RedirectView lang="vi" to="home" />}

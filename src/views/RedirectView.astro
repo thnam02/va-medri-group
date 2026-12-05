@@ -16,7 +16,8 @@ const { lang, to } = Astro.props;
 const href = route(to, lang);
 const canonical = new URL(href, Astro.site);
 const title = t(lang, 'moved.title');
-const text = t(lang, 'moved.text', { page: t(lang, `nav.${to}` as UIKey) });
+// Trang đã bỏ (chuyển về trang chủ) dùng câu riêng, không ghi "đã gộp vào trang Trang chủ"
+const text = to === 'home' ? t(lang, 'moved.home') : t(lang, 'moved.text', { page: t(lang, `nav.${to}` as UIKey) });
 ---
 
 <!doctype html>

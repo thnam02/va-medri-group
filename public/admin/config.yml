@@ -643,11 +643,11 @@ collections:
             display_fields: [name]
             required: false
 
-  # ---------------------------------------------------------------- Cơ sở hợp tác
+  # ---------------------------------------------------------------- Nơi thành viên học tập, công tác
   - name: institutions
-    label: Cơ sở hợp tác
+    label: Nơi thành viên học tập, công tác
     label_singular: Cơ sở
-    description: Trường, viện, bệnh viện nơi thành viên học tập, làm việc; hiện trên bản đồ Cơ sở hợp tác ở trang chủ khi có thành viên hiện tại thuộc cơ sở.
+    description: Trường, viện, bệnh viện nơi thành viên học tập, làm việc. Không hiện thành danh sách trên web; tọa độ thành phố dùng cho các cung nối Hà Nội – Australia trên địa cầu ở trang chủ.
     folder: src/content/institutions
     extension: yml
     format: yaml
@@ -710,6 +710,12 @@ collections:
           - { label: Học thuật, value: academic }
           - { label: Cộng đồng, value: community }
           - { label: Tài trợ, value: supporter }
+      - name: hidden
+        label: Tạm ẩn
+        widget: boolean
+        default: false
+        required: false
+        hint: Bật để tạm ẩn đơn vị khỏi mục bảo trợ, đồng sáng lập (chân trang, trang Giới thiệu). Trang Quỹ MEDSEED vẫn hiện nếu Quỹ nhắc tới đơn vị.
       - { name: blurb, label: Mô tả ngắn, widget: text, required: false }
       - { name: blurb_en, label: Mô tả ngắn (EN), widget: text, required: false }
       - { name: order, label: Thứ tự, widget: number, default: 0, value_type: int }
@@ -988,6 +994,12 @@ collections:
             label: Hiện dải thông báo "nội dung mẫu"
             widget: boolean
             default: false
+          - name: joinEnabled
+            label: Bật tính năng Tham gia và ứng tuyển
+            widget: boolean
+            default: false
+            required: false
+            hint: Khi tắt, web ẩn nút Tham gia, trang Tham gia, trang Cơ hội, nút ứng tuyển ở dự án, các mục vị trí đang tuyển; địa chỉ /tham-gia/ và /co-hoi/ chuyển về trang chủ.
           - name: joinTracks
             label: Ba lộ trình tham gia
             label_singular: Lộ trình

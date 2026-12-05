@@ -61,3 +61,7 @@ export const personUrl = (slug: string, lang: Lang): string =>
 
 /** Menu chính, theo thứ tự trên header. */
 export const NAV: RouteKey[] = ['about', 'research', 'outputs', 'people', 'notes', 'opportunities', 'medseed'];
+
+/** Mục trên menu theo Cài đặt chung: tắt Tham gia và ứng tuyển (`joinEnabled`) thì bỏ trang Cơ hội. */
+export const navKeys = (joinEnabled: boolean): RouteKey[] =>
+  NAV.filter((key) => joinEnabled || key !== 'opportunities');

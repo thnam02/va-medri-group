@@ -44,7 +44,11 @@ const card = <T extends { title: string; title_en?: string; text: string; text_e
   body: loc(item, 'text', lang),
 });
 const values = about.values.map(card);
-const focus = about.focus.map(card);
+// Khi tắt Tham gia và ứng tuyển (joinEnabled), thẻ trỏ tới trang Tham gia hoặc Cơ hội không còn link.
+const JOIN_LINKS: readonly string[] = ['join', 'opportunities'];
+const focus = about.focus
+  .map(card)
+  .map((item) => (item.link && JOIN_LINKS.includes(item.link) && !settings.joinEnabled ? { ...item, link: undefined } : item));
 const statements = [
   { key: 'vision', icon: 'eye', text: loc(about, 'vision', lang) },
   { key: 'mission', icon: 'target', text: loc(about, 'mission', lang) },

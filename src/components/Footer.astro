@@ -33,8 +33,13 @@ const columns = [
   [
     { href: route('notes', lang), label: t(lang, 'nav.notes') },
     { href: route('medseed', lang), label: t(lang, 'nav.medseed') },
-    { href: route('opportunities', lang), label: t(lang, 'nav.opportunities') },
-    { href: route('join', lang), label: t(lang, 'nav.join') },
+    // Tắt Tham gia và ứng tuyển (Cài đặt chung → joinEnabled) thì bỏ hai link này
+    ...(settings.joinEnabled
+      ? [
+          { href: route('opportunities', lang), label: t(lang, 'nav.opportunities') },
+          { href: route('join', lang), label: t(lang, 'nav.join') },
+        ]
+      : []),
   ],
 ];
 ---

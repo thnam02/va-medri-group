@@ -114,7 +114,7 @@ const enUrl = lang === 'en' ? canonical : alternateUrl;
     {intro && <LogoIntro />}
     <a class="skip-link" href="#main">{t(lang, 'skip')}</a>
     {settings.sampleContent && sampleBanner && <p class="sample-banner">{t(lang, 'sample.banner')}</p>}
-    <Header lang={lang} labName={labName} tagline={tagline} alternate={alternate} />
+    <Header lang={lang} labName={labName} tagline={tagline} alternate={alternate} joinEnabled={settings.joinEnabled} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

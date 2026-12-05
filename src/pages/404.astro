@@ -2,10 +2,12 @@
 // Trang 404 song ngữ: GitHub Pages dùng chung một file cho mọi đường dẫn sai, kể cả trang EN.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { NAV, route, type Lang, type RouteKey } from '../i18n/routes';
+import { navKeys, route, type Lang, type RouteKey } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
+import { getSettings } from '../lib/content';
 
-const KEYS: RouteKey[] = ['home', ...NAV, 'join'];
+const { joinEnabled } = await getSettings();
+const KEYS: RouteKey[] = ['home', ...navKeys(joinEnabled), ...(joinEnabled ? (['join'] as RouteKey[]) : [])];
 const links = (lang: Lang) => KEYS.map((key) => ({ href: route(key, lang), label: t(lang, `nav.${key}` as UIKey) }));
 ---
 

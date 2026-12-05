@@ -1,5 +1,5 @@
-// Chụp các trang chính để so trước và sau mỗi đợt sửa giao diện: 15 trang, hai ngôn ngữ, 1440 px và 390 px,
-// chụp cả trang. Tắt chuyển động khi chụp (màn mở đầu không chạy, hiệu ứng đứng ở trạng thái cuối).
+// Chụp các trang chính để so trước và sau mỗi đợt sửa giao diện: 15 trang (13 khi tắt Tham gia), hai ngôn ngữ,
+// 1440 px và 390 px, chụp cả trang. Tắt chuyển động khi chụp (màn mở đầu không chạy, hiệu ứng đứng ở trạng thái cuối).
 //
 // Chụp:   npm run shots -- --out .shots/truoc [--base https://vamri-group.com] [--only home,people] [--widths 1440]
 //         Mặc định chụp bản build trên máy: npm run build:site rồi npx astro preview --port 4330.
@@ -7,13 +7,15 @@
 //         In tỉ lệ điểm ảnh khác nhau của từng cặp ảnh cùng tên, hoặc chiều cao cũ → mới khi trang đổi cao.
 //
 // Cần Chrome (đường dẫn macOS mặc định; máy khác đặt CHROME=/đường/dẫn/tới/chrome). Thư mục .shots/ không vào git.
-import { mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { mkdirSync, readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 /** Khoá, đường dẫn tiếng Việt, đường dẫn tiếng Anh. Đổi địa chỉ trang thì sửa ở đây. */
+// Trang Tham gia và Cơ hội chỉ chụp khi bật tính năng này (joinEnabled trong src/content/settings/site.yml).
+const JOIN_ENABLED = /^joinEnabled:\s*true\b/m.test(readFileSync('src/content/settings/site.yml', 'utf8'));
 const PAGES = [
   ['home', '/', '/en/'],
   ['about', '/gioi-thieu/', '/en/about/'],
@@ -30,7 +32,7 @@ const PAGES = [
   ['join', '/tham-gia/', '/en/join/'],
   ['medseed', '/medseed/', '/en/medseed/'],
   ['404', '/trang-khong-ton-tai/', '/en/page-not-found/'],
-];
+].filter(([key]) => JOIN_ENABLED || (key !== 'opportunities' && key !== 'join'));
 
 const args = process.argv.slice(2);
 const flag = (name) => {

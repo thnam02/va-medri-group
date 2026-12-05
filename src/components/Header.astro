@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { LANGS, NAV, route, type Lang } from '../i18n/routes';
+import { LANGS, navKeys, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 
 interface Props {
@@ -10,12 +10,14 @@ interface Props {
   tagline?: string;
   /** Đường dẫn cùng trang ở ngôn ngữ kia. */
   alternate?: string;
+  /** Cài đặt chung → joinEnabled: tắt thì bỏ nút Tham gia và mục Cơ hội. */
+  joinEnabled: boolean;
 }
 
-const { lang, labName, tagline, alternate } = Astro.props;
+const { lang, labName, tagline, alternate, joinEnabled } = Astro.props;
 const path = Astro.url.pathname;
 const home = route('home', lang);
-const items = NAV.map((key) => ({
+const items = navKeys(joinEnabled).map((key) => ({
   href: route(key, lang),
   label: t(lang, `nav.${key}` as UIKey),
 }));
@@ -61,7 +63,7 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
         }
       </div>
 
-      <a class="btn btn--primary btn--sm join" href={route('join', lang)}>{t(lang, 'nav.join')}</a>
+      {joinEnabled && <a class="btn btn--primary btn--sm join" href={route('join', lang)}>{t(lang, 'nav.join')}</a>}
 
       <details class="nav-mobile">
         <summary>
@@ -82,9 +84,13 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
                 </li>
               ))
             }
-            <li>
-              <a href={route('join', lang)}>{t(lang, 'nav.join')}</a>
-            </li>
+            {
+              joinEnabled && (
+                <li>
+                  <a href={route('join', lang)}>{t(lang, 'nav.join')}</a>
+                </li>
+              )
+            }
           </ul>
         </nav>
       </details>

@@ -13,6 +13,8 @@ heroLede_en: VA-MedRI Group brings together a generation of young Vietnamese sch
 accent: '#C61E54'
 currentTerm: '2026-2028'
 sampleContent: false
+# Tính năng Tham gia và ứng tuyển: tạm tắt (góp ý của nhóm, 05/12/2026). Đổi thành true để bật lại.
+joinEnabled: false
 joinTracks:
   - icon: seedling
     title: Sinh viên và nhà nghiên cứu trẻ
