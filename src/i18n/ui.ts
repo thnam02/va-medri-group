@@ -46,7 +46,8 @@ const vi = {
   'home.aboutTitle': 'Về {name}',
   'home.aboutMore': 'Tìm hiểu thêm về {name}',
   'research.title': 'Các hướng nghiên cứu',
-  'research.lede': 'Các nhóm nghiên cứu cách sử dụng dữ liệu lâm sàng và hình ảnh y khoa để phân loại khối u và ước tính nguy cơ bất thường nhiễm sắc thể. Ở cấp độ phân tử, các nhà nghiên cứu khảo sát mối liên hệ giữa RNA không mã hóa dài và bệnh.',
+  'research.lede':
+    'VA-MedRI Group thúc đẩy nghiên cứu liên ngành trong lĩnh vực y học và khoa học sức khỏe, kết nối tri thức y khoa với những tiến bộ của khoa học và công nghệ. Thông qua hợp tác nghiên cứu và đổi mới sáng tạo, nhóm hướng tới phát triển các giải pháp có giá trị khoa học và tiềm năng ứng dụng thực tiễn, góp phần nâng cao chất lượng chăm sóc sức khỏe và phát triển nền y học Việt Nam.',
   'research.projects': 'Dự án',
   'research.area': 'Hướng nghiên cứu',
   'research.visitArea': 'Tìm hiểu hướng nghiên cứu',
