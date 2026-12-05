@@ -259,9 +259,9 @@ const teamSections = [
 ].filter((section) => section.items.length > 0);
 
 /* ---------- 3. Số liệu nổi bật (đặt trong mục giới thiệu, trên ba thẻ hướng) ----------
-   Tham khảo trang chủ Garvan Institute và trang "Facts at a Glance" của MIT McGovern: mỗi số một ô, số rất lớn,
-   nhãn ngắn bên dưới, cả ô dẫn tới trang hoặc mục tương ứng. Số tự đếm từ getStats() (thành viên không gồm người
-   hướng dẫn khoa học); số 0 đã bị bỏ trong getStats(). */
+   Một bảng trắng chia ô bằng vạch mảnh (tham khảo cách Garvan Institute, MIT McGovern trình bày số liệu): mỗi số
+   một ô, cả ô dẫn tới trang hoặc mục tương ứng. Số tự đếm từ getStats() (thành viên không gồm người hướng dẫn
+   khoa học); số 0 đã bị bỏ trong getStats(). */
 const FIGURE_LINKS: Partial<Record<UIKey, string>> = {
   'stats.projects': route('research', lang),
   'stats.people': `${route('people', lang)}${firstMemberGroup ? `#people-${firstMemberGroup}` : ''}`,
@@ -270,10 +270,14 @@ const FIGURE_LINKS: Partial<Record<UIKey, string>> = {
   'stats.awards': `${route('outputs', lang)}#awards`,
 };
 const upperFirst = (text: string) => text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
-const figures = stats.map((item) => ({
+// Từ 640 đến 1023px bảng là lưới 6 cột: hàng đầu nửa số ô (làm tròn lên; cả bảng khi chỉ có tới 3 ô), hàng sau phần
+// còn lại, mỗi hàng chia đều 6 cột, nên 5 ô thành 3 + 2 mà không để lại ô trống.
+const firstRow = stats.length <= 3 ? stats.length : Math.ceil(stats.length / 2);
+const figures = stats.map((item, index) => ({
   value: item.value,
   label: upperFirst(t(lang, item.key)),
   href: FIGURE_LINKS[item.key],
+  span: 6 / (index < firstRow ? firstRow : stats.length - firstRow),
 }));
 
 /* ---------- 7–8. Quỹ MEDSEED, vị trí đang tuyển, dải kết ---------- */
@@ -386,14 +390,16 @@ const contact = getContactChannels(settings);
                 const body = (
                   <>
                     <span class="figure-num">{figure.value}</span>
-                    <span class="figure-label">
-                      {figure.label}
-                      {figure.href && <Icon name="arrow-right" size={16} />}
-                    </span>
+                    <span class="figure-label">{figure.label}</span>
+                    {figure.href && (
+                      <span class="figure-arrow">
+                        <Icon name="arrow-right" size={18} />
+                      </span>
+                    )}
                   </>
                 );
                 return (
-                  <li>
+                  <li style={`--span: ${figure.span}`}>
                     {figure.href ? (
                       <a class="figure" href={figure.href}>
                         {body}
@@ -1052,8 +1058,10 @@ const contact = getContactChannels(settings);
     color: var(--c-text-2);
   }
 
-  /* Số liệu nổi bật: mỗi số một ô mở đầu bằng vạch mảnh, có đoạn "cầu nối" ngắn ở đầu vạch (kéo dài hết ô khi rê
-     chuột hoặc focus); số rất lớn nét mảnh màu xanh đậm, nhãn ngắn bên dưới kèm mũi tên */
+  /* Số liệu nổi bật: bảng trắng viền mảnh trên nền xám của mục, các ô ngăn bằng vạch mảnh (khe 1px để lộ màu vạch
+     của nền bảng). Mỗi ô: số lớn đậm vừa màu xanh đậm, nhãn ngắn ngay dưới, mũi tên nhỏ màu xám ở góc phải. Rê chuột
+     hoặc focus: ô nhuốm xanh nhạt, dải "cầu nối" chạy dọc mép trên ô, mũi tên đổi màu đỏ thẫm và nhích sang phải.
+     Máy tính: một hàng; 640–1023px: lưới 6 cột (3 ô rồi 2 ô, --span); dưới 640px: mỗi số một dòng. */
   .figures {
     margin-block: var(--sp-7);
   }
@@ -1061,8 +1069,14 @@ const contact = getContactChannels(settings);
   .figure-list {
     display: grid;
     grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
-    gap: var(--sp-6) var(--sp-5);
+    gap: 1px;
+    border: 1px solid var(--c-line);
+    background: var(--c-line);
     list-style: none;
+  }
+
+  .figure-list > li {
+    background: var(--c-paper);
   }
 
   .figure {
@@ -1071,78 +1085,109 @@ const contact = getContactChannels(settings);
     flex-direction: column;
     gap: var(--sp-3);
     height: 100%;
-    padding-top: var(--sp-5);
-    border-top: 1px solid var(--c-line-strong);
+    padding: var(--sp-6) var(--sp-5);
     color: var(--c-primary);
     text-decoration: none;
+    transition: background-color var(--dur) var(--ease);
   }
 
   .figure::before {
     content: '';
     position: absolute;
-    top: -2px;
-    left: 0;
-    width: 48px;
+    inset: 0 0 auto;
     height: 3px;
     background: var(--grad-bridge);
-    transition: width var(--dur) var(--ease);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  a.figure:hover,
+  a.figure:focus-visible {
+    background: var(--c-primary-soft);
   }
 
   a.figure:hover::before,
   a.figure:focus-visible::before {
-    width: 100%;
+    transform: scaleX(1);
+  }
+
+  /* Vòng focus nằm trong ô, không đè lên ô bên cạnh */
+  a.figure:focus-visible {
+    outline-offset: -4px;
   }
 
   .figure-num {
     font-family: var(--font-heading);
-    font-size: clamp(3rem, 2rem + 2.8vw, 4.5rem); /* 48 → 72px */
-    font-weight: 300;
+    font-size: clamp(2.5rem, 1.9rem + 1.8vw, 3.5rem); /* 40 → 56px */
+    font-weight: var(--fw-display);
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: var(--tracking-display);
     font-variant-numeric: tabular-nums lining-nums;
   }
 
-  /* Mũi tên đi liền sau chữ cuối của nhãn, kể cả khi nhãn xuống dòng */
   .figure-label {
     font-size: var(--fs-small);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
     color: var(--c-text-2);
     text-wrap: balance;
-    transition: color var(--dur-fast) var(--ease);
   }
 
-  .figure-label :global(svg) {
-    display: inline-block;
-    margin-left: var(--sp-1);
-    vertical-align: -3px;
+  .figure-arrow {
+    position: absolute;
+    top: var(--sp-6);
+    right: var(--sp-5);
+    display: flex;
+    color: var(--c-text-3);
+    transition:
+      color var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease);
+  }
+
+  a.figure:hover .figure-arrow,
+  a.figure:focus-visible .figure-arrow {
     color: var(--accent);
-    transition: transform var(--dur-fast) var(--ease);
-  }
-
-  a.figure:hover .figure-label {
-    color: var(--c-primary);
-  }
-
-  a.figure:hover .figure-label :global(svg) {
     transform: translateX(3px);
   }
 
-  /* 640–1023px: ba ô một hàng; dưới 640px: hai ô một hàng */
   @media (max-width: 1023px) {
     .figure-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .figure-list > li {
+      grid-column: span var(--span, 2);
     }
   }
 
+  /* Điện thoại: mỗi số một dòng (số, nhãn, mũi tên sát phải), như một bảng tra cứu */
   @media (max-width: 639px) {
     .figure-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--sp-5) var(--sp-4);
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .figure-list > li {
+      grid-column: auto;
     }
 
     .figure {
-      padding-top: var(--sp-4);
+      flex-direction: row;
+      align-items: center;
+      gap: var(--sp-4);
+      padding: var(--sp-4) var(--sp-5);
+    }
+
+    /* Cột số đủ rộng cho số hai chữ số, để các nhãn thẳng hàng */
+    .figure-num {
+      flex: none;
+      min-width: 1.3em;
+      font-size: 2.25rem;
+    }
+
+    .figure-arrow {
+      position: static;
+      margin-left: auto;
     }
   }
 
