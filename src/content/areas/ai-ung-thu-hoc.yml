@@ -1,7 +1,7 @@
 name: Trí tuệ nhân tạo trong ung thư học
 name_en: Artificial Intelligence in Oncology
-summary: Phát triển các phương pháp trí tuệ nhân tạo và phân tích dữ liệu đa phương thức nhằm khám phá đặc điểm sinh học của ung thư, hỗ trợ chẩn đoán, tiên lượng và định hướng điều trị cá thể hóa.
-summary_en: We develop artificial intelligence methods for analysing multimodal data to investigate cancer biology and support diagnosis, prognosis and personalised treatment planning.
+summary: Nghiên cứu và phát triển các phương pháp trí tuệ nhân tạo và khoa học dữ liệu nhằm nâng cao hiểu biết về đặc điểm sinh học của ung thư, hỗ trợ phát hiện sớm, chẩn đoán, tiên lượng và cá thể hóa điều trị, góp phần thúc đẩy sự phát triển của y học chính xác trong ung thư học.
+summary_en: Our research focuses on developing artificial intelligence and data science approaches to advance the understanding of cancer biology, support early detection, diagnosis, prognosis, and personalized treatment, and contribute to the advancement of precision oncology.
 icon: microscope
 # Ảnh: Mikael Häggström, M.D., giấy phép CC0 (tra trên Wikimedia Commons ngày 05/12/2026).
 cover: ./ai-ung-thu-hoc.jpg
