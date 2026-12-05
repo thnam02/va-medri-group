@@ -1,8 +1,8 @@
 # Nội dung trang Giới thiệu (/gioi-thieu/, /en/about/). Câu khẩu hiệu và tên đầy đủ trên banner
 # lấy từ Cài đặt chung (heroTitle, heroEyebrow), dùng chung với trang chủ.
 # Nội dung song ngữ biên tập từ bản giới thiệu do nhóm cung cấp (27/11/2026).
-description: VA-MedRI Group là nhóm nghiên cứu và đổi mới sáng tạo liên ngành trong y học, do SVAU và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
-description_en: An interdisciplinary medical research and innovation group co-founded by SVAU and the Vietnamese Students’ Association of Hanoi Medical University.
+description: VA-MedRI Group là nhóm nghiên cứu và đổi mới sáng tạo liên ngành trong y học, do SVAU và Đoàn Thanh niên – Hội Sinh viên Trường Đại học Y Hà Nội đồng sáng lập.
+description_en: An interdisciplinary medical research and innovation group co-founded by SVAU and the Youth Union and Students’ Association of Hanoi Medical University.
 
 pillars:
   - Nghiên cứu liên ngành
@@ -15,7 +15,7 @@ pillars_en:
 
 # Nội dung giới thiệu dùng chung cho trang chủ và trang Giới thiệu.
 intro: |-
-  VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) là nhóm nghiên cứu và đổi mới sáng tạo liên ngành trong lĩnh vực y học và khoa học sức khỏe, do Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
+  VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) là nhóm nghiên cứu và đổi mới sáng tạo liên ngành trong lĩnh vực y học và khoa học sức khỏe, do Hội Sinh viên Việt Nam tại Australia (SVAU) và Đoàn Thanh niên – Hội Sinh viên Trường Đại học Y Hà Nội đồng sáng lập.
 
   Với khát vọng kết nối và phát huy tiềm năng của đội ngũ trí thức Việt Nam trong và ngoài nước, VA-MedRI Group hướng tới xây dựng một môi trường nghiên cứu liên ngành, cởi mở và hội nhập quốc tế, nơi sinh viên, học viên, nghiên cứu sinh, chuyên gia và các nhà khoa học cùng chia sẻ tri thức, phát triển năng lực nghiên cứu và hiện thực hóa các ý tưởng đổi mới sáng tạo. Thông qua hợp tác khoa học và ứng dụng công nghệ, nhóm hướng tới tạo ra những giá trị thiết thực, góp phần phát triển nền y học Việt Nam và nâng cao sức khỏe cộng đồng.
 
@@ -23,7 +23,7 @@ intro: |-
 
   VA-MedRI Group hướng tới trở thành cầu nối tri thức bền vững giữa Việt Nam và Australia, nơi những ý tưởng khoa học được ươm mầm, những tài năng trẻ được nuôi dưỡng và những giá trị mới được kiến tạo vì sự phát triển của nền y học Việt Nam và sức khỏe con người.
 intro_en: |-
-  VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) is an interdisciplinary research and innovation group in medicine and the health sciences, co-founded by the Vietnamese Students’ Association in Australia (SVAU) and the Vietnamese Students’ Association of Hanoi Medical University.
+  VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) is an interdisciplinary research and innovation group in medicine and the health sciences, co-founded by the Vietnamese Students’ Association in Australia (SVAU) and the Youth Union and Students’ Association of Hanoi Medical University.
 
   Founded on a shared aspiration to connect and harness Vietnamese intellectual potential across borders, VA-MedRI Group seeks to foster an open research ecosystem where diverse expertise, experiences and academic backgrounds become catalysts for creativity and advancement. Here, students, postgraduate researchers, experts and scientists come together to exchange knowledge, explore new approaches and collaboratively address the challenges of modern medicine.
 
@@ -122,5 +122,5 @@ alignment_en: |-
 
   Serving as a bridge between young Vietnamese intellectuals at home and abroad, VA-MedRI Group aspires to foster an interdisciplinary research environment, nurture emerging scientific talent, connect international intellectual resources and advance initiatives with scientific and practical value. Through these efforts, the Group seeks to contribute to the development of Hanoi Medical University, strengthen the research capabilities of the next generation and support Vietnam's aspirations for scientific, technological and medical advancement in a new era.
 # Đơn vị đồng sáng lập: đoạn giới thiệu. Logo và tên lấy từ mục Đối tác (tier: strategic).
-founders: Hai Hội Sinh viên cùng khởi xướng VA-MedRI Group để sinh viên và trí thức trẻ người Việt tại hai nước có thể duy trì hợp tác nghiên cứu qua nhiều thế hệ thành viên.
-founders_en: The two students’ associations founded VA-MedRI Group to sustain research collaboration across successive generations of Vietnamese students and early-career researchers in both countries.
+founders: SVAU và Đoàn Thanh niên – Hội Sinh viên Trường Đại học Y Hà Nội cùng khởi xướng VA-MedRI Group để sinh viên và trí thức trẻ người Việt tại hai nước có thể duy trì hợp tác nghiên cứu qua nhiều thế hệ thành viên.
+founders_en: SVAU and the Youth Union and Students’ Association of Hanoi Medical University founded VA-MedRI Group to sustain research collaboration across successive generations of Vietnamese students and early-career researchers in both countries.

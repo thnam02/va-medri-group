@@ -1,8 +1,8 @@
 # Cài đặt chung. Sửa qua trang quản trị: /admin/ → Cài đặt chung.
 labName: VA-MedRI Group
 tagline: Medical Research & Innovation
-affiliation: Nhóm nghiên cứu liên ngành về y học và khoa học sức khỏe do Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
-affiliation_en: An interdisciplinary research group in medicine and health sciences co-founded by the Vietnamese Students’ Association in Australia (SVAU) and the Vietnamese Students’ Association of Hanoi Medical University.
+affiliation: Nhóm nghiên cứu liên ngành về y học và khoa học sức khỏe do Hội Sinh viên Việt Nam tại Australia (SVAU) và Đoàn Thanh niên – Hội Sinh viên Trường Đại học Y Hà Nội đồng sáng lập.
+affiliation_en: An interdisciplinary research group in medicine and health sciences co-founded by the Vietnamese Students’ Association in Australia (SVAU) and the Youth Union and Students’ Association of Hanoi Medical University.
 heroEyebrow: Vietnam–Australia Medical Research and Innovation Group
 heroEyebrow_en: Vietnam–Australia Medical Research and Innovation Group
 # \n là xuống dòng trong tiêu đề; \u00A0 là dấu cách không ngắt dòng, giữ các từ ghép trên cùng một dòng.

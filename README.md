@@ -1,6 +1,6 @@
 # VA-MedRI Group
 
-Website của VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) — nhóm nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội. Trình bày theo kiểu một research group: hướng nghiên cứu, dự án, kết quả, con người, tin tức, Quỹ MEDSEED. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên GitHub Pages tại https://vamri-group.com.
+Website của VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) — nhóm nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Đoàn Thanh niên – Hội Sinh viên Trường Đại học Y Hà Nội. Trình bày theo kiểu một research group: hướng nghiên cứu, dự án, kết quả, con người, tin tức, Quỹ MEDSEED. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên GitHub Pages tại https://vamri-group.com.
 
 > Tên nhóm, dòng trực thuộc và màu nhấn sửa trong `src/content/settings/site.yml` (hoặc trang quản trị → Cài đặt chung). Bố cục bám theo hai web VinUni CEI và VinUni-Illinois Smart Health Center: font Montserrat, header trắng, hero có địa cầu Việt Nam – Australia, tiêu đề mục in hoa có gạch chân, thẻ trắng góc vuông đổ bóng. Màu theo nhận diện SVAU × Trường ĐH Y Hà Nội: hero xanh Y Hà Nội, nhãn mục đỏ thẫm, dải đỏ thẫm – cam – vàng của SVAU ở gạch chân tiêu đề và footer (xem `src/styles/tokens.css`).
 
