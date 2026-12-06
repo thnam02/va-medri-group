@@ -1,7 +1,7 @@
 ---
 name: Phạm Quang Lộc
 supervisorCard:
-  order: 7
+  order: 6
   name: TS.BS. Phạm Quang Lộc
   name_en: Dr Quang Loc Pham
   qualifications: Tiến sĩ Dịch tễ học, Bác sĩ Y học dự phòng

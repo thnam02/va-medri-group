@@ -1,7 +1,7 @@
 ---
 name: Nguyễn Ngọc Minh Hải
 supervisorCard:
-  order: 4
+  order: 8
   name: ThS.BS. Nguyễn Ngọc Minh Hải
   name_en: Dr Ngoc Minh Hai Nguyen
   qualifications: Thạc sĩ, Bác sĩ

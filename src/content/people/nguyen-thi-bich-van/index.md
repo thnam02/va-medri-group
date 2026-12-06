@@ -1,7 +1,7 @@
 ---
 name: Nguyễn Thị Bích Vân
 supervisorCard:
-  order: 2
+  order: 7
   name: TS.BS.CKII. Nguyễn Thị Bích Vân
   name_en: Dr Thi Bich Van Nguyen
   qualifications: Tiến sĩ, Bác sĩ chuyên khoa II
