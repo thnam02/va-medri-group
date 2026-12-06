@@ -18,8 +18,8 @@ supervisorCard:
     - Epidemiological research methods
 # Nguồn (tra ngày 06/12/2026): trang lý lịch khoa học của thầy trên web Viện Đào tạo Y học Dự phòng và Y tế công cộng,
 # Trường Đại học Y Hà Nội (https://spmph.edu.vn/vi-VN/thong-tin-can-bo/117), do nhóm gửi. Không đưa email, địa chỉ cơ quan.
-# Giới thiệu VI/EN: bản soạn tạm từ các thông tin trên trang đó, chưa phải bản chính thức; nhóm gửi bản chính thức thì
-# thay nguyên văn. Chưa gắn hướng nghiên cứu của nhóm.
+# Giới thiệu VI/EN: bản soạn lại ngày 06/12/2026 theo khung các bài chính thức của nhóm, dựa trên trang đó và danh sách
+# đề tài, công bố bên dưới; chưa phải bản chính thức, nhóm gửi thì thay nguyên văn. Chưa gắn hướng nghiên cứu của nhóm.
 # Ảnh: ảnh chân dung trên trang Viện (https://spmph.edu.vn/spmph/cms/faculty/117/avatar, 472×709 px), cắt 4:5;
 # thầy đã đồng ý đăng (nhóm báo ngày 06/12/2026).
 photo: ./photo.jpg
@@ -33,17 +33,25 @@ position_en: |
 affiliation: Trường Đại học Y Hà Nội
 affiliation_en: Hanoi Medical University
 bio: |
-  TS.BS. Phạm Quang Lộc là giảng viên Bộ môn Dịch tễ học, Viện Đào tạo Y học Dự phòng và Y tế công cộng, Trường Đại học Y Hà Nội, đồng thời là Bí thư Đoàn Thanh niên Trường Đại học Y Hà Nội. Thầy tốt nghiệp bác sĩ Y học dự phòng tại Trường Đại học Y Hà Nội năm 2015 và nhận bằng Tiến sĩ Dịch tễ học tại Đại học California, Los Angeles (UCLA), Hoa Kỳ, năm 2020.
+  TS.BS. Phạm Quang Lộc là giảng viên Bộ môn Dịch tễ học, Viện Đào tạo Y học Dự phòng và Y tế công cộng, Trường Đại học Y Hà Nội, đồng thời là Bí thư Đoàn Thanh niên Trường Đại học Y Hà Nội. Là nhà dịch tễ học được đào tạo tại Hoa Kỳ, ông có nhiều công trình hợp tác với các nhà khoa học quốc tế về bệnh truyền nhiễm và y tế công cộng.
 
-  Thầy nghiên cứu về dịch tễ học bệnh truyền nhiễm, trọng tâm là HIV/AIDS và các bệnh lây truyền qua đường tình dục, dự phòng trước phơi nhiễm HIV (PrEP), COVID-19 và tiêm chủng, cùng đánh giá can thiệp và nghiên cứu triển khai trong y tế công cộng. Thầy là tác giả, đồng tác giả của khoảng 40 bài báo khoa học trong nước và quốc tế, chủ nhiệm hoặc thành viên nghiên cứu chính của 14 đề tài, dự án, tham gia biên soạn hai giáo trình dịch tễ học và đã hướng dẫn 17 học viên sau đại học và sinh viên.
+  Ông tốt nghiệp bác sĩ Y học dự phòng tại Trường Đại học Y Hà Nội năm 2015 và nhận bằng Tiến sĩ Dịch tễ học tại Đại học California, Los Angeles (UCLA), Hoa Kỳ, năm 2020. Trở về Trường, ông giảng dạy dịch tễ học cho sinh viên và học viên sau đại học, là đồng tác giả hai giáo trình Dịch tễ học cơ bản và Dịch tễ học nâng cao (Nhà xuất bản Y học, 2025), và đã hướng dẫn 17 học viên sau đại học và sinh viên.
 
-  Tại VA-MedRI Group, TS.BS. Phạm Quang Lộc là người hướng dẫn khoa học.
+  Định hướng nghiên cứu của TS.BS. Phạm Quang Lộc tập trung vào dịch tễ học bệnh truyền nhiễm, đặc biệt là HIV/AIDS và các bệnh lây truyền qua đường tình dục. Cùng các nhà khoa học của UCLA, ông tham gia nhiều nghiên cứu trong chương trình dự phòng trước phơi nhiễm HIV (PrEP) tại Hà Nội, từ sàng lọc lậu, chlamydia, giang mai đến tình trạng kháng kháng sinh và sự chấp nhận xét nghiệm của người sử dụng dịch vụ. Trong đại dịch COVID-19, ông chủ nhiệm và tham gia các nghiên cứu về hiệu quả vắc xin, nồng độ kháng thể sau tiêm, tái nhiễm ở nhân viên y tế và nhu cầu nhân lực y tế. Ông cũng tham gia các nghiên cứu dịch tễ học về ung thư, như xu hướng mắc ung thư vú tại Hà Nội trong 30 năm và các yếu tố liên quan đến u não ở trẻ em.
+
+  Ông là tác giả và đồng tác giả của khoảng 40 bài báo khoa học trong nước và quốc tế, trên các tạp chí như Clinical Infectious Diseases, AIDS, Sexually Transmitted Diseases, JCO Global Oncology và Epidemiology and Infection, đồng thời là chủ nhiệm hoặc thành viên nghiên cứu chính của 14 đề tài, dự án.
+
+  Tại VA-MedRI Group, TS.BS. Phạm Quang Lộc đảm nhiệm vai trò người hướng dẫn khoa học, định hướng về thiết kế nghiên cứu, phương pháp dịch tễ học và phân tích số liệu cho các dự án của nhóm. Với kinh nghiệm giảng dạy, nghiên cứu và hợp tác quốc tế, cùng sự gắn bó với sinh viên qua công tác Đoàn, ông góp phần bồi dưỡng năng lực nghiên cứu và tinh thần khoa học cho thế hệ nghiên cứu viên trẻ.
 bio_en: |
-  Dr Quang Loc Pham is a Lecturer in the Department of Epidemiology, Institute for Preventive Medicine and Public Health, Hanoi Medical University, and Secretary of the Youth Union of Hanoi Medical University. He graduated in preventive medicine from Hanoi Medical University in 2015 and received his PhD in Epidemiology from the University of California, Los Angeles (UCLA), United States, in 2020.
+  Dr Quang Loc Pham is a Lecturer in the Department of Epidemiology, Institute for Preventive Medicine and Public Health, Hanoi Medical University, and Secretary of the Youth Union of Hanoi Medical University. A US-trained epidemiologist, he has collaborated extensively with international researchers on infectious diseases and public health.
 
-  His research focuses on infectious disease epidemiology, particularly HIV/AIDS and sexually transmitted infections, HIV pre-exposure prophylaxis (PrEP), COVID-19 and vaccination, as well as intervention evaluation and implementation research in public health. He has authored or co-authored around 40 scientific articles in national and international journals, has led or served as a key member of 14 research projects, has contributed to two epidemiology textbooks and has supervised 17 postgraduate and undergraduate students.
+  He graduated in preventive medicine from Hanoi Medical University in 2015 and received his PhD in Epidemiology from the University of California, Los Angeles (UCLA), United States, in 2020. Since returning to the University, he has taught epidemiology to undergraduate and postgraduate students, co-authored two textbooks, Basic Epidemiology and Advanced Epidemiology (Medical Publishing House, 2025), and supervised 17 postgraduate and undergraduate students.
 
-  At VA-MedRI Group, Dr Pham serves as a Research Supervisor.
+  Dr Pham’s research focuses on infectious disease epidemiology, particularly HIV/AIDS and sexually transmitted infections. With colleagues at UCLA, he has contributed to a series of studies within an HIV pre-exposure prophylaxis (PrEP) programme in Hanoi, covering screening for gonorrhoea, chlamydia and syphilis, antimicrobial resistance and the acceptability of testing among service users. During the COVID-19 pandemic, he led and contributed to studies on vaccine effectiveness, post-vaccination antibody levels, reinfection among healthcare workers and health workforce needs. He has also contributed to cancer epidemiology research, including 30-year trends in breast cancer incidence in Hanoi and factors associated with childhood brain tumours.
+
+  He has authored and co-authored around 40 scientific articles in national and international journals, including Clinical Infectious Diseases, AIDS, Sexually Transmitted Diseases, JCO Global Oncology and Epidemiology and Infection, and has led or served as a key member of 14 research projects.
+
+  At VA-MedRI Group, Dr Pham serves as a Research Supervisor, providing guidance on study design, epidemiological methods and data analysis for the group’s projects. Drawing on his experience in teaching, research and international collaboration, and his close engagement with students through the Youth Union, he helps build the research capacity and scientific spirit of the next generation of researchers.
 interests:
   - Phương pháp nghiên cứu dịch tễ học
   - Dịch tễ học bệnh truyền nhiễm
