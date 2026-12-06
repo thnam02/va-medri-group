@@ -1,7 +1,7 @@
 ---
 name: Nguyễn Viết Hải
 supervisorCard:
-  order: 4
+  order: 2
   name: TS.BS. Nguyễn Viết Hải
   name_en: Dr Hai Viet Nguyen
   qualifications: Tiến sĩ, Bác sĩ
