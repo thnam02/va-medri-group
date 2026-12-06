@@ -19,7 +19,11 @@ supervisorCard:
 # Nguồn (tra ngày 06/12/2026): trang lý lịch khoa học của thầy trên web Viện Đào tạo Y học Dự phòng và Y tế công cộng,
 # Trường Đại học Y Hà Nội (https://spmph.edu.vn/vi-VN/thong-tin-can-bo/117), do nhóm gửi. Không đưa email, địa chỉ cơ quan.
 # Giới thiệu VI/EN: bản soạn tạm từ các thông tin trên trang đó, chưa phải bản chính thức; nhóm gửi bản chính thức thì
-# thay nguyên văn. Chưa có ảnh (chờ nhóm gửi hoặc đồng ý dùng ảnh trên trang Viện), chưa gắn hướng nghiên cứu của nhóm.
+# thay nguyên văn. Chưa gắn hướng nghiên cứu của nhóm.
+# Ảnh: ảnh chân dung trên trang Viện (https://spmph.edu.vn/spmph/cms/faculty/117/avatar, 472×709 px), cắt 4:5;
+# thầy đã đồng ý đăng (nhóm báo ngày 06/12/2026).
+photo: ./photo.jpg
+photoConsent: true
 position: |
   Giảng viên, Bộ môn Dịch tễ học, Viện Đào tạo Y học Dự phòng và Y tế công cộng, Trường Đại học Y Hà Nội
   Bí thư Đoàn Thanh niên Trường Đại học Y Hà Nội
