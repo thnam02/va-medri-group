@@ -23,8 +23,10 @@ supervisorCard:
 # Y Hà Nội rồi chuyển sang Đại học Quốc gia Hà Nội. Không đưa năm sinh.
 # Giới thiệu VI/EN: bản soạn tạm từ các nguồn trên, chưa phải bản chính thức; nhóm gửi bản chính thức thì thay nguyên văn.
 # Chưa gắn hướng nghiên cứu của nhóm; chưa có danh sách nhiệm vụ KH&CN.
-# Ảnh: chưa có. Chưa tìm được ảnh chân dung trên trang chính thức (ảnh trong bài báo là ảnh tác nghiệp của báo); chờ thầy
-# đồng ý và nhóm gửi ảnh.
+# Ảnh: ảnh đầu bài báo Nhân Dân nói trên (800×450 px), cắt 4:5 phần chân dung; thầy đã đồng ý đăng, nhóm chọn dùng ảnh
+# này (06/12/2026). Ảnh thuộc báo Nhân Dân; có ảnh chân dung do thầy gửi thì nên thay.
+photo: ./photo.jpg
+photoConsent: true
 position: Giảng viên, Chánh Văn phòng Khoa Y tế công cộng
 position_en: Lecturer and Head of Office, Faculty of Public Health
 affiliation: Trường Đại học Y Dược, Đại học Quốc gia Hà Nội
