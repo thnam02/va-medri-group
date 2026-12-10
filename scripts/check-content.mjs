@@ -125,7 +125,7 @@ for (const { file, value } of data.people.values()) {
 }
 
 // Kiểm tra vai trò của người hướng dẫn khoa học và tránh ghi trùng chủ nhiệm trong nhóm thực hiện.
-const SENIOR = new Set(['mentor', 'lead', 'committee']);
+const SENIOR = new Set(['leader', 'mentor', 'lead', 'committee']);
 for (const { file, value } of data.projects.values()) {
   for (const id of asList(value.mentors)) {
     const roles = asList(data.people.get(id)?.value.roles);

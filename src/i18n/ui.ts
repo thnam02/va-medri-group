@@ -217,6 +217,7 @@ const vi = {
   'note.by': 'Tác giả',
   'note.references': 'Tài liệu tham khảo',
 
+  'people.group.leader': 'Trưởng nhóm nghiên cứu',
   'people.group.committee': 'Ban điều hành',
   'people.group.lead': 'Nghiên cứu viên chính',
   'people.group.mentor': 'Người hướng dẫn khoa học',
@@ -237,6 +238,7 @@ const vi = {
   'people.count': '{n} người',
   'people.countOne': '{n} người',
   'people.now': 'Hiện nay',
+  'person.group.leader': 'Trưởng nhóm nghiên cứu',
   'person.group.committee': 'Ban điều hành',
   'person.group.lead': 'Nghiên cứu viên chính',
   'person.group.mentor': 'Người hướng dẫn khoa học',
@@ -519,6 +521,7 @@ const en: Record<UIKey, string> = {
   'note.by': 'By',
   'note.references': 'References',
 
+  'people.group.leader': 'Group Leader',
   'people.group.committee': 'Leadership',
   'people.group.lead': 'Lead Researchers',
   'people.group.mentor': 'Research Supervisors',
@@ -539,6 +542,7 @@ const en: Record<UIKey, string> = {
   'people.count': '{n} people',
   'people.countOne': '{n} person',
   'people.now': 'Now',
+  'person.group.leader': 'Group Leader',
   'person.group.committee': 'Leadership team',
   'person.group.lead': 'Lead Researcher',
   'person.group.mentor': 'Research Supervisor',

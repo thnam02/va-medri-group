@@ -209,7 +209,7 @@ const areas = Object.fromEntries(
 );
 /** Trường theo ngôn ngữ: bản EN (field_en) nếu có, không thì bản VI. */
 const loc = (record, field, lang) => (lang === 'en' && record?.[`${field}_en`]) || record?.[field] || '';
-const GROUPS = ['committee', 'mentor', 'lead', 'member'];
+const GROUPS = ['leader', 'committee', 'mentor', 'lead', 'member'];
 
 /** Người có trang hồ sơ (như hasProfile() trong src/lib/content.ts), trừ hồ sơ mẫu và người tạm ẩn. */
 function loadPeople() {
@@ -253,8 +253,10 @@ async function personCard({ dir, data }, lang) {
   const main = current[0] ?? roles[0];
   const status =
     roles.length > 0 && current.length === 0 ? t(lang, 'person.alumni') : main ? t(lang, `person.group.${main.group}`) : '';
-  // Chức danh tự ghi, bỏ phần lặp lại vai trò sau dấu gạch ("Tiến sĩ, Bác sĩ – Người hướng dẫn khoa học").
-  const title = main?.title ? loc(main, 'title', lang).split(' – ')[0].trim() : '';
+  // Chức danh tự ghi của vai trò hiện tại đầu tiên có chức danh (vai trò trưởng nhóm thường không ghi), bỏ phần lặp
+  // lại vai trò sau dấu gạch ("Tiến sĩ, Bác sĩ – Người hướng dẫn khoa học").
+  const titled = current.length > 0 ? (current.find((role) => role.title) ?? main) : main;
+  const title = titled?.title ? loc(titled, 'title', lang).split(' – ')[0].trim() : '';
   const position = loc(data, 'position', lang).split('\n').map((line) => line.trim()).filter(Boolean)[0] ?? '';
   const units = (loc(data, 'cardAffiliation', lang) || loc(data, 'affiliation', lang))
     .split(';')

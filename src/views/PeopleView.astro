@@ -37,9 +37,9 @@ const [people, details] = await Promise.all([getPeople(), getAreaDetails(term)])
 type Person = CollectionEntry<'people'>;
 type Role = Person['data']['roles'][number];
 type Group = Role['group'];
-const GROUPS: Group[] = ['committee', 'mentor', 'lead', 'member'];
+const GROUPS: Group[] = ['leader', 'committee', 'mentor', 'lead', 'member'];
 /** Nhóm dùng thẻ lớn nằm ngang. */
-const FEATURED: Group[] = ['committee', 'mentor'];
+const FEATURED: Group[] = ['leader', 'committee', 'mentor'];
 /** Dòng mô tả dưới tên nhóm (nhóm chưa có mô tả thì bỏ trống). */
 const DESCRIPTIONS: Partial<Record<Group, UIKey>> = {
   mentor: 'people.description.mentor',
@@ -65,7 +65,8 @@ const current = people.flatMap((person) => {
     .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
   if (!roles.length) return [];
   const role = roles[0];
-  const supervisor = role.group === 'mentor' ? person.data.supervisorCard : undefined;
+  // Trưởng nhóm dùng thẻ như người hướng dẫn: danh xưng, học hàm học vị, chức vụ lấy từ supervisorCard.
+  const supervisor = role.group === 'mentor' || role.group === 'leader' ? person.data.supervisorCard : undefined;
   const affiliation = supervisor ? loc(person.data, 'affiliation', lang) : cardAffiliation(person, lang);
   const interests = locList({
     interests: supervisor?.interests ?? person.data.interests,
@@ -226,13 +227,15 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
               id={`group-${group}`}
               lede={description && t(lang, description)}
             >
-              <p
-                class="group-count"
-                data-count-one={t(lang, 'people.countOne', { n: '{n}' })}
-                data-count-many={t(lang, 'people.count', { n: '{n}' })}
-              >
-                {countLabel(items.length)}
-              </p>
+              {group !== 'leader' && (
+                <p
+                  class="group-count"
+                  data-count-one={t(lang, 'people.countOne', { n: '{n}' })}
+                  data-count-many={t(lang, 'people.count', { n: '{n}' })}
+                >
+                  {countLabel(items.length)}
+                </p>
+              )}
             </SectionHead>
 
             {FEATURED.includes(group) ? (

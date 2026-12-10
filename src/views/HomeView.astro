@@ -168,10 +168,11 @@ const resultRows = Math.max(paperItems.length, awardItems.length);
 
 /* ---------- 6. Người hướng dẫn khoa học và thành viên ---------- */
 // Hai mục, mỗi mục tối đa 4 người; "thành viên" không gồm người hướng dẫn khoa học (isMentor). Người có hồ sơ trước.
-// Người hướng dẫn: học hàm, học vị cao nhất (GS > PGS > TSKH > TS > ThS > cử nhân, bác sĩ), rồi người có ảnh, rồi thứ
-// tự ở trang Thành viên (supervisorCard.order) và tên. Thành viên: theo nhóm (ban điều hành, nghiên cứu viên chính,
+// Người hướng dẫn: trưởng nhóm nghiên cứu (vai trò leader) trước, có nhãn trên thẻ; rồi học hàm, học vị cao nhất
+// (GS > PGS > TSKH > TS > ThS > cử nhân, bác sĩ), rồi người có ảnh, rồi thứ tự ở trang Thành viên (supervisorCard.order)
+// và tên. Dòng dưới tên lấy chức danh của vai trò hiện tại đầu tiên có ghi chức danh. Thành viên: theo nhóm (ban điều hành, nghiên cứu viên chính,
 // nghiên cứu viên), rồi người có ảnh và tên. Chỉ thêm người chưa có hồ sơ khi mục có ít hơn 3 người có hồ sơ.
-const GROUP_ORDER = ['committee', 'mentor', 'lead', 'member'] as const;
+const GROUP_ORDER = ['leader', 'committee', 'mentor', 'lead', 'member'] as const;
 /** Bậc học hàm, học vị đọc từ danh xưng trên thẻ ("PGS.TS.NGƯT. …"), học vị khai trong hồ sơ và chức danh theo nhiệm kỳ. */
 const ACADEMIC_RANK: [RegExp, number][] = [
   [/(^|[^P])GS\b|\bGiáo sư\b/u, 6],
@@ -196,9 +197,11 @@ const currentPeople = [...people.values()].flatMap((person) => {
         {
           person,
           role: roles[0],
+          title: roles.find((role) => role.title),
           url: profileUrl(person, lang),
-          rank: academicRank(person, roles[0].title),
+          rank: academicRank(person, roles.find((role) => role.title)?.title),
           mentor: isMentor(person, settings.currentTerm),
+          leader: roles[0].group === 'leader',
         },
       ]
     : [];
@@ -219,6 +222,7 @@ const shownMentors = pick(
     .sort(
       (a, b) =>
         byProfile(a, b) ||
+        Number(b.leader) - Number(a.leader) ||
         b.rank - a.rank ||
         byPhoto(a, b) ||
         (a.person.data.supervisorCard?.order ?? Number.MAX_SAFE_INTEGER) -
@@ -639,14 +643,16 @@ const contact = getContactChannels(settings);
             </a>
           </SectionHead>
           <ul class="people" role="list">
-            {items.map(({ person, role, url }) => {
-              const roleTitle = role.title ? loc(role, 'title', lang) : undefined;
+            {items.map(({ person, role, title, url, leader }) => {
+              const roleTitle = title ? loc(title, 'title', lang) : undefined;
               const affiliation = cardAffiliation(person, lang);
               return (
                 <li class:list={['person', 'surface', url && 'lift']}>
                   <PersonPhoto person={person} />
                   <div class="person-body">
-                    {showRole && <p class="eyebrow person-role">{t(lang, `person.group.${role.group}` as UIKey)}</p>}
+                    {(showRole || leader) && (
+                      <p class="eyebrow person-role">{t(lang, `person.group.${role.group}` as UIKey)}</p>
+                    )}
                     <h3 class="person-name">
                       {url ? (
                         <a class="person-link" href={url}>

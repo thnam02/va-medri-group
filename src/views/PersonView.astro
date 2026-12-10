@@ -52,7 +52,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
 /* ---------- Vai trò ---------- */
 type Role = (typeof data.roles)[number];
-const GROUPS: Role['group'][] = ['committee', 'mentor', 'lead', 'member'];
+const GROUPS: Role['group'][] = ['leader', 'committee', 'mentor', 'lead', 'member'];
 // Nhiệm kỳ mới nhất lên trước; trong một nhiệm kỳ, nhóm cao nhất lên trước.
 const roles = [...data.roles].sort(
   (a, b) => b.term.localeCompare(a.term) || GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group),
@@ -64,8 +64,14 @@ const groupLabel = (role: Role) => t(lang, `person.group.${role.group}` as UIKey
 const areaOf = (role: Role) => (role.area ? areaById.get(role.area.id) : undefined);
 /** Dòng dưới tên: chỉ chức danh tự ghi (role.title), không lấy tên lĩnh vực thay thế. */
 const roleTitle = (role: Role): Localized | undefined => (role.title ? loc(role, 'title', lang) : undefined);
-const mainTitle = mainRole ? roleTitle(mainRole) : undefined;
+/** Chức danh lấy từ vai trò hiện tại đầu tiên có ghi chức danh (vai trò trưởng nhóm thường không ghi). */
+const titledRole = isAlumni ? mainRole : (currentRoles.find((role) => role.title) ?? mainRole);
+const mainTitle = titledRole ? roleTitle(titledRole) : undefined;
 const statusLabel = isAlumni ? t(lang, 'person.alumni') : mainRole ? groupLabel(mainRole) : undefined;
+/** Mục "Tại VA-MedRI Group": mọi vai trò trong nhiệm kỳ hiện tại, vai trò cao nhất trước. */
+/** Quá trình tham gia: chỉ khi có vai trò ở từ hai nhiệm kỳ trở lên. */
+const showHistory = new Set(roles.map((role) => role.term)).size > 1;
+const statusLabels = isAlumni || !statusLabel ? [statusLabel].filter(Boolean) : [...new Set(currentRoles.map(groupLabel))];
 /** Hướng nghiên cứu của các vai trò hiện tại (cựu thành viên: vai trò gần nhất), mỗi hướng một lần. */
 const roleAreas = [...new Set((isAlumni ? roles.slice(0, 1) : currentRoles).map(areaOf))].filter(
   (area): area is NonNullable<typeof area> => Boolean(area),
@@ -319,7 +325,7 @@ const sections: { id: string; key: UIKey }[] = (
     { id: 'patents', key: 'person.patents', show: patentItems.length > 0 },
     { id: 'awards', key: awardsTitle, show: awardList.length > 0 },
     { id: 'notes', key: 'person.notes', show: notes.length > 0 },
-    { id: 'history', key: 'person.history', show: roles.length > 1 },
+    { id: 'history', key: 'person.history', show: showHistory },
   ] as const
 ).filter((section) => section.show);
 
@@ -410,7 +416,9 @@ const shareAlt = shareImage
             {statusLabel && (
               <div class="fact-group">
                 <dt>{t(lang, 'person.role')}</dt>
-                <dd>{statusLabel}</dd>
+                {statusLabels.map((label) => (
+                  <dd>{label}</dd>
+                ))}
                 {roleAreas.map((area) => {
                   const name = loc(area.data, 'name', lang);
                   // Chữ cuối đi cùng mũi tên để mũi tên không rơi một mình xuống dòng.
@@ -641,7 +649,7 @@ const shareAlt = shareImage
       }
 
       {
-        roles.length > 1 && (
+        showHistory && (
           <section id="sec-history" aria-labelledby="history-title">
             <SectionHead title={t(lang, 'person.history')} id="history-title" />
             <ul class="cv" role="list">

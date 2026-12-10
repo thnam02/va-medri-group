@@ -41,7 +41,7 @@ bio: |
 
   Ông là tác giả và đồng tác giả của khoảng 40 bài báo khoa học trong nước và quốc tế, trên các tạp chí như Clinical Infectious Diseases, AIDS, Sexually Transmitted Diseases, JCO Global Oncology và Epidemiology and Infection, đồng thời là chủ nhiệm hoặc thành viên nghiên cứu chính của 14 đề tài, dự án.
 
-  Tại VA-MedRI Group, TS.BS. Phạm Quang Lộc đảm nhiệm vai trò người hướng dẫn khoa học, định hướng về thiết kế nghiên cứu, phương pháp dịch tễ học và phân tích số liệu cho các dự án của nhóm. Với kinh nghiệm giảng dạy, nghiên cứu và hợp tác quốc tế, cùng sự gắn bó với sinh viên qua công tác Đoàn, ông góp phần bồi dưỡng năng lực nghiên cứu và tinh thần khoa học cho thế hệ nghiên cứu viên trẻ.
+  Tại VA-MedRI Group, TS.BS. Phạm Quang Lộc đảm nhiệm vai trò Trưởng nhóm nghiên cứu, đồng thời là người hướng dẫn khoa học, định hướng về thiết kế nghiên cứu, phương pháp dịch tễ học và phân tích số liệu cho các dự án của nhóm. Với kinh nghiệm giảng dạy, nghiên cứu và hợp tác quốc tế, cùng sự gắn bó với sinh viên qua công tác Đoàn, ông góp phần bồi dưỡng năng lực nghiên cứu và tinh thần khoa học cho thế hệ nghiên cứu viên trẻ.
 bio_en: |
   Dr Quang Loc Pham is a Lecturer in the Department of Epidemiology, Institute for Preventive Medicine and Public Health, Hanoi Medical University, and Secretary of the Youth Union of Hanoi Medical University. A US-trained epidemiologist, he has collaborated extensively with international researchers on infectious diseases and public health.
 
@@ -51,7 +51,7 @@ bio_en: |
 
   He has authored and co-authored around 40 scientific articles in national and international journals, including Clinical Infectious Diseases, AIDS, Sexually Transmitted Diseases, JCO Global Oncology and Epidemiology and Infection, and has led or served as a key member of 14 research projects.
 
-  At VA-MedRI Group, Dr Pham serves as a Research Supervisor, providing guidance on study design, epidemiological methods and data analysis for the group’s projects. Drawing on his experience in teaching, research and international collaboration, and his close engagement with students through the Youth Union, he helps build the research capacity and scientific spirit of the next generation of researchers.
+  At VA-MedRI Group, Dr Pham serves as Group Leader and a Research Supervisor, providing guidance on study design, epidemiological methods and data analysis for the group’s projects. Drawing on his experience in teaching, research and international collaboration, and his close engagement with students through the Youth Union, he helps build the research capacity and scientific spirit of the next generation of researchers.
 interests:
   - Phương pháp nghiên cứu dịch tễ học
   - Dịch tễ học bệnh truyền nhiễm
@@ -179,7 +179,10 @@ books:
   - 'Lê Minh Giang, Phạm Quang Lộc, Nguyễn Xuân Bình Minh, Văn Đình Hòa, Bùi Hồng Ngọc, Nguyễn Trọng Tài, Lê Vĩnh Giang, Nguyễn Thị Hương Giang (2025). Dịch tễ học cơ bản. Nhà xuất bản Y học.'
 links:
   orcid: 0000-0001-7142-9806
+# Trưởng nhóm nghiên cứu của VA-MedRI Group (nhóm báo ngày 10/12/2026); vẫn là người hướng dẫn khoa học.
 roles:
+  - term: '2026-2028'
+    group: leader
   - term: '2026-2028'
     group: mentor
     title: Tiến sĩ, Bác sĩ

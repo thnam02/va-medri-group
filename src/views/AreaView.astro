@@ -25,6 +25,7 @@ import {
   getOutputs,
   getProjectText,
   getSettings,
+  isMentor,
   loc,
   profileUrl,
 } from '../lib/content';
@@ -63,7 +64,7 @@ const number = String(index + 1).padStart(2, '0');
 /* Thành viên chia theo vai trò: ưu tiên vai trò gắn với hướng này trong nhiệm kỳ hiện tại, rồi vai trò cao nhất. */
 type Person = CollectionEntry<'people'>;
 type Role = Person['data']['roles'][number];
-const GROUPS = ['mentor', 'lead', 'committee', 'member'] as const;
+const GROUPS = ['leader', 'mentor', 'lead', 'committee', 'member'] as const;
 const rankOf = (role: Role) => {
   const rank = (GROUPS as readonly string[]).indexOf(role.group);
   return rank === -1 ? GROUPS.length : rank;
@@ -109,7 +110,8 @@ const alt = (key: string) => sections.indexOf(key) % 2 === 0;
 
 const count = (one: UIKey, many: UIKey, n: number) => t(lang, n === 1 ? one : many, { n });
 // Người hướng dẫn khoa học và thành viên đếm riêng (thành viên không gồm người hướng dẫn), cùng dẫn tới mục người.
-const mentorCount = members.filter((member) => member.group === 'mentor').length;
+// Đếm như getStats(): người có vai trò người hướng dẫn trong nhiệm kỳ hiện tại, kể cả khi đang xếp ở nhóm trưởng nhóm.
+const mentorCount = members.filter((member) => isMentor(member.person, settings.currentTerm)).length;
 const facts = [
   { key: 'projects', n: projects.length, label: t(lang, 'area.projects') },
   { key: 'people', n: mentorCount, label: t(lang, 'area.mentors') },

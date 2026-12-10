@@ -628,6 +628,7 @@ collections:
             label: Nhóm
             widget: select
             options:
+              - { label: Trưởng nhóm nghiên cứu, value: leader }
               - { label: Ban điều hành, value: committee }
               - { label: Nghiên cứu viên chính (Lead Researcher), value: lead }
               - { label: Nghiên cứu viên (Researcher), value: member }

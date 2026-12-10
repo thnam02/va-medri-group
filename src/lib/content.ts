@@ -454,7 +454,7 @@ export async function getOutputs() {
 export async function getAreaDetails(term: string) {
   const [areas, projects, people] = await Promise.all([getAreas(), getProjects(), getPeople()]);
   const byId = new Map(people.map((person) => [person.id, person]));
-  const GROUPS = ['committee', 'mentor', 'lead', 'member'];
+  const GROUPS = ['leader', 'committee', 'mentor', 'lead', 'member'];
   return areas.map((area) => {
     const areaProjects = projects.filter((project) => project.data.area.id === area.id);
     const ids = new Set<string>();
