@@ -23,7 +23,11 @@ supervisorCard:
 # chức danh Phó Giáo sư không ghi. Trang không nêu học vị bác sĩ nên danh xưng chưa ghi "BS.".
 # Giới thiệu VI/EN: bản soạn ngày 10/12/2026 theo khung các bài chính thức của nhóm, dựa trên phần "Hồ sơ khoa học" của
 # trang Viện và danh sách đề tài, công bố bên dưới; chưa phải bản chính thức, nhóm gửi thì thay nguyên văn. Chưa gắn hướng
-# nghiên cứu của nhóm. Chưa có ảnh: trang Viện có ảnh chân dung, chỉ đăng khi nhóm báo đã được đồng ý.
+# nghiên cứu của nhóm.
+# Ảnh: ảnh chân dung trên trang Viện (https://spmph.edu.vn/spmph/cms/faculty/36/avatar?size=full, 510×800 px), cắt 4:5;
+# PGS.TS. Khánh đã đồng ý đăng (nhóm báo ngày 10/12/2026).
+photo: ./photo.jpg
+photoConsent: true
 affiliation: Trường Đại học Y Hà Nội
 affiliation_en: Hanoi Medical University
 position: Giảng viên cao cấp, Bộ môn Dinh dưỡng và An toàn thực phẩm, Viện Đào tạo Y học Dự phòng và Y tế công cộng, Trường Đại học Y Hà Nội
