@@ -1,7 +1,7 @@
 ---
 name: Huỳnh Minh Anh
 supervisorCard:
-  order: 6
+  order: 8
   name: TS. Huỳnh Minh Anh
   name_en: Dr Minh Anh Huynh
   qualificationLabel: qualification
