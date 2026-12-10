@@ -26,14 +26,21 @@ supervisorCard:
 # Bổ sung (10/12/2026): chức vụ Phó Trưởng Bộ môn theo tin của Viện ngày 24/9/2026 (https://spmph.edu.vn/vi-VN/bai-viet/
 # chuc-mung-pgsts-do-nam-khanh-duoc-bo-nhiem-pho-truong-bo-mon-dinh-duong-va-an-toan-thuc-pham/...); chức danh Phó Giáo sư
 # năm 2024 theo tin của Viện về lễ ngày 27/12/2024 (https://spmph.edu.vn/vi-VN/bai-viet/tin-tuc-va-su-kien/
-# le-trao-quyet-dinh-bo-nhiem-chuc-danh-giao-su-pho-giao-su-truong-dai-hoc-y-ha-noi). Học vấn, nghiên cứu sau tiến sĩ, số
-# sách, việc từng là Bí thư Đoàn Trường và bốn bằng khen chưa ghi năm: theo bài báo Dân Việt ngày 12/11/2024 trích bản đăng
-# ký xét chức danh Phó Giáo sư năm 2024 (https://danviet.vn/chan-dung-pho-giao-su-nganh-y-sinh-nam-1985-la-cu-nhan-luat-
-# tung-nhan-bang-khen-cua-thu-tuong-20241112153841876.htm); bài báo ghi "tốt nghiệp đại học ngành Y học, chuyên ngành Y tế
-# công cộng" (2008), hiểu là cử nhân Y tế công cộng. Không đưa lớp lý luận chính trị nêu trong bài.
+# le-trao-quyet-dinh-bo-nhiem-chuc-danh-giao-su-pho-giao-su-truong-dai-hoc-y-ha-noi) và Quyết định 89/QĐ-HĐGSNN ngày
+# 19/11/2024. Học vấn, quá trình công tác (trong phần giới thiệu), kết quả đào tạo, số đề tài cấp nhà nước, cấp bộ và
+# khen thưởng, danh hiệu, học bổng: theo infographic giới thiệu PGS.TS. Khánh (mang logo Trường Đại học Y Hà Nội, Đoàn
+# Thanh niên và HMU Xpress) nhóm gửi ngày 10/12/2026, đối chiếu với bài báo Dân Việt ngày 12/11/2024 trích bản đăng ký xét
+# chức danh Phó Giáo sư năm 2024 (https://danviet.vn/chan-dung-pho-giao-su-nganh-y-sinh-nam-1985-la-cu-nhan-luat-tung-nhan-
+# bang-khen-cua-thu-tuong-20241112153841876.htm). Hai nguồn lệch nhau thì theo infographic: giảng viên Đơn vị Giảng dạy và
+# Nghiên cứu Y học 4/2009–12/2012 (bài báo ghi 9/2008–12/2011). Tiến sĩ: infographic ghi "Tiến sĩ Y khoa" 2017–2020, bài
+# báo ghi "Tiến sĩ ngành Y học, chuyên ngành Dinh dưỡng", trang Viện ghi năm 2021 (có lẽ năm cấp bằng); ghi theo thời gian
+# học. Không đưa ngày sinh, quê quán, trình độ tiếng Anh, trình độ lý luận chính trị, chức vụ trong Đảng bộ, giấy khen của
+# Học viện Chính trị khu vực I (quy ước không đưa nội dung liên quan đến Đảng, không đưa thông tin cá nhân). Infographic ghi
+# chức vụ "Phụ trách Bộ môn Ngoại ngữ Trường Đại học Y Hà Nội" (trước khi được bổ nhiệm Phó Trưởng Bộ môn Dinh dưỡng và An
+# toàn thực phẩm 9/2026); chưa đưa vì chưa rõ còn đảm nhiệm hay không.
 # Giới thiệu VI/EN: bản soạn ngày 10/12/2026 theo khung các bài chính thức của nhóm, dựa trên phần "Hồ sơ khoa học" của
-# trang Viện và danh sách đề tài, công bố bên dưới; chưa phải bản chính thức, nhóm gửi thì thay nguyên văn. Chưa gắn hướng
-# nghiên cứu của nhóm.
+# trang Viện, infographic nêu trên và danh sách đề tài, công bố bên dưới; chưa phải bản chính thức, nhóm gửi thì thay
+# nguyên văn. Chưa gắn hướng nghiên cứu của nhóm.
 # Ảnh: ảnh chân dung trên trang Viện (https://spmph.edu.vn/spmph/cms/faculty/36/avatar?size=full, 510×800 px), cắt 4:5;
 # PGS.TS. Khánh đã đồng ý đăng (nhóm báo ngày 10/12/2026).
 photo: ./photo.jpg
@@ -45,25 +52,29 @@ position_en: Senior Lecturer and Deputy Head, Department of Nutrition and Food S
 bio: |
   PGS.TS. Đỗ Nam Khánh là giảng viên cao cấp, Phó Trưởng Bộ môn Dinh dưỡng và An toàn thực phẩm, Viện Đào tạo Y học Dự phòng và Y tế công cộng, Trường Đại học Y Hà Nội. Lĩnh vực chuyên sâu của PGS.TS. Khánh là dịch tễ học dinh dưỡng, dinh dưỡng cộng đồng, dinh dưỡng lâm sàng và an toàn thực phẩm, bên cạnh các vấn đề y tế công cộng như năng lực đáp ứng của hệ thống y tế.
 
-  PGS.TS. Khánh tốt nghiệp chuyên ngành Y tế công cộng tại Trường Đại học Y Hà Nội năm 2008, theo học chương trình sau đại học về quản trị công và nhận bằng Thạc sĩ Y tế công cộng tại Đại học Quốc gia Australia (ANU), rồi nhận bằng Tiến sĩ Dinh dưỡng tại Trường Đại học Y Hà Nội năm 2021. Giai đoạn 2021–2023, PGS.TS. Khánh nghiên cứu sau tiến sĩ về dịch tễ học lâm sàng tại Trường Y khoa Đại học Massachusetts (Hoa Kỳ) và Trường Đại học Y Hà Nội. PGS.TS. Khánh được công nhận chức danh Phó Giáo sư năm 2024 và được bổ nhiệm Phó Trưởng Bộ môn Dinh dưỡng và An toàn thực phẩm vào tháng 9/2026. Ngoài chuyên môn y tế, PGS.TS. Khánh còn có bằng cử nhân Luật của Trường Đại học Luật Hà Nội.
+  PGS.TS. Khánh tốt nghiệp cử nhân Y tế công cộng tại Trường Đại học Y Hà Nội năm 2008. Năm 2011, PGS.TS. Khánh nhận học bổng toàn phần của Chính phủ Australia (Australian Development Scholarship), rồi theo học chương trình Diploma in Public Administration (2012–2013) và nhận bằng Thạc sĩ Y tế công cộng (2013–2014) tại Đại học Quốc gia Australia (ANU). Giai đoạn 2017–2020, PGS.TS. Khánh làm nghiên cứu sinh tiến sĩ Y học, chuyên ngành Dinh dưỡng tại Trường Đại học Y Hà Nội với học bổng nghiên cứu sinh xuất sắc; tiếp đó nghiên cứu sau tiến sĩ về dịch tễ học lâm sàng tại Trường Y khoa Đại học Massachusetts (Hoa Kỳ) và Trường Đại học Y Hà Nội (2021–2023). PGS.TS. Khánh được công nhận đạt chuẩn chức danh Phó Giáo sư năm 2024 và được bổ nhiệm Phó Trưởng Bộ môn Dinh dưỡng và An toàn thực phẩm vào tháng 9/2026. Ngoài chuyên môn y tế, PGS.TS. Khánh còn có bằng cử nhân Luật hệ chính quy của Trường Đại học Luật Hà Nội (2020–2023).
 
-  Gắn bó với Trường Đại học Y Hà Nội từ năm 2008 và giảng dạy tại Bộ môn Dinh dưỡng và An toàn thực phẩm từ năm 2014, PGS.TS. Khánh đã tham gia viết 10 cuốn sách chuyên ngành, là người hướng dẫn chính của 7 nghiên cứu sinh cùng nhiều học viên cao học và sinh viên, và thường xuyên tham gia các hội đồng khoa học, hội đồng đánh giá luận văn, luận án. PGS.TS. Khánh từng là Bí thư Đoàn Thanh niên Trường Đại học Y Hà Nội.
+  PGS.TS. Khánh bắt đầu giảng dạy tại Đơn vị Giảng dạy và Nghiên cứu Y học, Trường Đại học Y Hà Nội từ năm 2009 và là giảng viên Viện Đào tạo Y học Dự phòng và Y tế công cộng từ năm 2014. PGS.TS. Khánh từng là Bí thư Đoàn Thanh niên Trường Đại học Y Hà Nội (2016–2022), thành viên Hội đồng trường (2020–2023) và kiêm nhiệm tại Phòng Quản lý Đào tạo Sau đại học của Trường (2019–2024). PGS.TS. Khánh là Ủy viên Ban Thường vụ Hội Thầy thuốc trẻ Việt Nam từ năm 2018 và Phó Chủ tịch Hội Thầy thuốc trẻ Hà Nội từ năm 2020.
+
+  Trong đào tạo, PGS.TS. Khánh đã tham gia biên soạn 10 giáo trình giảng dạy đại học và sau đại học, là người hướng dẫn chính của 7 nghiên cứu sinh, đã hướng dẫn 12 học viên bảo vệ thành công luận văn thạc sĩ và 18 sinh viên bảo vệ khóa luận tốt nghiệp, đồng thời thường xuyên tham gia các hội đồng khoa học, hội đồng đánh giá luận văn, luận án.
 
   Các nghiên cứu của PGS.TS. Đỗ Nam Khánh tập trung vào dịch tễ học các vấn đề dinh dưỡng trong cộng đồng. PGS.TS. Khánh chủ nhiệm nhiều đề tài về thừa cân, béo phì ở trẻ mầm non, học sinh và sinh viên, trong đó có đề tài xây dựng mô hình dự báo nguy cơ béo phì ở trẻ mầm non dựa trên một số gen di truyền, thói quen dinh dưỡng và hoạt động thể lực, cùng đề tài về hiệu quả bổ sung sắt và kẽm ở trẻ suy dinh dưỡng từ 1 đến 3 tuổi. Một hướng khác là tình trạng dinh dưỡng và khẩu phần của người bệnh tại các bệnh viện tuyến trung ương, từ bệnh phổi tắc nghẽn mạn tính, phẫu thuật lồng ngực đến tăng huyết áp, đái tháo đường típ 2 và ung thư, bên cạnh các nghiên cứu về kiến thức, thực hành an toàn thực phẩm của người quản lý và người tiêu dùng tại Hà Nội. Trong đại dịch COVID-19, PGS.TS. Khánh nghiên cứu sức khỏe tâm thần, lối sống và dinh dưỡng của sinh viên, và là thư ký khoa học đề tài cấp Bộ Y tế về đánh giá, dự báo nguồn nhân lực y tế ứng phó với COVID-19 ở Việt Nam.
 
-  PGS.TS. Khánh là tác giả và đồng tác giả của hơn 100 bài báo khoa học, trong đó khoảng 30 bài trên các tạp chí quốc tế như British Journal of Nutrition, Health Promotion International, Nutrients, PLOS Global Public Health và Journal of Food Protection; đồng thời là chủ nhiệm 15 đề tài và tham gia 12 đề tài khác.
+  PGS.TS. Khánh là tác giả và đồng tác giả của hơn 100 bài báo khoa học, trong đó khoảng 30 bài trên các tạp chí quốc tế như British Journal of Nutrition, Health Promotion International, Nutrients, PLOS Global Public Health và Journal of Food Protection. PGS.TS. Khánh đã chủ nhiệm 15 đề tài và tham gia nhiều đề tài khác, trong đó có 2 đề tài cấp nhà nước và 4 đề tài cấp bộ. Những đóng góp này được ghi nhận bằng Giải thưởng Đặng Thùy Trâm về nghiên cứu khoa học, Bằng khen của Thủ tướng Chính phủ cùng các danh hiệu Nhà giáo trẻ tiêu biểu Thủ đô và toàn quốc, Thầy thuốc trẻ tiêu biểu Thủ đô.
 
   Tại VA-MedRI Group, PGS.TS. Đỗ Nam Khánh đảm nhiệm vai trò người hướng dẫn khoa học, định hướng về dinh dưỡng, dịch tễ học và thiết kế nghiên cứu tại cộng đồng cho các dự án của nhóm. Được đào tạo tại Australia và Hoa Kỳ, cùng kinh nghiệm giảng dạy, hướng dẫn nghiên cứu sinh và triển khai nhiều đề tài tại cộng đồng và bệnh viện, PGS.TS. Khánh góp phần kết nối hợp tác học thuật và bồi dưỡng năng lực nghiên cứu cho thế hệ nghiên cứu viên trẻ.
 bio_en: |
   Associate Professor Nam Khanh Do is a Senior Lecturer and Deputy Head of the Department of Nutrition and Food Safety, Institute for Preventive Medicine and Public Health, Hanoi Medical University. Associate Professor Do specialises in nutritional epidemiology, community and clinical nutrition and food safety, as well as public health questions such as the response capacity of health systems.
 
-  Associate Professor Do graduated in public health from Hanoi Medical University in 2008, undertook postgraduate studies in public administration and earned a Master of Public Health at the Australian National University (ANU), and received a PhD in Nutrition from Hanoi Medical University in 2021. From 2021 to 2023, Associate Professor Do undertook postdoctoral training in clinical epidemiology at UMass Chan Medical School (United States) and Hanoi Medical University. Associate Professor Do received the academic title of Associate Professor in 2024, was appointed Deputy Head of the Department of Nutrition and Food Safety in September 2026, and also holds a Bachelor of Laws from Hanoi Law University.
+  Associate Professor Do graduated with a Bachelor of Public Health from Hanoi Medical University in 2008. In 2011, Associate Professor Do received a full Australian Government scholarship (Australian Development Scholarship) and went on to complete a Diploma in Public Administration (2012–2013) and a Master of Public Health (2013–2014) at the Australian National University (ANU). From 2017 to 2020, Associate Professor Do undertook doctoral studies in medicine, majoring in nutrition, at Hanoi Medical University with an outstanding doctoral candidate scholarship, followed by postdoctoral training in clinical epidemiology at UMass Chan Medical School (United States) and Hanoi Medical University (2021–2023). Associate Professor Do was recognised as meeting the standards for the title of Associate Professor in 2024 and was appointed Deputy Head of the Department of Nutrition and Food Safety in September 2026. Associate Professor Do also holds a full-time Bachelor of Laws from Hanoi Law University (2020–2023).
 
-  Having worked at Hanoi Medical University since 2008 and taught in the Department of Nutrition and Food Safety since 2014, Associate Professor Do has contributed to ten specialist books, is the principal supervisor of seven doctoral candidates as well as many master’s and undergraduate students, and regularly serves on scientific councils and thesis examination committees. Associate Professor Do previously served as Secretary of the Youth Union of Hanoi Medical University.
+  Associate Professor Do began teaching at the Medical Teaching and Research Unit of Hanoi Medical University in 2009 and has been a lecturer at the Institute for Preventive Medicine and Public Health since 2014. Associate Professor Do has served as Secretary of the Youth Union of Hanoi Medical University (2016–2022), a member of the University Council (2020–2023) and, concurrently, in the university’s Office of Postgraduate Training (2019–2024). Associate Professor Do has been a member of the Standing Committee of the Vietnam Young Physicians Association since 2018 and Vice President of the Hanoi Young Physicians Association since 2020.
+
+  In teaching, Associate Professor Do has co-authored ten undergraduate and postgraduate textbooks, is the principal supervisor of seven doctoral candidates, and has supervised twelve master’s students and eighteen undergraduates to the successful defence of their theses, while regularly serving on scientific councils and thesis examination committees.
 
   Associate Professor Do’s research centres on the epidemiology of nutrition problems in the community. It includes a series of projects on overweight and obesity among preschool children, schoolchildren and university students, among them a model predicting obesity risk in preschool children from selected genetic variants, dietary habits and physical activity, as well as a study of iron and zinc supplementation in malnourished children aged one to three years. A further strand examines the nutritional status and dietary intake of patients at national hospitals, from chronic obstructive pulmonary disease and thoracic surgery to hypertension, type 2 diabetes and cancer, alongside research on the food safety knowledge and practices of managers and consumers in Hanoi. During the COVID-19 pandemic, Associate Professor Do studied the mental health, lifestyle and nutrition of students and served as scientific secretary of a Ministry of Health project assessing and forecasting the health workforce needed for Vietnam’s COVID-19 response.
 
-  Associate Professor Do has authored and co-authored more than 100 scientific articles, around 30 of them in international journals such as the British Journal of Nutrition, Health Promotion International, Nutrients, PLOS Global Public Health and the Journal of Food Protection, and has led 15 research projects and contributed to 12 others.
+  Associate Professor Do has authored and co-authored more than 100 scientific articles, around 30 of them in international journals such as the British Journal of Nutrition, Health Promotion International, Nutrients, PLOS Global Public Health and the Journal of Food Protection. Associate Professor Do has led 15 research projects and contributed to many others, including two national-level and four ministerial-level projects. This work has been recognised with the Dang Thuy Tram Award for scientific research, a Certificate of Merit from the Prime Minister, and the titles of Outstanding Young Teacher of Hanoi and of Vietnam and Outstanding Young Physician of Hanoi.
 
   At VA-MedRI Group, Associate Professor Do serves as a Research Supervisor, providing guidance on nutrition, epidemiology and community-based study design for the group’s projects. With training in Australia and the United States and extensive experience in teaching, doctoral supervision and research in communities and hospitals, Associate Professor Do helps strengthen academic collaboration and build the research capacity of the next generation of young researchers.
 interests:
@@ -86,18 +97,23 @@ education:
     place: Trường Y khoa Đại học Massachusetts, Hoa Kỳ và Trường Đại học Y Hà Nội
     place_en: UMass Chan Medical School, United States, and Hanoi Medical University
     period: 2021–2023
-  - degree: Tiến sĩ Dinh dưỡng
-    degree_en: PhD in Nutrition
+  - degree: Cử nhân Luật (hệ chính quy)
+    degree_en: Bachelor of Laws (full-time programme)
+    place: Trường Đại học Luật Hà Nội
+    place_en: Hanoi Law University
+    period: 2020–2023
+  - degree: Tiến sĩ Y học, chuyên ngành Dinh dưỡng
+    degree_en: PhD in Medicine, Nutrition
     place: Trường Đại học Y Hà Nội
     place_en: Hanoi Medical University
-    period: '2021'
+    period: 2017–2020
   - degree: Thạc sĩ Y tế công cộng
     degree_en: Master of Public Health
     place: Đại học Quốc gia Australia (ANU), Australia
     place_en: Australian National University (ANU), Australia
     period: 2013–2014
-  - degree: Chương trình sau đại học về quản trị công
-    degree_en: Postgraduate studies in public administration
+  - degree: Diploma in Public Administration (văn bằng sau đại học về quản trị công)
+    degree_en: Diploma in Public Administration
     place: Đại học Quốc gia Australia (ANU), Australia
     place_en: Australian National University (ANU), Australia
     period: 2012–2013
@@ -105,11 +121,7 @@ education:
     degree_en: Bachelor of Public Health
     place: Trường Đại học Y Hà Nội
     place_en: Hanoi Medical University
-    period: '2008'
-  - degree: Cử nhân Luật
-    degree_en: Bachelor of Laws
-    place: Trường Đại học Luật Hà Nội
-    place_en: Hanoi Law University
+    period: 2004–2008
 citationNames:
   - Đỗ Nam Khánh
   - Do Nam Khanh
@@ -294,31 +306,52 @@ publications:
   - text: "Nhon Bui Van, Quyet Pham Van, Long Vo Hoang, Tung Bui Van, Nguyen Nguyen Hoang, Khanh Do Nam, Dinh-Toi Chu, “Prevalence and Risk Factors of Hypertension in Two Communes in the Vietnam Northern Mountainous, 2017”, BioMed Research International 2018: 7814195, 2018. doi:10.1155/2018/7814195"
   - text: "Bach Xuan Tran, Hoa Thi Do, Luong Thanh Nguyen, Khanh Nam Do, et al., “Evaluating Food Safety Knowledge and Practices of Food Processors and Sellers Working in Food Facilities in Hanoi, Vietnam”, Journal of Food Protection 81(4): 646–652, 2018. doi:10.4315/0362-028x.jfp-17-161"
   - text: "Anh Tuan Le Nguyen, Bach Xuan Tran, Huong Thi Le, Xuan Thanh Thi Le, Khanh Nam Do, Hoa Thi Do, Giang Thu Vu, Long Hoang Nguyen, Carl A. Latkin, Cyrus S. H. Ho, Roger C. M. Ho, “Customers’ Knowledge, Attitude, and Practices towards Food Hygiene and Safety Standards of Handlers in Food Facilities in Hanoi, Vietnam”, International Journal of Environmental Research and Public Health 15(10): 2101, 2018. doi:10.3390/ijerph15102101"
-# Khen thưởng: theo mục "Hội nghị, Sáng chế & Giải thưởng" của trang Viện (7 mục), thêm bốn bằng khen chưa ghi năm theo
-# bản đăng ký xét chức danh Phó Giáo sư 2024 (bài Dân Việt nêu ở đầu file). Không đưa khen thưởng của Học viện Chính trị
-# khu vực I (2021), theo quy ước không đưa nội dung liên quan đến Đảng.
+# Khen thưởng, giải thưởng: theo mục "Hội nghị, Sáng chế & Giải thưởng" của trang Viện (7 mục) và infographic nêu ở đầu
+# file (mục Khen thưởng, Danh hiệu giải thưởng); bằng khen của Bộ Y tế năm 2021 trên trang Viện gộp vào dòng 2019–2024 của
+# infographic. Các mục infographic không ghi năm thì để trống năm. Không đưa giấy khen của Học viện Chính trị khu vực I
+# (2021), theo quy ước không đưa nội dung liên quan đến Đảng.
 awards:
+  - '2019–2024 · Bằng khen của Bộ trưởng Bộ Y tế, trong đó bằng khen năm 2021 ghi nhận thành tích trong phong trào thanh niên và hoạt động tình nguyện chăm sóc sức khỏe cộng đồng năm 2020'
   - '2023 · Bằng khen của Thủ tướng Chính phủ, thành tích trong công tác phòng, chống dịch COVID-19, góp phần vào sự nghiệp chăm sóc và bảo vệ sức khỏe nhân dân'
+  - '2017–2022 · Bằng khen của Ban Chấp hành Trung ương Đoàn TNCS Hồ Chí Minh'
   - '2022 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội, thành tích trong công tác Đoàn và phong trào thanh niên nhiệm kỳ 2019–2022'
+  - '2016–2021 · Bằng khen của Trung ương Hội Thầy thuốc trẻ Việt Nam, Thành Đoàn Hà Nội'
   - '2021 · Khen thưởng nhóm nghiên cứu đạt giải Nhì, Hội nghị khoa học tiếng Anh lần thứ 7 dành cho sinh viên Trường Đại học Y Hà Nội'
   - '2021 · Bằng khen của Hội Liên hiệp Thanh niên Việt Nam, giải thưởng “Thanh niên sống đẹp” năm 2021'
-  - '2021 · Bằng khen của Bộ Y tế, thành tích đóng góp trong phong trào thanh niên và hoạt động tình nguyện chăm sóc sức khỏe cộng đồng năm 2020'
+  - '2021 · Bằng khen của Chủ tịch Ủy ban nhân dân tỉnh Bắc Ninh'
   - '2021 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội, thành tích xuất sắc trong công tác Đoàn, Hội và phong trào thanh niên, sinh viên năm học 2020–2021'
-  - 'Bằng khen của Bộ Giáo dục và Đào tạo'
-  - 'Bằng khen của Chủ tịch Ủy ban nhân dân tỉnh Bắc Ninh'
-  - 'Bằng khen của Chủ tịch Ủy ban nhân dân thành phố Hà Nội'
-  - 'Bằng khen của Ban Chấp hành Trung ương Đoàn TNCS Hồ Chí Minh'
+  - '2020 · Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo'
+  - '2020 · Bằng khen của Chủ tịch Ủy ban nhân dân thành phố Hà Nội'
+  - '2017–2020 · Học bổng nghiên cứu sinh xuất sắc'
+  - '2011 · Học bổng toàn phần của Chính phủ Australia (Australian Development Scholarship)'
+  - 'Giải thưởng Đặng Thùy Trâm về nghiên cứu khoa học'
+  - 'Kỷ niệm chương Vì thế hệ trẻ'
+  - 'Danh hiệu Nhà giáo trẻ tiêu biểu Thủ đô và toàn quốc'
+  - 'Danh hiệu Thầy thuốc trẻ tiêu biểu Thủ đô'
+  - 'Danh hiệu Lãnh đạo trẻ tiêu biểu Australia – Việt Nam'
+  - 'Giấy khen của Giám đốc Công an thành phố Hà Nội'
+  - 'Giấy khen của Đại sứ quán Việt Nam tại Australia'
 awards_en:
+  - '2019–2024 · Certificates of Merit from the Minister of Health, including one in 2021 for contributions to youth activities and community healthcare volunteering in 2020'
   - '2023 · Certificate of Merit from the Prime Minister, for contributions to COVID-19 prevention and control and to protecting and caring for people’s health'
+  - '2017–2022 · Certificates of Merit from the Central Committee of the Ho Chi Minh Communist Youth Union'
   - '2022 · Certificate of Commendation from the Rector of Hanoi Medical University, for achievements in Youth Union work and youth activities, 2019–2022 term'
+  - '2016–2021 · Certificates of Merit from the Central Committee of the Vietnam Young Physicians Association and the Hanoi Youth Union'
   - '2021 · Recognition for a research team winning Second Prize, 7th English-language Scientific Conference for Students of Hanoi Medical University'
   - '2021 · Certificate of Merit from the Vietnam Youth Federation, “Thanh Nien Song Dep” (Youth Living Beautifully) Award 2021'
-  - '2021 · Certificate of Merit from the Ministry of Health, for contributions to youth activities and community healthcare volunteering in 2020'
+  - '2021 · Certificate of Merit from the Chair of the Bac Ninh Provincial People’s Committee'
   - '2021 · Certificate of Commendation from the Rector of Hanoi Medical University, for outstanding achievements in Youth Union, Students’ Association and student activities, 2020–2021 academic year'
-  - 'Certificate of Merit from the Ministry of Education and Training'
-  - 'Certificate of Merit from the Chair of the Bac Ninh Provincial People’s Committee'
-  - 'Certificate of Merit from the Chair of the Hanoi People’s Committee'
-  - 'Certificate of Merit from the Central Committee of the Ho Chi Minh Communist Youth Union'
+  - '2020 · Certificate of Merit from the Minister of Education and Training'
+  - '2020 · Certificate of Merit from the Chair of the Hanoi People’s Committee'
+  - '2017–2020 · Outstanding Doctoral Candidate Scholarship'
+  - '2011 · Australian Development Scholarship, a full scholarship from the Australian Government'
+  - 'Dang Thuy Tram Award for scientific research'
+  - '“For the Young Generation” Commemorative Medal'
+  - 'Title of Outstanding Young Teacher of Hanoi and of Vietnam'
+  - 'Title of Outstanding Young Physician of Hanoi'
+  - 'Title of Outstanding Australia–Vietnam Young Leader'
+  - 'Certificate of Commendation from the Director of Hanoi Police'
+  - 'Certificate of Commendation from the Embassy of Vietnam in Australia'
 links:
   website: https://spmph.edu.vn/vi-VN/thong-tin-can-bo/36
 roles:
