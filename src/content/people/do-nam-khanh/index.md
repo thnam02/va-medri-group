@@ -1,0 +1,270 @@
+---
+name: Đỗ Nam Khánh
+supervisorCard:
+  order: 2
+  name: PGS.TS. Đỗ Nam Khánh
+  name_en: Associate Professor Dr Nam Khanh Do
+  qualificationLabel: academicTitles
+  qualifications: Phó Giáo sư, Tiến sĩ Dinh dưỡng
+  qualifications_en: Associate Professor, PhD in Nutrition
+  position: Giảng viên cao cấp, Bộ môn Dinh dưỡng và An toàn thực phẩm, Viện Đào tạo Y học Dự phòng và Y tế công cộng, Trường Đại học Y Hà Nội
+  position_en: Senior Lecturer, Department of Nutrition and Food Safety, Institute for Preventive Medicine and Public Health, Hanoi Medical University
+  interests:
+    - Dịch tễ học dinh dưỡng
+    - Dinh dưỡng cộng đồng
+    - An toàn thực phẩm
+  interests_en:
+    - Nutritional epidemiology
+    - Community nutrition
+    - Food safety
+# Nguồn (tra ngày 10/12/2026): trang lý lịch khoa học trên web Viện Đào tạo Y học Dự phòng và Y tế công cộng, Trường Đại
+# học Y Hà Nội (https://spmph.edu.vn/vi-VN/thong-tin-can-bo/36 và trang CV .../36/cv). Không đưa email, địa chỉ cơ quan.
+# Trang ghi "Phó giáo sư, Tiến sỹ Dinh dưỡng (2021, Đại học Y Hà Nội)": hiểu là năm nhận bằng tiến sĩ; năm công nhận
+# chức danh Phó Giáo sư không ghi. Trang không nêu học vị bác sĩ nên danh xưng chưa ghi "BS.".
+# Giới thiệu VI/EN: bản soạn ngày 10/12/2026 theo khung các bài chính thức của nhóm, dựa trên phần "Hồ sơ khoa học" của
+# trang Viện và danh sách đề tài, công bố bên dưới; chưa phải bản chính thức, nhóm gửi thì thay nguyên văn. Chưa gắn hướng
+# nghiên cứu của nhóm. Chưa có ảnh: trang Viện có ảnh chân dung, chỉ đăng khi nhóm báo đã được đồng ý.
+affiliation: Trường Đại học Y Hà Nội
+affiliation_en: Hanoi Medical University
+position: Giảng viên cao cấp, Bộ môn Dinh dưỡng và An toàn thực phẩm, Viện Đào tạo Y học Dự phòng và Y tế công cộng, Trường Đại học Y Hà Nội
+position_en: Senior Lecturer, Department of Nutrition and Food Safety, Institute for Preventive Medicine and Public Health, Hanoi Medical University
+bio: |
+  PGS.TS. Đỗ Nam Khánh là giảng viên cao cấp Bộ môn Dinh dưỡng và An toàn thực phẩm, Viện Đào tạo Y học Dự phòng và Y tế công cộng, Trường Đại học Y Hà Nội. Lĩnh vực chuyên sâu của PGS.TS. Khánh là dịch tễ học dinh dưỡng, dinh dưỡng cộng đồng và an toàn thực phẩm.
+
+  PGS.TS. Khánh nhận bằng Tiến sĩ Dinh dưỡng tại Trường Đại học Y Hà Nội năm 2021. Với hơn 10 năm giảng dạy về dinh dưỡng và an toàn thực phẩm, PGS.TS. Khánh đã tham gia viết 8 cuốn sách chuyên ngành dinh dưỡng, là người hướng dẫn chính của 7 nghiên cứu sinh cùng nhiều học viên cao học và sinh viên, và thường xuyên tham gia các hội đồng khoa học, hội đồng đánh giá luận văn, luận án.
+
+  Các nghiên cứu của PGS.TS. Đỗ Nam Khánh tập trung vào dịch tễ học các vấn đề dinh dưỡng trong cộng đồng. PGS.TS. Khánh chủ nhiệm nhiều đề tài về thừa cân, béo phì ở trẻ mầm non, học sinh và sinh viên, trong đó có đề tài xây dựng mô hình dự báo nguy cơ béo phì ở trẻ mầm non dựa trên một số gen di truyền, thói quen dinh dưỡng và hoạt động thể lực, cùng đề tài về hiệu quả bổ sung sắt và kẽm ở trẻ suy dinh dưỡng từ 1 đến 3 tuổi. Một hướng khác là tình trạng dinh dưỡng và khẩu phần của người bệnh tại các bệnh viện tuyến trung ương, từ bệnh phổi tắc nghẽn mạn tính, phẫu thuật lồng ngực đến tăng huyết áp, đái tháo đường típ 2 và ung thư, bên cạnh các nghiên cứu về kiến thức, thực hành an toàn thực phẩm của người quản lý và người tiêu dùng tại Hà Nội. Trong đại dịch COVID-19, PGS.TS. Khánh nghiên cứu sức khỏe tâm thần, lối sống và dinh dưỡng của sinh viên, và tham gia đề tài đánh giá, dự báo nguồn nhân lực y tế ứng phó với COVID-19 ở Việt Nam.
+
+  PGS.TS. Khánh là tác giả và đồng tác giả của hơn 100 bài báo khoa học, trong đó khoảng 30 bài trên các tạp chí quốc tế như British Journal of Nutrition, Health Promotion International, Nutrients, PLOS Global Public Health và Journal of Food Protection; đồng thời là chủ nhiệm 15 đề tài và tham gia 12 đề tài khác.
+
+  Tại VA-MedRI Group, PGS.TS. Đỗ Nam Khánh đảm nhiệm vai trò người hướng dẫn khoa học, định hướng về dinh dưỡng, dịch tễ học dinh dưỡng và thiết kế nghiên cứu tại cộng đồng cho các dự án của nhóm. Với kinh nghiệm giảng dạy, hướng dẫn nghiên cứu sinh và triển khai nhiều đề tài tại cộng đồng và bệnh viện, PGS.TS. Khánh góp phần bồi dưỡng năng lực nghiên cứu cho thế hệ nghiên cứu viên trẻ.
+bio_en: |
+  Associate Professor Nam Khanh Do is a Senior Lecturer in the Department of Nutrition and Food Safety, Institute for Preventive Medicine and Public Health, Hanoi Medical University, specialising in nutritional epidemiology, community nutrition and food safety.
+
+  Associate Professor Do received a PhD in Nutrition from Hanoi Medical University in 2021. With more than ten years of experience teaching nutrition and food safety, Associate Professor Do has contributed to eight specialist books on nutrition, is the principal supervisor of seven doctoral candidates as well as many master’s and undergraduate students, and regularly serves on scientific councils and thesis examination committees.
+
+  Associate Professor Do’s research centres on the epidemiology of nutrition problems in the community. It includes a series of projects on overweight and obesity among preschool children, schoolchildren and university students, among them a model predicting obesity risk in preschool children from selected genetic variants, dietary habits and physical activity, as well as a study of iron and zinc supplementation in malnourished children aged one to three years. A further strand examines the nutritional status and dietary intake of patients at national hospitals, from chronic obstructive pulmonary disease and thoracic surgery to hypertension, type 2 diabetes and cancer, alongside research on the food safety knowledge and practices of managers and consumers in Hanoi. During the COVID-19 pandemic, Associate Professor Do studied the mental health, lifestyle and nutrition of students and contributed to a project assessing and forecasting the health workforce needed for Vietnam’s COVID-19 response.
+
+  Associate Professor Do has authored and co-authored more than 100 scientific articles, around 30 of them in international journals such as the British Journal of Nutrition, Health Promotion International, Nutrients, PLOS Global Public Health and the Journal of Food Protection, and has led 15 research projects and contributed to 12 others.
+
+  At VA-MedRI Group, Associate Professor Do serves as a Research Supervisor, providing guidance on nutrition, nutritional epidemiology and community-based study design for the group’s projects. Drawing on extensive experience in teaching, doctoral supervision and research in communities and hospitals, Associate Professor Do helps build the research capacity of the next generation of young researchers.
+interests:
+  - Dịch tễ học dinh dưỡng
+  - Dinh dưỡng cộng đồng
+  - An toàn thực phẩm
+  - Thừa cân, béo phì và yếu tố di truyền liên quan
+  - Dinh dưỡng cho người bệnh
+interests_en:
+  - Nutritional epidemiology
+  - Community nutrition
+  - Food safety
+  - Overweight, obesity and related genetic factors
+  - Clinical nutrition
+education:
+  - degree: Tiến sĩ Dinh dưỡng
+    degree_en: PhD in Nutrition
+    place: Trường Đại học Y Hà Nội
+    place_en: Hanoi Medical University
+    period: '2021'
+citationNames:
+  - Đỗ Nam Khánh
+  - Do Nam Khanh
+  - Khanh Nam Do
+  - Nam Khanh Do
+# Nhiệm vụ KH&CN: theo trang của Viện (27 đề tài), xếp theo thời gian mới nhất trước. Tên viết hoa toàn bộ trên trang được
+# đưa về chữ thường, chữ viết tắt (ATTP, TW, ĐHYHN) viết đủ; tên tiếng Anh tạm dịch. Hai đề tài trang ghi "Cấp Bộ / Tỉnh"
+# để trống cấp vì chưa rõ là cấp bộ hay cấp tỉnh. Đề tài đánh giá, dự báo nguồn nhân lực y tế trang ghi vai trò "Đồng Chủ
+# nhiệm / Thư ký KH" (gộp hai vai trò) nên để trống vai trò. Trang không ghi tình trạng nên để trống; mã trên trang là mã
+# quản lý nội bộ của Viện nên không ghi.
+grants:
+  - title: Thừa cân béo phì và một số yếu tố liên quan ở học sinh tiểu học tại 2 trường thuộc tỉnh Phú Thọ năm 2025
+    title_en: Overweight, obesity and associated factors among primary school pupils at two schools in Phu Tho province, 2025
+    level: institutional
+    role: lead
+    period: 2026–2027
+  - title: Thừa cân béo phì và một số yếu tố liên quan đến hoạt động thể lực, thói quen dinh dưỡng ở học sinh một số trường trung học phổ thông miền Bắc năm 2024–2025
+    title_en: Overweight and obesity in relation to physical activity and dietary habits among students at selected upper secondary schools in northern Vietnam, 2024–2025
+    level: institutional
+    role: lead
+    period: 2025–2026
+  - title: Tình trạng dinh dưỡng và chế độ nuôi dưỡng người bệnh ung thư biểu mô tế bào gan phẫu thuật tại Bệnh viện Bệnh Nhiệt đới Trung ương
+    title_en: Nutritional status and nutritional care of patients undergoing surgery for hepatocellular carcinoma at the National Hospital for Tropical Diseases
+    level: institutional
+    role: key
+    period: 2025–2026
+  - title: Tình trạng dinh dưỡng và một số yếu tố liên quan đến tình trạng dinh dưỡng của người bệnh bỏng điều trị nội trú tại Bệnh viện Đa khoa Xanh Pôn năm 2024–2025
+    title_en: Nutritional status and associated factors among burn inpatients at Saint Paul General Hospital, 2024–2025
+    level: institutional
+    role: key
+    period: '2025'
+  - title: Tình trạng dinh dưỡng và một số yếu tố liên quan của trẻ em dưới 5 tuổi tại Bệnh viện Đa khoa huyện Quỳnh Lưu năm 2023–2024
+    title_en: Nutritional status and associated factors among children under five at Quynh Luu District General Hospital, 2023–2024
+    level: institutional
+    role: lead
+    period: 2023–2024
+  - title: Tình trạng dinh dưỡng và một số yếu tố liên quan của người bệnh tăng huyết áp điều trị ngoại trú tại Trung tâm Y tế thành phố Vĩnh Yên năm 2023–2024
+    title_en: Nutritional status and associated factors among hypertensive outpatients at Vinh Yen City Health Centre, 2023–2024
+    level: institutional
+    role: lead
+    period: 2023–2024
+  - title: Tình trạng dinh dưỡng và một số yếu tố liên quan của trẻ từ 6–35 tháng tuổi được chẩn đoán viêm phổi điều trị nội trú tại Khoa Nhi Hô hấp, Bệnh viện Đa khoa Xanh Pôn năm 2023–2024
+    title_en: Nutritional status and associated factors among children aged 6–35 months hospitalised with pneumonia at the Paediatric Respiratory Department, Saint Paul General Hospital, 2023–2024
+    level: institutional
+    role: key
+    period: 2023–2024
+  - title: Tình trạng dinh dưỡng của trẻ dưới 5 tuổi điều trị nội trú tại Bệnh viện Nhi Trung ương và một số yếu tố liên quan năm 2023–2024
+    title_en: Nutritional status and associated factors among children under five hospitalised at the Vietnam National Children’s Hospital, 2023–2024
+    level: institutional
+    role: key
+    period: 2023–2024
+  - title: Thực trạng dinh dưỡng và một số yếu tố liên quan của trẻ dưới 5 tuổi mắc nhiễm khuẩn hô hấp và tiêu chảy cấp tại Bệnh viện Đa khoa khu vực Cam Ranh năm 2022–2023
+    title_en: Nutritional status and associated factors among children under five with respiratory infections or acute diarrhoea at Cam Ranh Regional General Hospital, 2022–2023
+    level: institutional
+    role: lead
+    period: '2023'
+  - title: Thực trạng thiếu máu của phụ nữ mang thai đến khám tại Bệnh viện Phụ sản Trung ương và một số yếu tố liên quan năm 2023
+    title_en: Anaemia and associated factors among pregnant women attending the National Hospital of Obstetrics and Gynaecology, 2023
+    level: institutional
+    role: key
+    period: '2023'
+  - title: Tình trạng dinh dưỡng và yếu tố nguy cơ tăng huyết áp và đái tháo đường típ 2 điều trị nội trú tại Bệnh viện Nội tiết Trung ương
+    title_en: Nutritional status and risk factors among inpatients with hypertension and type 2 diabetes at the National Hospital of Endocrinology
+    level: institutional
+    role: lead
+    period: 2022–2023
+  - title: Nhu cầu nhân lực tại bệnh/khu điều trị COVID-19 ở một số tỉnh thành phố Việt Nam trong năm 2022
+    title_en: Workforce needs at COVID-19 treatment hospitals and units in selected provinces and cities of Vietnam, 2022
+    level: institutional
+    role: key
+    period: 2022–2023
+  - title: Tác động của COVID-19 đến lối sống, tinh thần và dinh dưỡng của sinh viên một số trường đại học của Việt Nam năm 2021–2022
+    title_en: Impact of COVID-19 on the lifestyle, mental health and nutrition of students at selected universities in Vietnam, 2021–2022
+    level: institutional
+    role: lead
+    period: '2022'
+  - title: Đánh giá tình trạng dinh dưỡng và các vấn đề rối loạn ăn uống của người bệnh sa sút trí tuệ tại Bệnh viện Lão khoa Trung ương năm 2022
+    title_en: Nutritional status and eating disorders among patients with dementia at the National Geriatric Hospital, 2022
+    level: institutional
+    role: key
+    period: '2022'
+  - title: Đánh giá và dự báo nguồn nhân lực y tế ứng phó có hiệu quả với COVID-19 ở Việt Nam
+    title_en: Assessing and forecasting the health workforce for an effective COVID-19 response in Vietnam
+    period: 2021–2023
+  - title: Thực trạng sức khỏe tâm thần và một số yếu tố liên quan của học viên, sinh viên tham gia chống dịch COVID-19 năm 2021
+    title_en: Mental health and associated factors among students and trainees involved in the COVID-19 response, 2021
+    level: institutional
+    role: lead
+    period: 2021–2022
+  - title: Tình trạng dinh dưỡng, suy nhược cơ ở người bệnh cao tuổi và một số yếu tố liên quan tại Bệnh viện Đại học Y Hà Nội năm 2021–2022
+    title_en: Nutritional status, muscle weakness and associated factors among older patients at Hanoi Medical University Hospital, 2021–2022
+    level: institutional
+    role: key
+    period: 2021–2022
+  - title: Tình trạng dinh dưỡng và khẩu phần ăn thực tế của bệnh nhân tiền sản giật, sản giật tại Bệnh viện Phụ sản Trung ương năm 2020–2021
+    title_en: Nutritional status and actual dietary intake of patients with pre-eclampsia or eclampsia at the National Hospital of Obstetrics and Gynaecology, 2020–2021
+    level: institutional
+    role: key
+    period: '2021'
+  - title: Tình trạng dinh dưỡng và chế độ ăn của người bệnh trước phẫu thuật lồng ngực tại Bệnh viện Phổi Trung ương năm 2021
+    title_en: Nutritional status and diet of patients before thoracic surgery at the National Lung Hospital, 2021
+    level: institutional
+    role: lead
+    period: 2020–2021
+  - title: Đánh giá tình trạng dinh dưỡng và khẩu phần ăn của người bệnh mắc bệnh phổi tắc nghẽn mạn tính tại Bệnh viện Phổi Trung ương năm 2021
+    title_en: Nutritional status and dietary intake of patients with chronic obstructive pulmonary disease at the National Lung Hospital, 2021
+    level: institutional
+    role: lead
+    period: 2020–2021
+  - title: Tình trạng dinh dưỡng và một số yếu tố liên quan đến người ăn chay tại một số vùng nội, ngoại thành Hà Nội
+    title_en: Nutritional status and associated factors among vegetarians in selected urban and suburban areas of Hanoi
+    level: institutional
+    role: key
+    period: 2020–2021
+  - title: Tình trạng dinh dưỡng và khẩu phần thực tế của bệnh nhân ung thư có điều trị bằng hóa chất tại Bệnh viện Phụ sản Trung ương năm 2019
+    title_en: Nutritional status and actual dietary intake of cancer patients receiving chemotherapy at the National Hospital of Obstetrics and Gynaecology, 2019
+    level: institutional
+    role: key
+    period: 2019–2020
+  - title: Thực trạng thừa cân béo phì và một số yếu tố liên quan ở trẻ mầm non Hà Nội năm 2019
+    title_en: Overweight, obesity and associated factors among preschool children in Hanoi, 2019
+    level: institutional
+    role: lead
+    period: 2018–2019
+  - title: Xây dựng mô hình dự báo nguy cơ béo phì ở trẻ mầm non dựa trên một số gen di truyền, thói quen dinh dưỡng và hoạt động thể lực
+    title_en: Developing a model to predict obesity risk in preschool children based on selected genetic variants, dietary habits and physical activity
+    level: institutional
+    role: lead
+    period: 2018–2019
+  - title: Nghiên cứu hiệu quả bổ sung kết hợp sắt và kẽm và bổ sung riêng kẽm ở trẻ suy dinh dưỡng từ 1–3 tuổi
+    title_en: Effectiveness of combined iron and zinc supplementation and of zinc supplementation alone in malnourished children aged 1–3 years
+    role: lead
+    period: 2017–2019
+  - title: Thực trạng kiến thức, thực hành của người quản lý giám sát và người tiêu dùng về an toàn thực phẩm tại 176 phường, thị trấn của Hà Nội năm 2015
+    title_en: Food safety knowledge and practices of supervisory managers and consumers in 176 wards and townships of Hanoi, 2015
+    level: institutional
+    role: lead
+    period: 2015–2016
+  - title: Đánh giá nhu cầu tổ chức suất ăn điều trị và khám, tư vấn dinh dưỡng trong bệnh viện cho bệnh nhân tại Bệnh viện Đại học Y Hà Nội
+    title_en: Assessing patients’ needs for therapeutic meal services and nutrition examination and counselling at Hanoi Medical University Hospital
+    level: institutional
+    role: lead
+    period: 2014–2015
+# Công bố: các bài trên tạp chí quốc tế trong danh sách của trang Viện (31 mục; bỏ bản preprint Research Square trùng
+# bài Frontiers in Surgery và bản đính chính của bài Frontiers in Public Health). Tác giả, tên bài, tập, trang theo
+# OpenAlex (10/12/2026; Crossref không truy cập được hôm đó); năm theo số tạp chí. Bài có hơn 13 tác giả ghi ba tác giả
+# đầu, tên PGS.TS. Khánh và "et al.". Trang Viện ghi nhầm tạp chí của ba bài (Human Nutrition & Metabolism, Heliyon, BMJ Open)
+# và thiếu DOI bài BMJ Open; đã sửa theo DOI. 76 bài tạp chí trong nước chưa đưa. Chưa ghi xếp hạng nơi công bố.
+publications:
+  - text: "Huong Le Thi, Phuong Duong Thi, Xuan Le Thi Thanh, Toi Phung Lam, Dung Nguyen Quang, Lan Nguyen Thi Huong, Khanh Do Nam, Yen Duong Thi, Thuc Luu Thi My, “Applicability of the GLIM criteria in Vietnam: Diagnostic performance of calf and mid-upper arm circumference for assessment of muscle mass reduction in older adults”, Clinical Nutrition Open Science 66: 100600, 2026. doi:10.1016/j.nutos.2025.11.007"
+  - text: "Huyen Thu Doan, Ngoc Thi Dieu Phan, Hoa Thi Ho, Lieu Thi Thu Nguyen, Khanh Nam Do, Oanh Thi Phuong Nguyen, Ngoc Bao Trinh, “Micronutrient status and dietary patterns among children with autism in Central Vietnam: A cross-sectional baseline survey to inform targeted intervention”, PLOS Global Public Health 6(5): e0006385, 2026. doi:10.1371/journal.pgph.0006385"
+  - text: "Duong Thi Phuong, Le Thi Huong, Le Thi Thanh Xuan, Do Nam Khanh, Pham Thi Quan, Nguyen Thi Huong Giang, Bui Hong Ngoc, Nguyen Thi Thu Lieu, Do Duc Huy, Le Minh Giang, “Overweight and obesity among Vietnamese university students: prevalence and associated factors”, British Journal of Nutrition 136(5): 640–648, 2026. doi:10.1017/s000711452610734x"
+  - text: "Kha Vo, Hoa Pham, Huong Le, Khanh Do, Anh Nguyen, “Nutritional status and quality of life of patients with nasopharyngeal carcinoma”, International Journal of Functional Nutrition 6(1), 2025. doi:10.3892/ijfn.2025.48"
+  - text: "Thi Tuyet Le, Bui Quang Minh Pham, Nam Khanh Do, Thi Trung Thu Nguyen, Thi Hong Hanh Nguyen, “Sociodemographic and lifestyle factors and the first 1000 days of life associated with obesity in Vietnamese preschool children”, Health Promotion International 40(4): daaf129, 2025. doi:10.1093/heapro/daaf129"
+  - text: "Ngoc Bao Trinh, Ngoc Dieu Thi Phan, An Tuong Bui, Hai Thanh Phan, Lieu Thu Thi Nguyen, Lan Huong Thi Nguyen, Khanh Nam Do, Anh Kim Dang, “Nutritional status and eating behavior of children with autism spectrum disorders in Vietnam: A case-control study”, Nutrition and Health 31(1): 111–119, 2025. doi:10.1177/02601060231152278"
+  - text: "Linh Thuy Nguyen, Khanh Do Nam, Phuong Thi Duong, Tuyet Chinh Thi Pham, Yoshinori Komatsu, “Enhancing Nutritional Status and Addressing Micronutrient Deficiencies: Evaluating the Impact of Workplace Nutrition Program on Female Workers in Vietnam”, Journal of Nutritional Science and Vitaminology 70(2): 131–138, 2024. doi:10.3177/jnsv.70.131"
+  - text: "Lieu Thi Thu Nguyen, Huyen Thu Doan, Hai Thanh Phan, Bach Viet Hoang, Khanh Nam Do, Dung Quang Nguyen, Anh Mai Thi Than, Huong Thi Le, “Prevalence of hyperuricemia and associated factors among pregnant women in Vietnam: A cross-sectional study”, Human Nutrition & Metabolism 37: 200277, 2024. doi:10.1016/j.hnm.2024.200277"
+  - text: "Khanh Nam Do, Phuong Thi Duong, Toi Lam Phung, Yen Thi Duong, Giang Truong Hoang, Huong Thi Le, “Predictors of Postoperative Hypocalcemia and Hypoparathyroidism Following Thyroidectomy in Hanoi, Vietnam”, International Journal of Endocrinology and Metabolism 22(2): e146358, 2024. doi:10.5812/ijem-146358"
+  - text: "Khanh Nam Do, Linh Thao Thi Le, Son Cong Dang, Ha Thu Thi Nguyen, Giang Thu Nguyen, Hang Van Thi Ngo, Huong Lan Thi Nguyen, Lieu Thu Thi Nguyen, Anh Kim Dang, Huong Thi Le, “An Assessment of Physical Activity and Risk Factors in People Living with Dementia: Findings from a Cross-Sectional Study in a Long-Term Care Facility in Vietnam”, Geriatrics 9(3): 57, 2024. doi:10.3390/geriatrics9030057"
+  - text: "Linh Nguyen Thi Phuong, Khoa Le Duc, Khanh Do Nam, Hao Tran Thi, Huong Dang Thi, Giang Le Minh, Van Hoang Thi Hai, “Association between Posttraumatic Stress Symptoms and Resilience in Frontline Healthcare Workers during the COVID-19 Pandemic in Vietnam”, OBM Neurobiology 7(4): 199, 2023. doi:10.21926/obm.neurobiol.2304199"
+  - text: "Tham Thi Nguyen, Huong Van Nguyen, Hai Minh Vu, Khanh Nam Do, et al., “Factors correlated with neuropathic pain among industrial workers in Vietnam: a multi-site cross-sectional study”, Frontiers in Public Health 11: 1007483, 2023. doi:10.3389/fpubh.2023.1007483"
+  - text: "Cuong Tat Nguyen, Hien Thu Nguyen, Laurent Boyer, Pascal Auquier, Guillaume Fond, Khanh Nam Do, Anh Kim Dang, Huyen Phuc Do, Carl A. Latkin, Roger C. M. Ho, Cyrus S. H. Ho, “Prevalence and impacts of self-medication in a disadvantaged setting: the importance of multi-dimensional health interventions”, Frontiers in Public Health 11: 1176730, 2023. doi:10.3389/fpubh.2023.1176730"
+  - text: "Lieu Thu Thi Nguyen, Cuong Danh Tran, Ha Thu Thi Nguyen, Hai Thanh Phan, Linh Thuy Nguyen, Huong Lan Thi Nguyen, Anh Hoai Thi Ta, Chau Quynh Thi Pho, Khanh Nam Do, Anh Kim Dang, Huong Thi Le, “Nutritional status of Vietnamese infants assessed by Fenton growth chart and related factors: A cross-sectional study”, Pediatric Investigation 7(4): 254–262, 2023. doi:10.1002/ped4.12394"
+  - text: "Anh Kim Dang, Mai Tuyet Truong, Huong Thi Le, Khan Cong Nguyen, Mai Bach Le, Lam Thi Nguyen, Khanh Nam Do, Lan Huong Thi Nguyen, Abdullah A. Mamun, Dung Phung, Phong K. Thai, “Anthropometric Cut-Off Values for Detecting the Presence of Metabolic Syndrome and Its Multiple Components among Adults in Vietnam: The Role of Novel Indices”, Nutrients 14(19): 4024, 2022. doi:10.3390/nu14194024"
+  - text: "Anh Kim Dang, Huong Thi Le, Giang Thu Nguyen, Abdullah A. Mamun, Khanh Nam Do, Lan Huong Thi Nguyen, Phong K. Thai, Dung Phung, “Prevalence of metabolic syndrome and its related factors among Vietnamese people: A systematic review and meta-analysis”, Diabetes & Metabolic Syndrome: Clinical Research & Reviews 16(4): 102477, 2022. doi:10.1016/j.dsx.2022.102477"
+  - text: "The-May Nguyen, Van-Thieu Le, Huu-Uoc Nguyen, Huu-Lu Pham, Hong-Son Duy Phung, Ngoc-Tu Vu, Viet-Anh Nguyen, Nam-Khanh Do, Kim-Duy Vu, Hoang-Long Vo, Quoc-Hung Doan, “An Initial 5-Year Single-Center Experience of 365 Patients Undergoing the Video-Assisted Thoracoscopic Surgery for Nuss Procedure for Pectus Excavatum in Resource-Scare Setting”, Frontiers in Surgery 8: 693562, 2021. doi:10.3389/fsurg.2021.693562"
+  - text: "Trang Huyen Thi Nguyen, Huong Thi Le, Xuan Thi Thanh Le, Khanh Nam Do, et al., “Interdisciplinary Assessment of Hygiene Practices in Multiple Locations: Implications for COVID-19 Pandemic Preparedness in Vietnam”, Frontiers in Public Health 8: 589183, 2021. doi:10.3389/fpubh.2020.589183"
+  - text: "Men Thi Hoang, Khanh Nam Do, Hai Quang Pham, Cuong Tat Nguyen, Giang Hai Ha, Giang Thu Vu, Bach Xuan Tran, Carl Latkin, Roger C M Ho, Cyrus SH Ho, “Psychological distress among mountainous farmers in Vietnam: a cross-sectional study of prevalence and associated factors”, BMJ Open 10(8): e038490, 2020. doi:10.1136/bmjopen-2020-038490"
+  - text: "Bach Xuan Tran, Anh Kim Dang, Phong Khanh Thai, Khanh Nam Do, et al., “Coverage of Health Information by Different Sources in Communities: Implication for COVID-19 Epidemic Response”, International Journal of Environmental Research and Public Health 17(10): 3577, 2020. doi:10.3390/ijerph17103577"
+  - text: "Khanh Do Nam, Nhon Bui Van, Long Vo Hoang, Toan Pham Duc, Thu Tran Thi Ha, Viet Tran Tuan, Phong Phan Dinh, Huong Trinh Thi Thu, Pau Loke Show, Vu Thi Nga, Le Bui Minh, Dinh-Toi Chu, “Hypertension in a mountainous province of Vietnam: prevalence and risk factors”, Heliyon 6(2): e03383, 2020. doi:10.1016/j.heliyon.2020.e03383"
+  - text: "Diep Ngoc Nguyen, Huong Thi Le, Phong Khanh Thai, Khanh Nam Do, et al., “Evaluating Training Need for Epidemic Control in Three Metropolitans: Implications for COVID-19 Preparedness in Vietnam”, Frontiers in Public Health 8: 589331, 2020. doi:10.3389/fpubh.2020.589331"
+  - text: "Nhon Bui Van, Long Vo Hoang, Tung Bui Van, Hao Nguyen Si Anh, Hien Tran Minh, Khanh Do Nam, Tuan Ngo Tri, Pau Loke Show, Vu Thi Nga, Deepak B. Thimiri Govinda Raj, Dinh-Toi Chu, “Prevalence and Risk Factors of Hypertension in the Vietnamese Elderly”, High Blood Pressure & Cardiovascular Prevention 26(3): 239–246, 2019. doi:10.1007/s40292-019-00314-8"
+  - text: "Bach Xuan Tran, Tracy Vo, Anh Kim Dang, Quang Nhat Nguyen, Cuong Tat Nguyen, Chi Linh Hoang, Khanh Nam Do, Carl A. Latkin, Cyrus S. H. Ho, Roger C. M. Ho, “Knowledge towards Cervical and Breast Cancers among Industrial Workers: Results from a Multisite Study in Northern Vietnam”, International Journal of Environmental Research and Public Health 16(21): 4301, 2019. doi:10.3390/ijerph16214301"
+  - text: "Bach Xuan Tran, Tracy Vo, Anh Kim Dang, Quang Nhat Nguyen, Giang Thu Vu, Linh Gia Vu, Khanh Nam Do, Carl A. Latkin, Cyrus S.H. Ho, Roger C.M. Ho, “Characterizing Unsafe Sexual Behavior among Factory Workers in the Context of Rapid Industrialization in Northern Vietnam”, International Journal of Environmental Research and Public Health 16(24): 5085, 2019. doi:10.3390/ijerph16245085"
+  - text: "Nghia Nguyen Duc, Nhon Bui Van, Hoang Long Vo, Khanh Do Nam, Hao Nguyen Si Anh, Hien Tran Minh, Ngo Tri Tuan, Ton Mai Duy, Huong Trinh Thi Thu, Thien Chu-Dinh, Dinh-Toi Chu, “Impact of body mass index and waist circumference on blood pressure: A cross-sectional survey in a population living in the Vietnam northern mountainous”, Diabetes & Metabolic Syndrome: Clinical Research & Reviews 13(2): 1399–1404, 2019. doi:10.1016/j.dsx.2019.02.015"
+  - text: "Nhon Bui Van, Quyet Pham Van, Long Vo Hoang, Tung Bui Van, Nguyen Nguyen Hoang, Khanh Do Nam, Dinh-Toi Chu, “Prevalence and Risk Factors of Hypertension in Two Communes in the Vietnam Northern Mountainous, 2017”, BioMed Research International 2018: 7814195, 2018. doi:10.1155/2018/7814195"
+  - text: "Bach Xuan Tran, Hoa Thi Do, Luong Thanh Nguyen, Khanh Nam Do, et al., “Evaluating Food Safety Knowledge and Practices of Food Processors and Sellers Working in Food Facilities in Hanoi, Vietnam”, Journal of Food Protection 81(4): 646–652, 2018. doi:10.4315/0362-028x.jfp-17-161"
+  - text: "Anh Tuan Le Nguyen, Bach Xuan Tran, Huong Thi Le, Xuan Thanh Thi Le, Khanh Nam Do, Hoa Thi Do, Giang Thu Vu, Long Hoang Nguyen, Carl A. Latkin, Cyrus S. H. Ho, Roger C. M. Ho, “Customers’ Knowledge, Attitude, and Practices towards Food Hygiene and Safety Standards of Handlers in Food Facilities in Hanoi, Vietnam”, International Journal of Environmental Research and Public Health 15(10): 2101, 2018. doi:10.3390/ijerph15102101"
+# Khen thưởng: theo mục "Hội nghị, Sáng chế & Giải thưởng" của trang Viện (7 mục). Không đưa khen thưởng của Học viện
+# Chính trị khu vực I (2021), theo quy ước không đưa nội dung liên quan đến Đảng.
+awards:
+  - '2023 · Bằng khen của Thủ tướng Chính phủ, thành tích trong công tác phòng, chống dịch COVID-19, góp phần vào sự nghiệp chăm sóc và bảo vệ sức khỏe nhân dân'
+  - '2022 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội, thành tích trong công tác Đoàn và phong trào thanh niên nhiệm kỳ 2019–2022'
+  - '2021 · Khen thưởng nhóm nghiên cứu đạt giải Nhì, Hội nghị khoa học tiếng Anh lần thứ 7 dành cho sinh viên Trường Đại học Y Hà Nội'
+  - '2021 · Bằng khen của Hội Liên hiệp Thanh niên Việt Nam, giải thưởng “Thanh niên sống đẹp” năm 2021'
+  - '2021 · Bằng khen của Bộ Y tế, thành tích đóng góp trong phong trào thanh niên và hoạt động tình nguyện chăm sóc sức khỏe cộng đồng năm 2020'
+  - '2021 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội, thành tích xuất sắc trong công tác Đoàn, Hội và phong trào thanh niên, sinh viên năm học 2020–2021'
+awards_en:
+  - '2023 · Certificate of Merit from the Prime Minister, for contributions to COVID-19 prevention and control and to protecting and caring for people’s health'
+  - '2022 · Certificate of Commendation from the Rector of Hanoi Medical University, for achievements in Youth Union work and youth activities, 2019–2022 term'
+  - '2021 · Recognition for a research team winning Second Prize, 7th English-language Scientific Conference for Students of Hanoi Medical University'
+  - '2021 · Certificate of Merit from the Vietnam Youth Federation, “Thanh Nien Song Dep” (Youth Living Beautifully) Award 2021'
+  - '2021 · Certificate of Merit from the Ministry of Health, for contributions to youth activities and community healthcare volunteering in 2020'
+  - '2021 · Certificate of Commendation from the Rector of Hanoi Medical University, for outstanding achievements in Youth Union, Students’ Association and student activities, 2020–2021 academic year'
+links:
+  website: https://spmph.edu.vn/vi-VN/thong-tin-can-bo/36
+roles:
+  - term: '2026-2028'
+    group: mentor
+    title: Phó Giáo sư, Tiến sĩ Dinh dưỡng
+    title_en: Associate Professor, PhD in Nutrition
+---

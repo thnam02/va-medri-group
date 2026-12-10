@@ -1,7 +1,7 @@
 ---
 name: Nguyễn Anh Dũng
 supervisorCard:
-  order: 6
+  order: 7
   name: TS. Nguyễn Anh Dũng
   name_en: Dr Anh Dung Nguyen
   qualificationLabel: qualification

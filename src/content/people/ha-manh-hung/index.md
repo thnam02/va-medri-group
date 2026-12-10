@@ -1,7 +1,7 @@
 ---
 name: Hà Mạnh Hùng
 supervisorCard:
-  order: 7
+  order: 8
   name: TS. Hà Mạnh Hùng
   name_en: Dr Manh Hung Ha
   qualificationLabel: qualification
