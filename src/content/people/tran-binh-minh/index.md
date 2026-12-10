@@ -69,10 +69,10 @@ publications:
 # Top 15 và hai giấy khen (Đại sứ, Hiệu trưởng) do Minh bổ sung ngày 30/11/2026; danh hiệu Sinh viên 5 Tốt cấp Trung ương
 # năm học 2025–2026 do Minh bổ sung ngày 10/12/2026.
 awards:
-  - 2026 · Giải Khuyến khích (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
-  - 2026 · Giải Nhì (nhóm nghiên cứu), Diễn đàn Trí thức trẻ Việt Nam tại Australia
-  - 2026 · Giải Ba (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
-  - 2026 · Top 15 (nhóm nghiên cứu), Cuộc thi 1000 ý tưởng chăm sóc sức khỏe Việt
+  - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
+  - 2026 · Giải Nhì, Diễn đàn Trí thức trẻ Việt Nam tại Australia
+  - 2026 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
+  - 2026 · Top 15, Cuộc thi 1000 ý tưởng chăm sóc sức khỏe Việt
   - 2025 · Giải thưởng “Sao Tháng Giêng”, Ban Chấp hành Trung ương Hội Sinh viên Việt Nam
   - 2023 · Giải thưởng Sydney International Student Award, Đại học Sydney
   - 2025–2026 · Danh hiệu “Sinh viên 5 tốt” cấp Trung ương, Ban Chấp hành Trung ương Hội Sinh viên Việt Nam
@@ -81,10 +81,10 @@ awards:
   - 2026 · Giấy khen của Đại sứ Đặc mệnh toàn quyền Việt Nam tại Australia
   - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội
 awards_en:
-  - 2026 · Encouragement Award (research team), 23rd National Young Scientists Conference in Health Sciences
-  - 2026 · Second Prize (research team), Vietnamese Young Intellectuals Forum in Australia
-  - 2026 · Third Prize (research team), Hanoi Medical University Young Scientists Conference
-  - 2026 · Top 15 (research team), 1000 Ideas for Vietnamese Healthcare Contest
+  - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences
+  - 2026 · Second Prize, Vietnamese Young Intellectuals Forum in Australia
+  - 2026 · Third Prize, Hanoi Medical University Young Scientists Conference
+  - 2026 · Top 15, 1000 Ideas for Vietnamese Healthcare Contest
   - 2025 · “January Star” (Sao Thang Gieng) Award, Central Committee of the Vietnam Students’ Association
   - 2023 · Sydney International Student Award, The University of Sydney
   - 2025–2026 · Title of “Student of Five Merits” at the national level, Central Committee of the Vietnam Students’ Association

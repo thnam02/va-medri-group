@@ -92,17 +92,17 @@ publications:
   - text: "Nguyễn Ngọc Minh Hải, Nguyễn Thị Bích Vân, Đỗ Mạnh Cầm, Đỗ Nam Khánh, Lê Thị Tuyết, “Chăm sóc sức khỏe sinh sản trước sinh của người mẹ và thừa cân béo phì ở trẻ mầm non huyện Đông Anh, Hà Nội”, Tạp chí Y học Việt Nam 528(1), 2023. doi:10.51298/vmj.v528i1.6001"
   - text: "Đỗ Nam Khánh, Dương Thị Thu Hiền, Cao Thị Thúy Anh, Nguyễn Ngọc Minh Hải, “Thực trạng sức khỏe tâm thần và một số yếu tố liên quan của sinh viên tham gia chống dịch COVID-19 năm 2021”, Tạp chí Y học Việt Nam 523(1), 2023. doi:10.51298/vmj.v523i1.4457"
 awards:
-  - 2026 · Giải Khuyến khích (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
-  - 2026 · Giải Ba (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
-  - 2025 · Giải Nhì (nhóm nghiên cứu), Hội nghị Khoa học sinh viên Trường Đại học Y Hà Nội lần thứ XI, báo cáo bằng tiếng Anh và tiếng Pháp
+  - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
+  - 2026 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
+  - 2025 · Giải Nhì, Hội nghị Khoa học sinh viên Trường Đại học Y Hà Nội lần thứ XI, báo cáo bằng tiếng Anh và tiếng Pháp
   - 2016 · Huy chương Đồng, Olympic Sinh học quốc tế
   - Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo
   - Bằng khen của Bộ trưởng Bộ Y tế
   - Bằng khen của Ban Chấp hành Trung ương Đoàn Thanh niên Cộng sản Hồ Chí Minh
 awards_en:
-  - 2026 · Encouragement Award (research team), 23rd National Young Scientists Conference in Health Sciences
-  - 2026 · Third Prize (research team), Hanoi Medical University Young Scientists Conference
-  - 2025 · Second Prize (research team), 11th Hanoi Medical University Student Scientific Conference, English and French sessions
+  - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences
+  - 2026 · Third Prize, Hanoi Medical University Young Scientists Conference
+  - 2025 · Second Prize, 11th Hanoi Medical University Student Scientific Conference, English and French sessions
   - 2016 · Bronze Medal, International Biology Olympiad
   - Certificate of Merit from the Minister of Education and Training
   - Certificate of Merit from the Minister of Health

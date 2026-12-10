@@ -314,9 +314,9 @@ publications:
 # infographic. Các mục infographic không ghi năm thì để trống năm. Không đưa giấy khen của Học viện Chính trị khu vực I
 # (2021), theo quy ước không đưa nội dung liên quan đến Đảng.
 # 11/12/2026: trình bày theo khuôn chung (xem README); dòng bằng khen "Trung ương Hội Thầy thuốc trẻ Việt Nam, Thành Đoàn Hà
-# Nội" tách thành hai mục cùng giai đoạn; "Khen thưởng nhóm nghiên cứu đạt giải Nhì" ghi thành Giải Nhì (nhóm nghiên cứu).
+# Nội" tách thành hai mục cùng giai đoạn; "Khen thưởng nhóm nghiên cứu đạt giải Nhì" ghi thành Giải Nhì.
 awards:
-  - 2021 · Giải Nhì (nhóm nghiên cứu), Hội nghị Khoa học tiếng Anh lần thứ VII dành cho sinh viên Trường Đại học Y Hà Nội
+  - 2021 · Giải Nhì, Hội nghị Khoa học tiếng Anh lần thứ VII dành cho sinh viên Trường Đại học Y Hà Nội
   - 2017–2020 · Học bổng nghiên cứu sinh xuất sắc
   - 2011 · Học bổng toàn phần Phát triển Australia (Australian Development Scholarship), Chính phủ Australia
   - Giải thưởng Đặng Thùy Trâm về nghiên cứu khoa học
@@ -338,7 +338,7 @@ awards:
   - 2022 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích trong công tác Đoàn và phong trào thanh niên nhiệm kỳ 2019–2022
   - 2021 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích xuất sắc trong công tác Đoàn, Hội và phong trào thanh niên, sinh viên năm học 2020–2021
 awards_en:
-  - 2021 · Second Prize (research team), 7th English-language Scientific Conference for Students of Hanoi Medical University
+  - 2021 · Second Prize, 7th English-language Scientific Conference for Students of Hanoi Medical University
   - 2017–2020 · Outstanding Doctoral Candidate Scholarship
   - 2011 · Australian Development Scholarship (full scholarship), Australian Government
   - Dang Thuy Tram Award for scientific research

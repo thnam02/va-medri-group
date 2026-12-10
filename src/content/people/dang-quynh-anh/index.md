@@ -40,10 +40,10 @@ education:
     place: Trường Đại học Y Hà Nội
     place_en: Hanoi Medical University
 awards:
-  - 2026 · Giải Khuyến khích (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
+  - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
   - 2025 · Hoa khôi, Cuộc thi Hoa khôi Sinh viên Việt Nam 2024
 awards_en:
-  - 2026 · Encouragement Award (research team), 23rd National Young Scientists Conference in Health Sciences
+  - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences
   - 2025 · Winner, Miss Vietnam Students 2024 contest
 roles:
   - term: '2026-2028'

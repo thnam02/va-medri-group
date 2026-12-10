@@ -54,8 +54,8 @@ education:
 # Giải thưởng, khen thưởng: trình bày theo khuôn chung (11/12/2026, xem README), mỗi mục một hình thức: giải và bằng khen,
 # giấy khen đi kèm tách thành hai mục; năm lấy từ năm ghi trong nội dung cũ. Danh hiệu Sinh viên 5 tốt cấp thành phố chưa rõ năm.
 awards:
-  - 2026 · Giải Khuyến khích (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
-  - 2026 · Giải Ba (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
+  - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
+  - 2026 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
   - 2024 · Giải Nhì (đội thi), Cuộc thi Sinh viên Thế hệ mới 2024
   - 2024 · Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo về thành tích của đội thi đạt Giải Nhì Cuộc thi Sinh viên Thế hệ mới 2024
   - 2025 · Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam về thành tích xuất sắc trong công tác Hội và phong trào sinh viên năm học 2024–2025
@@ -63,8 +63,8 @@ awards:
   - Danh hiệu “Sinh viên 5 tốt” cấp thành phố Hà Nội, kèm Bằng khen của Ban Chấp hành Hội Sinh viên Việt Nam thành phố Hà Nội
   - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích của nhóm nghiên cứu đạt Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
 awards_en:
-  - 2026 · Encouragement Award (research team), 23rd National Young Scientists Conference in Health Sciences
-  - 2026 · Third Prize (research team), Hanoi Medical University Young Scientists Conference
+  - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences
+  - 2026 · Third Prize, Hanoi Medical University Young Scientists Conference
   - 2024 · Second Prize (team), New Generation Students Competition 2024
   - 2024 · Certificate of Merit from the Minister of Education and Training for the team’s Second Prize in the New Generation Students Competition 2024
   - 2025 · Certificate of Merit from the Central Committee of the Vietnam Students’ Association for outstanding achievements in Students’ Association work and student activities in the 2024–2025 academic year
