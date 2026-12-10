@@ -37,7 +37,7 @@ supervisorCard:
 # học. Không đưa ngày sinh, quê quán, trình độ tiếng Anh, trình độ lý luận chính trị, chức vụ trong Đảng bộ, giấy khen của
 # Học viện Chính trị khu vực I (quy ước không đưa nội dung liên quan đến Đảng, không đưa thông tin cá nhân). Infographic ghi
 # chức vụ "Phụ trách Bộ môn Ngoại ngữ Trường Đại học Y Hà Nội" (trước khi được bổ nhiệm Phó Trưởng Bộ môn Dinh dưỡng và An
-# toàn thực phẩm 9/2026); chưa đưa vì chưa rõ còn đảm nhiệm hay không.
+# toàn thực phẩm 9/2026); nhóm quyết định không đưa (10/12/2026).
 # Giới thiệu VI/EN: bản soạn ngày 10/12/2026 theo khung các bài chính thức của nhóm, dựa trên phần "Hồ sơ khoa học" của
 # trang Viện, infographic nêu trên và danh sách đề tài, công bố bên dưới; chưa phải bản chính thức, nhóm gửi thì thay
 # nguyên văn. Chưa gắn hướng nghiên cứu của nhóm.
