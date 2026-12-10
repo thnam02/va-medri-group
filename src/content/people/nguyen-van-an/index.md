@@ -56,21 +56,21 @@ education:
 awards:
   - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
   - 2026 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
-  - 2024 · Giải Nhì (đội thi), Cuộc thi Sinh viên Thế hệ mới 2024
-  - 2024 · Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo về thành tích của đội thi đạt Giải Nhì Cuộc thi Sinh viên Thế hệ mới 2024
+  - 2024 · Giải Nhì, Cuộc thi Sinh viên Thế hệ mới 2024
+  - 2024 · Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo về thành tích đạt Giải Nhì Cuộc thi Sinh viên Thế hệ mới 2024
   - 2025 · Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam về thành tích xuất sắc trong công tác Hội và phong trào sinh viên năm học 2024–2025
   - 2025 · Bằng khen của Ban Chấp hành Trung ương Hội Thầy thuốc trẻ Việt Nam về những đóng góp tích cực, hiệu quả trong công tác Đoàn và phong trào thanh niên ngành Y tế
   - Danh hiệu “Sinh viên 5 tốt” cấp thành phố Hà Nội, kèm Bằng khen của Ban Chấp hành Hội Sinh viên Việt Nam thành phố Hà Nội
-  - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích của nhóm nghiên cứu đạt Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
+  - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích đạt Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
 awards_en:
   - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences
   - 2026 · Third Prize, Hanoi Medical University Young Scientists Conference
-  - 2024 · Second Prize (team), New Generation Students Competition 2024
-  - 2024 · Certificate of Merit from the Minister of Education and Training for the team’s Second Prize in the New Generation Students Competition 2024
+  - 2024 · Second Prize, New Generation Students Competition 2024
+  - 2024 · Certificate of Merit from the Minister of Education and Training for the Second Prize in the New Generation Students Competition 2024
   - 2025 · Certificate of Merit from the Central Committee of the Vietnam Students’ Association for outstanding achievements in Students’ Association work and student activities in the 2024–2025 academic year
   - 2025 · Certificate of Merit from the Central Committee of the Vietnam Young Physicians’ Association for active and effective contributions to Youth Union work and youth activities in the health sector
   - Title of “Student of Five Merits” at the Hanoi city level, with a Certificate of Merit from the Executive Committee of the Hanoi Students’ Association
-  - 2026 · Certificate of Commendation from the Rector of Hanoi Medical University for the research team’s Third Prize at the Hanoi Medical University Young Scientists Conference
+  - 2026 · Certificate of Commendation from the Rector of Hanoi Medical University for the Third Prize at the Hanoi Medical University Young Scientists Conference
 roles:
   - term: '2026-2028'
     group: member

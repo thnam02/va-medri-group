@@ -36,14 +36,14 @@ education:
 # sinh viên lần thứ XII suy từ năm tổ chức hội nghị (lần thứ XI năm 2025, lần thứ XII năm 2026); giấy khen hoạt động đoàn
 # thể chưa rõ năm nên để trống.
 awards:
-  - 2026 · Bằng khen của Bộ trưởng Bộ Y tế về thành tích của nhóm nghiên cứu đạt Giải Xuất sắc tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
+  - 2026 · Bằng khen của Bộ trưởng Bộ Y tế về thành tích đạt Giải Xuất sắc tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
   - 2026 · Bằng khen của Ban Chấp hành Hội Sinh viên Việt Nam thành phố Hà Nội về thành tích xuất sắc trong công tác Hội và phong trào sinh viên năm học 2025–2026
-  - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích của nhóm nghiên cứu đạt Giải Nhì tại Hội nghị Khoa học sinh viên Trường Đại học Y Hà Nội mở rộng lần thứ XII
+  - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích đạt Giải Nhì tại Hội nghị Khoa học sinh viên Trường Đại học Y Hà Nội mở rộng lần thứ XII
   - Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích xuất sắc trong hoạt động đoàn thể
 awards_en:
-  - 2026 · Certificate of Merit from the Minister of Health for the research team’s Excellence Prize at the 23rd National Young Scientists Conference in Health Sciences
+  - 2026 · Certificate of Merit from the Minister of Health for the Excellence Prize at the 23rd National Young Scientists Conference in Health Sciences
   - 2026 · Certificate of Merit from the Executive Committee of the Hanoi Students’ Association for outstanding achievements in Students’ Association work and student activities in the 2025–2026 academic year
-  - 2026 · Certificate of Commendation from the Rector of Hanoi Medical University for the research team’s Second Prize at the 12th Open Student Scientific Conference of Hanoi Medical University
+  - 2026 · Certificate of Commendation from the Rector of Hanoi Medical University for the Second Prize at the 12th Open Student Scientific Conference of Hanoi Medical University
   - Certificate of Commendation from the Rector of Hanoi Medical University for outstanding achievements in Youth Union and Students’ Association activities
 publications:
   - text: "T. N. Vu, P. H. P. Le, T. T. T. Truong, P. T. Nguyen, T. D. Dinh, T. K. Tran, T. H. Hoang, T. D. Pham, “Highly adsorptive removal of antibiotic and bacteria using lysozyme protein modified nanomaterials”, Journal of Molecular Liquids, 382, 121903, 2023. doi:10.1016/j.molliq.2023.121903"

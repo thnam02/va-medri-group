@@ -142,14 +142,14 @@ publications:
   - text: "Nguyễn Thị Bích Vân, Nguyễn Duy Bắc, Lê Hoàng, Đặng Tiến Trường, “Ứng dụng kỹ thuật giải trình tự thế hệ mới NGS trong chẩn đoán rối loạn NST trước chuyển phôi trong thụ tinh trong ống nghiệm”, Tạp chí Phụ sản 20(3): 146–149, 2022. doi:10.46755/vjog.2022.3.1436"
   - text: "Tien-Truong Dang, Thi-Mui Phung, Hoang Le, Thi-Bich-Van Nguyen, et al., “Preimplantation Genetic Testing of Aneuploidy by Next Generation Sequencing: Association of Maternal Age and Chromosomal Abnormalities of Blastocyst”, Open Access Macedonian Journal of Medical Sciences 7(24): 4427–4431, 2019. doi:10.3889/oamjms.2019.875"
 awards:
-  - 2024 · Giải Ba (hướng dẫn nhóm sinh viên), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế
-  - 2022 · Giải Nhất (hướng dẫn nhóm sinh viên), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế
+  - 2024 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế
+  - 2022 · Giải Nhất, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế
   - 2025 · Bằng khen của Thủ tướng Chính phủ
   - 2020 · Kỷ niệm chương “Vì sức khỏe nhân dân” của Bộ trưởng Bộ Y tế
   - 2024 · Bằng khen của Bộ trưởng Bộ Y tế tặng tập thể Phòng Thanh tra – Pháp chế, Trường Đại học Y Hà Nội, đơn vị do TS.BS. Nguyễn Thị Bích Vân phụ trách
 awards_en:
-  - 2024 · Third Prize (student team supervisor), National Young Scientists Conference in Health Sciences
-  - 2022 · First Prize (student team supervisor), National Young Scientists Conference in Health Sciences
+  - 2024 · Third Prize, National Young Scientists Conference in Health Sciences
+  - 2022 · First Prize, National Young Scientists Conference in Health Sciences
   - 2025 · Certificate of Merit from the Prime Minister
   - 2020 · “For the People’s Health” Commemorative Medal from the Minister of Health
   - 2024 · Certificate of Merit from the Minister of Health to the Inspection and Legal Affairs Office, Hanoi Medical University, the unit led by Dr Nguyen
