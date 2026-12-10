@@ -38,21 +38,21 @@ education:
     place_en: Thai Binh High School for Gifted Students
     period: 2020–2023
 awards:
-  - 2026 · Bằng khen của Ban Chấp hành Hội Sinh viên Việt Nam thành phố Hà Nội về thành tích xuất sắc trong công tác Hội và phong trào sinh viên
   - 2026 · Tình nguyện viên tích cực, Hội nghị Khoa học sinh viên Trường Đại học Y Hà Nội mở rộng lần thứ XII, báo cáo bằng tiếng Anh và tiếng Pháp
   - 2024 · Á quân (đội thi), Cuộc thi Sinh viên Thế hệ mới 2024
-  - 2024 · Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo về thành tích của đội thi đạt Á quân Cuộc thi Sinh viên Thế hệ mới 2024
   - 2023 · Giải Nhì, Kỳ thi chọn học sinh giỏi quốc gia trung học phổ thông môn Sinh học năm học 2022–2023
   - 2022 · Giải Khuyến khích, Kỳ thi chọn học sinh giỏi quốc gia trung học phổ thông môn Sinh học năm học 2021–2022
   - 2022 · Học bổng Odon Vallet
+  - 2024 · Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo về thành tích của đội thi đạt Á quân Cuộc thi Sinh viên Thế hệ mới 2024
+  - 2026 · Bằng khen của Ban Chấp hành Hội Sinh viên Việt Nam thành phố Hà Nội về thành tích xuất sắc trong công tác Hội và phong trào sinh viên
 awards_en:
-  - 2026 · Certificate of Merit from the Executive Committee of the Hanoi Students’ Association for outstanding achievements in Students’ Association work and student activities
   - 2026 · Outstanding Volunteer, 12th Open Student Scientific Conference of Hanoi Medical University, English and French sessions
   - 2024 · Runner-up (team), New Generation Students Competition 2024
-  - 2024 · Certificate of Merit from the Minister of Education and Training for the team’s runner-up placing in the New Generation Students Competition 2024
   - 2023 · Second Prize, National Biology Competition for Gifted High School Students, 2022–2023 academic year
   - 2022 · Encouragement Award, National Biology Competition for Gifted High School Students, 2021–2022 academic year
   - 2022 · Odon Vallet Scholarship
+  - 2024 · Certificate of Merit from the Minister of Education and Training for the team’s runner-up placing in the New Generation Students Competition 2024
+  - 2026 · Certificate of Merit from the Executive Committee of the Hanoi Students’ Association for outstanding achievements in Students’ Association work and student activities
 roles:
   - term: '2026-2028'
     group: member

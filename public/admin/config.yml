@@ -526,7 +526,7 @@ collections:
         label_singular: Giải thưởng
         widget: list
         required: false
-        hint: 'Mỗi mục một hình thức, một dòng "Năm · Hình thức, nội dung", mới nhất ở trên, không rõ năm thì bỏ năm. Ví dụ: "2026 · Giải Ba (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII"; "2026 · Bằng khen của Bộ trưởng Bộ Y tế về thành tích …"; "2025–2026 · Danh hiệu “Sinh viên 5 tốt” cấp Trung ương, Ban Chấp hành Trung ương Hội Sinh viên Việt Nam". Ghi đủ chức danh, tên cơ quan, không viết tắt. Bằng khen, giấy khen, kỷ niệm chương, huân chương và danh hiệu tự xếp vào nhóm Khen thưởng. Quy tắc đủ ở README. Bản EN ghi cùng thứ tự với bản tiếng Việt.'
+        hint: 'Mỗi mục một hình thức, một dòng "Năm · Hình thức, nội dung", không rõ năm thì bỏ năm. Giải thưởng mới nhất ở trên; khen thưởng xếp theo cấp quyết định từ cao xuống thấp (Thủ tướng → bộ trưởng → trung ương đoàn thể → ủy ban nhân dân tỉnh → đoàn thể cấp tỉnh → giấy khen), không theo năm. Ví dụ: "2026 · Giải Ba (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII"; "2026 · Bằng khen của Bộ trưởng Bộ Y tế về thành tích …"; "2025–2026 · Danh hiệu “Sinh viên 5 tốt” cấp Trung ương, Ban Chấp hành Trung ương Hội Sinh viên Việt Nam". Ghi đủ chức danh, tên cơ quan, không viết tắt. Bằng khen, giấy khen, kỷ niệm chương, huân chương và danh hiệu tự xếp vào nhóm Khen thưởng. Quy tắc đủ ở README. Bản EN ghi cùng thứ tự với bản tiếng Việt.'
       - { name: awards_en, label: Giải thưởng (EN), label_singular: Giải thưởng, widget: list, required: false }
       - name: education
         label: Học vấn và đào tạo

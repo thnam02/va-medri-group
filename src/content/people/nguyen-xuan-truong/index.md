@@ -36,14 +36,14 @@ education:
     period: 2020–2023
 awards:
   - 2023 · Giải Nhất, Kỳ thi chọn học sinh giỏi quốc gia trung học phổ thông môn Sinh học năm học 2022–2023
+  - 2023 · Học bổng Odon Vallet
   - 2023 · Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo về thành tích đạt Giải Nhất Kỳ thi chọn học sinh giỏi quốc gia môn Sinh học
   - 2023 · Bằng khen của Chủ tịch Ủy ban nhân dân tỉnh Thanh Hóa về thành tích đạt Giải Nhất Kỳ thi chọn học sinh giỏi quốc gia môn Sinh học
-  - 2023 · Học bổng Odon Vallet
 awards_en:
   - 2023 · First Prize, National Biology Competition for Gifted High School Students, 2022–2023 academic year
+  - 2023 · Odon Vallet Scholarship
   - 2023 · Certificate of Merit from the Minister of Education and Training for First Prize in the National Biology Competition
   - 2023 · Certificate of Merit from the Chair of the Thanh Hoa Provincial People’s Committee for First Prize in the National Biology Competition
-  - 2023 · Odon Vallet Scholarship
 roles:
   - term: '2026-2028'
     group: member

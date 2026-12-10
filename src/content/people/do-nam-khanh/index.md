@@ -316,49 +316,49 @@ publications:
 # 11/12/2026: trình bày theo khuôn chung (xem README); dòng bằng khen "Trung ương Hội Thầy thuốc trẻ Việt Nam, Thành Đoàn Hà
 # Nội" tách thành hai mục cùng giai đoạn; "Khen thưởng nhóm nghiên cứu đạt giải Nhì" ghi thành Giải Nhì (nhóm nghiên cứu).
 awards:
-  - 2019–2024 · Bằng khen của Bộ trưởng Bộ Y tế, trong đó Bằng khen năm 2021 về thành tích trong phong trào thanh niên và hoạt động tình nguyện chăm sóc sức khỏe cộng đồng năm 2020
-  - 2023 · Bằng khen của Thủ tướng Chính phủ về thành tích trong công tác phòng, chống dịch COVID-19, góp phần vào sự nghiệp chăm sóc và bảo vệ sức khỏe nhân dân
-  - 2017–2022 · Bằng khen của Ban Chấp hành Trung ương Đoàn Thanh niên Cộng sản Hồ Chí Minh
-  - 2022 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích trong công tác Đoàn và phong trào thanh niên nhiệm kỳ 2019–2022
-  - 2016–2021 · Bằng khen của Ban Chấp hành Trung ương Hội Thầy thuốc trẻ Việt Nam
-  - 2021 · Bằng khen của Ủy ban Trung ương Hội Liên hiệp Thanh niên Việt Nam về thành tích đạt Giải thưởng “Thanh niên sống đẹp”
-  - 2016–2021 · Bằng khen của Ban Chấp hành Thành đoàn Hà Nội
-  - 2021 · Bằng khen của Chủ tịch Ủy ban nhân dân tỉnh Bắc Ninh
-  - 2021 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích xuất sắc trong công tác Đoàn, Hội và phong trào thanh niên, sinh viên năm học 2020–2021
   - 2021 · Giải Nhì (nhóm nghiên cứu), Hội nghị Khoa học tiếng Anh lần thứ VII dành cho sinh viên Trường Đại học Y Hà Nội
-  - 2020 · Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo
-  - 2020 · Bằng khen của Chủ tịch Ủy ban nhân dân thành phố Hà Nội
   - 2017–2020 · Học bổng nghiên cứu sinh xuất sắc
   - 2011 · Học bổng toàn phần Phát triển Australia (Australian Development Scholarship), Chính phủ Australia
   - Giải thưởng Đặng Thùy Trâm về nghiên cứu khoa học
-  - Kỷ niệm chương “Vì thế hệ trẻ” của Ban Chấp hành Trung ương Đoàn Thanh niên Cộng sản Hồ Chí Minh
+  - 2023 · Bằng khen của Thủ tướng Chính phủ về thành tích trong công tác phòng, chống dịch COVID-19, góp phần vào sự nghiệp chăm sóc và bảo vệ sức khỏe nhân dân
+  - 2019–2024 · Bằng khen của Bộ trưởng Bộ Y tế, trong đó Bằng khen năm 2021 về thành tích trong phong trào thanh niên và hoạt động tình nguyện chăm sóc sức khỏe cộng đồng năm 2020
+  - 2020 · Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo
   - Danh hiệu “Nhà giáo trẻ tiêu biểu” Thủ đô và toàn quốc
+  - Kỷ niệm chương “Vì thế hệ trẻ” của Ban Chấp hành Trung ương Đoàn Thanh niên Cộng sản Hồ Chí Minh
+  - 2017–2022 · Bằng khen của Ban Chấp hành Trung ương Đoàn Thanh niên Cộng sản Hồ Chí Minh
+  - 2021 · Bằng khen của Ủy ban Trung ương Hội Liên hiệp Thanh niên Việt Nam về thành tích đạt Giải thưởng “Thanh niên sống đẹp”
+  - 2016–2021 · Bằng khen của Ban Chấp hành Trung ương Hội Thầy thuốc trẻ Việt Nam
+  - 2021 · Bằng khen của Chủ tịch Ủy ban nhân dân tỉnh Bắc Ninh
+  - 2020 · Bằng khen của Chủ tịch Ủy ban nhân dân thành phố Hà Nội
   - Danh hiệu “Thầy thuốc trẻ tiêu biểu” Thủ đô
   - Danh hiệu “Lãnh đạo trẻ tiêu biểu Australia – Việt Nam”
-  - Giấy khen của Giám đốc Công an thành phố Hà Nội
+  - 2016–2021 · Bằng khen của Ban Chấp hành Thành đoàn Hà Nội
   - Giấy khen của Đại sứ quán Việt Nam tại Australia
+  - Giấy khen của Giám đốc Công an thành phố Hà Nội
+  - 2022 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích trong công tác Đoàn và phong trào thanh niên nhiệm kỳ 2019–2022
+  - 2021 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích xuất sắc trong công tác Đoàn, Hội và phong trào thanh niên, sinh viên năm học 2020–2021
 awards_en:
-  - 2019–2024 · Certificates of Merit from the Minister of Health, including one in 2021 for achievements in youth activities and community healthcare volunteering in 2020
-  - 2023 · Certificate of Merit from the Prime Minister for achievements in COVID-19 prevention and control, contributing to protecting and caring for people’s health
-  - 2017–2022 · Certificates of Merit from the Central Committee of the Ho Chi Minh Communist Youth Union
-  - 2022 · Certificate of Commendation from the Rector of Hanoi Medical University for achievements in Youth Union work and youth activities, 2019–2022 term
-  - 2016–2021 · Certificates of Merit from the Central Committee of the Vietnam Young Physicians’ Association
-  - 2021 · Certificate of Merit from the Central Committee of the Vietnam Youth Federation for receiving the “Thanh Nien Song Dep” (Youth Living Beautifully) Award
-  - 2016–2021 · Certificates of Merit from the Executive Committee of the Hanoi Youth Union
-  - 2021 · Certificate of Merit from the Chair of the Bac Ninh Provincial People’s Committee
-  - 2021 · Certificate of Commendation from the Rector of Hanoi Medical University for outstanding achievements in Youth Union, Students’ Association and student activities, 2020–2021 academic year
   - 2021 · Second Prize (research team), 7th English-language Scientific Conference for Students of Hanoi Medical University
-  - 2020 · Certificate of Merit from the Minister of Education and Training
-  - 2020 · Certificate of Merit from the Chair of the Hanoi People’s Committee
   - 2017–2020 · Outstanding Doctoral Candidate Scholarship
   - 2011 · Australian Development Scholarship (full scholarship), Australian Government
   - Dang Thuy Tram Award for scientific research
-  - “For the Young Generation” Commemorative Medal from the Central Committee of the Ho Chi Minh Communist Youth Union
+  - 2023 · Certificate of Merit from the Prime Minister for achievements in COVID-19 prevention and control, contributing to protecting and caring for people’s health
+  - 2019–2024 · Certificates of Merit from the Minister of Health, including one in 2021 for achievements in youth activities and community healthcare volunteering in 2020
+  - 2020 · Certificate of Merit from the Minister of Education and Training
   - Title of “Outstanding Young Teacher” of Hanoi and of Vietnam
+  - “For the Young Generation” Commemorative Medal from the Central Committee of the Ho Chi Minh Communist Youth Union
+  - 2017–2022 · Certificates of Merit from the Central Committee of the Ho Chi Minh Communist Youth Union
+  - 2021 · Certificate of Merit from the Central Committee of the Vietnam Youth Federation for receiving the “Thanh Nien Song Dep” (Youth Living Beautifully) Award
+  - 2016–2021 · Certificates of Merit from the Central Committee of the Vietnam Young Physicians’ Association
+  - 2021 · Certificate of Merit from the Chair of the Bac Ninh Provincial People’s Committee
+  - 2020 · Certificate of Merit from the Chair of the Hanoi People’s Committee
   - Title of “Outstanding Young Physician” of Hanoi
   - Title of “Outstanding Australia–Vietnam Young Leader”
-  - Certificate of Commendation from the Director of Hanoi Police
+  - 2016–2021 · Certificates of Merit from the Executive Committee of the Hanoi Youth Union
   - Certificate of Commendation from the Embassy of Vietnam in Australia
+  - Certificate of Commendation from the Director of Hanoi Police
+  - 2022 · Certificate of Commendation from the Rector of Hanoi Medical University for achievements in Youth Union work and youth activities, 2019–2022 term
+  - 2021 · Certificate of Commendation from the Rector of Hanoi Medical University for outstanding achievements in Youth Union, Students’ Association and student activities, 2020–2021 academic year
 links:
   website: https://spmph.edu.vn/vi-VN/thong-tin-can-bo/36
 roles:

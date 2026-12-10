@@ -73,25 +73,25 @@ awards:
   - 2026 · Giải Nhì (nhóm nghiên cứu), Diễn đàn Trí thức trẻ Việt Nam tại Australia
   - 2026 · Giải Ba (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
   - 2026 · Top 15 (nhóm nghiên cứu), Cuộc thi 1000 ý tưởng chăm sóc sức khỏe Việt
-  - 2026 · Bằng khen của Ban Chấp hành Trung ương Đoàn Thanh niên Cộng sản Hồ Chí Minh
-  - 2026 · Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam
-  - 2025–2026 · Danh hiệu “Sinh viên 5 tốt” cấp Trung ương, Ban Chấp hành Trung ương Hội Sinh viên Việt Nam
-  - 2026 · Giấy khen của Đại sứ Đặc mệnh toàn quyền Việt Nam tại Australia
-  - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội
   - 2025 · Giải thưởng “Sao Tháng Giêng”, Ban Chấp hành Trung ương Hội Sinh viên Việt Nam
   - 2023 · Giải thưởng Sydney International Student Award, Đại học Sydney
+  - 2025–2026 · Danh hiệu “Sinh viên 5 tốt” cấp Trung ương, Ban Chấp hành Trung ương Hội Sinh viên Việt Nam
+  - 2026 · Bằng khen của Ban Chấp hành Trung ương Đoàn Thanh niên Cộng sản Hồ Chí Minh
+  - 2026 · Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam
+  - 2026 · Giấy khen của Đại sứ Đặc mệnh toàn quyền Việt Nam tại Australia
+  - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội
 awards_en:
   - 2026 · Encouragement Award (research team), 23rd National Young Scientists Conference in Health Sciences
   - 2026 · Second Prize (research team), Vietnamese Young Intellectuals Forum in Australia
   - 2026 · Third Prize (research team), Hanoi Medical University Young Scientists Conference
   - 2026 · Top 15 (research team), 1000 Ideas for Vietnamese Healthcare Contest
-  - 2026 · Certificate of Merit from the Central Committee of the Ho Chi Minh Communist Youth Union
-  - 2026 · Certificate of Merit from the Central Committee of the Vietnam Students’ Association
-  - 2025–2026 · Title of “Student of Five Merits” at the national level, Central Committee of the Vietnam Students’ Association
-  - 2026 · Certificate of Commendation from the Ambassador Extraordinary and Plenipotentiary of Vietnam to Australia
-  - 2026 · Certificate of Commendation from the Rector of Hanoi Medical University
   - 2025 · “January Star” (Sao Thang Gieng) Award, Central Committee of the Vietnam Students’ Association
   - 2023 · Sydney International Student Award, The University of Sydney
+  - 2025–2026 · Title of “Student of Five Merits” at the national level, Central Committee of the Vietnam Students’ Association
+  - 2026 · Certificate of Merit from the Central Committee of the Ho Chi Minh Communist Youth Union
+  - 2026 · Certificate of Merit from the Central Committee of the Vietnam Students’ Association
+  - 2026 · Certificate of Commendation from the Ambassador Extraordinary and Plenipotentiary of Vietnam to Australia
+  - 2026 · Certificate of Commendation from the Rector of Hanoi Medical University
 education:
   - degree: Tiến sĩ Khoa học Y học, Sinh học tính toán
     degree_en: PhD in Medical Science, Computational Biology
