@@ -66,7 +66,8 @@ publications:
     core: B
   - text: "L. H. Nguyen, B. M. Tran, D. H. Tran, “Dual-Stream Contrastive Graph Representation Learning for lncRNA–Disease Association Prediction”, Proceedings of the FISU Joint Conference on Artificial Intelligence (FJCAI 2026), pp. 151–158, 2026."
   - text: "T. B. V. Nguyen, N. M. H. Nguyen, B. M. Tran, Q. A. Dang, V. A. Nguyen, “A Deep Learning Model to Support Classification and Lesion-Region Guidance of Breast Tumors on Ultrasound”, Journal of Medical Research (Hanoi Medical University), 2026 (accepted)."
-# Top 15 và hai giấy khen (Đại sứ, Hiệu trưởng) do Minh bổ sung ngày 30/11/2026.
+# Top 15 và hai giấy khen (Đại sứ, Hiệu trưởng) do Minh bổ sung ngày 30/11/2026; danh hiệu Sinh viên 5 Tốt cấp Trung ương
+# năm học 2025–2026 do Minh bổ sung ngày 10/12/2026.
 awards:
   - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
   - 2026 · Giải Nhì, Diễn đàn Trí thức trẻ Việt Nam tại Australia
@@ -74,6 +75,7 @@ awards:
   - 2026 · Top 15, Cuộc thi 1000 ý tưởng chăm sóc sức khỏe Việt
   - 2026 · Bằng khen của Ban Chấp hành Trung ương Đoàn TNCS Hồ Chí Minh
   - 2026 · Bằng khen của Trung ương Hội Sinh viên Việt Nam
+  - 2025–2026 · Danh hiệu Sinh viên 5 Tốt cấp Trung ương
   - 2026 · Giấy khen của Đại sứ Đặc mệnh toàn quyền Việt Nam tại Australia
   - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội
   - 2025 · Giải thưởng Sao Tháng Giêng
@@ -85,6 +87,7 @@ awards_en:
   - 2026 · Top 15, 1000 Ideas for Vietnamese Healthcare Contest
   - 2026 · Certificate of Merit, Central Committee of the Ho Chi Minh Communist Youth Union
   - 2026 · Certificate of Merit, Vietnam National Union of Students
+  - 2025–2026 · Vietnamese Student of Five Merits, national level
   - 2026 · Certificate of Merit, Ambassador Extraordinary and Plenipotentiary of Vietnam to Australia
   - 2026 · Certificate of Merit, Rector of Hanoi Medical University
   - 2025 · January Star Award
