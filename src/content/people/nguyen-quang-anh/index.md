@@ -43,23 +43,27 @@ education:
     place: Đại học Macquarie, Australia
     place_en: Macquarie University, Australia
 awards:
-  - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII (nhóm nghiên cứu)
-  - 2026 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội (nhóm nghiên cứu)
-  - 2026 · Giải Nhì, Diễn đàn Trí thức trẻ Việt Nam tại Australia (nhóm nghiên cứu)
+  - 2026 · Giải Khuyến khích (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
+  - 2026 · Giải Ba (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
+  - 2026 · Giải Nhì (nhóm nghiên cứu), Diễn đàn Trí thức trẻ Việt Nam tại Australia
   - 2026 · Giải Nhất, UAVS Hackathon 2026
   - 2026 · Top 30, Cuộc thi Data for Life 2026
   - 2026 · Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam
-  - 2026 · Giấy khen của Đại sứ Việt Nam tại Australia về thành tích học tập và nghiên cứu khoa học, và về công tác Hội và phong trào sinh viên
-  - 2025–2026 · Sinh viên 5 Tốt cấp Australia và các giấy khen của Ban Chấp hành Hội Sinh viên Việt Nam tại Australia
+  - 2025–2026 · Danh hiệu “Sinh viên 5 tốt” cấp Australia, Ban Chấp hành Hội Sinh viên Việt Nam tại Australia
+  - 2026 · Giấy khen của Đại sứ Đặc mệnh toàn quyền Việt Nam tại Australia về thành tích trong học tập và nghiên cứu khoa học
+  - 2026 · Giấy khen của Đại sứ Đặc mệnh toàn quyền Việt Nam tại Australia về thành tích trong công tác Hội và phong trào sinh viên
+  - 2025–2026 · Giấy khen của Ban Chấp hành Hội Sinh viên Việt Nam tại Australia
 awards_en:
-  - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences (research team)
-  - 2026 · Third Prize, Hanoi Medical University Young Scientists Conference (research team)
-  - 2026 · Second Prize, Vietnamese Young Intellectuals Forum in Australia (research team)
+  - 2026 · Encouragement Award (research team), 23rd National Young Scientists Conference in Health Sciences
+  - 2026 · Third Prize (research team), Hanoi Medical University Young Scientists Conference
+  - 2026 · Second Prize (research team), Vietnamese Young Intellectuals Forum in Australia
   - 2026 · First Prize, UAVS Hackathon 2026
   - 2026 · Top 30, Data for Life Competition 2026
-  - 2026 · Certificate of Merit, Central Committee of the Vietnam National Union of Students
-  - 2026 · Certificates of Merit from the Ambassador of Vietnam to Australia for academic and research achievement and for student association work
-  - 2025–2026 · Vietnamese Student of Five Merits (Australia-wide level) and certificates of merit from the Vietnamese Students’ Association in Australia
+  - 2026 · Certificate of Merit from the Central Committee of the Vietnam Students’ Association
+  - 2025–2026 · Title of “Student of Five Merits” at the Australia level, Executive Committee of the Vietnamese Students’ Association in Australia
+  - 2026 · Certificate of Commendation from the Ambassador Extraordinary and Plenipotentiary of Vietnam to Australia for academic and research achievements
+  - 2026 · Certificate of Commendation from the Ambassador Extraordinary and Plenipotentiary of Vietnam to Australia for achievements in Students’ Association work and student activities
+  - 2025–2026 · Certificates of Commendation from the Executive Committee of the Vietnamese Students’ Association in Australia
 roles:
   - term: '2026-2028'
     group: member

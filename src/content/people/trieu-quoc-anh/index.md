@@ -60,12 +60,12 @@ publications:
   - text: "H. B. Le, Q. A. Trieu, Q. B. Nguyen, T. Q. T. Nguyen, T. A. Tran, “Understanding and Predicting Students’ Learning Performance in GenAI-Supported Learning with Instructor Guidance: Integrating PLS-SEM and Machine Learning”, International Conference on Computers in Management and Business (ICCMB 2027), Basel, Switzerland, 2027 (accepted)."
   - text: "T. A. Tran, T. M. N. Luu, H. X. Le, Q. A. Trieu, “Does Fuzzy Logic Improve XGBoost for Corporate Bond Issuer Distress Assessment? Evidence from Vietnam”, International Conference on Computers in Management and Business (ICCMB 2027), Basel, Switzerland, 2027 (accepted)."
 awards:
-  - 2026 · Học bổng Taste of Research, Đại học New South Wales (UNSW)
-  - 2025–2026 · Học bổng nghiên cứu kỳ nghỉ (Vacation Research Scholarship), Viện Khoa học Toán học Australia (AMSI)
+  - 2026 · Học bổng Taste of Research, Đại học New South Wales
+  - 2025–2026 · Học bổng nghiên cứu kỳ nghỉ (Vacation Research Scholarship), Viện Khoa học Toán học Australia
   - Danh sách khen thưởng của Trưởng khoa (Dean’s Merit List), Đại học Western Sydney
 awards_en:
   - 2026 · Taste of Research Vacation Scholarship, UNSW Sydney
-  - 2025–2026 · Vacation Research Scholarship, Australian Mathematical Sciences Institute (AMSI)
+  - 2025–2026 · Vacation Research Scholarship, Australian Mathematical Sciences Institute
   - Dean’s Merit List, Western Sydney University
 links:
   linkedin: https://www.linkedin.com/in/tristan-trieu-986538326/

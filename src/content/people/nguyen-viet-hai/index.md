@@ -76,7 +76,7 @@ education:
     place_en: Hanoi Medical University
     period: 2011–2017
 awards:
-  - 2025 · Giải thưởng “Thanh niên sống đẹp”, Trung ương Hội Liên hiệp Thanh niên Việt Nam
+  - 2025 · Giải thưởng “Thanh niên sống đẹp”, Ủy ban Trung ương Hội Liên hiệp Thanh niên Việt Nam
 awards_en:
   - 2025 · “Thanh Nien Song Dep” (Youth Living Beautifully) Award, Central Committee of the Vietnam Youth Federation
 citationNames:

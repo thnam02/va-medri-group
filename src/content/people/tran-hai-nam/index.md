@@ -41,13 +41,13 @@ education:
     place: Đại học New South Wales (UNSW Sydney)
     place_en: University of New South Wales (UNSW Sydney)
 awards:
-  - 2026 · Giải Nhất, UAVS Hackathon 2026 (AstraOS)
-  - 2025 · Giải Ba, Hack2Heal 2025 do AI Society UNSW tổ chức (RehabMax AI+)
-  - 2025 · Giải Khán giả bình chọn, SYNCS Hack 2025 (CitySense)
+  - 2026 · Giải Nhất, UAVS Hackathon 2026, dự án AstraOS
+  - 2025 · Giải Ba, Hack2Heal 2025 do AI Society (Đại học New South Wales) tổ chức, dự án RehabMax AI+
+  - 2025 · Giải Khán giả bình chọn, SYNCS Hack 2025, dự án CitySense
 awards_en:
-  - 2026 · First Prize, UAVS Hackathon 2026 (AstraOS)
-  - 2025 · Third Prize, Hack2Heal 2025, UNSW AI Society (RehabMax AI+)
-  - 2025 · People’s Choice Award, SYNCS Hack 2025 (CitySense)
+  - 2026 · First Prize, UAVS Hackathon 2026, AstraOS project
+  - 2025 · Third Prize, Hack2Heal 2025 hosted by the UNSW AI Society, RehabMax AI+ project
+  - 2025 · People’s Choice Award, SYNCS Hack 2025, CitySense project
 links:
   github: https://github.com/thnam02
   linkedin: https://www.linkedin.com/in/hai-nam-tran-06a45029a

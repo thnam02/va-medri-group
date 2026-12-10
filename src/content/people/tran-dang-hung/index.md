@@ -239,9 +239,9 @@ grants:
 # Khen thưởng: năm phong tặng danh hiệu theo trang cán bộ HaUI-SICT
 # (https://sict.haui.edu.vn/vn/html/can-bo-giang-vien/pgs-ts-tran-dang-hung, tra ngày 02/12/2026).
 awards:
-  - 2023 · Danh hiệu Nhà giáo ưu tú
+  - 2023 · Danh hiệu “Nhà giáo ưu tú”
 awards_en:
-  - 2023 · Title of Meritorious Teacher
+  - 2023 · Title of “Meritorious Teacher”
 links:
   website: https://sict.haui.edu.vn/vn/html/can-bo-giang-vien/pgs-ts-tran-dang-hung
   scholar: https://scholar.google.com/citations?user=JnxhxbEAAAAJ

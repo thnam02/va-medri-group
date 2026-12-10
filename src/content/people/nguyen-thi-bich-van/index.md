@@ -143,16 +143,16 @@ publications:
   - text: "Tien-Truong Dang, Thi-Mui Phung, Hoang Le, Thi-Bich-Van Nguyen, et al., “Preimplantation Genetic Testing of Aneuploidy by Next Generation Sequencing: Association of Maternal Age and Chromosomal Abnormalities of Blastocyst”, Open Access Macedonian Journal of Medical Sciences 7(24): 4427–4431, 2019. doi:10.3889/oamjms.2019.875"
 awards:
   - 2025 · Bằng khen của Thủ tướng Chính phủ
-  - 2024 · Bằng khen của Bộ trưởng Bộ Y tế cho Phòng Thanh tra – Pháp chế, Trường Đại học Y Hà Nội (tập thể do bà phụ trách)
-  - 2024 · Hướng dẫn nhóm sinh viên đạt Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế
-  - 2022 · Hướng dẫn nhóm sinh viên đạt Giải Nhất, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế
+  - 2024 · Bằng khen của Bộ trưởng Bộ Y tế tặng tập thể Phòng Thanh tra – Pháp chế, Trường Đại học Y Hà Nội, đơn vị do TS.BS. Nguyễn Thị Bích Vân phụ trách
+  - 2024 · Giải Ba (hướng dẫn nhóm sinh viên), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế
+  - 2022 · Giải Nhất (hướng dẫn nhóm sinh viên), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế
   - 2020 · Kỷ niệm chương “Vì sức khỏe nhân dân” của Bộ trưởng Bộ Y tế
 awards_en:
-  - 2025 · Certificate of Merit from the Prime Minister of Vietnam
-  - 2024 · Certificate of Merit from the Minister of Health to the Inspection and Legal Affairs Office, Hanoi Medical University (unit led by Dr Nguyen)
-  - 2024 · Supervisor of the student team awarded Third Prize, National Young Scientists Conference in Health Sciences
-  - 2022 · Supervisor of the student team awarded First Prize, National Young Scientists Conference in Health Sciences
-  - 2020 · Medal “For the People’s Health”, Minister of Health of Vietnam
+  - 2025 · Certificate of Merit from the Prime Minister
+  - 2024 · Certificate of Merit from the Minister of Health to the Inspection and Legal Affairs Office, Hanoi Medical University, the unit led by Dr Nguyen
+  - 2024 · Third Prize (student team supervisor), National Young Scientists Conference in Health Sciences
+  - 2022 · First Prize (student team supervisor), National Young Scientists Conference in Health Sciences
+  - 2020 · “For the People’s Health” Commemorative Medal from the Minister of Health
 roles:
   - term: '2026-2028'
     group: mentor

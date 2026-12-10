@@ -41,7 +41,7 @@ publications:
     core: 'Australasian C'
 awards:
   - 2023 · Học bổng Vice-Chancellor’s International Scholarship, Đại học Sydney
-  - 2019–2022 · Giải thưởng Thành tích học tập xuất sắc, Trường THPT Chuyên Khoa học Tự nhiên
+  - 2019–2022 · Giải thưởng Thành tích học tập xuất sắc, Trường Trung học phổ thông chuyên Khoa học Tự nhiên
 awards_en:
   - 2023 · Vice-Chancellor’s International Scholarship, The University of Sydney
   - 2019–2022 · Outstanding Academic Achievement Award, HUS High School for Gifted Students

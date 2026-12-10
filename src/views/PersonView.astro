@@ -183,15 +183,16 @@ const refLists = (
   ] as const
 ).filter((list) => list.items.length > 0);
 
-/* Giải thưởng ghi dạng "2026 · Giải Ba, Hội nghị …", trình bày theo mẫu lý lịch khoa học: mỗi mục một dòng,
-   phần trước dấu phẩy đầu tiên (hạng giải, tên học bổng; với bằng khen, giấy khen chỉ hai chữ đầu) in đậm,
+/* Giải thưởng ghi theo khuôn chung trong README ("2026 · Giải Ba (nhóm nghiên cứu), Hội nghị …",
+   "2026 · Bằng khen của Bộ trưởng Bộ Y tế về thành tích …"), trình bày theo mẫu lý lịch khoa học: mỗi mục một dòng,
+   hình thức in đậm (phần trước dấu phẩy đầu tiên, hoặc trước "của"; với bằng khen, giấy khen chỉ hai chữ đầu),
    năm hoặc giai đoạn đưa vào ngoặc cuối dòng. Bằng khen, giấy khen, kỷ niệm chương, huân chương và danh hiệu
-   (Sinh viên 5 Tốt, Chiến sĩ thi đua, Nhà giáo/Thầy thuốc Ưu tú…) xếp riêng nhóm Khen thưởng; nhóm xét theo
-   bản tiếng Việt để bản tiếng Anh (cùng thứ tự) xếp y hệt. */
+   (Sinh viên 5 tốt, Chiến sĩ thi đua, Nhà giáo ưu tú…) xếp riêng nhóm Khen thưởng; nhóm xét theo bản tiếng Việt
+   để bản tiếng Anh (cùng thứ tự) xếp y hệt. */
 const YEAR_LEAD = /^(\d{4}(?:\s?[–-]\s?\d{4})?)\s*·\s*([\s\S]+)$/;
 const COMMENDATION =
-  /^(Bằng khen|Giấy khen|Kỷ niệm chương|Huân chương|Danh hiệu|Chiến sĩ thi đua|Nhà giáo|Thầy thuốc|Sinh viên 5 Tốt|Certificates? of Merit)/iu;
-const MERIT_HEAD = /^(Bằng khen|Giấy khen|Certificates? of Merit)/iu;
+  /^(Bằng khen|Giấy khen|Kỷ niệm chương|Huân chương|Danh hiệu|Chiến sĩ thi đua|Nhà giáo|Thầy thuốc|Sinh viên 5 Tốt|Certificates? of (?:Merit|Commendation)|Title of)/iu;
+const MERIT_HEAD = /^(Bằng khen|Giấy khen|Certificates? of (?:Merit|Commendation))/iu;
 type AwardItem = ListItem & { head: string; rest: string; commendation: boolean };
 const toAward = (item: ListItem, commendation?: boolean): AwardItem => {
   const dated = item.text.match(YEAR_LEAD);

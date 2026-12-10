@@ -156,15 +156,15 @@ patents:
   - 'O. Noël, P.-E. Mazeran, E. Gaviot, A. D. Nguyen, K. El Kirat (2026). Calibre, procédé de fabrication d’un calibre et procédé de calibration d’un microscope à force atomique. French patent FR3159231B1 (application FR2401390, filed 13 February 2024), granted 13 February 2026. Owners: CNRS, Université de Technologie de Compiègne, Le Mans Université. https://patents.google.com/patent/FR3159231B1/fr'
   - 'O. Noël, P.-E. Mazeran, E. Gaviot, A. D. Nguyen, K. El Kirat (2025). Caliber, method for manufacturing a caliber, and method for calibrating an atomic force microscope. International patent application WO2025172655A1, published 21 August 2025. Applicants: CNRS, Université de Technologie de Compiègne, Le Mans Université. https://patents.google.com/patent/WO2025172655A1/en'
 awards:
-  - '2018 · Giải thưởng Young Scientists Assembly, Liên đoàn các Hội Hiển vi quốc tế (IFSM): một trong 50 nhà khoa học trẻ trên thế giới được chọn tham dự cùng các nhà khoa học đoạt giải Nobel Joachim Frank và Dan Shechtman'
-  - '2016–2020 · Học bổng tiến sĩ, chương trình Paris-Scientifique và vùng Pays de la Loire (Pháp)'
-  - '2015 · Học bổng thạc sĩ, Viện Phân tử và Vật liệu Le Mans (IMMM), Đại học Toulon và Đại học Le Mans (Pháp)'
-  - '2011–2013 · Học bổng sinh viên, Tổ chức Đại học Pháp ngữ (AUF) khu vực châu Á – Thái Bình Dương'
+  - 2016–2020 · Học bổng tiến sĩ, chương trình Paris-Scientifique và vùng Pays de la Loire, Pháp
+  - 2018 · Giải thưởng Young Scientists Assembly, Liên đoàn các Hội Hiển vi quốc tế (IFSM), một trong 50 nhà khoa học trẻ trên thế giới được chọn tham dự cùng các nhà khoa học đoạt giải Nobel Joachim Frank và Dan Shechtman
+  - 2015 · Học bổng thạc sĩ, Viện Phân tử và Vật liệu Le Mans (IMMM), Đại học Toulon và Đại học Le Mans, Pháp
+  - 2011–2013 · Học bổng sinh viên, Tổ chức Đại học Pháp ngữ (AUF) khu vực châu Á – Thái Bình Dương
 awards_en:
-  - '2018 · Young Scientists Assembly Award, International Federation of Societies for Microscopy (IFSM): one of 50 young scientists worldwide selected to take part alongside Nobel laureates Joachim Frank and Dan Shechtman'
-  - '2016–2020 · PhD scholarship, Paris-Scientifique and Pays de la Loire programmes (France)'
-  - "2015 · Master's scholarship, Institute of Molecules and Materials of Le Mans (IMMM), University of Toulon and Le Mans University (France)"
-  - '2011–2013 · Undergraduate scholarship, Agence Universitaire de la Francophonie (AUF), Asia-Pacific'
+  - 2016–2020 · PhD scholarship, Paris-Scientifique and Pays de la Loire programmes, France
+  - 2018 · Young Scientists Assembly Award, International Federation of Societies for Microscopy (IFSM), one of 50 young scientists worldwide selected to take part alongside Nobel laureates Joachim Frank and Dan Shechtman
+  - 2015 · Master's scholarship, Institute of Molecules and Materials of Le Mans (IMMM), University of Toulon and Le Mans University, France
+  - 2011–2013 · Undergraduate scholarship, Agence Universitaire de la Francophonie (AUF), Asia-Pacific
 # Trang cá nhân cũ của thầy: https://anhdungnguyen.weebly.com/
 links:
   website: https://sites.google.com/view/biophysics-biomedlab/home

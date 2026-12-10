@@ -129,24 +129,24 @@ publications:
 # lý lịch. Bỏ mục µTAS 2025 vì ORCID không ghi rõ tên giải.
 awards:
   - 2026 · Tài trợ toàn phần tham dự Hội nghị Quantum Australia 2026
-  - 2025 · Giải Nhất, Cuộc thi nghiên cứu khoa học AURORA 2025 (SVAU và NIC-AU)
+  - 2025 · Giải Nhất, Cuộc thi Nghiên cứu khoa học AURORA 2025, Hội Sinh viên Việt Nam tại Australia và Mạng lưới Đổi mới sáng tạo Việt Nam tại Australia
   - 2025 · Giải thưởng Công bố dành cho nghiên cứu sinh (HDR Publication Award), Đại học Griffith
+  - 2024–2025 · Danh hiệu “Sinh viên 5 tốt” cấp Trung ương, Ban Chấp hành Trung ương Hội Sinh viên Việt Nam
   - 2024 · Giải thưởng Phục vụ và Lãnh đạo (Service and Leadership Award), Đại học Griffith
   - 2024 · Giải thưởng Tác động Griffith Sciences (Impact on Student Engagement and Experience), Đại học Griffith
   - 2024 · Giải thưởng Hidden Gem, Đại học Griffith
-  - 2024 · Danh hiệu Sinh viên 5 Tốt năm học 2024–2025, Trung ương Hội Sinh viên Việt Nam
   - 2023 · Giải thưởng Personal Excellence, Đại học Griffith
-  - 2017 · Danh hiệu Bí thư Chi đoàn giỏi Thủ đô năm 2017, Thành đoàn Hà Nội
+  - 2017 · Danh hiệu “Bí thư Chi đoàn giỏi Thủ đô”, Ban Chấp hành Thành đoàn Hà Nội
 awards_en:
   - 2026 · Fully funded delegate, Quantum Australia Conference 2026
-  - 2025 · First Prize, AURORA 2025 Scientific Research Competition (SVAU and NIC-AU)
+  - 2025 · First Prize, AURORA 2025 Scientific Research Competition, Vietnamese Students’ Association in Australia and Vietnam Innovation Network in Australia
   - 2025 · HDR Publication Award, Griffith University
+  - 2024–2025 · Title of “Student of Five Merits” at the national level, Central Committee of the Vietnam Students’ Association
   - 2024 · Service and Leadership Award, Griffith University
   - 2024 · Griffith Sciences Impact Award – Impact on Student Engagement and Experience, Griffith University
   - 2024 · Hidden Gem Award, Griffith University
-  - 2024 · Title of “Five-Merit Student” for the 2024–2025 academic year, Central Committee of the Vietnam Students’ Association
   - 2023 · Personal Excellence Award, Griffith University
-  - 2017 · Title of Outstanding Youth Union Branch Secretary of Hanoi 2017, Hanoi Youth Union
+  - 2017 · Title of “Outstanding Youth Union Branch Secretary of Hanoi”, Executive Committee of the Hanoi Youth Union
 links:
   orcid: 0009-0004-6871-4103
 roles:

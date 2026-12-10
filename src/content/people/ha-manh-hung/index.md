@@ -134,9 +134,9 @@ publications:
     core: B
 # Giải thưởng: theo bản giới thiệu nhóm gửi (02/12/2026).
 awards:
-  - '2025 · Giải thưởng Nhà giáo ĐHQGHN của năm, Đại học Quốc gia Hà Nội: một trong 10 nhà giáo được vinh danh'
+  - 2025 · Giải thưởng Nhà giáo Đại học Quốc gia Hà Nội của năm, một trong 10 nhà giáo được vinh danh
 awards_en:
-  - '2025 · VNU Educator of the Year Award, Vietnam National University, Hanoi: one of ten recipients'
+  - 2025 · VNU Educator of the Year Award, Vietnam National University, Hanoi, one of ten recipients
 links:
   website: https://www.is.vnu.edu.vn/ts-ha-manh-hung/
   scholar: https://scholar.google.com/citations?user=MhdodIIAAAAJ

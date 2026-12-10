@@ -51,20 +51,26 @@ education:
     degree_en: Doctor of Medicine (in progress, fifth year)
     place: Trường Đại học Y Hà Nội
     place_en: Hanoi Medical University
+# Giải thưởng, khen thưởng: trình bày theo khuôn chung (11/12/2026, xem README), mỗi mục một hình thức: giải và bằng khen,
+# giấy khen đi kèm tách thành hai mục; năm lấy từ năm ghi trong nội dung cũ. Danh hiệu Sinh viên 5 tốt cấp thành phố chưa rõ năm.
 awards:
-  - Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII năm 2026 (nhóm nghiên cứu)
-  - Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội năm 2026 (Giấy khen của Hiệu trưởng)
-  - Bằng khen của Ban Chấp hành Trung ương Hội Thầy thuốc trẻ Việt Nam vì có nhiều đóng góp tích cực, hiệu quả trong công tác Đoàn và phong trào Thanh niên ngành Y tế năm 2025
-  - Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam vì thành tích xuất sắc trong công tác Hội và phong trào sinh viên năm học 2024–2025
-  - Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo, Giải Nhì cuộc thi Sinh viên Thế hệ mới 2024
-  - Bằng khen của Ban Chấp hành Hội Sinh viên Việt Nam Thành phố Hà Nội, danh hiệu Sinh viên 5 Tốt cấp Thành phố
+  - 2026 · Giải Khuyến khích (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
+  - 2026 · Giải Ba (nhóm nghiên cứu), Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
+  - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích của nhóm nghiên cứu đạt Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
+  - 2025 · Bằng khen của Ban Chấp hành Trung ương Hội Thầy thuốc trẻ Việt Nam về những đóng góp tích cực, hiệu quả trong công tác Đoàn và phong trào thanh niên ngành Y tế
+  - 2025 · Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam về thành tích xuất sắc trong công tác Hội và phong trào sinh viên năm học 2024–2025
+  - 2024 · Giải Nhì (đội thi), Cuộc thi Sinh viên Thế hệ mới 2024
+  - 2024 · Bằng khen của Bộ trưởng Bộ Giáo dục và Đào tạo về thành tích của đội thi đạt Giải Nhì Cuộc thi Sinh viên Thế hệ mới 2024
+  - Danh hiệu “Sinh viên 5 tốt” cấp thành phố Hà Nội, kèm Bằng khen của Ban Chấp hành Hội Sinh viên Việt Nam thành phố Hà Nội
 awards_en:
-  - Encouragement Award, 23rd National Young Scientists Conference in Health Sciences, 2026 (research team)
-  - Third Prize, 2026 Hanoi Medical University Young Scientists Conference (Rector’s Certificate of Merit)
-  - Certificate of Merit, Central Committee of the Vietnam Young Physicians’ Association, for contributions to Youth Union work in the health sector in 2025
-  - Certificate of Merit, Central Committee of the Vietnam National Union of Students, for outstanding student association work in 2024–2025
-  - Certificate of Merit from the Minister of Education and Training, Second Prize in the New Generation Students competition 2024
-  - Certificate of Merit, Hanoi Students’ Association, Vietnamese Student of Five Merits at the municipal level
+  - 2026 · Encouragement Award (research team), 23rd National Young Scientists Conference in Health Sciences
+  - 2026 · Third Prize (research team), Hanoi Medical University Young Scientists Conference
+  - 2026 · Certificate of Commendation from the Rector of Hanoi Medical University for the research team’s Third Prize at the Hanoi Medical University Young Scientists Conference
+  - 2025 · Certificate of Merit from the Central Committee of the Vietnam Young Physicians’ Association for active and effective contributions to Youth Union work and youth activities in the health sector
+  - 2025 · Certificate of Merit from the Central Committee of the Vietnam Students’ Association for outstanding achievements in Students’ Association work and student activities in the 2024–2025 academic year
+  - 2024 · Second Prize (team), New Generation Students Competition 2024
+  - 2024 · Certificate of Merit from the Minister of Education and Training for the team’s Second Prize in the New Generation Students Competition 2024
+  - Title of “Student of Five Merits” at the Hanoi city level, with a Certificate of Merit from the Executive Committee of the Hanoi Students’ Association
 roles:
   - term: '2026-2028'
     group: member
