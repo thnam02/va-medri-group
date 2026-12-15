@@ -278,37 +278,84 @@ grants:
 # bài Frontiers in Surgery và bản đính chính của bài Frontiers in Public Health). Tác giả, tên bài, tập, trang theo
 # OpenAlex (10/12/2026; Crossref không truy cập được hôm đó); năm theo số tạp chí. Bài có hơn 13 tác giả ghi ba tác giả
 # đầu, tên PGS.TS. Khánh và "et al.". Trang Viện ghi nhầm tạp chí của ba bài (Human Nutrition & Metabolism, Heliyon, BMJ Open)
-# và thiếu DOI bài BMJ Open; đã sửa theo DOI. 76 bài tạp chí trong nước chưa đưa. Chưa ghi xếp hạng nơi công bố.
+# và thiếu DOI bài BMJ Open; đã sửa theo DOI. 76 bài tạp chí trong nước chưa đưa.
+# Xếp hạng nơi công bố (tra ngày 15/12/2026): quartile là phân hạng cao nhất của tạp chí theo Scimago SJR 2025 (bảng
+# xếp hạng tải từ scimagojr.com); impactFactor là IF JCR 2025 do tạp chí hoặc nhà xuất bản công bố trên trang của mình.
+# IF chưa ghi: PLOS (không công bố IF trên trang), IJERPH (trang không có IF), BMJ Open, Heliyon, Pediatric Investigation,
+# BioMed Research International, Journal of Food Protection, Human Nutrition & Metabolism, Clinical Nutrition Open
+# Science, Nutrition and Health (trang chặn truy cập tự động), J Nutr Sci Vitaminol (trang không ghi IF).
+# International Journal of Functional Nutrition chưa có phân hạng Scimago.
 publications:
   - text: "Huong Le Thi, Phuong Duong Thi, Xuan Le Thi Thanh, Toi Phung Lam, Dung Nguyen Quang, Lan Nguyen Thi Huong, Khanh Do Nam, Yen Duong Thi, Thuc Luu Thi My, “Applicability of the GLIM criteria in Vietnam: Diagnostic performance of calf and mid-upper arm circumference for assessment of muscle mass reduction in older adults”, Clinical Nutrition Open Science 66: 100600, 2026. doi:10.1016/j.nutos.2025.11.007"
+    quartile: Q3
   - text: "Huyen Thu Doan, Ngoc Thi Dieu Phan, Hoa Thi Ho, Lieu Thi Thu Nguyen, Khanh Nam Do, Oanh Thi Phuong Nguyen, Ngoc Bao Trinh, “Micronutrient status and dietary patterns among children with autism in Central Vietnam: A cross-sectional baseline survey to inform targeted intervention”, PLOS Global Public Health 6(5): e0006385, 2026. doi:10.1371/journal.pgph.0006385"
+    quartile: Q1
   - text: "Duong Thi Phuong, Le Thi Huong, Le Thi Thanh Xuan, Do Nam Khanh, Pham Thi Quan, Nguyen Thi Huong Giang, Bui Hong Ngoc, Nguyen Thi Thu Lieu, Do Duc Huy, Le Minh Giang, “Overweight and obesity among Vietnamese university students: prevalence and associated factors”, British Journal of Nutrition 136(5): 640–648, 2026. doi:10.1017/s000711452610734x"
+    quartile: Q1
+    impactFactor: 3.1
   - text: "Kha Vo, Hoa Pham, Huong Le, Khanh Do, Anh Nguyen, “Nutritional status and quality of life of patients with nasopharyngeal carcinoma”, International Journal of Functional Nutrition 6(1), 2025. doi:10.3892/ijfn.2025.48"
   - text: "Thi Tuyet Le, Bui Quang Minh Pham, Nam Khanh Do, Thi Trung Thu Nguyen, Thi Hong Hanh Nguyen, “Sociodemographic and lifestyle factors and the first 1000 days of life associated with obesity in Vietnamese preschool children”, Health Promotion International 40(4): daaf129, 2025. doi:10.1093/heapro/daaf129"
+    quartile: Q1
+    impactFactor: 3.6
   - text: "Ngoc Bao Trinh, Ngoc Dieu Thi Phan, An Tuong Bui, Hai Thanh Phan, Lieu Thu Thi Nguyen, Lan Huong Thi Nguyen, Khanh Nam Do, Anh Kim Dang, “Nutritional status and eating behavior of children with autism spectrum disorders in Vietnam: A case-control study”, Nutrition and Health 31(1): 111–119, 2025. doi:10.1177/02601060231152278"
+    quartile: Q3
   - text: "Linh Thuy Nguyen, Khanh Do Nam, Phuong Thi Duong, Tuyet Chinh Thi Pham, Yoshinori Komatsu, “Enhancing Nutritional Status and Addressing Micronutrient Deficiencies: Evaluating the Impact of Workplace Nutrition Program on Female Workers in Vietnam”, Journal of Nutritional Science and Vitaminology 70(2): 131–138, 2024. doi:10.3177/jnsv.70.131"
+    quartile: Q3
   - text: "Lieu Thi Thu Nguyen, Huyen Thu Doan, Hai Thanh Phan, Bach Viet Hoang, Khanh Nam Do, Dung Quang Nguyen, Anh Mai Thi Than, Huong Thi Le, “Prevalence of hyperuricemia and associated factors among pregnant women in Vietnam: A cross-sectional study”, Human Nutrition & Metabolism 37: 200277, 2024. doi:10.1016/j.hnm.2024.200277"
+    quartile: Q2
   - text: "Khanh Nam Do, Phuong Thi Duong, Toi Lam Phung, Yen Thi Duong, Giang Truong Hoang, Huong Thi Le, “Predictors of Postoperative Hypocalcemia and Hypoparathyroidism Following Thyroidectomy in Hanoi, Vietnam”, International Journal of Endocrinology and Metabolism 22(2): e146358, 2024. doi:10.5812/ijem-146358"
+    quartile: Q3
+    impactFactor: 1.9
   - text: "Khanh Nam Do, Linh Thao Thi Le, Son Cong Dang, Ha Thu Thi Nguyen, Giang Thu Nguyen, Hang Van Thi Ngo, Huong Lan Thi Nguyen, Lieu Thu Thi Nguyen, Anh Kim Dang, Huong Thi Le, “An Assessment of Physical Activity and Risk Factors in People Living with Dementia: Findings from a Cross-Sectional Study in a Long-Term Care Facility in Vietnam”, Geriatrics 9(3): 57, 2024. doi:10.3390/geriatrics9030057"
+    quartile: Q2
+    impactFactor: 2.4
   - text: "Linh Nguyen Thi Phuong, Khoa Le Duc, Khanh Do Nam, Hao Tran Thi, Huong Dang Thi, Giang Le Minh, Van Hoang Thi Hai, “Association between Posttraumatic Stress Symptoms and Resilience in Frontline Healthcare Workers during the COVID-19 Pandemic in Vietnam”, OBM Neurobiology 7(4): 199, 2023. doi:10.21926/obm.neurobiol.2304199"
+    quartile: Q4
   - text: "Tham Thi Nguyen, Huong Van Nguyen, Hai Minh Vu, Khanh Nam Do, et al., “Factors correlated with neuropathic pain among industrial workers in Vietnam: a multi-site cross-sectional study”, Frontiers in Public Health 11: 1007483, 2023. doi:10.3389/fpubh.2023.1007483"
+    quartile: Q1
+    impactFactor: 4.1
   - text: "Cuong Tat Nguyen, Hien Thu Nguyen, Laurent Boyer, Pascal Auquier, Guillaume Fond, Khanh Nam Do, Anh Kim Dang, Huyen Phuc Do, Carl A. Latkin, Roger C. M. Ho, Cyrus S. H. Ho, “Prevalence and impacts of self-medication in a disadvantaged setting: the importance of multi-dimensional health interventions”, Frontiers in Public Health 11: 1176730, 2023. doi:10.3389/fpubh.2023.1176730"
+    quartile: Q1
+    impactFactor: 4.1
   - text: "Lieu Thu Thi Nguyen, Cuong Danh Tran, Ha Thu Thi Nguyen, Hai Thanh Phan, Linh Thuy Nguyen, Huong Lan Thi Nguyen, Anh Hoai Thi Ta, Chau Quynh Thi Pho, Khanh Nam Do, Anh Kim Dang, Huong Thi Le, “Nutritional status of Vietnamese infants assessed by Fenton growth chart and related factors: A cross-sectional study”, Pediatric Investigation 7(4): 254–262, 2023. doi:10.1002/ped4.12394"
+    quartile: Q2
   - text: "Anh Kim Dang, Mai Tuyet Truong, Huong Thi Le, Khan Cong Nguyen, Mai Bach Le, Lam Thi Nguyen, Khanh Nam Do, Lan Huong Thi Nguyen, Abdullah A. Mamun, Dung Phung, Phong K. Thai, “Anthropometric Cut-Off Values for Detecting the Presence of Metabolic Syndrome and Its Multiple Components among Adults in Vietnam: The Role of Novel Indices”, Nutrients 14(19): 4024, 2022. doi:10.3390/nu14194024"
+    quartile: Q1
+    impactFactor: 5.8
   - text: "Anh Kim Dang, Huong Thi Le, Giang Thu Nguyen, Abdullah A. Mamun, Khanh Nam Do, Lan Huong Thi Nguyen, Phong K. Thai, Dung Phung, “Prevalence of metabolic syndrome and its related factors among Vietnamese people: A systematic review and meta-analysis”, Diabetes & Metabolic Syndrome: Clinical Research & Reviews 16(4): 102477, 2022. doi:10.1016/j.dsx.2022.102477"
+    quartile: Q1
+    impactFactor: 4.4
   - text: "The-May Nguyen, Van-Thieu Le, Huu-Uoc Nguyen, Huu-Lu Pham, Hong-Son Duy Phung, Ngoc-Tu Vu, Viet-Anh Nguyen, Nam-Khanh Do, Kim-Duy Vu, Hoang-Long Vo, Quoc-Hung Doan, “An Initial 5-Year Single-Center Experience of 365 Patients Undergoing the Video-Assisted Thoracoscopic Surgery for Nuss Procedure for Pectus Excavatum in Resource-Scare Setting”, Frontiers in Surgery 8: 693562, 2021. doi:10.3389/fsurg.2021.693562"
+    quartile: Q2
+    impactFactor: 1.9
   - text: "Trang Huyen Thi Nguyen, Huong Thi Le, Xuan Thi Thanh Le, Khanh Nam Do, et al., “Interdisciplinary Assessment of Hygiene Practices in Multiple Locations: Implications for COVID-19 Pandemic Preparedness in Vietnam”, Frontiers in Public Health 8: 589183, 2021. doi:10.3389/fpubh.2020.589183"
+    quartile: Q1
+    impactFactor: 4.1
   - text: "Men Thi Hoang, Khanh Nam Do, Hai Quang Pham, Cuong Tat Nguyen, Giang Hai Ha, Giang Thu Vu, Bach Xuan Tran, Carl Latkin, Roger C M Ho, Cyrus SH Ho, “Psychological distress among mountainous farmers in Vietnam: a cross-sectional study of prevalence and associated factors”, BMJ Open 10(8): e038490, 2020. doi:10.1136/bmjopen-2020-038490"
+    quartile: Q1
   - text: "Bach Xuan Tran, Anh Kim Dang, Phong Khanh Thai, Khanh Nam Do, et al., “Coverage of Health Information by Different Sources in Communities: Implication for COVID-19 Epidemic Response”, International Journal of Environmental Research and Public Health 17(10): 3577, 2020. doi:10.3390/ijerph17103577"
+    quartile: Q1
   - text: "Khanh Do Nam, Nhon Bui Van, Long Vo Hoang, Toan Pham Duc, Thu Tran Thi Ha, Viet Tran Tuan, Phong Phan Dinh, Huong Trinh Thi Thu, Pau Loke Show, Vu Thi Nga, Le Bui Minh, Dinh-Toi Chu, “Hypertension in a mountainous province of Vietnam: prevalence and risk factors”, Heliyon 6(2): e03383, 2020. doi:10.1016/j.heliyon.2020.e03383"
+    quartile: Q1
   - text: "Diep Ngoc Nguyen, Huong Thi Le, Phong Khanh Thai, Khanh Nam Do, et al., “Evaluating Training Need for Epidemic Control in Three Metropolitans: Implications for COVID-19 Preparedness in Vietnam”, Frontiers in Public Health 8: 589331, 2020. doi:10.3389/fpubh.2020.589331"
+    quartile: Q1
+    impactFactor: 4.1
   - text: "Nhon Bui Van, Long Vo Hoang, Tung Bui Van, Hao Nguyen Si Anh, Hien Tran Minh, Khanh Do Nam, Tuan Ngo Tri, Pau Loke Show, Vu Thi Nga, Deepak B. Thimiri Govinda Raj, Dinh-Toi Chu, “Prevalence and Risk Factors of Hypertension in the Vietnamese Elderly”, High Blood Pressure & Cardiovascular Prevention 26(3): 239–246, 2019. doi:10.1007/s40292-019-00314-8"
+    quartile: Q2
+    impactFactor: 2.9
   - text: "Bach Xuan Tran, Tracy Vo, Anh Kim Dang, Quang Nhat Nguyen, Cuong Tat Nguyen, Chi Linh Hoang, Khanh Nam Do, Carl A. Latkin, Cyrus S. H. Ho, Roger C. M. Ho, “Knowledge towards Cervical and Breast Cancers among Industrial Workers: Results from a Multisite Study in Northern Vietnam”, International Journal of Environmental Research and Public Health 16(21): 4301, 2019. doi:10.3390/ijerph16214301"
+    quartile: Q1
   - text: "Bach Xuan Tran, Tracy Vo, Anh Kim Dang, Quang Nhat Nguyen, Giang Thu Vu, Linh Gia Vu, Khanh Nam Do, Carl A. Latkin, Cyrus S.H. Ho, Roger C.M. Ho, “Characterizing Unsafe Sexual Behavior among Factory Workers in the Context of Rapid Industrialization in Northern Vietnam”, International Journal of Environmental Research and Public Health 16(24): 5085, 2019. doi:10.3390/ijerph16245085"
+    quartile: Q1
   - text: "Nghia Nguyen Duc, Nhon Bui Van, Hoang Long Vo, Khanh Do Nam, Hao Nguyen Si Anh, Hien Tran Minh, Ngo Tri Tuan, Ton Mai Duy, Huong Trinh Thi Thu, Thien Chu-Dinh, Dinh-Toi Chu, “Impact of body mass index and waist circumference on blood pressure: A cross-sectional survey in a population living in the Vietnam northern mountainous”, Diabetes & Metabolic Syndrome: Clinical Research & Reviews 13(2): 1399–1404, 2019. doi:10.1016/j.dsx.2019.02.015"
+    quartile: Q1
+    impactFactor: 4.4
   - text: "Nhon Bui Van, Quyet Pham Van, Long Vo Hoang, Tung Bui Van, Nguyen Nguyen Hoang, Khanh Do Nam, Dinh-Toi Chu, “Prevalence and Risk Factors of Hypertension in Two Communes in the Vietnam Northern Mountainous, 2017”, BioMed Research International 2018: 7814195, 2018. doi:10.1155/2018/7814195"
+    quartile: Q2
   - text: "Bach Xuan Tran, Hoa Thi Do, Luong Thanh Nguyen, Khanh Nam Do, et al., “Evaluating Food Safety Knowledge and Practices of Food Processors and Sellers Working in Food Facilities in Hanoi, Vietnam”, Journal of Food Protection 81(4): 646–652, 2018. doi:10.4315/0362-028x.jfp-17-161"
+    quartile: Q2
   - text: "Anh Tuan Le Nguyen, Bach Xuan Tran, Huong Thi Le, Xuan Thanh Thi Le, Khanh Nam Do, Hoa Thi Do, Giang Thu Vu, Long Hoang Nguyen, Carl A. Latkin, Cyrus S. H. Ho, Roger C. M. Ho, “Customers’ Knowledge, Attitude, and Practices towards Food Hygiene and Safety Standards of Handlers in Food Facilities in Hanoi, Vietnam”, International Journal of Environmental Research and Public Health 15(10): 2101, 2018. doi:10.3390/ijerph15102101"
+    quartile: Q1
 # Khen thưởng, giải thưởng: theo mục "Hội nghị, Sáng chế & Giải thưởng" của trang Viện (7 mục) và infographic nêu ở đầu
 # file (mục Khen thưởng, Danh hiệu giải thưởng); bằng khen của Bộ Y tế năm 2021 trên trang Viện gộp vào dòng 2019–2024 của
 # infographic. Các mục infographic không ghi năm thì để trống năm. Không đưa giấy khen của Học viện Chính trị khu vực I

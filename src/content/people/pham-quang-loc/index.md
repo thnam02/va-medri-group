@@ -154,26 +154,62 @@ grants:
 # Công bố tiêu biểu: các bài trên tạp chí quốc tế trong danh sách của trang Viện (18 bài; trang có 40 bài, 21 bài tạp chí
 # trong nước chưa đưa). Tác giả, tên bài, tập, trang theo Crossref (06/12/2026). Trang Viện gắn nhầm DOI cho một bài
 # (10.1097/olq.0000000000002026 là bài của tác giả khác) và ghi trùng bài về Mycoplasma genitalium; đã sửa theo Crossref.
-# Chưa ghi xếp hạng nơi công bố.
+# Xếp hạng nơi công bố (tra ngày 15/12/2026): quartile là phân hạng cao nhất của tạp chí theo Scimago SJR 2025 (bảng
+# xếp hạng tải từ scimagojr.com); impactFactor là IF JCR 2025 do tạp chí hoặc nhà xuất bản công bố trên trang của mình.
+# IF chưa ghi: Sexually Transmitted Infections, Cancer Control, International Journal of STD & AIDS (trang chặn truy
+# cập tự động). IF của AIDS, JOEM, STD theo trang tạp chí trên ovid.com; J Paediatr Child Health theo RACP (10/2026).
 publications:
   - text: "Anh Ngoc Trinh, Linh Vu Huyen Ha, Trung Hoa Dinh, Loc Quang Pham, Toan Thi Thanh Do, Hung Quoc Ha, Thu Thi Hoai Nguyen, Thanh Xuan Nguyen, Anh Trung Nguyen, Anh Lan Nguyen, Huong Thi Thu Nguyen, Tam Ngoc Nguyen, Huyen Thi Thanh Vu, “Sarcopenia and depression: a strong association in older adults with type 2 diabetes in Vietnam”, BMC Geriatrics 26(1): 253, 2026. doi:10.1186/s12877-026-07044-2"
+    quartile: Q1
+    impactFactor: 4.5
   - text: "Paul C Adamson, Hollie M David, Loc Q Pham, Hao T M Bui, Hai Ha Long Le, Quynh Hoa Pham, Doanh H Le, Le Minh Giang, Jeffrey D Klausner, “Cefixime for the Treatment of Neisseria gonorrhoeae Infections in a Setting With Increased Antimicrobial Resistance: A Retrospective Study in Hanoi, Vietnam”, Clinical Infectious Diseases 81(Supplement_5): S231–S237, 2026. doi:10.1093/cid/ciaf607"
+    quartile: Q1
+    impactFactor: 8.4
   - text: "Ursula Biba, Hao T M Bui, Linh TP Nguyen, Huong T Dang, Thanh T Bui, Thanh C Nguyen, Nguyen S Dau, Loc Q Pham, Le Minh Giang, Paul C Adamson, “Field evaluation of a dual treponemal/non-treponemal point-of-care test for syphilis within an HIV pre-exposure prophylaxis programme in Hanoi, Vietnam”, Sexually Transmitted Infections 102(Suppl 2): s56–s61, 2026. doi:10.1136/sextrans-2025-056652"
+    quartile: Q1
   - text: "Paul C. Adamson, Hao T.M. Bui, Loc Q. Pham, Phuong T. Truong, Ngan T. Le, Giang M. Le, Jeffrey D. Klausner, “Routine testing for chlamydia and gonorrhea in an HIV preexposure prophylaxis program in Hanoi, Vietnam: implications for low- and middle-income countries”, AIDS 39(9): 1152–1160, 2025. doi:10.1097/qad.0000000000004203"
+    quartile: Q1
+    impactFactor: 2.9
   - text: "Giang Nguyen Huong, Hoa L. Nguyen, Robert J. Goldberg, Mara M. Epstein, Jeroan J. Allison, Loc Quang Pham, Le Minh Giang, Sang Minh Nguyen, Ngoc Dac Nguyen, Linh Thi Thuy Nguyen, Quang Le Van, Thuan Tran Van, Tran Thanh Huong, “Thirty-Year Trends (1991-2020) in Breast Cancer Incidence Rates: Hanoi, Vietnam”, JCO Global Oncology 11: e2400570, 2025. doi:10.1200/go-24-00570"
+    quartile: Q2
+    impactFactor: 3.8
   - text: "Huan Vinh Dong, Paul Adamson, Dieu Hoa Pham, Quynh Hoa Pham, Hai Ha Long Le, Loc Quang Pham, Hao Thi Minh Bui, Giang Minh Le, Jeffrey D. Klausner, “Antimicrobial susceptibilities of oral Neisseria from men on HIV pre-exposure prophylaxis in Hanoi, Vietnam”, Journal of Global Antimicrobial Resistance 40: 11–14, 2025. doi:10.1016/j.jgar.2024.11.008"
+    quartile: Q2
+    impactFactor: 3.7
   - text: "Hao T. M. Bui, Paul C. Adamson, Thanh C. Nguyen, Nguyen S. Dau, Khanh D. Nguyen, Loc Q. Pham, Giang M. Le, Jeffrey D. Klausner, “Preferences and Acceptability of Testing for Sexually Transmitted Infections in an HIV Pre-Exposure Prophylaxis Clinic in Hanoi, Vietnam”, Sexually Transmitted Diseases 52(4): 242–247, 2025. doi:10.1097/olq.0000000000002109"
+    quartile: Q1
+    impactFactor: 1.9
   - text: "Le Anh Tuan, Loc Quang Pham, Tong Thi Khuyen, Bui Minh Hao, Nguyen Thi Phuong Hoa, Kim-Duy Vu, Tran Hoang My Lien, Pham Thi Thanh Duyen, Hai Thanh Phan, Le Minh Giang, Sophia M. Bartels, Sarah E. Rutstein, “Facilitators and Barriers to Hiv Pre-Exposure Prophylaxis Adherence and Retention Among Young Men Who have Sex With Men: A Meta-Ethnographic Scoping Review”, AIDS and Behavior 29(4): 1075–1088, 2025. doi:10.1007/s10461-024-04582-x"
+    quartile: Q1
+    impactFactor: 2.5
   - text: "Pham Phuong Mai, Le Minh Giang, Thi Huong Dang, Quang Loc Pham, Thi Hai Van Hoang, Hyun Kim, Bruce H. Alexander, “COVID-19 Reinfection and Work Environment Factors Among Healthcare Workers in Vietnam”, Journal of Occupational & Environmental Medicine 67(10): e699–e707, 2025. doi:10.1097/jom.0000000000003471"
+    quartile: Q2
+    impactFactor: 1.4
   - text: "Tien V. Quang, Hao T.M. Bui, Loc Q. Pham, Giang M. Le, Hoi T. Le, Jeffrey D. Klausner, Paul C. Adamson, “Absence of Lymphogranuloma Venereum Among Men Who Have Sex With Men With Rectal Chlamydia trachomatis Infections Within an HIV Preexposure Prophylaxis Program in Hanoi, Vietnam”, Sexually Transmitted Diseases 51(12): 845–846, 2024. doi:10.1097/olq.0000000000002073"
+    quartile: Q1
+    impactFactor: 1.9
   - text: "Huy Ngoc Pham, Robert J. Goldberg, Loc Quang Pham, Hoa L. Nguyen, Dao Anh Pham, Linh Thi Thuy Mai, Toi Lam Phung, Doan Quoc Hung, He Van Dong, Ha Dai Duong, “Maternal and Perinatal Factors Associated With Childhood Brain Tumors: A Case-Control Study in Vietnam”, Cancer Control 31: 10732748241258602, 2024. doi:10.1177/10732748241258602"
+    quartile: Q1
   - text: "Pham T Luan, Quang L Pham, Doan D Tan, Nguyen T Linh, Nguyen T Long, Khuat TH Oanh, Laurent Michel, Nguyen Van Tuan, “Suicide risk among young people who use drugs in Hanoi, Vietnam: Prevalence and related factors”, Journal of Paediatrics and Child Health 60(11): 654–659, 2024. doi:10.1111/jpc.16648"
+    quartile: Q2
+    impactFactor: 1.4
   - text: "Hai-Thanh Pham, Toan Do, Jonggyu Baek, Cong-Khanh Nguyen, Quang-Thai Pham, Hoa L Nguyen, Robert Goldberg, Quang Loc Pham, Le Minh Giang, “Handling Missing Data in COVID-19 Incidence Estimation: Secondary Data Analysis”, JMIR Public Health and Surveillance 10: e53719, 2024. doi:10.2196/53719"
+    quartile: Q1
+    impactFactor: 4.4
   - text: "Khanh D. Nguyen, Paul C. Adamson, Hao TM. Bui, Loc Q. Pham, Phuong T. Truong, Ngan T. Le, Giang M. Le, Jeffrey D. Klausner, “Mycoplasma genitalium Infections Among Participants in an HIV Pre-exposure Prophylaxis Program in Hanoi, Vietnam”, Sexually Transmitted Diseases 51(11): 750–755, 2024. doi:10.1097/olq.0000000000002056"
+    quartile: Q1
+    impactFactor: 1.9
   - text: "Do Thi Thanh Toan, Thanh Hai Pham, Khanh Cong Nguyen, Quang Thai Pham, Duc Doanh Ha, Hoa L. Nguyen, Robert J. Goldberg, Loc Quang Pham, Giang Minh Le, Tu Khac Nguyen, Van Khanh Tran, Van Thanh Ta, “Shift from a Zero-COVID strategy to a New-normal strategy for controlling SARS-COV-2 infections in Vietnam”, Epidemiology and Infection 151: e117, 2023. doi:10.1017/s0950268823001048"
+    quartile: Q2
+    impactFactor: 2.5
   - text: "Li Li, Chunqing Lin, Loc Quang Pham, Diep Bich Nguyen, Tuan Anh Le, “Networking community health workers for service integration: role of social media”, AIDS Care 35(7): 1030–1036, 2023. doi:10.1080/09540121.2021.2019668"
+    quartile: Q2
+    impactFactor: 1.5
   - text: "Li Li, Chunqing Lin, Li-Jung Liang, Weilu Song, Loc Quang Pham, Tuan Anh Le, Tuan Anh Nguyen, “A community approach to promote healthcare services for people living with HIV who use drugs in Vietnam”, International Journal of STD & AIDS 33(2): 164–172, 2022. doi:10.1177/09564624211053430"
+    quartile: Q2
   - text: "Li Li, Chunqing Lin, Li-Jung Liang, Diep Bich Nguyen, Loc Quang Pham, Tuan Anh Le, Tuan Anh Nguyen, “Community Capacity Building for HIV and Addiction Service Integration: An Intervention Trial in Vietnam”, AIDS and Behavior 26(1): 123–131, 2022. doi:10.1007/s10461-021-03363-0"
+    quartile: Q1
+    impactFactor: 2.5
 books:
   - 'Lê Minh Giang, Phạm Quang Lộc, Nguyễn Xuân Bình Minh, Hoàng Thị Hải Vân, Lê Vĩnh Giang (2025). Dịch tễ học nâng cao. Nhà xuất bản Y học.'
   - 'Lê Minh Giang, Phạm Quang Lộc, Nguyễn Xuân Bình Minh, Văn Đình Hòa, Bùi Hồng Ngọc, Nguyễn Trọng Tài, Lê Vĩnh Giang, Nguyễn Thị Hương Giang (2025). Dịch tễ học cơ bản. Nhà xuất bản Y học.'

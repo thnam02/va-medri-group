@@ -45,10 +45,18 @@ awards_en:
   - 2026 · Certificate of Merit from the Executive Committee of the Hanoi Students’ Association for outstanding achievements in Students’ Association work and student activities in the 2025–2026 academic year
   - 2026 · Certificate of Commendation from the Rector of Hanoi Medical University for the Second Prize at the 12th Open Student Scientific Conference of Hanoi Medical University
   - Certificate of Commendation from the Rector of Hanoi Medical University for outstanding achievements in Youth Union and Students’ Association activities
+# Xếp hạng nơi công bố (tra ngày 15/12/2026): quartile là phân hạng cao nhất của tạp chí theo Scimago SJR 2025 (bảng
+# xếp hạng tải từ scimagojr.com); impactFactor là IF JCR 2025 do tạp chí hoặc nhà xuất bản công bố trên trang của mình.
+# IF chưa ghi: Chemosphere (trang Elsevier chỉ ghi IF 5 năm).
 publications:
   - text: "T. N. Vu, P. H. P. Le, T. T. T. Truong, P. T. Nguyen, T. D. Dinh, T. K. Tran, T. H. Hoang, T. D. Pham, “Highly adsorptive removal of antibiotic and bacteria using lysozyme protein modified nanomaterials”, Journal of Molecular Liquids, 382, 121903, 2023. doi:10.1016/j.molliq.2023.121903"
+    quartile: Q1
+    impactFactor: 5.2
   - text: "T. N. Vu, P. H. P. Le, D. N. P. Pham, T. H. Hoang, A. K. Nadda, T. S. Le, T. D. Pham, “Highly adsorptive protein inorganic nanohybrid of Moringa seeds protein and rice husk nanosilica for effective adsorption of pharmaceutical contaminants”, Chemosphere, 307, 135856, 2022. doi:10.1016/j.chemosphere.2022.135856"
+    quartile: Q1
   - text: "T. D. Pham, T. N. Vu, H. L. Nguyen, P. H. P. Le, T. S. Hoang, “Adsorptive Removal of Antibiotic Ciprofloxacin from Aqueous Solution Using Protein-Modified Nanosilica”, Polymers, 12(1), 57, 2020. doi:10.3390/polym12010057"
+    quartile: Q1
+    impactFactor: 5.8
 roles:
   - term: '2026-2028'
     group: member
