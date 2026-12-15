@@ -64,14 +64,35 @@
   --accent: var(--c-hmu-crimson);
 
   /* Logo (cố định, không đổi theo --accent). Nguồn: scripts/logo/build_logo.py.
-     Cánh dọc đỏ thẫm = Việt Nam (Trường ĐH Y Hà Nội), cánh ngang cam = Australia (SVAU),
-     phần giao navy = điểm hội tụ của nhóm. Bản "on-ink" dùng trên nền navy và xanh. */
+     Chữ của logo: tên navy, "Group" đỏ thẫm, dòng phụ xám. vn/au (đỏ thẫm Việt Nam, cam/vàng Australia)
+     còn dùng cho địa cầu hero và trang Giới thiệu. Bản "on-ink" dùng trên nền navy và xanh. */
   --c-brand-core: #0e2a4f;
   --c-brand-vn: #c61e54;
   --c-brand-au: #f04f01;
   --c-brand-tag: #5a6b85;
   --c-brand-vn-on-ink: #ff8fab;
   --c-brand-au-on-ink: #ffa507;
+
+  /* Ký hiệu logo (từ 15/12/2026), các điểm dừng dải màu đo từ ảnh gốc: a = mảnh trên – phải (xanh lam → tím →
+     hồng tím), b = mảnh trái – dưới (hồng đỏ → cam), l = hình thấu kính ở giữa (đỏ), s = ngôi sao (đỏ → cam). */
+  --c-brand-mark-a1: #032cb7;
+  --c-brand-mark-a2: #5f2198;
+  --c-brand-mark-a3: #d31772;
+  --c-brand-mark-b1: #e92f57;
+  --c-brand-mark-b2: #e8812f;
+  --c-brand-mark-l1: #e5265b;
+  --c-brand-mark-l2: #ee4c32;
+  --c-brand-mark-s1: #e7303a;
+  --c-brand-mark-s2: #e9852a;
+  --c-brand-mark-a1-on-ink: #6f8cff;
+  --c-brand-mark-a2-on-ink: #8b3fd6;
+  --c-brand-mark-a3-on-ink: #e8268a;
+  --c-brand-mark-b1-on-ink: #f0436a;
+  --c-brand-mark-b2-on-ink: #f29038;
+  --c-brand-mark-l1-on-ink: #ee3463;
+  --c-brand-mark-l2-on-ink: #f45a3a;
+  --c-brand-mark-s1-on-ink: #f0434f;
+  --c-brand-mark-s2-on-ink: #f39a3c;
 
   /* Nhãn trạng thái dự án (màu theo nghĩa, không theo thương hiệu) */
   --c-recruit-bg: #e3f4ea;

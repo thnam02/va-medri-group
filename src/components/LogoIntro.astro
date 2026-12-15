@@ -1,8 +1,10 @@
 ---
 // Hiệu ứng mở đầu "Hội tụ", chạy ngay trên logo ở menu của trang chủ, chỉ lần đầu mở web trong mỗi phiên
-// (sessionStorage `vamri-intro`): cánh dọc đỏ thẫm (Việt Nam) mọc lên, cánh ngang cam (Australia) mọc ra, lõi
-// navy bật lên ở chỗ giao nhau kèm một vòng sóng, rồi tên nhóm hiện bên cạnh. Khoảng 1 giây và không che gì:
-// nội dung trang hiện ngay từ khung hình đầu tiên.
+// (sessionStorage `vamri-intro`): mảnh trái – dưới (hồng đỏ → cam, có đường mạch) trượt vào từ góc dưới trái,
+// mảnh trên – phải (xanh lam → hồng tím) trượt vào từ góc trên phải, hình thấu kính đỏ bật lên ở chỗ hai mảnh
+// gặp nhau kèm một vòng sóng, ngôi sao xoay vào chỗ, rồi tên nhóm hiện bên cạnh. Khoảng 1 giây và không che gì:
+// nội dung trang hiện ngay từ khung hình đầu tiên. Các lớp pb, pa, lens, star do scripts/logo/build_logo.py
+// đặt trong LogoMark.astro.
 // Script nhỏ trong <head> của BaseLayout (prop `intro`) thêm lớp `intro` cho <html> trước khi trang được vẽ:
 // bỏ qua khi người xem tắt chuyển động, khi mở trang có #neo, hoặc đã xem trong phiên này. Không có JavaScript
 // thì logo đứng yên như mọi lần khác.
@@ -14,24 +16,28 @@
       position: relative;
     }
 
-    html.intro .site-header .logo .vm path {
+    html.intro .site-header .logo .vm :is(.pb, .pa, .lens, .star) {
       transform-box: fill-box;
       transform-origin: center;
     }
 
-    html.intro .site-header .logo .vm .vn {
-      animation: logo-grow-y 0.42s cubic-bezier(0.65, 0, 0.35, 1) 0.05s both;
+    html.intro .site-header .logo .vm .pb {
+      animation: logo-in-b 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
     }
 
-    html.intro .site-header .logo .vm .au {
-      animation: logo-grow-x 0.42s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+    html.intro .site-header .logo .vm .pa {
+      animation: logo-in-a 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
     }
 
-    html.intro .site-header .logo .vm .core {
+    html.intro .site-header .logo .vm .lens {
       animation: logo-pop 0.36s cubic-bezier(0.3, 1.6, 0.5, 1) 0.48s both;
     }
 
-    /* Vòng sóng lan ra quanh ký hiệu khi lõi hiện (ký hiệu 46px, 34px trên điện thoại) */
+    html.intro .site-header .logo .vm .star {
+      animation: logo-star 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.6s both;
+    }
+
+    /* Vòng sóng lan ra quanh ký hiệu khi hình thấu kính hiện (ký hiệu 46px, 34px trên điện thoại) */
     html.intro .site-header .logo::before {
       content: '';
       position: absolute;
@@ -40,7 +46,7 @@
       width: 46px;
       height: 46px;
       margin-top: -23px;
-      border: 1.5px solid var(--c-brand-core);
+      border: 1.5px solid var(--c-brand-mark-a3);
       border-radius: 50%;
       opacity: 0;
       pointer-events: none;
@@ -60,15 +66,17 @@
     }
   }
 
-  @keyframes logo-grow-y {
+  @keyframes logo-in-b {
     from {
-      transform: scaleY(0);
+      opacity: 0;
+      transform: translate(-24%, 24%);
     }
   }
 
-  @keyframes logo-grow-x {
+  @keyframes logo-in-a {
     from {
-      transform: scaleX(0);
+      opacity: 0;
+      transform: translate(24%, -24%);
     }
   }
 
@@ -76,6 +84,13 @@
     from {
       opacity: 0;
       transform: scale(0.4);
+    }
+  }
+
+  @keyframes logo-star {
+    from {
+      opacity: 0;
+      transform: scale(0) rotate(-90deg);
     }
   }
 

@@ -1,7 +1,7 @@
 ---
-// Ký hiệu VA-MedRI Group "ngôi sao hội tụ": cánh dọc đỏ thẫm (Việt Nam, Trường ĐH Y Hà Nội) bắt
-// chéo cánh ngang cam (Australia, SVAU), phần giao navy là điểm hội tụ của nhóm. Vừa là dấu cộng y tế, vừa
-// là ngôi sao.
+// Ký hiệu VA-MedRI Group: dấu cộng y tế ghép từ hai mảnh chữ L (trên – phải xanh lam → hồng tím; trái – dưới
+// hồng đỏ → cam, có đường mạch điện tử), chỗ hai mảnh chồng nhau ở ô giữa là hình thấu kính đỏ, kèm ngôi sao
+// bốn cánh. Các lớp pb, pa, lens, star dùng cho hiệu ứng mở đầu (LogoIntro.astro).
 // FILE TỰ SINH bởi scripts/logo/build_logo.py — sửa hình trong script rồi chạy lại, đừng sửa tay.
 import { uniqueId } from '../lib/unique-id';
 
@@ -18,47 +18,89 @@ const id = uniqueId(`vm-${variant}`);
 
 <svg
   class:list={['vm', `vm--${variant}`]}
-  viewBox="-20 -20 40 40"
+  viewBox="-637 -637 1274 1274"
   width={size}
   height={size}
   aria-hidden="true"
   focusable="false"
 >
-  <clipPath id={`${id}-c`}>
-  <path d="M0 -20A32.071 32.071 0 0 1 0 20A32.071 32.071 0 0 1 0 -20Z"/>
+  <defs>
+  <linearGradient id={`${id}-a`} gradientUnits="userSpaceOnUse" x1="-375" y1="-375" x2="175" y2="175"><stop offset="0" style="stop-color:var(--m-mark-a1)"/><stop offset="0.5" style="stop-color:var(--m-mark-a2)"/><stop offset="1" style="stop-color:var(--m-mark-a3)"/>
+  </linearGradient>
+  <linearGradient id={`${id}-b`} gradientUnits="userSpaceOnUse" x1="-275" y1="-275" x2="300" y2="300"><stop offset="0" style="stop-color:var(--m-mark-b1)"/><stop offset="1" style="stop-color:var(--m-mark-b2)"/>
+  </linearGradient>
+  <linearGradient id={`${id}-l`} gradientUnits="userSpaceOnUse" x1="-200" y1="-200" x2="210" y2="210"><stop offset="0" style="stop-color:var(--m-mark-l1)"/><stop offset="1" style="stop-color:var(--m-mark-l2)"/>
+  </linearGradient>
+  <linearGradient id={`${id}-s`} gradientUnits="userSpaceOnUse" x1="-472.5" y1="454.5" x2="-380.5" y2="392.5"><stop offset="0" style="stop-color:var(--m-mark-s1)"/><stop offset="1" style="stop-color:var(--m-mark-s2)"/>
+  </linearGradient>
+  <clipPath id={`${id}-cb`}>
+  <path d="M-637 -162.5A50 50 0 0 1 -587 -212.5H-212.5A425 425 0 0 1 212.5 212.5V587A50 50 0 0 1 162.5 637H-162.5A50 50 0 0 1 -212.5 587V362.5A150 150 0 0 0 -362.5 212.5H-587A50 50 0 0 1 -637 162.5Z"/>
   </clipPath>
-  <path d="M0 -20A32.071 32.071 0 0 1 0 20A32.071 32.071 0 0 1 0 -20Z" class="vn"/>
-  <path d="M-20 0A32.071 32.071 0 0 1 20 0A32.071 32.071 0 0 1 -20 0Z" class="au"/>
-  <path d="M-20 0A32.071 32.071 0 0 1 20 0A32.071 32.071 0 0 1 -20 0Z" clip-path={`url(#${id}-c)`} class="core"/>
+  </defs>
+  <g class="pb">
+  <path d="M-637 -162.5A50 50 0 0 1 -587 -212.5H-212.5A425 425 0 0 1 212.5 212.5V587A50 50 0 0 1 162.5 637H-162.5A50 50 0 0 1 -212.5 587V362.5A150 150 0 0 0 -362.5 212.5H-587A50 50 0 0 1 -637 162.5Z" fill={`url(#${id}-b)`}/>
+  <g clip-path={`url(#${id}-cb)`} fill="none" stroke="currentColor" stroke-linejoin="round">
+  <g stroke-opacity=".58" fill-opacity=".58">
+  <path d="M-631 3.5L-432.5 3.5L-362.5 72.5L-261.5 72.5M-595 222L-516.5 143.5L-226 143.5L-179 187.5M-660 190L-437.5 190M97.5 324L97.5 422.5L30 490L30 660M206.5 244L167.5 283L167.5 571L230 633.5" stroke-width="5"/>
+  <path d="M-645 -28L-565 -106L-399 -106M-660 -33L-373 -34L-324 16L-259 16M42.5 321.5L42.5 385L-5 432.5L-5 660M-73.5 456L-73.5 614L-30 657.5" stroke-width="9"/>
+  <circle cx="-399" cy="-106" r="26.5" stroke-width="5"/>
+  <circle cx="-259" cy="16" r="26.5" stroke-width="5"/>
+  <circle cx="-261.5" cy="72.5" r="17" stroke-width="4"/>
+  <circle cx="-179" cy="187.5" r="20" stroke-width="4"/>
+  <circle cx="-437.5" cy="190" r="21" stroke-width="4"/>
+  <circle cx="42.5" cy="321.5" r="26.5" stroke-width="5"/>
+  <circle cx="97.5" cy="324" r="16.5" stroke-width="4"/>
+  <circle cx="-73.5" cy="456" r="26.5" stroke-width="5"/>
+  <circle cx="206.5" cy="244" r="17.5" stroke-width="4"/>
+  <circle cx="206.5" cy="495" r="17.5" stroke-width="4"/>
+  <circle cx="-497.5" cy="-167.5" r="19" stroke="none" fill="currentColor"/>
+  <circle cx="-136" cy="552.5" r="18.5" stroke="none" fill="currentColor"/>
+  <circle cx="-631" cy="3.5" r="9" stroke="none" fill="currentColor"/>
+  <circle cx="-516.5" cy="143.5" r="9" stroke="none" fill="currentColor"/>
+  <circle cx="167.5" cy="571" r="9" stroke="none" fill="currentColor"/>
+  <circle cx="-399" cy="-106" r="14.5" stroke="none" fill="currentColor"/>
+  <circle cx="-259" cy="16" r="14.5" stroke="none" fill="currentColor"/>
+  <circle cx="-261.5" cy="72.5" r="10" stroke="none" fill="currentColor"/>
+  <circle cx="-179" cy="187.5" r="9" stroke="none" fill="currentColor"/>
+  <circle cx="-437.5" cy="190" r="9.5" stroke="none" fill="currentColor"/>
+  <circle cx="42.5" cy="321.5" r="13.5" stroke="none" fill="currentColor"/>
+  <circle cx="97.5" cy="324" r="10" stroke="none" fill="currentColor"/>
+  <circle cx="-73.5" cy="456" r="15" stroke="none" fill="currentColor"/>
+  <circle cx="206.5" cy="244" r="9" stroke="none" fill="currentColor"/>
+  <circle cx="206.5" cy="495" r="9" stroke="none" fill="currentColor"/>
+  </g>
+  </g>
+  </g>
+  <path class="pa" d="M-212.5 -587A50 50 0 0 1 -162.5 -637H162.5A50 50 0 0 1 212.5 -587V-362.5A150 150 0 0 0 362.5 -212.5H587A50 50 0 0 1 637 -162.5V162.5A50 50 0 0 1 587 212.5H212.5A425 425 0 0 1 -212.5 -212.5Z" fill={`url(#${id}-a)`}/>
+  <path class="lens" d="M-212.5 -212.5A425 425 0 0 1 212.5 212.5A425 425 0 0 1 -212.5 -212.5Z" fill={`url(#${id}-l)`}/>
+  <path class="star" d="M-515.79 326.842C-430.91 369.053 -422.09 369.053 -337.21 326.842A5.495 5.495 0 0 1 -329.842 334.21C-372.053 419.09 -372.053 427.91 -329.842 512.79A5.495 5.495 0 0 1 -337.21 520.158C-422.09 477.947 -430.91 477.947 -515.79 520.158A5.495 5.495 0 0 1 -523.158 512.79C-480.947 427.91 -480.947 419.09 -523.158 334.21A5.495 5.495 0 0 1 -515.79 326.842Z" fill={`url(#${id}-s)`}/>
 </svg>
 
 <style>
   .vm {
     flex: none;
     display: block;
+    color: var(--c-paper);
+    --m-mark-a1: var(--c-brand-mark-a1);
+    --m-mark-a2: var(--c-brand-mark-a2);
+    --m-mark-a3: var(--c-brand-mark-a3);
+    --m-mark-b1: var(--c-brand-mark-b1);
+    --m-mark-b2: var(--c-brand-mark-b2);
+    --m-mark-l1: var(--c-brand-mark-l1);
+    --m-mark-l2: var(--c-brand-mark-l2);
+    --m-mark-s1: var(--c-brand-mark-s1);
+    --m-mark-s2: var(--c-brand-mark-s2);
   }
 
-  .vn {
-    fill: var(--c-brand-vn);
-  }
-
-  .au {
-    fill: var(--c-brand-au);
-  }
-
-  .core {
-    fill: var(--c-brand-core);
-  }
-
-  .vm--reverse .vn {
-    fill: var(--c-brand-vn-on-ink);
-  }
-
-  .vm--reverse .au {
-    fill: var(--c-brand-au-on-ink);
-  }
-
-  .vm--reverse .core {
-    fill: var(--c-paper);
+  .vm--reverse {
+    --m-mark-a1: var(--c-brand-mark-a1-on-ink);
+    --m-mark-a2: var(--c-brand-mark-a2-on-ink);
+    --m-mark-a3: var(--c-brand-mark-a3-on-ink);
+    --m-mark-b1: var(--c-brand-mark-b1-on-ink);
+    --m-mark-b2: var(--c-brand-mark-b2-on-ink);
+    --m-mark-l1: var(--c-brand-mark-l1-on-ink);
+    --m-mark-l2: var(--c-brand-mark-l2-on-ink);
+    --m-mark-s1: var(--c-brand-mark-s1-on-ink);
+    --m-mark-s2: var(--c-brand-mark-s2-on-ink);
   }
 </style>
