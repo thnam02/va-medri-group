@@ -56,9 +56,12 @@ interests_en:
 # Xếp hạng nơi công bố (tra ngày 02/12/2026): quartile là phân hạng cao nhất của tạp chí theo Scimago SJR 2025 (biểu
 # tượng xếp hạng của scimagojr.com); impactFactor là IF JCR 2025 do tạp chí công bố trên trang của tạp chí; core là hạng
 # hội nghị theo ICORE2026 (portal.core.edu.au). Tạp chí, hội nghị không có xếp hạng thì để trống.
+# Scientific Reports (thêm 15/12/2026): Q1, IF 4.9 (2025) theo nature.com/srep/journal-impact, khớp hồ sơ PGS.TS. Trần Đăng Hưng.
 # Công bố và giải thưởng: đủ danh sách trên trang cá nhân (26/11/2026), mới nhất ở trên.
 publications:
   - text: "B. M. Tran†, V. A. Nguyen†, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, D. H. Tran, T. B. V. Nguyen, “Development and Cross-Cohort Evaluation of a Multimodal Deep-Learning Model for ER, PR and HER2 Status Classification in Breast Cancer”, bioRxiv preprint, 2026; accepted in Scientific Reports."
+    quartile: Q1
+    impactFactor: 4.9
   - text: "B. M. Tran, V. A. Nguyen, Q. A. Dang, N. M. H. Nguyen, H. N. Tran, D. H. Tran, “Hierarchical Graph Learning with Multimodal Distillation for Breast Cancer Survival Prediction”, medRxiv preprint, 2026; submitted to the Asian Conference on Intelligent Information and Database Systems (ACIIDS), 2027 (under review)."
   - text: "B. M. Tran, L. Zhang, X. Wang, “HiNT-Surv: Hierarchical Niche-Aware Multimodal Survival Prediction from Imaging Mass Cytometry, Clinicopathologic Variables, and Genomic Data”, IEEE Symposium on Computational Intelligence in Health and Medicine (CIHM), IEEE SSCI 2027 (accepted, full paper)."
   - text: "B. M. Tran†, V. A. Nguyen†, L. H. Nguyen, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, T. B. V. Nguyen, D. H. Tran, “A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction”, IUKM 2026, LNAI 16918, Part I, Springer, pp. 102–114, 2027."
