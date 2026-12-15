@@ -2,8 +2,11 @@
 name: Nguyễn Hoàng Nguyên
 # Nguồn (11/12/2026): bài "Hành trình trở thành bác sĩ tại Australia của chàng trai Việt đạt danh hiệu ‘Sinh viên 5 tốt’"
 # của Sinh viên Việt Nam – Tiền Phong (04/12/2026), giới thiệu viết tóm tắt từ bài; danh sách khen thưởng do nhóm gửi.
-# Không đưa năm sinh, quê quán và số quyết định khen thưởng. Chưa có ảnh: ảnh trong bài báo chưa được phép dùng.
+# Không đưa năm sinh, quê quán và số quyết định khen thưởng.
+# Ảnh (15/12/2026): ảnh chân dung đầu bài báo trên, cắt khung 4:5; nhóm đồng ý đưa lên.
 # Sinh viên 5 tốt cấp Trung ương: quyết định năm 2025, ghi năm học 2023–2024 như bài báo.
+photo: ./photo.jpg
+photoConsent: true
 qualifications: Bác sĩ Y khoa
 qualifications_en: Doctor of Medicine
 affiliation: Đại học New South Wales (UNSW Sydney)
