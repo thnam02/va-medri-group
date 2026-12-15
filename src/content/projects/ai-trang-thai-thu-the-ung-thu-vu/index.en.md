@@ -1,56 +1,70 @@
 ---
-title: Multimodal Deep Learning for ER, PR and HER2 Status Classification in Breast Cancer
+title: Multimodal Deep Learning for Predicting ER, PR and HER2 Status in Breast Cancer
 coverAlt: Architecture of the multimodal multitask network that predicts ER, PR and HER2 status from gene expression, clinical data and whole-slide histopathology images
-summary: This study combines histopathology images, gene expression and clinical data through multimodal deep learning to predict ER, PR and HER2 status in breast cancer. It explores how computational methods can contribute to precision oncology.
+summary: 'When gene expression data are available, do pathology images and clinical information improve predictions of ER, PR and HER2 status? The team explored this question in two breast cancer cohorts.'
 ---
 
-**Research Areas:** Artificial Intelligence in Oncology · Multimodal Deep Learning · Precision Medicine
+## Project overview
 
-## Project Overview
+The team developed a deep learning model that combines whole-slide pathology images, gene expression profiles and clinical features to predict all three receptor statuses jointly. The study also examined how closely predicted probabilities matched observed positivity rates when the model was applied to a different cohort.
 
-This project develops a multimodal deep learning framework integrating histopathological images, gene expression profiles and clinical information to predict ER, PR and HER2 status in breast cancer, exploring the potential of artificial intelligence in tumour characterisation and precision medicine.
+## Research background
 
-## Research Background
+Oestrogen receptor (ER), progesterone receptor (PR) and human epidermal growth factor receptor 2 (HER2) status help guide breast cancer treatment. Expression levels of *ESR1*, *PGR* and *ERBB2* already provide substantial information about the corresponding receptors. The team therefore used a model based on these three genes as a benchmark to assess the added value of multimodal deep learning.
 
-Breast cancer is a highly heterogeneous malignancy characterised by diverse molecular profiles, histopathological features and clinical manifestations. Determining oestrogen receptor (ER), progesterone receptor (PR) and human epidermal growth factor receptor 2 (HER2) status plays a fundamental role in tumour characterisation and treatment selection.
+## Research objectives
 
-Advances in artificial intelligence and biomedical data science offer opportunities to integrate complementary sources of tumour information. Rather than analysing individual data modalities independently, multimodal learning provides a computational framework for investigating complex relationships between molecular characteristics, tissue morphology and clinical features.
+- Assess how well the model distinguishes positive from negative cases for each receptor.
+- Examine the contribution of each data source and compare the multimodal model with simpler alternatives.
+- Evaluate how well predicted probabilities remain calibrated across cohorts.
 
-## Research Objectives
+## Methods
 
-- Develop a multimodal deep learning architecture integrating heterogeneous biomedical data.
-- Jointly predict ER, PR and HER2 status in breast cancer.
-- Investigate modality-specific contributions and the incremental value of multimodal learning over benchmark models.
-- Evaluate model generalisability across independent patient cohorts.
+Separate encoders processed H&E-stained whole-slide images, tumour gene expression profiles and clinical information on age and disease stage. An attention mechanism combined these features to estimate the probability of a positive result for each receptor.
 
-## Methodology
+In the extended study, the team developed the model using TCGA-BRCA (1,051 patients) and evaluated it on CPTAC-BRCA (120 patients). The number of patients with available reference results varied by receptor. The team had examined CPTAC-BRCA data during earlier model development.
 
-The research team develops a multimodal, multi-task deep learning framework integrating three complementary data modalities:
+## Key findings
 
-- **Histopathological imaging:** Capturing tumour morphology and tissue architecture from whole slide images (WSIs).
-- **Gene expression profiles:** Characterising molecular features associated with breast cancer biology.
-- **Clinical information:** Incorporating patient- and disease-specific clinical characteristics.
+The table reports the area under the receiver operating characteristic curve (AUC) from the [bioRxiv preprint, version 1](https://www.biorxiv.org/content/10.64898/2026.11.01.761587v1). AUC measures how well the model distinguishes positive from negative cases.
 
-Modality-specific representations are learned and integrated within a unified computational architecture for ER, PR and HER2 status prediction.
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Receptor</th>
+      <th scope="col" style="text-align: right">TCGA-BRCA (AUC)</th>
+      <th scope="col" style="text-align: right">CPTAC-BRCA (AUC)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">ER</th>
+      <td style="text-align: right">0.943</td>
+      <td style="text-align: right">0.952</td>
+    </tr>
+    <tr>
+      <th scope="row">PR</th>
+      <td style="text-align: right">0.901</td>
+      <td style="text-align: right">0.937</td>
+    </tr>
+    <tr>
+      <th scope="row">HER2</th>
+      <td style="text-align: right">0.860</td>
+      <td style="text-align: right">0.918</td>
+    </tr>
+  </tbody>
+</table>
 
-The evaluation focuses on discrimination, probability calibration, cross-cohort generalisability and the incremental value of multimodal learning over benchmark approaches, with particular emphasis on transparency, reliability and reproducibility.
+On CPTAC-BRCA, the mean AUC across the three receptors was **0.936** for the multimodal model and **0.957** for logistic regression using only the three gene expression measurements. The study found no clear predictive gain from combining additional data sources. The multimodal model tended to overestimate the probability of a positive result, particularly for HER2. Only 13 of the 95 patients with known HER2 status were HER2-positive.
 
-## Research Outputs and Achievements
+## Significance and limitations
 
-The initial research paper, “A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction”, was published in the proceedings of IUKM 2026 within Springer's Lecture Notes in Artificial Intelligence (LNAI) series.
+A model can distinguish positive from negative cases well while still producing inaccurate probability estimates. These findings highlight the importance of assessing both discrimination and calibration and comparing complex models with simpler alternatives before considering clinical use.
 
-The research received several scientific awards in 2026:
+*The model is intended for research. There is insufficient evidence to support its use as a replacement for standard receptor testing.*
 
-- Third Prize at the Hanoi Medical University Young Scientists Conference.
-- Second Prize at the Vietnamese Young Intellectuals Forum in Australia.
-- Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences.
+## Publications and awards
 
-Building upon the initial findings, the research team extended the evaluation to independent patient cohorts. The extended study has been made available as a preprint on bioRxiv and is undergoing revision following peer review at Scientific Reports, a Nature Portfolio journal.
+Springer published the initial study in the proceedings of IUKM 2026. The extended bioRxiv preprint examines the added predictive value of multimodal learning and how well model predictions remain calibrated across cohorts.
 
-## Scientific and Clinical Significance
-
-By bridging artificial intelligence, computational biology, pathology and oncology, this project investigates the scientific value of multimodal data integration for breast cancer characterisation.
-
-The research contributes to the methodological foundations of computational oncology and precision medicine, providing evidence on both the potential and limitations of artificial intelligence in breast cancer research.
-
-The developed models are intended for research purposes and have not been established as replacements for standard clinical receptor testing.
+The two publications and three awards from this project are listed under [Project outputs](#outputs-title).

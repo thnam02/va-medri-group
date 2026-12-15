@@ -1,7 +1,9 @@
 ---
-title: Phân loại trạng thái thụ thể ER, PR và HER2 trong ung thư vú bằng học sâu đa phương thức
-summary: Nghiên cứu tích hợp dữ liệu hình ảnh mô bệnh học, biểu hiện gen và thông tin lâm sàng thông qua các phương pháp học sâu đa phương thức nhằm dự đoán trạng thái thụ thể ER, PR và HER2, hướng tới phát triển các phương pháp tính toán phục vụ y học chính xác trong ung thư học.
+title: Học sâu đa phương thức trong dự đoán trạng thái ER, PR và HER2 ở ung thư vú
+summary: 'Liệu hình ảnh mô bệnh học và thông tin lâm sàng có giúp dự đoán trạng thái ER, PR và HER2 tốt hơn khi đã có dữ liệu biểu hiện gen? Nhóm nghiên cứu tìm lời giải qua hai đoàn hệ bệnh nhân ung thư vú.'
 # Hoàn thành (nhóm báo ngày 27/11/2026).
+# Nội dung theo bản nhóm gửi 15/12/2026; bảng AUC và số liệu lấy từ bản thảo bioRxiv v1 (03/11/2026),
+# đã đối chiếu với tóm tắt v1. Bài IUKM dùng cỡ mẫu và AUC khác (937 ca TCGA-BRCA), không trộn vào bảng.
 status: completed
 area: ai-ung-thu-hoc
 cover: ./kien-truc-mo-hinh.webp
@@ -17,56 +19,70 @@ mentors:
   - nguyen-thi-bich-van
   - tran-dang-hung
 featured: true
-updated: 2026-11-28
+updated: 2026-12-15
 ---
-
-**Lĩnh vực nghiên cứu:** Trí tuệ nhân tạo trong ung thư học · Học sâu đa phương thức · Y học chính xác
 
 ## Tổng quan dự án
 
-Nghiên cứu phát triển mô hình học sâu đa phương thức tích hợp dữ liệu hình ảnh mô bệnh học, biểu hiện gen và thông tin lâm sàng nhằm dự đoán trạng thái thụ thể ER, PR và HER2 ở bệnh nhân ung thư vú, hướng tới khai thác tiềm năng của trí tuệ nhân tạo trong phân tích đặc điểm sinh học khối u và phát triển y học chính xác.
+Nhóm phát triển mô hình học sâu kết hợp hình ảnh mô bệnh học toàn tiêu bản, dữ liệu biểu hiện gen và đặc điểm lâm sàng để dự đoán đồng thời trạng thái của ba thụ thể. Nhóm cũng đánh giá mức độ phù hợp giữa xác suất dự đoán và tỷ lệ dương tính thực tế khi chuyển từ đoàn hệ này sang đoàn hệ khác.
 
 ## Bối cảnh nghiên cứu
 
-Ung thư vú là bệnh lý ác tính có tính không đồng nhất cao về đặc điểm phân tử, hình thái mô học và biểu hiện lâm sàng. Việc xác định trạng thái thụ thể estrogen (ER), thụ thể progesterone (PR) và thụ thể yếu tố tăng trưởng biểu bì người 2 (HER2) đóng vai trò quan trọng trong phân nhóm sinh học khối u, đánh giá đặc điểm bệnh lý và định hướng lựa chọn phương pháp điều trị.
-
-Sự phát triển của trí tuệ nhân tạo và khoa học dữ liệu y sinh mở ra cơ hội khai thác đồng thời nhiều nguồn thông tin về khối u. Thay vì nghiên cứu từng phương thức dữ liệu một cách độc lập, việc tích hợp thông tin ở cấp độ phân tử, mô học và lâm sàng có thể giúp khám phá những mối liên hệ phức tạp giữa các đặc điểm sinh học của ung thư vú.
+Trạng thái thụ thể estrogen (ER), thụ thể progesterone (PR) và thụ thể yếu tố tăng trưởng biểu bì người loại 2 (HER2) góp phần định hướng điều trị ung thư vú. Mức biểu hiện của ba gen *ESR1*, *PGR* và *ERBB2* đã cung cấp nhiều thông tin về các thụ thể tương ứng. Vì vậy, nhóm sử dụng mô hình dựa trên ba gen này làm đối chứng để đánh giá giá trị bổ sung của phương pháp học sâu đa phương thức.
 
 ## Mục tiêu nghiên cứu
 
-- Phát triển kiến trúc học sâu đa phương thức nhằm tích hợp các nguồn dữ liệu y sinh khác nhau.
-- Dự đoán đồng thời trạng thái thụ thể ER, PR và HER2 ở bệnh nhân ung thư vú.
-- Đánh giá giá trị đóng góp của từng phương thức dữ liệu và giá trị gia tăng của mô hình đa phương thức so với các mô hình đối chứng.
-- Đánh giá khả năng khái quát hóa của mô hình trên các đoàn hệ bệnh nhân độc lập.
+- Đánh giá khả năng phân biệt các trường hợp dương tính và âm tính đối với từng thụ thể.
+- Xác định đóng góp của từng nguồn dữ liệu và so sánh mô hình đa phương thức với các mô hình đối chứng.
+- Kiểm tra độ tin cậy của xác suất dự đoán trên đoàn hệ khác.
 
 ## Phương pháp nghiên cứu
 
-Nhóm nghiên cứu phát triển kiến trúc học sâu đa nhiệm và đa phương thức, tích hợp ba nguồn dữ liệu chính:
+Mô hình sử dụng ba bộ mã hóa riêng để phân tích hình ảnh mô bệnh học nhuộm H&E, dữ liệu biểu hiện gen của khối u và thông tin về tuổi, giai đoạn bệnh. Cơ chế chú ý kết hợp các đặc trưng này để mô hình đưa ra một xác suất dương tính cho mỗi thụ thể.
 
-- **Hình ảnh mô bệnh học:** Khai thác đặc điểm hình thái và cấu trúc mô khối u từ hình ảnh mô bệnh học toàn tiêu bản (Whole Slide Images – WSI).
-- **Dữ liệu biểu hiện gen:** Khai thác thông tin phân tử liên quan đến đặc điểm sinh học của ung thư vú.
-- **Dữ liệu lâm sàng:** Bổ sung thông tin về đặc điểm bệnh nhân và bệnh lý.
+Trong nghiên cứu mở rộng, nhóm phát triển mô hình trên TCGA-BRCA (1.051 bệnh nhân) và đánh giá trên CPTAC-BRCA (120 bệnh nhân). Số trường hợp có kết quả xét nghiệm để đối chiếu khác nhau giữa các thụ thể. Nhóm đã xem xét dữ liệu CPTAC-BRCA trong giai đoạn phát triển trước đó.
 
-Các đặc trưng từ từng phương thức được học và tích hợp trong một kiến trúc thống nhất để dự đoán trạng thái của ba thụ thể ER, PR và HER2.
+## Kết quả chính
 
-Nghiên cứu chú trọng đánh giá khả năng phân biệt, độ hiệu chuẩn xác suất, khả năng khái quát hóa và giá trị gia tăng của mô hình đa phương thức so với các phương pháp đối chứng, hướng tới bảo đảm tính minh bạch, độ tin cậy và khả năng tái lập của kết quả nghiên cứu.
+Bảng dưới đây trình bày diện tích dưới đường cong ROC (AUC) trong [bản thảo bioRxiv v1](https://www.biorxiv.org/content/10.64898/2026.11.01.761587v1). AUC phản ánh khả năng phân biệt trường hợp dương tính và âm tính.
 
-## Kết quả và thành tựu khoa học
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Thụ thể</th>
+      <th scope="col" style="text-align: right">TCGA-BRCA (AUC)</th>
+      <th scope="col" style="text-align: right">CPTAC-BRCA (AUC)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">ER</th>
+      <td style="text-align: right">0,943</td>
+      <td style="text-align: right">0,952</td>
+    </tr>
+    <tr>
+      <th scope="row">PR</th>
+      <td style="text-align: right">0,901</td>
+      <td style="text-align: right">0,937</td>
+    </tr>
+    <tr>
+      <th scope="row">HER2</th>
+      <td style="text-align: right">0,860</td>
+      <td style="text-align: right">0,918</td>
+    </tr>
+  </tbody>
+</table>
 
-Công trình nghiên cứu “A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction” được công bố trong kỷ yếu Hội nghị khoa học quốc tế IUKM 2026, thuộc bộ sách Lecture Notes in Artificial Intelligence (LNAI) của Springer.
+Trên CPTAC-BRCA, AUC trung bình của ba thụ thể đạt **0,936** với mô hình đa phương thức và **0,957** với mô hình hồi quy logistic chỉ sử dụng mức biểu hiện của ba gen. Kết quả chưa cho thấy lợi ích dự báo rõ ràng của việc kết hợp thêm dữ liệu. Mô hình đa phương thức có xu hướng ước tính xác suất dương tính cao hơn thực tế, đặc biệt với HER2. Trong 95 trường hợp có kết quả HER2 để đối chiếu, chỉ 13 trường hợp dương tính.
 
-Nghiên cứu đã đạt các giải thưởng khoa học tiêu biểu trong năm 2026:
+## Ý nghĩa và giới hạn
 
-- Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội.
-- Giải Nhì tại Diễn đàn Trí thức trẻ Việt Nam tại Australia.
-- Giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII.
+Một mô hình có thể phân biệt tốt các trường hợp dương tính và âm tính nhưng vẫn ước tính xác suất chưa sát với thực tế. Nghiên cứu cho thấy cần đánh giá cả hai khía cạnh và so sánh với những mô hình đơn giản hơn trước khi cân nhắc ứng dụng lâm sàng.
 
-Trên cơ sở kết quả nghiên cứu ban đầu, nhóm tiếp tục mở rộng đánh giá mô hình trên các đoàn hệ bệnh nhân độc lập. Công trình mở rộng đã được công bố dưới dạng bản thảo nghiên cứu (preprint) trên bioRxiv và đang trong quá trình chỉnh sửa theo phản biện tại tạp chí Scientific Reports thuộc Nature Portfolio.
+*Mô hình phục vụ nghiên cứu. Hiện chưa có đủ bằng chứng để sử dụng mô hình thay thế các xét nghiệm thụ thể tiêu chuẩn.*
 
-## Ý nghĩa khoa học và thực tiễn
+## Công bố và giải thưởng
 
-Thông qua sự kết hợp giữa trí tuệ nhân tạo, sinh học tính toán, giải phẫu bệnh và ung thư học, nghiên cứu hướng tới làm sáng tỏ giá trị của việc tích hợp dữ liệu đa phương thức trong phân tích đặc điểm sinh học khối u.
+Nhóm đã công bố nghiên cứu ban đầu trong kỷ yếu IUKM 2026 do Springer xuất bản. Bản thảo mở rộng trên bioRxiv trình bày thêm các phân tích về giá trị dự báo bổ sung và độ hiệu chuẩn giữa các đoàn hệ.
 
-Dự án góp phần xây dựng nền tảng phương pháp luận cho các nghiên cứu tiếp theo về ung thư học tính toán và y học chính xác, đồng thời cung cấp bằng chứng về tiềm năng cũng như giới hạn của trí tuệ nhân tạo trong nghiên cứu ung thư vú.
-
-Các mô hình được phát triển nhằm phục vụ mục đích nghiên cứu khoa học, chưa được xác lập để thay thế các phương pháp xét nghiệm thụ thể tiêu chuẩn trong thực hành lâm sàng.
+Hai công trình và ba giải thưởng của dự án được liệt kê tại mục [Kết quả của dự án](#outputs-title).

@@ -127,3 +127,8 @@
   font-weight: 600;
   color: var(--c-ink);
 }
+
+/* Tiêu đề hàng (th scope="row") giữ vạch mảnh như ô dữ liệu cùng hàng. */
+.prose tbody th {
+  border-bottom-color: var(--c-line);
+}
