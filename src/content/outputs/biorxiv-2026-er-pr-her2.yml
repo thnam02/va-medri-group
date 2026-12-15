@@ -11,8 +11,9 @@ people:
   - tran-dang-hung
   - nguyen-thi-bich-van
 venue: bioRxiv
-note: bản thảo đang được chỉnh sửa theo phản biện tại Scientific Reports
-note_en: under revision at Scientific Reports
+# Scientific Reports đã chấp nhận đăng (nhóm báo 15/12/2026); chưa có DOI của bài trên tạp chí.
+note: đã được Scientific Reports chấp nhận đăng
+note_en: accepted in Scientific Reports
 date: 2026-11-03
 # DOI theo CrossRef (27/11/2026). Bản trên Research Square: 10.21203/rs.3.rs-11358922/v1.
 doi: 10.64898/2026.11.01.761587
