@@ -36,9 +36,9 @@ COMPONENT = os.path.join(ROOT, 'src/components/LogoMark.astro')
 
 # ---------- Màu chữ (khớp nhóm --c-brand-* trong src/styles/tokens.css) ----------
 INK = '#0e2a4f'         # --c-brand-core: tên nhóm
-VN = '#c61e54'          # --c-brand-vn: chữ "Group"
+GROUP = '#d31772'       # --c-brand-group: chữ "Group", hồng tím như ký hiệu
 SLATE = '#5a6b85'       # --c-brand-tag: dòng phụ
-VN_INK = '#ff8fab'      # --c-brand-vn-on-ink (6.7:1 trên navy)
+GROUP_INK = '#ff8ac8'   # --c-brand-group-on-ink (6.7:1 trên navy)
 TAG_INK = '#c3d2e6'     # --c-on-ink-2
 WHITE = '#ffffff'
 
@@ -331,8 +331,8 @@ SPACE = 0.22  # khoảng cách "VA-MedRI" – "Group", tính theo em
 
 SCHEMES = {
     #           tên    "Group"   dòng phụ  (ký hiệu: PALETTES cho color/reverse, MONO cho white/navy)
-    'color':   (INK,   VN,     SLATE),
-    'reverse': (WHITE, VN_INK, TAG_INK),
+    'color':   (INK,   GROUP,     SLATE),
+    'reverse': (WHITE, GROUP_INK, TAG_INK),
     'white':   (WHITE, WHITE,  WHITE),
     'navy':    (INK,   INK,    INK),
 }
@@ -353,7 +353,7 @@ def words(x, top, cap_h, gap, scheme, align='left'):
     d1, _ = text(NAME, size, x0, nb, NAME_W, NAME_TRK)
     d2, _ = text(LAB, size, x0 + w1 + SPACE * size, nb, LAB_W, NAME_TRK)
     d3, _ = text(TAG, tsize, x0, tb, TAG_W)
-    # "Group" màu đỏ thẫm ở bản màu; bản một màu giữ nguyên một màu
+    # "Group" màu hồng tím ở bản màu; bản một màu giữ nguyên một màu
     body = f'<path d="{d1}" fill="{c_name}"/><path d="{d2}" fill="{c_lab}"/><path d="{d3}" fill="{c_tag}"/>'
     return body, name_w, tb, tsize / size
 

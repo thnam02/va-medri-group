@@ -64,10 +64,12 @@
   --accent: var(--c-hmu-crimson);
 
   /* Logo (cố định, không đổi theo --accent). Nguồn: scripts/logo/build_logo.py.
-     Chữ của logo: tên navy, "Group" đỏ thẫm, dòng phụ xám. vn/au (đỏ thẫm Việt Nam, cam/vàng Australia)
-     còn dùng cho địa cầu hero và trang Giới thiệu. Bản "on-ink" dùng trên nền navy và xanh. */
+     Chữ của logo: tên navy, "Group" hồng tím như đầu mảnh trên – phải của ký hiệu (5.1:1 trên nền trắng; bản
+     trên nền tối 6.7:1 trên navy), dòng phụ xám. vn/au (đỏ thẫm Việt Nam, cam/vàng Australia) dùng cho địa cầu
+     hero và trang Giới thiệu. Bản "on-ink" dùng trên nền navy và xanh. */
   --c-brand-core: #0e2a4f;
-  --c-brand-vn: #c61e54;
+  --c-brand-group: #d31772;
+  --c-brand-group-on-ink: #ff8ac8;
   --c-brand-au: #f04f01;
   --c-brand-tag: #5a6b85;
   --c-brand-vn-on-ink: #ff8fab;

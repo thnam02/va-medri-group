@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { name, tagline, href, variant = 'default' } = Astro.props;
-// "VA-MedRI Group" → "VA-MedRI" đậm, "Group" nét mảnh màu đỏ.
+// "VA-MedRI Group" → "VA-MedRI" đậm, "Group" nét mảnh màu hồng tím.
 const match = name.match(/^(.*?)(\s+Group)$/i);
 const main = match ? match[1] : name;
 const suffix = match ? match[2].trim() : '';
@@ -74,13 +74,13 @@ const suffix = match ? match[2].trim() : '';
     color: var(--c-on-ink);
   }
 
-  /* "Group" màu đỏ thẫm (bản trên nền navy dùng đỏ sáng, đạt 4.5:1) */
+  /* "Group" màu hồng tím như ký hiệu (bản trên nền navy dùng hồng sáng, đạt 4.5:1) */
   .logo--default .suffix {
-    color: var(--c-brand-vn);
+    color: var(--c-brand-group);
   }
 
   .logo--inverse .suffix {
-    color: var(--c-brand-vn-on-ink);
+    color: var(--c-brand-group-on-ink);
   }
 
   .logo--inverse .tagline {

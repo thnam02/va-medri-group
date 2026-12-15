@@ -145,7 +145,7 @@ body{position:relative;font-family:M,sans-serif;color:#fff;background:
 .lockup{display:flex;align-items:center;gap:16px}
 .lockup img{width:58px;height:58px}
 .name{font-family:M,sans-serif;font-size:40px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-.name span{font-weight:400;color:#ff8fab}
+.name span{font-weight:400;color:#ff8ac8}
 .bar{width:88px;height:5px;margin:34px 0 26px;background:linear-gradient(90deg,#ff8fab 0%,#ffa507 100%)}
 .headline{font-family:M,sans-serif;font-weight:600;line-height:1.3;letter-spacing:-.02em}
 .headline span{display:block;white-space:nowrap}
