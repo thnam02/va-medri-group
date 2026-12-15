@@ -1,11 +1,16 @@
 """Sinh bộ logo VA-MedRI Group từ một nguồn hình học duy nhất.
 
-Ký hiệu (dùng từ 15/12/2026, theo ảnh nhóm gửi, lưu ở scripts/logo/source/mark-reference.webp): dấu cộng y tế
+Theo bộ nhận diện chính thức của nhóm (15/12/2026, "Hướng dẫn nhận diện logo VAMedRI Group"; ảnh biểu tượng
+gốc của bộ này lưu ở scripts/logo/source/mark-reference.webp). Ký hiệu: dấu cộng y tế
 ghép từ hai mảnh hình chữ L. Mảnh trên – phải chuyển từ xanh lam sang tím rồi hồng tím; mảnh trái – dưới chuyển
 từ hồng đỏ sang cam, có các đường mạch điện tử (công nghệ, trí tuệ nhân tạo). Ở ô giữa, mỗi mảnh vươn vào bằng
 một phần tư hình tròn; chỗ hai phần tư chồng lên nhau là hình thấu kính đỏ, điểm hội tụ của hai mảnh. Ngôi sao
-bốn cánh bên dưới, bên trái là đổi mới sáng tạo. Hình vẽ lại bằng vector từ ảnh gốc: toạ độ tính theo điểm ảnh
+bốn cánh bên dưới, bên trái là trí tuệ nhân tạo. Hình vẽ lại bằng vector từ ảnh gốc: toạ độ tính theo điểm ảnh
 của ảnh 2000 px, tâm dấu cộng ở 0,0, ký hiệu nằm gọn trong ô ±637.
+
+Chữ trong logo theo hướng dẫn: "VAMedRI" viết liền (chỉ trong logo; trong văn bản viết "VA-MedRI Group"),
+Montserrat Bold; "Group" và dòng phụ "Medical Research & Innovation" Montserrat Regular; cả ba cùng màu xanh mực
+(trên nền tối: trắng). Tỉ lệ bản ngang và bản đứng đo từ file PNG của bộ nhận diện.
 
 Chạy từ gốc repo:
     python3 scripts/logo/build_logo.py
@@ -27,6 +32,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.boundsPen import BoundsPen
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 FONT = os.path.join(ROOT, 'node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2')
@@ -35,21 +41,19 @@ PUBLIC = os.path.join(ROOT, 'public')
 COMPONENT = os.path.join(ROOT, 'src/components/LogoMark.astro')
 
 # ---------- Màu chữ (khớp nhóm --c-brand-* trong src/styles/tokens.css) ----------
-INK = '#0e2a4f'         # --c-brand-core: tên nhóm
-GROUP = '#d31772'       # --c-brand-group: chữ "Group", hồng tím như ký hiệu
-SLATE = '#5a6b85'       # --c-brand-tag: dòng phụ
-GROUP_INK = '#ff8ac8'   # --c-brand-group-on-ink (6.7:1 trên navy)
-TAG_INK = '#c3d2e6'     # --c-on-ink-2
+INK = '#0e2a4f'         # --c-brand-core: xanh mực #0E2A4F của bộ nhận diện, cho cả tên, "Group" và dòng phụ
 WHITE = '#ffffff'
 
 # ---------- Màu ký hiệu (khớp --c-brand-mark-* trong tokens.css; đo từ ảnh gốc) ----------
+# Hướng dẫn ghi: khối trên #0A35C2 → #6B2399 → #D31A79, khối dưới #EA2F5F → #E8842F, ngôi sao #E8842F → #E5333A.
+# Các điểm dừng dưới đây đo từ file PNG gốc để bản vẽ lại trùng màu với bản của nhóm (lệch trung bình dưới 4/255).
 # Mỗi mảng là các điểm dừng của dải màu: a = mảnh trên – phải, b = mảnh trái – dưới (và ngôi sao),
 # l = hình thấu kính ở giữa, s = ngôi sao. Bản "reverse" (nền navy, nền xanh) làm sáng đầu xanh lam để không chìm vào nền.
 PALETTES = {
     'color':   {'a': ('#032cb7', '#5f2198', '#d31772'), 'b': ('#e92f57', '#e8812f'), 'l': ('#e5265b', '#ee4c32'),
-                's': ('#e7303a', '#e9852a')},
+                's': ('#e63332', '#e68413')},
     'reverse': {'a': ('#6f8cff', '#8b3fd6', '#e8268a'), 'b': ('#f0436a', '#f29038'), 'l': ('#ee3463', '#f45a3a'),
-                's': ('#f0434f', '#f39a3c')},
+                's': ('#f04545', '#f29a2e')},
 }
 TOKENS = {'a': ('mark-a1', 'mark-a2', 'mark-a3'), 'b': ('mark-b1', 'mark-b2'), 'l': ('mark-l1', 'mark-l2'),
           's': ('mark-s1', 'mark-s2')}
@@ -205,7 +209,7 @@ def mark(uid, stops, detail='full'):
     defs = (gradient(uid, 'a', stops['a'], -375, -375, 175, 175)
             + gradient(uid, 'b', stops['b'], -275, -275, 300, 300)
             + gradient(uid, 'l', stops['l'], -200, -200, 210, 210)
-            + gradient(uid, 's', stops['s'], sx - 46, sy + 31, sx + 46, sy - 31))
+            + gradient(uid, 's', stops['s'], sx - 32, sy + 32, sx + 71, sy - 71))
     pa, pb = piece_a(), piece_b()
     body = f'<g class="pb"><path d="{pb}" fill="url(#{uid}-b)"/>'
     if detail != 'mini':
@@ -324,38 +328,51 @@ def cap(weight):
 
 
 # ---------- Chữ đi kèm ----------
-NAME, LAB, TAG = 'VA-MedRI', 'Group', 'Medical Research & Innovation'
-NAME_W, LAB_W, TAG_W = 800, 400, 500   # "VA-MedRI" đậm, "Group" mảnh, dòng phụ vừa
-NAME_TRK = -10
-SPACE = 0.22  # khoảng cách "VA-MedRI" – "Group", tính theo em
+NAME, LAB, TAG = 'VAMedRI', 'Group', 'Medical Research & Innovation'
+NAME_W, LAB_W, TAG_W = 700, 400, 400   # Bold, Regular, Regular; khoảng cách chữ mặc định
 
 SCHEMES = {
-    #           tên    "Group"   dòng phụ  (ký hiệu: PALETTES cho color/reverse, MONO cho white/navy)
-    'color':   (INK,   GROUP,     SLATE),
-    'reverse': (WHITE, GROUP_INK, TAG_INK),
-    'white':   (WHITE, WHITE,  WHITE),
-    'navy':    (INK,   INK,    INK),
+    # màu chữ (ký hiệu: PALETTES cho color/reverse, MONO cho white/navy)
+    'color': INK,
+    'reverse': WHITE,
+    'white': WHITE,
+    'navy': INK,
 }
 
 
-def words(x, top, cap_h, gap, scheme, align='left'):
-    """Tên + dòng phụ; cỡ dòng phụ chọn để dài đúng bằng tên. Trả về (svg, bề ngang, đáy, tỉ lệ cỡ)."""
-    c_name, c_lab, c_tag = SCHEMES[scheme]
+def ink(s, weight):
+    """(lề trái của nét chữ, bề ngang nét chữ), tính theo chiều cao chữ hoa."""
+    f, kt = _font(weight)
+    capu = f['OS/2'].sCapHeight
+    gs, cmap, hmtx = f.getGlyphSet(), f.getBestCmap(), f['hmtx']
+    names = [cmap[ord(c)] for c in s]
+    xs, cx = [], 0
+    for i, g in enumerate(names):
+        bp = BoundsPen(gs)
+        gs[g].draw(bp)
+        if bp.bounds:
+            xs += [cx + bp.bounds[0], cx + bp.bounds[2]]
+        cx += hmtx[g][0]
+        if i + 1 < len(names):
+            cx += _kern(kt, g, names[i + 1])
+    return min(xs) / capu, (max(xs) - min(xs)) / capu
+
+
+def name_line(x, base, cap_h, space, color):
+    """"VAMedRI Group": mép trái nét chữ ở x, chân chữ ở base, `space` = khoảng trống giữa hai chữ (theo chiều cao
+    chữ hoa; "Group" cùng chiều cao chữ hoa với "VAMedRI"). Trả về (svg, bề ngang nét chữ)."""
     size = cap_h / cap(NAME_W)
-    _, w1 = text(NAME, size, 0, 0, NAME_W, NAME_TRK)
-    _, w2 = text(LAB, size, 0, 0, LAB_W, NAME_TRK)
-    name_w = w1 + SPACE * size + w2
-    _, raw = text(TAG, 1, 0, 0, TAG_W)
-    tsize = name_w / raw
-    x0 = x - name_w / 2 if align == 'center' else x
-    nb = top + cap_h
-    tb = nb + gap + tsize * cap(TAG_W)
-    d1, _ = text(NAME, size, x0, nb, NAME_W, NAME_TRK)
-    d2, _ = text(LAB, size, x0 + w1 + SPACE * size, nb, LAB_W, NAME_TRK)
-    d3, _ = text(TAG, tsize, x0, tb, TAG_W)
-    # "Group" màu hồng tím ở bản màu; bản một màu giữ nguyên một màu
-    body = f'<path d="{d1}" fill="{c_name}"/><path d="{d2}" fill="{c_lab}"/><path d="{d3}" fill="{c_tag}"/>'
-    return body, name_w, tb, tsize / size
+    l1, w1 = ink(NAME, NAME_W)
+    l2, w2 = ink(LAB, LAB_W)
+    d1, _ = text(NAME, size, x - l1 * cap_h, base, NAME_W)
+    d2, _ = text(LAB, size, x + (w1 + space - l2) * cap_h, base, LAB_W)
+    return f'<path d="{d1}{d2}" fill="{color}"/>', (w1 + space + w2) * cap_h
+
+
+def tag_line(x, base, cap_h, color):
+    l, w = ink(TAG, TAG_W)
+    d, _ = text(TAG, cap_h / cap(TAG_W), x - l * cap_h, base, TAG_W)
+    return f'<path d="{d}" fill="{color}"/>', w * cap_h
 
 
 def doc(w, h, body, title='VA-MedRI Group'):
@@ -367,26 +384,36 @@ def mark_svg(scheme):
     return doc(SIZE, SIZE, place(scheme, SIZE / 2, SIZE / 2, SIZE))
 
 
-# Bản ghép ngang, theo cạnh ký hiệu: chữ hoa của tên cao 0.4, khoảng cách chữ–ký hiệu 0.34
-H_CAP, H_GAP, H_SPACE = 0.40, 0.17, 0.34
+# Bản ngang (logo chính), đo từ VAMedRi_Logo_Horizontal_Color.png, theo cạnh ký hiệu S: chữ cách ký hiệu 0,094 S
+# (hướng dẫn: 0,3 bề rộng một nhánh); tên: chữ hoa cao 0,3715 S, đỉnh chữ hoa ở 0,130 S, hai chữ cách nhau
+# 0,44 chiều cao chữ hoa; dòng phụ: chữ hoa cao 0,1975 S, chân chữ ở 0,934 S, lùi vào 0,0345 S.
+H_GAP, H_CAP, H_TOP, H_SPACE = 0.094, 0.3715, 0.130, 0.44
+H_TAG_CAP, H_TAG_BASE, H_TAG_IN = 0.1975, 0.934, 0.0345
+# Bản đứng: chỉ có tên, canh giữa dưới ký hiệu (hướng dẫn: cách 0,25 bề rộng nhánh); đo từ VAMedRi_Logo_Vertical_Color.png.
+V_GAP, V_CAP, V_SPACE = 0.0775, 0.1012, 0.37
 
 
 def horizontal_svg(scheme):
-    tx = SIZE * (1 + H_SPACE)
-    _, _, bottom, _ = words(0, 0, H_CAP * SIZE, H_GAP * SIZE, scheme)
-    top = (SIZE - bottom) / 2   # canh giữa khối chữ theo chiều cao ký hiệu
-    body, tw, _, ratio = words(tx, top, H_CAP * SIZE, H_GAP * SIZE, scheme)
-    body = place(scheme, SIZE / 2, SIZE / 2, SIZE) + body
-    return doc(tx + tw, SIZE, body), ratio
+    color, s = SCHEMES[scheme], SIZE
+    x = s * (1 + H_GAP)
+    name, nw = name_line(x, s * (H_TOP + H_CAP), s * H_CAP, H_SPACE, color)
+    tag, tw = tag_line(x + s * H_TAG_IN, s * H_TAG_BASE, s * H_TAG_CAP, color)
+    body = place(scheme, s / 2, s / 2, s) + name + tag
+    return doc(x + max(nw, s * H_TAG_IN + tw), s, body)
 
 
 def stacked_svg(scheme):
-    body, tw, bottom, _ = words(0, 0, 0.30 * SIZE, 0.13 * SIZE, scheme, align='center')
-    width = max(SIZE, tw)
-    top_text = SIZE * 1.3
-    body = (place(scheme, width / 2, SIZE / 2, SIZE)
-            + f'<g transform="translate({n(width / 2)} {n(top_text)})">{body}</g>')
-    return doc(width, top_text + bottom, body)
+    color, s = SCHEMES[scheme], SIZE
+    _, nw = name_line(0, 0, s * V_CAP, V_SPACE, color)
+    width = max(s, nw)
+    base = s * (1 + V_GAP + V_CAP)
+    name, _ = name_line((width - nw) / 2, base, s * V_CAP, V_SPACE, color)
+    f, _ = _font(LAB_W)
+    gs = f.getGlyphSet()
+    bp = BoundsPen(gs)
+    gs[f.getBestCmap()[ord('p')]].draw(bp)
+    descent = -bp.bounds[1] / f['OS/2'].sCapHeight * s * V_CAP   # đuôi chữ "p"
+    return doc(width, base + descent, place(scheme, width / 2, s / 2, s) + name)
 
 
 def favicon_svg():
@@ -482,8 +509,7 @@ if __name__ == '__main__':
     for scheme in SCHEMES:
         suffix = '' if scheme == 'color' else f'-{scheme}'
         pngs.append((write(os.path.join(BRAND, f'va-medri-mark{suffix}.svg'), mark_svg(scheme)), 1024))
-        svg, ratio = horizontal_svg(scheme)
-        pngs.append((write(os.path.join(BRAND, f'va-medri-logo{suffix}.svg'), svg), 2400))
+        pngs.append((write(os.path.join(BRAND, f'va-medri-logo{suffix}.svg'), horizontal_svg(scheme)), 2400))
         pngs.append((write(os.path.join(BRAND, f'va-medri-logo-stacked{suffix}.svg'), stacked_svg(scheme)), 1600))
     write(os.path.join(PUBLIC, 'favicon.svg'), favicon_svg())
     tile = write(os.path.join(BRAND, 'va-medri-icon.svg'), tile_svg(512))
@@ -493,4 +519,4 @@ if __name__ == '__main__':
              f'{tile}:512:{os.path.join(BRAND, "va-medri-icon-512.png")}',
              f'{os.path.join(PUBLIC, "favicon.svg")}:32:{os.path.join(PUBLIC, "favicon-32.png")}']
     subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'render-png.mjs'), *jobs], check=True)
-    print(f'Dòng phụ = {ratio:.3f} × cỡ tên. Đã ghi {len(jobs)} PNG và {len(pngs) + 2} SVG.')
+    print(f'Đã ghi {len(jobs)} PNG và {len(pngs) + 2} SVG.')

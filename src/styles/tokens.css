@@ -63,20 +63,19 @@
   /* Màu nhấn đỏ thẫm Y Hà Nội: tiêu đề mục, link "xem thêm" (5.65:1 trên nền trắng) */
   --accent: var(--c-hmu-crimson);
 
-  /* Logo (cố định, không đổi theo --accent). Nguồn: scripts/logo/build_logo.py.
-     Chữ của logo: tên navy, "Group" hồng tím như đầu mảnh trên – phải của ký hiệu (5.1:1 trên nền trắng; bản
-     trên nền tối 6.7:1 trên navy), dòng phụ xám. vn/au (đỏ thẫm Việt Nam, cam/vàng Australia) dùng cho địa cầu
-     hero và trang Giới thiệu. Bản "on-ink" dùng trên nền navy và xanh. */
+  /* Logo (cố định, không đổi theo --accent), theo bộ nhận diện của nhóm (15/12/2026). Nguồn: scripts/logo/build_logo.py.
+     Chữ của logo ("VAMedRI", "Group", dòng phụ) cùng màu xanh mực --c-brand-core; trên nền navy là --c-on-ink.
+     vn/au (đỏ thẫm Việt Nam, cam/vàng Australia) dùng cho địa cầu hero và trang Giới thiệu; bộ nhận diện dùng
+     đúng các màu này cho "màu trên nền số". Bản "on-ink" dùng trên nền navy và xanh. */
   --c-brand-core: #0e2a4f;
-  --c-brand-group: #d31772;
-  --c-brand-group-on-ink: #ff8ac8;
   --c-brand-au: #f04f01;
-  --c-brand-tag: #5a6b85;
   --c-brand-vn-on-ink: #ff8fab;
   --c-brand-au-on-ink: #ffa507;
 
-  /* Ký hiệu logo (từ 15/12/2026), các điểm dừng dải màu đo từ ảnh gốc: a = mảnh trên – phải (xanh lam → tím →
-     hồng tím), b = mảnh trái – dưới (hồng đỏ → cam), l = hình thấu kính ở giữa (đỏ), s = ngôi sao (đỏ → cam). */
+  /* Ký hiệu logo (từ 15/12/2026), các điểm dừng dải màu đo từ biểu tượng gốc của bộ nhận diện (hướng dẫn ghi
+     khối trên #0A35C2 → #6B2399 → #D31A79, khối dưới #EA2F5F → #E8842F, ngôi sao #E8842F → #E5333A): a = mảnh
+     trên – phải (xanh lam → tím → hồng tím), b = mảnh trái – dưới (hồng đỏ → cam), l = hình thấu kính ở giữa
+     (đỏ), s = ngôi sao (đỏ → cam). */
   --c-brand-mark-a1: #032cb7;
   --c-brand-mark-a2: #5f2198;
   --c-brand-mark-a3: #d31772;
@@ -84,8 +83,8 @@
   --c-brand-mark-b2: #e8812f;
   --c-brand-mark-l1: #e5265b;
   --c-brand-mark-l2: #ee4c32;
-  --c-brand-mark-s1: #e7303a;
-  --c-brand-mark-s2: #e9852a;
+  --c-brand-mark-s1: #e63332;
+  --c-brand-mark-s2: #e68413;
   --c-brand-mark-a1-on-ink: #6f8cff;
   --c-brand-mark-a2-on-ink: #8b3fd6;
   --c-brand-mark-a3-on-ink: #e8268a;
@@ -93,8 +92,8 @@
   --c-brand-mark-b2-on-ink: #f29038;
   --c-brand-mark-l1-on-ink: #ee3463;
   --c-brand-mark-l2-on-ink: #f45a3a;
-  --c-brand-mark-s1-on-ink: #f0434f;
-  --c-brand-mark-s2-on-ink: #f39a3c;
+  --c-brand-mark-s1-on-ink: #f04545;
+  --c-brand-mark-s2-on-ink: #f29a2e;
 
   /* Nhãn trạng thái dự án (màu theo nghĩa, không theo thương hiệu) */
   --c-recruit-bg: #e3f4ea;

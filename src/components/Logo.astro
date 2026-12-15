@@ -13,13 +13,14 @@ interface Props {
 }
 
 const { name, tagline, href, variant = 'default' } = Astro.props;
-// "VA-MedRI Group" → "VA-MedRI" đậm, "Group" nét mảnh màu hồng tím.
+// "VA-MedRI Group" → "VAMedRI" đậm, "Group" nét mảnh. Bộ nhận diện viết tên liền "VAMedRI" trong logo; trong
+// văn bản vẫn là "VA-MedRI Group" (tên đọc của link).
 const match = name.match(/^(.*?)(\s+Group)$/i);
-const main = match ? match[1] : name;
+const main = (match ? match[1] : name).replace(/^VA-MedRI$/i, 'VAMedRI');
 const suffix = match ? match[2].trim() : '';
 ---
 
-<a class:list={['logo', `logo--${variant}`]} href={href}>
+<a class:list={['logo', `logo--${variant}`]} href={href} aria-label={tagline ? `${name} – ${tagline}` : name}>
   <LogoMark variant={variant === 'inverse' ? 'reverse' : 'color'} size={46} />
   <span class="text">
     <span class="name">{main}{suffix && <span class="suffix"> {suffix}</span>}</span>
@@ -28,82 +29,66 @@ const suffix = match ? match[2].trim() : '';
 </a>
 
 <style>
-  /* Tỷ lệ theo bản ghép ngang: tên 26px, dòng phụ 12px dài gần bằng tên */
+  /* Tỉ lệ theo bản ngang của bộ nhận diện (VAMedRi_Logo_Horizontal_Color.png, scripts/logo/build_logo.py), tính theo
+     cạnh ký hiệu --s: chữ cách ký hiệu 0,1 --s; chữ hoa của tên cao 0,3715 --s, đỉnh ở 0,13 --s; chữ hoa của dòng
+     phụ cao 0,1975 --s, chân chữ ở 0,934 --s. Montserrat: chữ hoa cao 0,7 em; với line-height 1, đỉnh chữ hoa cách
+     đỉnh dòng 0,1585 em, chân chữ cách 0,8585 em. */
   .logo {
+    --s: 46px;
     display: inline-flex;
-    align-items: center;
-    gap: 14px;
+    align-items: flex-start;
+    gap: calc(var(--s) * 0.099);
     text-decoration: none;
+  }
+
+  .logo :global(.vm) {
+    width: var(--s);
+    height: var(--s);
   }
 
   .text {
     display: grid;
-    line-height: 1.15;
+    justify-items: start;
+    margin-top: calc(var(--s) * 0.0459);
   }
 
-  /* Tên nhóm theo chữ Montserrat của bộ nhận diện (--font-logo), cố định dù chữ của web có đổi */
+  /* Chữ Montserrat của bộ nhận diện (--font-logo), cố định dù chữ của web có đổi */
   .name {
     font-family: var(--font-logo);
-    font-size: 1.625rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
+    font-size: calc(var(--s) * 0.5307);
+    font-weight: 700;
+    line-height: 1;
     white-space: nowrap;
   }
 
+  /* "Group" Regular, cách "VAMedRI" 0,44 chiều cao chữ hoa như bản gốc */
   .suffix {
     font-weight: 400;
+    word-spacing: -0.088em;
   }
 
   .tagline {
-    margin-top: 3px;
+    margin-top: calc(var(--s) * 0.1152);
     font-family: var(--font-logo);
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: calc(var(--s) * 0.2821);
+    font-weight: 400;
+    line-height: 1;
     white-space: nowrap;
   }
 
-  .logo--default .name {
+  /* Tên, "Group" và dòng phụ cùng một màu: xanh mực trên nền sáng, trắng trên nền navy */
+  .logo--default {
     color: var(--c-brand-core);
   }
 
-  .logo--default .tagline {
-    color: var(--c-brand-tag);
-  }
-
-  .logo--inverse .name {
+  .logo--inverse {
     color: var(--c-on-ink);
-  }
-
-  /* "Group" màu hồng tím như ký hiệu (bản trên nền navy dùng hồng sáng, đạt 4.5:1) */
-  .logo--default .suffix {
-    color: var(--c-brand-group);
-  }
-
-  .logo--inverse .suffix {
-    color: var(--c-brand-group-on-ink);
-  }
-
-  .logo--inverse .tagline {
-    color: var(--c-on-ink-2);
   }
 
   /* Màn hẹp: còn khoảng 185px cạnh nút ngôn ngữ và menu */
   @media (max-width: 479px) {
     .logo {
-      gap: 8px;
-    }
-
-    .logo :global(.vm) {
-      width: 34px;
-      height: 34px;
-    }
-
-    .name {
-      font-size: 1.1875rem;
-    }
-
-    .tagline {
-      display: none;
+      --s: 34px;
     }
   }
 </style>

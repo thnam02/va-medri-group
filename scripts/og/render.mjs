@@ -101,7 +101,7 @@ ${dot(saigon, 3.2, 'minor')}${dot(hanoi, 17, 'halo-vn')}${dot(hanoi, 6, 'core-vn
    Màu theo src/styles/tokens.css: nền xanh Y Hà Nội --c-hero, vùng navy --c-ink quanh địa cầu, chữ phụ
    --c-on-ink-2, điểm nhấn đỏ sáng / vàng SVAU (--c-brand-vn-on-ink, --c-brand-au-on-ink, --c-highlight-soft),
    dải "cầu nối". gx, gy, size: tâm và đường kính địa cầu. */
-const MARK = dataUri('public/brand/va-medri-mark-reverse.svg');
+const LOGO = dataUri('public/brand/va-medri-logo-reverse.svg');
 const VI_RANGE =
   'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB';
 /** @font-face cho một họ chữ: phần tiếng Việt khai báo trước kèm dải ký tự, phần Latin sau. */
@@ -142,10 +142,7 @@ body{position:relative;font-family:M,sans-serif;color:#fff;background:
 .place--vn{border-color:#ff8fab;transform:translate(calc(-100% - 18px),calc(-100% - 6px))}
 .place--au{border-color:#ffa507;transform:translate(calc(-100% - 18px),16px)}
 .main{position:absolute;left:72px;top:60px}
-.lockup{display:flex;align-items:center;gap:16px}
-.lockup img{width:58px;height:58px}
-.name{font-family:M,sans-serif;font-size:40px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-.name span{font-weight:400;color:#ff8ac8}
+.lockup{display:block;width:auto;height:66px}
 .bar{width:88px;height:5px;margin:34px 0 26px;background:linear-gradient(90deg,#ff8fab 0%,#ffa507 100%)}
 .headline{font-family:M,sans-serif;font-weight:600;line-height:1.3;letter-spacing:-.02em}
 .headline span{display:block;white-space:nowrap}
@@ -172,7 +169,8 @@ document.fonts.ready.then(() => {
 </script></body></html>`;
 }
 
-const lockup = `<div class="lockup"><img src="${MARK}" alt=""><span class="name">VA-MedRI<span> Group</span></span></div>`;
+// Logo ghép ngang của bộ nhận diện (bản trên nền tối), đúng như public/brand/va-medri-logo-reverse.svg
+const lockup = `<img class="lockup" src="${LOGO}" alt="VA-MedRI Group">`;
 const place = (cls, p, [name, country]) =>
   `<p class="place place--${cls}" style="left:${pct(p.x)};top:${pct(p.y)}"><strong>${esc(name)}</strong><span>${esc(country)}</span></p>`;
 
@@ -287,7 +285,7 @@ async function personCard({ dir, data }, lang) {
     gy: photo ? 305 : 318,
     size: photo ? 500 : 520,
     css: `.main{width:640px}
-.lockup img{width:46px;height:46px}.lockup .name{font-size:30px}
+.lockup{height:54px}
 .role{margin-top:48px;font-family:M,sans-serif;font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#ffcc66}
 .headline{margin-top:10px;font-size:68px}
 .bar{margin:28px 0 4px}
@@ -325,7 +323,7 @@ const names = Object.fromEntries(
     return data && !data.sample && !data.hidden ? [[entry.name, data.name]] : [];
   }),
 );
-const CARD_CSS = `.lockup img{width:46px;height:46px}.lockup .name{font-size:30px}
+const CARD_CSS = `.lockup{height:54px}
 .role{margin-top:44px;font-family:M,sans-serif;font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#ffcc66}
 .title{margin-top:12px;font-family:M,sans-serif;font-weight:600;line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
 .kicker{margin-top:10px;font-family:M,sans-serif;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#c3d2e6}
