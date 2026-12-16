@@ -1,4 +1,5 @@
 ---
+# 16/12/2026: theo yêu cầu, tên vai trò "nghiên cứu viên (Researcher)" ở VA-MedRI Group đổi thành "thành viên (Member)".
 name: Trần Hải Nam
 # Nguồn: CV tiếng Anh do nhóm cung cấp; giới thiệu VI là bản chính thức do Nam gửi (06/12/2026), bản EN dịch từ bản VI.
 # Không đưa email và số điện thoại.
@@ -8,7 +9,7 @@ photoConsent: true
 affiliation: Đại học New South Wales (UNSW Sydney)
 affiliation_en: University of New South Wales (UNSW Sydney)
 bio: |
-  Trần Hải Nam là nghiên cứu viên tại VA-MedRI Group, đảm nhận các nội dung về trí tuệ nhân tạo, thị giác máy tính và kỹ thuật phần mềm trong các dự án nghiên cứu y sinh của nhóm. Nam hiện là sinh viên năm cuối chương trình Cử nhân Khoa học máy tính, chuyên ngành Trí tuệ nhân tạo, tại Đại học New South Wales (UNSW Sydney), dự kiến tốt nghiệp năm 2027.
+  Trần Hải Nam là thành viên của VA-MedRI Group, đảm nhận các nội dung về trí tuệ nhân tạo, thị giác máy tính và kỹ thuật phần mềm trong các dự án nghiên cứu y sinh của nhóm. Nam hiện là sinh viên năm cuối chương trình Cử nhân Khoa học máy tính, chuyên ngành Trí tuệ nhân tạo, tại Đại học New South Wales (UNSW Sydney), dự kiến tốt nghiệp năm 2027.
 
   Hướng nghiên cứu hiện tại của Nam tập trung vào học sâu (deep learning) và thị giác máy tính (computer vision), cùng với việc ứng dụng trí tuệ nhân tạo vào các bài toán thực tế. Trong lĩnh vực y học, Nam nghiên cứu các mô hình thị giác – ngôn ngữ (vision-language model) cho ảnh y khoa, với trọng tâm là đánh giá và cải thiện độ tin cậy của đầu ra mô hình, chẳng hạn như hiện tượng ảo giác (hallucination) và độ chính xác của các phép đo định lượng trên ảnh. Bên cạnh đó, Nam nghiên cứu về kiểm thử phần mềm cho AI agent, cụ thể là bài toán lựa chọn kiểm thử hồi quy (regression test selection): xác định những ca kiểm thử cần chạy lại khi prompt, mô hình hoặc mã nguồn của agent thay đổi, nhằm giảm chi phí kiểm thử mà vẫn phát hiện được lỗi.
 
@@ -16,7 +17,7 @@ bio: |
 
   Nam đã đạt một số giải thưởng tại các cuộc thi công nghệ, gồm Giải Nhất UAVS Hackathon 2026 với AstraOS, một AI agent hỗ trợ người bán hàng; Giải Ba Hack2Heal 2025 do AI Society UNSW tổ chức với RehabMax AI+, nền tảng phân tích bài tập phục hồi chức năng theo thời gian thực; và Giải Khán giả bình chọn tại SYNCS Hack 2025 với CitySense, hệ thống phân tích cảm xúc trên mạng xã hội.
 bio_en: |
-  Hai Nam Tran is a researcher at VA-MedRI Group, responsible for artificial intelligence, computer vision and software engineering work in the group’s biomedical research projects. Nam is a final-year student in the Bachelor of Computer Science (Artificial Intelligence) at the University of New South Wales (UNSW Sydney), expected to graduate in 2027.
+  Hai Nam Tran is a member of VA-MedRI Group, responsible for artificial intelligence, computer vision and software engineering work in the group’s biomedical research projects. Nam is a final-year student in the Bachelor of Computer Science (Artificial Intelligence) at the University of New South Wales (UNSW Sydney), expected to graduate in 2027.
 
   Nam’s current research focuses on deep learning and computer vision, and on applying artificial intelligence to real-world problems. In medicine, Nam studies vision-language models for medical images, with a focus on evaluating and improving the reliability of model outputs, such as hallucination and the accuracy of quantitative measurements on images. Nam also researches software testing for AI agents, specifically regression test selection: identifying which test cases need to be re-run when an agent’s prompt, model or source code changes, so that testing costs less while still catching faults.
 

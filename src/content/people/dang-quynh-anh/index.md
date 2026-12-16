@@ -1,4 +1,5 @@
 ---
+# 16/12/2026: theo yêu cầu, tên vai trò "nghiên cứu viên (Researcher)" ở VA-MedRI Group đổi thành "thành viên (Member)".
 name: Đặng Quỳnh Anh
 # Nguồn: báo Sài Gòn Giải Phóng (20/7/2025) về Hoa khôi Sinh viên Việt Nam 2024; TTXVN/VietnamPlus
 # (27/11/2026) về nhóm nghiên cứu thụ thể ung thư vú; dữ liệu dự án và công bố của nhóm.
@@ -13,7 +14,7 @@ bio: |
 
   Định hướng nghiên cứu của Quỳnh Anh tập trung vào nghiên cứu lâm sàng, ứng dụng trí tuệ nhân tạo trong y học, ung thư học và y học chính xác, đặc biệt chú trọng kết hợp kiến thức chuyên môn y khoa với các phương pháp phân tích dữ liệu và công nghệ hiện đại.
 
-  Tại VA-MedRI Group, Đặng Quỳnh Anh tham gia với vai trò nghiên cứu viên trong các dự án ứng dụng trí tuệ nhân tạo vào ung thư học và sàng lọc trước sinh. Quỳnh Anh là đồng tác giả công trình nghiên cứu về học sâu đa phương thức trong dự đoán trạng thái thụ thể sinh học của ung thư vú, được công bố trong kỷ yếu Hội nghị khoa học quốc tế IUKM 2026, đồng thời là đồng tác giả nghiên cứu ứng dụng học sâu trong phân loại và định hướng vùng tổn thương u vú trên hình ảnh siêu âm, được Tạp chí Nghiên cứu Y học chấp nhận đăng.
+  Tại VA-MedRI Group, Đặng Quỳnh Anh tham gia với vai trò thành viên trong các dự án ứng dụng trí tuệ nhân tạo vào ung thư học và sàng lọc trước sinh. Quỳnh Anh là đồng tác giả công trình nghiên cứu về học sâu đa phương thức trong dự đoán trạng thái thụ thể sinh học của ung thư vú, được công bố trong kỷ yếu Hội nghị khoa học quốc tế IUKM 2026, đồng thời là đồng tác giả nghiên cứu ứng dụng học sâu trong phân loại và định hướng vùng tổn thương u vú trên hình ảnh siêu âm, được Tạp chí Nghiên cứu Y học chấp nhận đăng.
 
   Trong lĩnh vực sàng lọc trước sinh, Quỳnh Anh tham gia đề tài phát triển và hiệu chuẩn mô hình ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao, góp phần kết nối chuyên môn y khoa với các phương pháp nghiên cứu liên ngành.
 bio_en: |
@@ -21,7 +22,7 @@ bio_en: |
 
   Her research interests encompass clinical research, artificial intelligence in medicine, oncology and precision medicine, with particular emphasis on integrating medical knowledge with advanced data analysis and emerging technologies.
 
-  At VA-MedRI Group, Quynh Anh serves as a Researcher, contributing to projects in artificial intelligence for oncology and prenatal screening. She co-authored a research paper on multimodal deep learning for breast cancer receptor status prediction, published in the proceedings of IUKM 2026. She also co-authored a study on deep learning for breast tumour classification and lesion-region guidance in ultrasound images, which has been accepted for publication in the Journal of Medical Research.
+  At VA-MedRI Group, Quynh Anh serves as a Member, contributing to projects in artificial intelligence for oncology and prenatal screening. She co-authored a research paper on multimodal deep learning for breast cancer receptor status prediction, published in the proceedings of IUKM 2026. She also co-authored a study on deep learning for breast tumour classification and lesion-region guidance in ultrasound images, which has been accepted for publication in the Journal of Medical Research.
 
   In prenatal screening, she contributes to a research project developing and calibrating predictive models for individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT), bridging medical expertise and interdisciplinary research methodologies.
 interests:

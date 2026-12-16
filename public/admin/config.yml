@@ -97,7 +97,7 @@ collections:
         required: false
         i18n: duplicate
       - name: members
-        label: Nghiên cứu viên
+        label: Thành viên
         widget: relation
         collection: people
         value_field: '{{slug}}'
@@ -631,7 +631,7 @@ collections:
               - { label: Trưởng nhóm nghiên cứu, value: leader }
               - { label: Ban điều hành, value: committee }
               - { label: Nghiên cứu viên chính (Lead Researcher), value: lead }
-              - { label: Nghiên cứu viên (Researcher), value: member }
+              - { label: Thành viên (Member), value: member }
               - { label: Người hướng dẫn khoa học, value: mentor }
           - { name: title, label: Chức danh, widget: string, required: false }
           - { name: title_en, label: Chức danh (EN), widget: string, required: false }

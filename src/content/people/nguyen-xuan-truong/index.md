@@ -1,4 +1,5 @@
 ---
+# 16/12/2026: theo yêu cầu, tên vai trò "nghiên cứu viên (Researcher)" ở VA-MedRI Group đổi thành "thành viên (Member)".
 name: Nguyễn Xuân Trường
 # Nguồn: CV và ảnh do nhóm gửi; giới thiệu VI/EN là bản chính thức (30/11/2026). Không đưa email, mã
 # sinh viên và lớp. Hai bằng khen đi kèm Giải Nhất học sinh giỏi quốc gia tách thành dòng riêng để vào
@@ -12,7 +13,7 @@ bio: |
 
   Với những thành tích xuất sắc trong học tập, Xuân Trường được Bộ trưởng Bộ Giáo dục và Đào tạo và Chủ tịch Ủy ban nhân dân tỉnh Thanh Hóa tặng Bằng khen. Năm 2023, Xuân Trường được trao Học bổng Odon Vallet.
 
-  Tại VA-MedRI Group, Nguyễn Xuân Trường tham gia với vai trò nghiên cứu viên thuộc hướng nghiên cứu ứng dụng trí tuệ nhân tạo trong sàng lọc trước sinh, tập trung vào phát triển và hiệu chuẩn mô hình ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao.
+  Tại VA-MedRI Group, Nguyễn Xuân Trường tham gia với vai trò thành viên thuộc hướng nghiên cứu ứng dụng trí tuệ nhân tạo trong sàng lọc trước sinh, tập trung vào phát triển và hiệu chuẩn mô hình ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao.
 
   Với nền tảng về sinh học và y khoa, Xuân Trường đóng góp góc nhìn chuyên môn vào các nghiên cứu liên ngành kết hợp y học, di truyền học và trí tuệ nhân tạo, hướng tới phát triển các phương pháp tiếp cận dựa trên dữ liệu trong y học chính xác.
 bio_en: |
@@ -20,7 +21,7 @@ bio_en: |
 
   In recognition of his outstanding academic achievements, he received Certificates of Merit from the Minister of Education and Training and the Chairman of the People's Committee of Thanh Hoa Province. He was also awarded the Odon Vallet Scholarship in 2023.
 
-  At VA-MedRI Group, Xuan Truong serves as a Researcher in the Artificial Intelligence in Fetal Medicine research stream, contributing to the development and calibration of predictive models for individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
+  At VA-MedRI Group, Xuan Truong serves as a Member in the Artificial Intelligence in Fetal Medicine research stream, contributing to the development and calibration of predictive models for individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
 
   Drawing on his background in biology and medicine, he contributes medical perspectives to interdisciplinary research integrating medicine, genetics and artificial intelligence, with the broader aim of advancing data-driven approaches to precision medicine.
 education:

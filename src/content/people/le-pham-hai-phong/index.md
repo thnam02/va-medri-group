@@ -1,4 +1,5 @@
 ---
+# 16/12/2026: theo yêu cầu, tên vai trò "nghiên cứu viên (Researcher)" ở VA-MedRI Group đổi thành "thành viên (Member)".
 name: Lê Phạm Hải Phong
 # Nguồn: thông tin do nhóm gửi (05/12/2026): sinh viên Y khoa, cùng năm với Nguyễn Văn An (năm thứ năm).
 # Danh sách khen thưởng giữ nguyên câu chữ của nhóm, chỉ sửa lỗi gõ ở dòng cuối ("đã có Hoạt thành tích Hoạt động
@@ -18,7 +19,7 @@ bio: |
 
   Song song với học tập và nghiên cứu, Hải Phong tích cực đóng góp cho công tác Đoàn, Hội và phong trào sinh viên. Những đóng góp này được ghi nhận bằng Bằng khen của Ban Chấp hành Hội Sinh viên Việt Nam thành phố Hà Nội vì thành tích xuất sắc trong công tác Hội và phong trào sinh viên năm học 2025–2026, cùng Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội vì thành tích xuất sắc trong hoạt động đoàn thể.
 
-  Với vai trò nghiên cứu viên tại VA-MedRI Group nhiệm kỳ 2026–2028, Hải Phong tham gia triển khai các dự án nghiên cứu liên ngành, góp phần thúc đẩy hợp tác khoa học và đổi mới sáng tạo trong lĩnh vực y học và khoa học sức khỏe.
+  Với vai trò thành viên tại VA-MedRI Group nhiệm kỳ 2026–2028, Hải Phong tham gia triển khai các dự án nghiên cứu liên ngành, góp phần thúc đẩy hợp tác khoa học và đổi mới sáng tạo trong lĩnh vực y học và khoa học sức khỏe.
 bio_en: |
   Lê Phạm Hải Phong is a fifth-year medical student at Hanoi Medical University (HMU), Vietnam, with an active involvement in scientific research and student engagement.
 
@@ -26,7 +27,7 @@ bio_en: |
 
   Beyond his academic and research pursuits, Hai Phong actively contributes to student organisations and initiatives. His contributions have been recognised through a Certificate of Merit from the Executive Committee of the Vietnamese Students' Association in Hanoi for outstanding contributions to student affairs during the 2025–2026 academic year, as well as a Certificate of Commendation from the Rector of Hanoi Medical University.
 
-  As a Researcher at VA-MedRI Group for the 2026–2028 term, Hai Phong contributes to interdisciplinary research projects, fostering scientific collaboration and innovation in medicine and health sciences.
+  As a Member of VA-MedRI Group for the 2026–2028 term, Hai Phong contributes to interdisciplinary research projects, fostering scientific collaboration and innovation in medicine and health sciences.
 education:
   - degree: Bác sĩ Y khoa (đang học, năm thứ năm)
     degree_en: Doctor of Medicine (in progress, fifth year)
