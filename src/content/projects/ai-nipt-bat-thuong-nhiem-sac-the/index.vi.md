@@ -22,7 +22,7 @@ mentors:
   - nguyen-ngoc-minh-hai
 startDate: 2026-11-01
 endDate: 2027-11-01
-featured: true
+# 19/12/2026: theo yêu cầu, bỏ "nổi bật" để dự án ER, PR, HER2 là dự án tiêu biểu trên trang chủ.
 updated: 2026-11-28
 ---
 
