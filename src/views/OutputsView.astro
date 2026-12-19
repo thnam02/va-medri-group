@@ -1,12 +1,13 @@
 ---
 // Trang Kết quả: dải tóm tắt (icon, số lượng từng mục, bấm để nhảy tới); công bố khoa học và preprint là
-// danh sách đánh số 1, 2, 3… (OutputList numbered, mới nhất trước; theo yêu cầu 19/12/2026, thay dòng thời gian năm);
+// danh sách trích dẫn đánh số [1], [2]… như mục Công bố của hồ sơ, kèm nhãn xếp hạng (CitationList, mới nhất trước;
+// theo yêu cầu 19/12/2026, thay dòng thời gian năm);
 // sản phẩm khác theo dòng thời gian năm (OutputTimeline); giải thưởng (AwardList).
 // Mục trống thì ẩn; số liệu tự đếm từ src/content/outputs/.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AwardList from '../components/AwardList.astro';
 import Icon from '../components/Icon.astro';
-import OutputList from '../components/OutputList.astro';
+import CitationList from '../components/CitationList.astro';
 import OutputTimeline from '../components/OutputTimeline.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -14,6 +15,7 @@ import { otherLang, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import { getOutputs, getSettings, loc } from '../lib/content';
 import type { IconName } from '../lib/icons';
+import { RANK_SOURCES } from '../lib/ranks';
 import { outputsJsonLd } from '../lib/seo';
 
 interface Props {
@@ -27,6 +29,8 @@ const preprints = outputs.filter((output) => output.data.type === 'preprint');
 const awards = outputs.filter((output) => output.data.type === 'award');
 const other = outputs.filter((output) => !['paper', 'preprint', 'award'].includes(output.data.type));
 const hasEqual = (list: typeof outputs) => list.some((output) => output.data.authors?.includes('†'));
+const hasRanks = (list: typeof outputs) =>
+  list.some(({ data }) => data.quartile || data.impactFactor !== undefined || data.core);
 
 const sections: { id: string; count: number; icon: IconName }[] = [
   { id: 'papers', count: papers.length, icon: 'file-certificate' as const },
@@ -83,8 +87,9 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
       <section id="papers" class:list={['section', alt('papers') && 'section--alt']} aria-labelledby="papers-title">
         <div class="wrap">
           <SectionHead title={t(lang, 'outputs.papers')} id="papers-title" />
-          <OutputList outputs={papers} lang={lang} numbered />
+          <CitationList outputs={papers} lang={lang} />
           {hasEqual(papers) && <p class="footnote">{t(lang, 'person.equal')}</p>}
+          {hasRanks(papers) && <p class="footnote">{t(lang, 'person.ranksNote', RANK_SOURCES)}</p>}
         </div>
       </section>
     )
@@ -95,8 +100,9 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
       <section id="preprints" class:list={['section', alt('preprints') && 'section--alt']} aria-labelledby="preprints-title">
         <div class="wrap">
           <SectionHead title={t(lang, 'outputs.preprints')} id="preprints-title" />
-          <OutputList outputs={preprints} lang={lang} numbered />
+          <CitationList outputs={preprints} lang={lang} />
           {hasEqual(preprints) && <p class="footnote">{t(lang, 'person.equal')}</p>}
+          {hasRanks(preprints) && <p class="footnote">{t(lang, 'person.ranksNote', RANK_SOURCES)}</p>}
         </div>
       </section>
     )

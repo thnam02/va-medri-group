@@ -1,0 +1,151 @@
+---
+// Công bố và preprint trên trang Kết quả, trình bày như mục Công bố của hồ sơ: danh sách đánh số [1], [2]…, mỗi mục một
+// trích dẫn liền (tác giả, “tiêu đề”, nơi công bố, chi tiết, năm, ghi chú), thành viên nhóm in đậm và dẫn tới hồ sơ, rồi
+// link DOI (hoặc link bài), rồi hàng nhãn xếp hạng nơi công bố (RankBadges). Mới nhất trước, theo getOutputs().
+import type { CollectionEntry } from 'astro:content';
+import RankBadges from './RankBadges.astro';
+import type { Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { outputNote, outputTitle, outputVenue, splitAuthors } from '../lib/citation';
+import { getPeopleById, profileUrl } from '../lib/content';
+import { yearOf } from '../lib/dates';
+import { rankBadges } from '../lib/ranks';
+
+interface Props {
+  outputs: CollectionEntry<'outputs'>[];
+  lang: Lang;
+}
+
+const { outputs, lang } = Astro.props;
+const differs = (l: Lang) => (l !== lang ? l : undefined);
+const people = await getPeopleById();
+
+const items = outputs.map((output) => {
+  const d = output.data;
+  const members = d.people.flatMap((ref) => people.get(ref.id) ?? []);
+  return {
+    id: output.id,
+    authors: d.authors ? splitAuthors(d.authors, members) : [],
+    title: outputTitle(output, lang),
+    venue: outputVenue(output, lang),
+    details: d.details,
+    year: yearOf(d.date),
+    note: outputNote(output, lang),
+    doi: d.doi,
+    url: d.doi ? undefined : (d.url ?? d.pdf),
+    rank: rankBadges(d, lang),
+  };
+});
+---
+
+<ol class="refs">
+  {
+    items.map((item) => (
+      <li>
+        <span class="ref-text">
+          {item.authors.length > 0 && (
+            <>
+              {item.authors.map((part) => {
+                const href = part.person && profileUrl(part.person, lang);
+                return part.person ? (
+                  href ? (
+                    <a class="ref-member" href={href}>
+                      <strong>{part.text}</strong>
+                    </a>
+                  ) : (
+                    <strong>{part.text}</strong>
+                  )
+                ) : (
+                  part.text
+                );
+              })}
+              {', '}
+            </>
+          )}
+          “<span lang={differs(item.title.lang)}>{item.title.text}</span>”
+          {item.venue && (
+            <>
+              {', '}
+              <span lang={differs(item.venue.lang)}>{item.venue.text}</span>
+            </>
+          )}
+          {item.details && `, ${item.details}`}
+          {`, ${item.year}`}
+          {item.note && (
+            <>
+              {' ('}
+              <span lang={differs(item.note.lang)}>{item.note.text}</span>
+              {')'}
+            </>
+          )}
+          {'. '}
+          {item.doi ? (
+            <a href={`https://doi.org/${item.doi}`} rel="noopener">
+              doi:{item.doi}
+            </a>
+          ) : (
+            item.url && (
+              <a href={item.url} rel="noopener">
+                {t(lang, 'outputs.link')}
+              </a>
+            )
+          )}
+          {item.rank && <RankBadges badges={item.rank} />}
+        </span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  /* Danh sách đánh số kiểu danh mục tài liệu (như hồ sơ): số [n] chữ nhỏ thẳng cột, chữ thụt treo */
+  .refs {
+    display: grid;
+    gap: var(--sp-4);
+    max-width: 56rem;
+    list-style: none;
+    counter-reset: ref;
+  }
+
+  .refs li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    align-items: baseline;
+    line-height: 1.65;
+    counter-increment: ref;
+  }
+
+  .refs li::before {
+    content: '[' counter(ref) ']';
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    color: var(--c-text-3);
+  }
+
+  .refs strong {
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+
+  .refs a {
+    color: var(--c-primary);
+    overflow-wrap: anywhere;
+  }
+
+  /* Thành viên nhóm: in đậm như tên chủ hồ sơ, gạch chân mảnh để biết là link */
+  .refs .ref-member {
+    text-decoration-color: var(--c-line-strong);
+    text-underline-offset: 3px;
+  }
+
+  .refs .ref-member:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 639px) {
+    .refs li {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+    }
+  }
+</style>

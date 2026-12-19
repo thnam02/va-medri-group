@@ -1,0 +1,48 @@
+---
+// Hàng nhãn xếp hạng nơi công bố ngay dưới trích dẫn (hồ sơ, trang Kết quả). Phân hạng Scimago và hạng CORE nền xanh
+// đậm chữ trắng, IF nền xanh nhạt viền xanh; mọi nhãn đều có chữ nên không chỉ dựa vào màu.
+import type { RankBadge } from '../lib/ranks';
+
+interface Props {
+  badges: RankBadge[];
+}
+
+const { badges } = Astro.props;
+---
+
+<span class="ref-ranks">
+  {badges.map((badge) => <span class={`ref-rank ref-rank--${badge.kind}`}>{badge.text}</span>)}
+</span>
+
+<style>
+  .ref-ranks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-top: var(--sp-2);
+  }
+
+  .ref-rank {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--c-primary);
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .ref-rank--quartile,
+  .ref-rank--core {
+    background: var(--c-primary);
+    color: var(--c-on-ink);
+  }
+
+  .ref-rank--if {
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+  }
+</style>

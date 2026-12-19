@@ -25,6 +25,8 @@ import {
 } from '../lib/content';
 import { formatDate, isoDate, projectPeriod } from '../lib/dates';
 import { authorNameForms, awardLine, formatCitation } from '../lib/citation';
+import { RANK_SOURCES, rankBadges, type RankBadge, type VenueRank } from '../lib/ranks';
+import RankBadges from '../components/RankBadges.astro';
 import type { IconName } from '../lib/icons';
 import { personJsonLd } from '../lib/seo';
 import ogPeople from '../lib/og-people.json';
@@ -142,25 +144,8 @@ const lower = (text: string) => text.toLocaleLowerCase(lang);
 /* ---------- Công bố tiêu biểu và giải thưởng: danh sách gạch đầu dòng ----------
    Ưu tiên danh sách tự điền trong hồ sơ (đủ cả công bố ngoài nhóm); không có thì
    lấy các mục Kết quả có gắn tên người này. */
-type RankBadge = { kind: 'quartile' | 'if' | 'core'; text: string };
 type ListItem = { text: string; href?: string; lang?: Lang; when?: string; rank?: RankBadge[] };
-/* Xếp hạng nơi công bố, hiện thành hàng nhãn ngay dưới trích dẫn: "Scimago Q1", "IF 3,8" cho tạp chí, "CORE A" cho hội
-   nghị. IF viết theo cách ghi số của ngôn ngữ trang. */
-type VenueRank = { quartile?: string; impactFactor?: number; core?: string };
-/** Bảng xếp hạng đã dùng để điền `quartile`, `impactFactor` và `core` (ghi ở dòng chú thích dưới danh sách); tra lại thì
-    sửa cả đây. */
-const RANK_SOURCES = { sjr: '2025', jcr: '2025', core: 'ICORE2026' };
-const rankText = ({ quartile, impactFactor, core }: VenueRank): RankBadge[] | undefined => {
-  const badges: RankBadge[] = [];
-  if (quartile) badges.push({ kind: 'quartile', text: `Scimago ${quartile}` });
-  if (impactFactor !== undefined)
-    badges.push({
-      kind: 'if',
-      text: `IF ${impactFactor.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 3 })}`,
-    });
-  if (core) badges.push({ kind: 'core', text: `CORE ${core}` });
-  return badges.length > 0 ? badges : undefined;
-};
+const rankText = (rank: VenueRank) => rankBadges(rank, lang);
 const outputLine = ({ output, href }: (typeof outputs)[number]): ListItem => ({
   text: output.data.type === 'award' ? awardLine(output, lang) : formatCitation(output, lang),
   href,
@@ -581,13 +566,7 @@ const shareAlt = shareImage
                 );
                 return (
                   <li lang={item.lang && differs(item.lang)}>
-                    <span class="ref-text">{item.href ? <a href={item.href}>{parts}</a> : parts}{item.rank && (
-                        <span class="ref-ranks">
-                          {item.rank.map((badge) => (
-                            <span class={`ref-rank ref-rank--${badge.kind}`}>{badge.text}</span>
-                          ))}
-                        </span>
-                      )}</span>
+                    <span class="ref-text">{item.href ? <a href={item.href}>{parts}</a> : parts}{item.rank && <RankBadges badges={item.rank} />}</span>
                   </li>
                 );
               })}
@@ -962,39 +941,6 @@ const shareAlt = shareImage
     font-family: var(--font-mono);
     font-size: var(--fs-meta);
     color: var(--c-text-3);
-  }
-
-  /* Xếp hạng nơi công bố: hàng nhãn ngay dưới trích dẫn. Phân hạng Scimago và hạng CORE nền xanh đậm chữ trắng,
-     IF nền xanh nhạt viền xanh; mọi nhãn đều có chữ nên không chỉ dựa vào màu. */
-  .ref-ranks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2);
-    margin-top: var(--sp-2);
-  }
-
-  .ref-rank {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.15rem 0.5rem;
-    border: 1px solid var(--c-primary);
-    font-family: var(--font-mono);
-    font-size: var(--fs-meta);
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-  }
-
-  .ref-rank--quartile,
-  .ref-rank--core {
-    background: var(--c-primary);
-    color: var(--c-on-ink);
-  }
-
-  .ref-rank--if {
-    background: var(--c-primary-soft);
-    color: var(--c-primary);
   }
 
   .bio {
