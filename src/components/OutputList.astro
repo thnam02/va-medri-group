@@ -2,7 +2,7 @@
 // Danh sách công bố, preprint, sản phẩm khác trên trang Kết quả: mỗi mục một hàng kiểu tạp chí, ngăn bằng
 // vạch mảnh, gồm nơi công bố và trạng thái (ghi chú `note`) bằng chữ nhỏ, tiêu đề đậm (dẫn tới
 // DOI/bài khi có, kèm icon link ngoài), tác giả (thành viên nhóm có link hồ sơ), chi tiết tập/trang; cuối hàng
-// có nút viền DOI, Xem bài, PDF và link dự án.
+// có nút viền DOI, Xem bài, PDF và link dự án. `numbered`: danh sách đánh số 1, 2, 3… (trang Kết quả), số ở cột trái.
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
 import { projectUrl, type Lang } from '../i18n/routes';
@@ -18,9 +18,12 @@ interface Props {
   heading?: 'h3' | 'h4';
   /** Hiện năm cạnh nơi công bố (tắt khi danh sách đã chia theo năm). */
   showYear?: boolean;
+  /** Danh sách đánh số (thẻ <ol>), số thứ tự ở cột trái. */
+  numbered?: boolean;
 }
 
-const { outputs, lang, heading: Heading = 'h3', showYear = true } = Astro.props;
+const { outputs, lang, heading: Heading = 'h3', showYear = true, numbered = false } = Astro.props;
+const List = numbered ? 'ol' : 'ul';
 const differs = (l: Lang) => (l !== lang ? l : undefined);
 const people = await getPeopleById();
 const projects = new Map((await getProjects()).map((project) => [project.id, project]));
@@ -53,10 +56,15 @@ const items = await Promise.all(
 );
 ---
 
-<ul class="pubs" role="list">
+<List class:list={['pubs', numbered && 'pubs--numbered']} role="list">
   {
-    items.map((item) => (
+    items.map((item, index) => (
       <li class="pub">
+        {numbered && (
+          <span class="pub-num" aria-hidden="true">
+            {index + 1}.
+          </span>
+        )}
         <div class="pub-meta">
           {item.venue && (
             <span class="pub-venue" lang={differs(item.venue.lang)}>
@@ -135,7 +143,7 @@ const items = await Promise.all(
       </li>
     ))
   }
-</ul>
+</List>
 
 <style>
   .pubs {
@@ -326,9 +334,33 @@ const items = await Promise.all(
     text-decoration: underline;
   }
 
+  /* Danh sách đánh số: số thứ tự ở cột trái, mọi dòng của mục thẳng cột phải */
+  .pubs--numbered .pub {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .pubs--numbered .pub > :not(.pub-num) {
+    grid-column: 2;
+  }
+
+  .pub-num {
+    grid-row: 1 / span 6;
+    font-family: var(--font-heading);
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    font-weight: var(--fw-title);
+    line-height: 1.35;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--c-primary);
+  }
+
   @media (max-width: 639px) {
     .pub {
       padding-block: var(--sp-4);
+    }
+
+    .pubs--numbered .pub {
+      grid-template-columns: 2rem minmax(0, 1fr);
     }
   }
 </style>

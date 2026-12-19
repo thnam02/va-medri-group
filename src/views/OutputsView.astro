@@ -1,10 +1,12 @@
 ---
-// Trang Kết quả: dải tóm tắt (icon, số lượng từng mục, bấm để nhảy tới); công bố khoa học, preprint
-// và sản phẩm khác theo dòng thời gian năm (OutputTimeline); giải thưởng (AwardList).
+// Trang Kết quả: dải tóm tắt (icon, số lượng từng mục, bấm để nhảy tới); công bố khoa học và preprint là
+// danh sách đánh số 1, 2, 3… (OutputList numbered, mới nhất trước; theo yêu cầu 19/12/2026, thay dòng thời gian năm);
+// sản phẩm khác theo dòng thời gian năm (OutputTimeline); giải thưởng (AwardList).
 // Mục trống thì ẩn; số liệu tự đếm từ src/content/outputs/.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AwardList from '../components/AwardList.astro';
 import Icon from '../components/Icon.astro';
+import OutputList from '../components/OutputList.astro';
 import OutputTimeline from '../components/OutputTimeline.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -81,7 +83,7 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
       <section id="papers" class:list={['section', alt('papers') && 'section--alt']} aria-labelledby="papers-title">
         <div class="wrap">
           <SectionHead title={t(lang, 'outputs.papers')} id="papers-title" />
-          <OutputTimeline outputs={papers} lang={lang} />
+          <OutputList outputs={papers} lang={lang} numbered />
           {hasEqual(papers) && <p class="footnote">{t(lang, 'person.equal')}</p>}
         </div>
       </section>
@@ -93,7 +95,7 @@ const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
       <section id="preprints" class:list={['section', alt('preprints') && 'section--alt']} aria-labelledby="preprints-title">
         <div class="wrap">
           <SectionHead title={t(lang, 'outputs.preprints')} id="preprints-title" />
-          <OutputTimeline outputs={preprints} lang={lang} />
+          <OutputList outputs={preprints} lang={lang} numbered />
           {hasEqual(preprints) && <p class="footnote">{t(lang, 'person.equal')}</p>}
         </div>
       </section>
