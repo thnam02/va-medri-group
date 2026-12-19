@@ -1,7 +1,7 @@
 ---
 name: Nguyễn Hoàng Nguyên
 # Nguồn (11/12/2026): bài "Hành trình trở thành bác sĩ tại Australia của chàng trai Việt đạt danh hiệu ‘Sinh viên 5 tốt’"
-# của Sinh viên Việt Nam – Tiền Phong (04/12/2026), giới thiệu viết tóm tắt từ bài; danh sách khen thưởng do nhóm gửi.
+# của Sinh viên Việt Nam – Tiền Phong (04/12/2026); danh sách khen thưởng do nhóm gửi. Giới thiệu thay bằng bản nhóm gửi 19/12/2026.
 # Không đưa năm sinh, quê quán và số quyết định khen thưởng.
 # Ảnh (15/12/2026): ảnh chân dung đầu bài báo trên, cắt khung 4:5; nhóm đồng ý đưa lên.
 # Sinh viên 5 tốt cấp Trung ương: quyết định năm 2025, ghi năm học 2023–2024 như bài báo.
@@ -11,22 +11,27 @@ qualifications: Bác sĩ Y khoa
 qualifications_en: Doctor of Medicine
 affiliation: Đại học New South Wales (UNSW Sydney)
 affiliation_en: University of New South Wales (UNSW Sydney)
+# Giới thiệu VI/EN (19/12/2026): bản nhóm gửi, giữ nguyên văn.
 bio: |
-  Nguyễn Hoàng Nguyên tốt nghiệp ngành Y khoa tại Đại học New South Wales (UNSW Sydney), Australia, nơi Nguyên theo học từ năm 2021. Trước khi sang Australia du học từ năm lớp 11 tại The Scots College (Sydney), Nguyên là học sinh chuyên Hóa của Trường THPT Chuyên Đại học Sư phạm Hà Nội.
+  BS. Nguyễn Hoàng Nguyên tốt nghiệp ngành Y khoa tại Đại học New South Wales (UNSW Sydney), Australia, năm 2026. Với định hướng theo đuổi chuyên ngành ngoại thần kinh, Nguyên dành sự quan tâm đặc biệt đến nghiên cứu lâm sàng trong ngoại khoa và ứng dụng các bằng chứng khoa học vào thực hành y học.
 
-  Nguyên làm quen với nghiên cứu khoa học từ năm thứ nhất đại học qua các lớp đào tạo kỹ năng nghiên cứu và các bài tổng quan tài liệu y khoa. Năm thứ tư, Nguyên thực hiện công trình nghiên cứu riêng về việc sử dụng thuốc chống đông sau phẫu thuật thay khớp gối và khớp háng, thuộc một nghiên cứu lớn hơn của giáo sư hướng dẫn. Nguyên định hướng theo chuyên ngành ngoại thần kinh và đã tham dự khóa đào tạo vi phẫu cơ bản trong phẫu thuật thần kinh.
+  Ngay từ năm thứ nhất đại học, Nguyên đã tiếp cận nghiên cứu khoa học thông qua các chương trình đào tạo về phương pháp nghiên cứu và thực hiện các bài tổng quan y văn. Trong năm học thứ tư, Nguyên thực hiện đề tài nghiên cứu về việc sử dụng thuốc chống đông sau phẫu thuật thay khớp gối và khớp háng, thuộc khuôn khổ một nghiên cứu lớn hơn do giáo sư hướng dẫn chủ trì. Với niềm yêu thích dành cho lĩnh vực ngoại thần kinh, Nguyên cũng đã tham dự khóa đào tạo vi phẫu cơ bản trong phẫu thuật thần kinh, từng bước xây dựng nền tảng chuyên môn cho định hướng phát triển nghề nghiệp lâu dài.
 
-  Trong hai năm tới, Nguyên dự định tích lũy kinh nghiệm thực hành lâm sàng trong chương trình đào tạo bác sĩ sau tốt nghiệp tại Australia và tiếp tục học cao học, với mong muốn sau này trở về đóng góp trực tiếp cho ngành y tế Việt Nam.
+  Bên cạnh học tập và nghiên cứu khoa học, Nguyên tích cực tham gia công tác Hội và phong trào sinh viên Việt Nam tại Australia ngay từ những năm đầu đại học. Những đóng góp của Nguyên trong công tác sinh viên và hoạt động cộng đồng được ghi nhận thông qua Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam và Giấy khen của Đại sứ Đặc mệnh toàn quyền Việt Nam tại Australia năm 2023. Năm học 2023–2024, Nguyên vinh dự được trao tặng danh hiệu “Sinh viên 5 tốt” cấp Trung ương.
 
-  Bên cạnh chuyên môn, Nguyên tham gia công tác Hội Sinh viên Việt Nam tại Australia từ năm thứ nhất đại học. Nguyên được công nhận danh hiệu “Sinh viên 5 tốt” cấp Trung ương năm học 2023–2024, được tặng Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam và Giấy khen của Đại sứ Đặc mệnh toàn quyền Việt Nam tại Australia. Thời phổ thông, Nguyên đạt Huy chương Vàng Kỳ thi Toán quốc tế WMTC 2016.
+  Sau khi tốt nghiệp, Nguyên định hướng tiếp tục đào tạo và tích lũy kinh nghiệm thực hành lâm sàng tại Australia, đồng thời theo học các chương trình sau đại học nhằm nâng cao năng lực chuyên môn và nghiên cứu. Với mong muốn đóng góp cho nền y học Việt Nam, Nguyên hướng tới việc trở về nước và vận dụng những tri thức, kinh nghiệm tích lũy trong môi trường y khoa quốc tế vào công tác chăm sóc và điều trị người bệnh.
+
+  Tại VA-MedRI Group, BS. Nguyễn Hoàng Nguyên tham gia với vai trò thành viên, hướng tới đóng góp góc nhìn y học lâm sàng trong quá trình hình thành ý tưởng, xác định vấn đề và xây dựng các đề tài nghiên cứu liên ngành. Với nền tảng đào tạo y khoa tại Australia cùng sự gắn bó với cộng đồng sinh viên Việt Nam, Nguyên mong muốn góp phần thúc đẩy sự kết nối giữa nghiên cứu khoa học và thực hành lâm sàng, tăng cường hợp tác học thuật giữa Việt Nam và Australia, hướng tới những công trình nghiên cứu có giá trị thiết thực đối với người bệnh và cộng đồng.
 bio_en: |
-  Nguyen Hoang Nguyen graduated in Medicine from the University of New South Wales (UNSW Sydney), Australia, after beginning medical studies there in 2021. Before moving to Australia in Year 11 to study at The Scots College in Sydney, Nguyen attended the specialised chemistry stream of the High School for Gifted Students, Hanoi National University of Education.
+  Dr Nguyễn Hoàng Nguyên graduated in Medicine from the University of New South Wales (UNSW Sydney), Australia, in 2026. With a long-term aspiration to specialise in neurosurgery, he has a particular interest in clinical research in surgery and the integration of scientific evidence into medical practice.
 
-  Nguyen began engaging with research in the first year of university through research skills training and medical literature reviews. In the fourth year, Nguyen completed an independent research project on anticoagulant use after knee and hip replacement surgery, as part of a larger study led by the project supervisor. Nguyen intends to specialise in neurosurgery and has attended a basic microsurgery training course in neurosurgery.
+  Nguyên began his engagement with scientific research during his first year of medical school through formal training in research methodology and medical literature reviews. In his fourth year, he undertook a research project investigating anticoagulant use following knee and hip replacement surgery as part of a broader study led by his academic supervisor. Pursuing his interest in neurosurgery, he also attended an introductory training course in microsurgical techniques for neurosurgery, further developing the foundations for his future clinical career.
 
-  Over the next two years, Nguyen plans to build clinical experience through postgraduate medical training in Australia and to pursue further postgraduate study, with the long-term aim of returning to contribute directly to healthcare in Vietnam.
+  Alongside his academic and research pursuits, Nguyên has been actively involved in the Vietnamese Students’ Association in Australia (SVAU) since his early university years. His contributions to student affairs and community engagement were recognised through a Certificate of Merit from the Central Committee of the Vietnam Students’ Association and a Certificate of Commendation from the Ambassador Extraordinary and Plenipotentiary of Vietnam to Australia in 2023. He was subsequently awarded the national “Student of Five Merits” distinction for the 2023–2024 academic year.
 
-  Alongside medicine, Nguyen has been active in the Vietnamese Students’ Association in Australia since the first year of university. Nguyen received the national-level “Student of Five Merits” title for the 2023–2024 academic year, a Certificate of Merit from the Central Committee of the Vietnam Students’ Association and a Certificate of Commendation from the Ambassador Extraordinary and Plenipotentiary of Vietnam to Australia. In secondary school, Nguyen won a Gold Medal at the World Mathematics Team Championship (WMTC) 2016.
+  Following graduation, Nguyên plans to pursue further clinical training in Australia alongside postgraduate studies to strengthen his clinical expertise and research capabilities. His long-term ambition is to return to Vietnam and apply the knowledge and experience gained through international medical education and clinical practice to patient care and the advancement of healthcare in Vietnam.
+
+  As a member of VA-MedRI Group, Dr Nguyễn Hoàng Nguyên aims to contribute clinical perspectives to the identification of research priorities, the formulation of research questions and the development of interdisciplinary research projects. Drawing on his medical training in Australia and longstanding engagement with the Vietnamese student community, he seeks to strengthen links between scientific research and clinical practice, foster academic collaboration between Vietnam and Australia, and contribute to research that delivers meaningful benefits to patients and the wider community.
 interests:
   - Phẫu thuật thần kinh
   - Thuốc chống đông sau phẫu thuật thay khớp
