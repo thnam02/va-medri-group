@@ -73,7 +73,7 @@ publications:
 # Giải 1000 ý tưởng (ghi Top 15, 19/12/2026 đổi thành Giải Khuyến khích theo yêu cầu) và hai giấy khen (Đại sứ, Hiệu trưởng) do Minh bổ sung ngày 30/11/2026; danh hiệu Sinh viên 5 Tốt cấp Trung ương
 # năm học 2025–2026 do Minh bổ sung ngày 10/12/2026.
 awards:
-  - 2026 · Giải Triển vọng, Cuộc thi Nghiên cứu khoa học AURORA 2026
+  - 2026 · Giải Triển vọng, Giải thưởng Nghiên cứu khoa học AURORA 2026
   - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
   - 2026 · Giải Nhì, Diễn đàn Trí thức trẻ Việt Nam tại Australia
   - 2026 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
@@ -86,7 +86,7 @@ awards:
   - 2026 · Giấy khen của Đại sứ Đặc mệnh toàn quyền Việt Nam tại Australia
   - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội
 awards_en:
-  - 2026 · Promising Award, AURORA 2026 Scientific Research Competition
+  - 2026 · Promising Award, AURORA 2026 Scientific Research Awards
   - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences
   - 2026 · Second Prize, Vietnamese Young Intellectuals Forum in Australia
   - 2026 · Third Prize, Hanoi Medical University Young Scientists Conference

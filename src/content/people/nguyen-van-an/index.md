@@ -55,7 +55,7 @@ education:
 # Giải thưởng, khen thưởng: trình bày theo khuôn chung (11/12/2026, xem README), mỗi mục một hình thức: giải và bằng khen,
 # giấy khen đi kèm tách thành hai mục; năm lấy từ năm ghi trong nội dung cũ. Danh hiệu Sinh viên 5 tốt cấp thành phố chưa rõ năm.
 awards:
-  - 2026 · Giải Triển vọng, Cuộc thi Nghiên cứu khoa học AURORA 2026
+  - 2026 · Giải Triển vọng, Giải thưởng Nghiên cứu khoa học AURORA 2026
   - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
   - 2026 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
   - 2024 · Giải Nhì, Cuộc thi Sinh viên Thế hệ mới 2024
@@ -65,7 +65,7 @@ awards:
   - Danh hiệu “Sinh viên 5 tốt” cấp thành phố Hà Nội, kèm Bằng khen của Ban Chấp hành Hội Sinh viên Việt Nam thành phố Hà Nội
   - 2026 · Giấy khen của Hiệu trưởng Trường Đại học Y Hà Nội về thành tích đạt Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
 awards_en:
-  - 2026 · Promising Award, AURORA 2026 Scientific Research Competition
+  - 2026 · Promising Award, AURORA 2026 Scientific Research Awards
   - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences
   - 2026 · Third Prize, Hanoi Medical University Young Scientists Conference
   - 2024 · Second Prize, New Generation Students Competition 2024
