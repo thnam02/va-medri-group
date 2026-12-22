@@ -21,7 +21,7 @@ affiliation: Viện Nghiên cứu Công nghệ lượng tử và Công nghệ ti
 affiliation_en: Queensland Quantum and Advanced Technologies Research Institute (QUATRI), Griffith University
 position: Nghiên cứu viên
 position_en: Researcher
-# Giới thiệu VI/EN: bản do nhóm gửi (02/12/2026).
+# Giới thiệu VI/EN: bản do nhóm gửi (02/12/2026); tên giải AURORA 2025 đổi từ "Cuộc thi" thành "Giải thưởng" theo yêu cầu (22/12/2026).
 bio: |
   TS. Huỳnh Minh Anh hiện là nghiên cứu viên tại Viện Nghiên cứu Công nghệ lượng tử và Công nghệ tiên tiến Queensland (QUATRI), Đại học Griffith, Australia. TS. Huỳnh Minh Anh hoàn thành chương trình Tiến sĩ Kỹ thuật tại Trường Kỹ thuật và Môi trường xây dựng, Đại học Griffith, gắn với Trung tâm Công nghệ Vi mô và Nano Queensland (Queensland Micro- and Nanotechnology Centre) trong giai đoạn 2023–2026.
 
@@ -31,7 +31,7 @@ bio: |
 
   TS. Huỳnh Minh Anh là tác giả chính và đồng tác giả của nhiều công trình khoa học được công bố trên các tạp chí quốc tế như ACS Applied Materials & Interfaces, ACS Applied Electronic Materials, Advanced Materials Technologies, Advanced Materials Interfaces và Journal of Nanobiotechnology. Kết quả nghiên cứu cũng được trình bày tại các hội nghị khoa học quốc tế như µTAS 2025 và Quantum Australia 2026.
 
-  Với những đóng góp trong nghiên cứu khoa học và đổi mới sáng tạo, TS. Huỳnh Minh Anh đạt Giải Nhất Cuộc thi nghiên cứu khoa học AURORA 2025 do Hội Sinh viên Việt Nam tại Australia (SVAU) và Mạng lưới Đổi mới sáng tạo Việt Nam tại Australia (NIC-AU) tổ chức, với công trình nghiên cứu phát triển điện cực mềm trên nền vật liệu silicon carbide phục vụ theo dõi tế bào và hướng tới điều trị ung thư. TS. Huỳnh Minh Anh đồng thời được Đại học Griffith trao tặng nhiều giải thưởng, tiêu biểu là HDR Publication Award, Service and Leadership Award, Griffith Sciences Impact Award, Hidden Gem Award và Personal Excellence Award; đồng thời được Trung ương Hội Sinh viên Việt Nam công nhận danh hiệu Sinh viên 5 tốt năm học 2024–2025.
+  Với những đóng góp trong nghiên cứu khoa học và đổi mới sáng tạo, TS. Huỳnh Minh Anh đạt Giải Nhất Giải thưởng Nghiên cứu khoa học AURORA 2025 do Hội Sinh viên Việt Nam tại Australia (SVAU) và Mạng lưới Đổi mới sáng tạo Việt Nam tại Australia (NIC-AU) tổ chức, với công trình nghiên cứu phát triển điện cực mềm trên nền vật liệu silicon carbide phục vụ theo dõi tế bào và hướng tới điều trị ung thư. TS. Huỳnh Minh Anh đồng thời được Đại học Griffith trao tặng nhiều giải thưởng, tiêu biểu là HDR Publication Award, Service and Leadership Award, Griffith Sciences Impact Award, Hidden Gem Award và Personal Excellence Award; đồng thời được Trung ương Hội Sinh viên Việt Nam công nhận danh hiệu Sinh viên 5 tốt năm học 2024–2025.
 
   Bên cạnh hoạt động nghiên cứu, TS. Huỳnh Minh Anh tích cực đóng góp cho cộng đồng sinh viên và trí thức trẻ Việt Nam tại Australia, từng đảm nhiệm vai trò Chủ tịch Hội Sinh viên Việt Nam tại bang Queensland nhiệm kỳ 2023–2024, Phó Chủ tịch và Ủy viên Ban Chấp hành Hội Sinh viên Việt Nam tại Australia nhiệm kỳ 2024–2026.
 
@@ -45,7 +45,7 @@ bio_en: |
 
   Dr Huynh has authored and co-authored numerous scientific publications in international journals, including ACS Applied Materials & Interfaces, ACS Applied Electronic Materials, Advanced Materials Technologies, Advanced Materials Interfaces and the Journal of Nanobiotechnology. Research findings have also been presented at international scientific conferences, including µTAS 2025 and Quantum Australia 2026.
 
-  In recognition of contributions to scientific research and innovation, Dr Huynh received First Prize at the AURORA 2025 Scientific Research Competition, jointly organised by the Vietnamese Students' Association in Australia (SVAU) and the Vietnam Innovation Network in Australia (NIC-AU), for research on flexible silicon carbide electrodes for cellular monitoring and potential cancer therapy applications. Other distinctions include Griffith University's HDR Publication Award, Service and Leadership Award, Griffith Sciences Impact Award, Hidden Gem Award and Personal Excellence Award, as well as the national Vietnamese Student of Five Merits title for the 2024–2025 academic year.
+  In recognition of contributions to scientific research and innovation, Dr Huynh received First Prize at the AURORA 2025 Scientific Research Awards, jointly organised by the Vietnamese Students' Association in Australia (SVAU) and the Vietnam Innovation Network in Australia (NIC-AU), for research on flexible silicon carbide electrodes for cellular monitoring and potential cancer therapy applications. Other distinctions include Griffith University's HDR Publication Award, Service and Leadership Award, Griffith Sciences Impact Award, Hidden Gem Award and Personal Excellence Award, as well as the national Vietnamese Student of Five Merits title for the 2024–2025 academic year.
 
   Beyond scientific research, Dr Huynh has actively contributed to the Vietnamese student and young intellectual community in Australia, serving as President of the Vietnamese Students' Association in Queensland for the 2023–2024 term, and as Vice President and Executive Committee Member of the Vietnamese Students' Association in Australia for the 2024–2026 term.
 
@@ -129,7 +129,7 @@ publications:
 # lý lịch. Bỏ mục µTAS 2025 vì ORCID không ghi rõ tên giải.
 awards:
   - 2026 · Tài trợ toàn phần tham dự Hội nghị Quantum Australia 2026
-  - 2025 · Giải Nhất, Cuộc thi Nghiên cứu khoa học AURORA 2025, Hội Sinh viên Việt Nam tại Australia và Mạng lưới Đổi mới sáng tạo Việt Nam tại Australia
+  - 2025 · Giải Nhất, Giải thưởng Nghiên cứu khoa học AURORA 2025, Hội Sinh viên Việt Nam tại Australia và Mạng lưới Đổi mới sáng tạo Việt Nam tại Australia
   - 2025 · Giải thưởng Công bố dành cho nghiên cứu sinh (HDR Publication Award), Đại học Griffith
   - 2024 · Giải thưởng Phục vụ và Lãnh đạo (Service and Leadership Award), Đại học Griffith
   - 2024 · Giải thưởng Tác động Griffith Sciences (Impact on Student Engagement and Experience), Đại học Griffith
@@ -139,7 +139,7 @@ awards:
   - 2017 · Danh hiệu “Bí thư Chi đoàn giỏi Thủ đô”, Ban Chấp hành Thành đoàn Hà Nội
 awards_en:
   - 2026 · Fully funded delegate, Quantum Australia Conference 2026
-  - 2025 · First Prize, AURORA 2025 Scientific Research Competition, Vietnamese Students’ Association in Australia and Vietnam Innovation Network in Australia
+  - 2025 · First Prize, AURORA 2025 Scientific Research Awards, Vietnamese Students’ Association in Australia and Vietnam Innovation Network in Australia
   - 2025 · HDR Publication Award, Griffith University
   - 2024 · Service and Leadership Award, Griffith University
   - 2024 · Griffith Sciences Impact Award – Impact on Student Engagement and Experience, Griffith University
